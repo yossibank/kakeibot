@@ -50,7 +50,13 @@ iOS だけ。実行中の印と、どれを実行中かを別の値で持たな�
 
 振る舞いを持つ値の型は、関数か計算プロパティを持つ、モデルの入れ子の型である。
 
-書けるのはモデルだけにする。Swift は `private(set)` か `internal(set)` にする。Kotlin は `private set` にする。
+書けるのはモデルだけにする。
+
+| 言語 | 書き方 |
+| --- | --- |
+| Swift の `public var` | `private(set)` か `internal(set)` |
+| Swift の public でない `var` | 付けない。付けると、余分だという警告が出る |
+| Kotlin | `private set` |
 
 裸の値は直下に置かない。裸の値とは、`Bool`・数・文字列・日付のことである。その Optional・配列・Set も含む。
 

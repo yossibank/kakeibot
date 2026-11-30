@@ -135,11 +135,6 @@ extension StateCase {
             message: StateMessage.unknown
         ),
         StateCase(
-            name: "書ける var",
-            member: "        var request = PeriodCursor()",
-            message: StateMessage.writable
-        ),
-        StateCase(
             name: "外から書ける var",
             member: "        public var cursor = PeriodCursor()",
             message: StateMessage.writable

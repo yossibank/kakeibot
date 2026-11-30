@@ -108,7 +108,7 @@ private extension StateVisitor {
 
         let isOpen = StateTypes.openFrames.contains(member.name)
 
-        if member.isVar, !member.isPrivate, !isOpen, !member.limitsSetter {
+        if member.isVar, member.isPublic, !isOpen, !member.limitsSetter {
             report(StateMessage.writable, member: member)
         }
     }

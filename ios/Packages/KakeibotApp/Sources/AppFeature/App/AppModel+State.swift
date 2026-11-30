@@ -48,13 +48,13 @@ extension AppModel {
     final class State {
         let notices: Notices
 
-        internal(set) var launch: Launch = .opening
-        internal(set) var reveal = Reveal()
+        var launch: Launch = .opening
+        var reveal = Reveal()
 
         let observation = ObservationRound()
 
-        @ObservationIgnored internal(set) var foreground = ForegroundReturn()
-        @ObservationIgnored internal(set) var stop = ObservationStop()
+        @ObservationIgnored var foreground = ForegroundReturn()
+        @ObservationIgnored var stop = ObservationStop()
 
         init(wait: ScreenWait) {
             self.notices = Notices(wait: wait)

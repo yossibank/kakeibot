@@ -47,10 +47,9 @@ extension StateMember {
         }
     }
 
-    var isPrivate: Bool {
+    var isPublic: Bool {
         modifiers.contains { modifier in
-            [.keyword(.private), .keyword(.fileprivate)]
-                .contains(modifier.name.tokenKind) && modifier.detail == nil
+            [.keyword(.public), .keyword(.open)].contains(modifier.name.tokenKind)
         }
     }
 

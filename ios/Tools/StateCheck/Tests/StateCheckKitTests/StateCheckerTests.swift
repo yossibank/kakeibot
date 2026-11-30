@@ -8,6 +8,11 @@ struct StateCheckerTests {
         #expect(findings().isEmpty)
     }
 
+    @Test
+    func publicでないvarは書けても通す() {
+        #expect(findings(state: "        var request = PeriodCursor()").isEmpty)
+    }
+
     @Test(arguments: StateCase.state)
     func Stateの直下を見る(_ check: StateCase) {
         expectOne(findings(state: check.member), check)

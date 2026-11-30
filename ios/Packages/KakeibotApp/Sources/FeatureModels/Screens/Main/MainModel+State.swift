@@ -67,7 +67,7 @@ public extension MainModel {
 
         public let round = ObservationRound()
 
-        @ObservationIgnored internal(set) var foreground = ForegroundReturn()
+        @ObservationIgnored var foreground = ForegroundReturn()
 
         init(
             draft: EntryModel,
