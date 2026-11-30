@@ -90,7 +90,7 @@ private extension HomeSectionListView {
     }
 
     var zones: some View {
-        let shownHeight = CGFloat(model.state.fields.layout.visible.count) * Self.rowHeight
+        let shownHeight = CGFloat(homeLayout.visible.count) * Self.rowHeight
         let hiddenHeight = CGFloat(hiddenCount + 1) * Self.rowHeight - Self.zoneGap
 
         return VStack(spacing: Self.zoneGap) {
@@ -190,8 +190,12 @@ private extension HomeSectionListView {
     static let zoneGap: CGFloat = 16
     static let liftScale: CGFloat = 1.02
 
+    var homeLayout: HomeLayout {
+        model.state.fields.layout
+    }
+
     var hiddenCount: Int {
-        model.state.fields.layout.order.count - model.state.fields.layout.visible.count
+        homeLayout.order.count - homeLayout.visible.count
     }
 
     var zoneShape: RoundedRectangle {
@@ -206,7 +210,7 @@ private extension HomeSectionListView {
         guard
             let dragging = model.state.presented.dragging,
             dragging.section == section,
-            let index = model.state.fields.layout.slots.firstIndex(of: .section(section))
+            let index = homeLayout.slots.firstIndex(of: .section(section))
         else {
             return 0
         }
