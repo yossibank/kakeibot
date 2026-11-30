@@ -56,124 +56,54 @@ extension EntryItemSheet {
         }
     }
 
-    var adjustmentLine: some View {
-        HStack(spacing: 8) {
-            Text("差額")
-                .textFont(.subheadline)
-                .foregroundStyle(Palette.amber)
-
-            Button {
-                model.adjustToItems()
-            } label: {
-                Text("調整")
-                    .textFont(.caption, weight: .semibold)
-                    .foregroundStyle(Palette.accent)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 4)
-                    .overlay {
-                        Capsule()
-                            .stroke(Palette.accent.opacity(.medium), lineWidth: 1)
-                    }
-                    .frame(minHeight: 32)
-                    .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-            .disabled(!model.output.canAdjustToItems)
-
-            Spacer()
-
-            AmountText(
-                model.output.itemAdjustment,
-                font: .style(.subheadline),
-                color: Palette.amber
-            )
-        }
-    }
-
-    var taxModeLine: some View {
-        HStack(spacing: 4) {
-            Text("税の計算")
-                .textFont(.caption)
-                .foregroundStyle(Palette.subtext)
-
-            Spacer()
-
-            CapsulePicker(
-                selection: Binding(
-                    get: { model.state.items.taxIncluded },
-                    set: { model.setTaxIncluded($0) }
-                ),
-                options: Self.taxModeOptions,
-                size: .small
-            )
-            .frame(width: Self.taxModeWidth)
-        }
-    }
-
-    var suspectHint: some View {
-        HStack(spacing: 4) {
-            Image(systemName: "exclamationmark.magnifyingglass")
-
-            Text("色の付いた行が、読み違えているかもしれません")
-                .fixedSize(horizontal: false, vertical: true)
-
-            Spacer(minLength: 0)
-        }
-        .textFont(.caption)
-        .foregroundStyle(Palette.amber)
-    }
-
-    func itemRow(
+    func itemText(
         _ item: EntryItem.Draft,
-        at index: Int
+        isNegative: Bool
     ) -> some View {
-        let isEditing = items.state.presented.isSlipOpen && draft.isEditing(index)
-        let isSuspect = model.output.suspectItemIndices.contains(index)
-        let isNegative = item.amount < 0
-        let amountColor = isSuspect ? Palette.amber : isNegative ? Palette.rose : Palette.text
+        VStack(alignment: .leading, spacing: 1) {
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(item.trimmedName)
+                    .textFont(.subheadline)
+                    .foregroundStyle(isNegative ? Palette.rose : Palette.text)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
 
-        return SwipeRow(
-            id: index,
-            openId: Bindable(items.state).presented.row.item,
-            actionInset: 2
-        ) {
-            edit(index)
-        } onAction: {
-            remove(index)
-        } content: {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                itemText(item, isNegative: isNegative)
-
-                EntryReceiptLeader()
-
-                AmountText(
-                    item.amount,
-                    font: .style(.subheadline),
-                    color: amountColor
-                )
-                .layoutPriority(1)
+                if showsRates, let rate = item.taxRate {
+                    EntryReceiptTaxRateBadge(rate: rate)
+                }
             }
-            .padding(.vertical, 8)
-            .padding(.horizontal, 4)
-            .background {
-                itemBackground(isEditing: isEditing, isSuspect: isSuspect)
+
+            if let quantity = EntryModel.quantityText(for: item) {
+                Text(quantity)
+                    .textFont(.caption)
+                    .monospacedDigit()
+                    .foregroundStyle(Palette.subtext)
             }
         }
-        .padding(.horizontal, -4)
+        .padding(.leading, isNegative ? Self.discountIndent : 0)
+        .layoutPriority(1)
     }
 
-    func summaryLine(
-        _ title: String,
-        amount: Int
+    func itemBackground(
+        isEditing: Bool,
+        isSuspect: Bool
     ) -> some View {
-        HStack {
-            Text(title)
-                .textFont(.subheadline)
-                .foregroundStyle(Palette.subtext)
+        ZStack {
+            Rectangle()
+                .fill(Palette.paper)
 
-            Spacer()
-
-            AmountText(amount, font: .style(.subheadline), color: Palette.text)
+            if isEditing {
+                Rectangle()
+                    .fill(Palette.lit.opacity(.subtle))
+            } else if isSuspect {
+                Rectangle()
+                    .fill(Palette.amber.opacity(.subtle))
+                    .overlay(alignment: .leading) {
+                        Rectangle()
+                            .fill(Palette.amber)
+                            .frame(width: 2)
+                    }
+            }
         }
     }
 }
@@ -257,57 +187,6 @@ private extension EntryItemSheet {
                 .textFont(.caption)
                 .monospacedDigit()
                 .foregroundStyle(Palette.subtext)
-        }
-    }
-
-    func itemText(
-        _ item: EntryItem.Draft,
-        isNegative: Bool
-    ) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(item.trimmedName)
-                    .textFont(.subheadline)
-                    .foregroundStyle(isNegative ? Palette.rose : Palette.text)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-
-                if showsRates, let rate = item.taxRate {
-                    EntryReceiptTaxRateBadge(rate: rate)
-                }
-            }
-
-            if let quantity = EntryModel.quantityText(for: item) {
-                Text(quantity)
-                    .textFont(.caption)
-                    .monospacedDigit()
-                    .foregroundStyle(Palette.subtext)
-            }
-        }
-        .padding(.leading, isNegative ? Self.discountIndent : 0)
-        .layoutPriority(1)
-    }
-
-    func itemBackground(
-        isEditing: Bool,
-        isSuspect: Bool
-    ) -> some View {
-        ZStack {
-            Rectangle()
-                .fill(Palette.paper)
-
-            if isEditing {
-                Rectangle()
-                    .fill(Palette.lit.opacity(.subtle))
-            } else if isSuspect {
-                Rectangle()
-                    .fill(Palette.amber.opacity(.subtle))
-                    .overlay(alignment: .leading) {
-                        Rectangle()
-                            .fill(Palette.amber)
-                            .frame(width: 2)
-                    }
-            }
         }
     }
 }

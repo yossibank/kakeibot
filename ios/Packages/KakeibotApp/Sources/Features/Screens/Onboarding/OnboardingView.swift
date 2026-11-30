@@ -54,7 +54,7 @@ public struct OnboardingView: View {
         .task {
             await model.state.submodels.setup.run()
         }
-        .task(id: model.state.page) {
+        .task(id: model.state.presented.page) {
             await model.refreshPage()
         }
     }
@@ -89,7 +89,7 @@ private extension OnboardingView {
         .errorBanner(model.state.notices.error)
         .backdrop()
         .budgetKeypad(model.state.submodels.budget)
-        .haptic(.selection, trigger: model.state.page)
+        .haptic(.selection, trigger: model.state.presented.page)
     }
 
     func topBar(_ slide: PageSlideProxy) -> some View {
@@ -108,7 +108,7 @@ private extension OnboardingView {
             if !model.output.isFirstPage {
                 PageDots(
                     count: model.output.stepPages.count,
-                    current: model.output.stepPages.firstIndex(of: model.state.page) ?? 0
+                    current: model.output.stepPages.firstIndex(of: model.state.presented.page) ?? 0
                 )
             }
 
@@ -134,7 +134,7 @@ private extension OnboardingView {
 
     @ViewBuilder
     func page(_ slide: PageSlideProxy) -> some View {
-        switch model.state.page {
+        switch model.state.presented.page {
         case .welcome: welcomePage(slide)
         case .monthStart: monthStartPage
         case .budget: budgetPage

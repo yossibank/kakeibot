@@ -4,6 +4,26 @@ import FeatureModels
 import SwiftUI
 
 extension RecordsView {
+    static let layoutOptions: [CapsulePicker<RecordsLayout>.Option] = [
+        .init("カレンダー", value: .calendar),
+        .init("一覧", value: .list)
+    ]
+
+    var header: some View {
+        TabHeader("記録")
+    }
+
+    @ViewBuilder
+    var filterLine: some View {
+        if let title = model.output.filterTitle {
+            RecordsFilterLine(title: title) {
+                model.present(.filter)
+            } onClear: {
+                clearFilter()
+            }
+        }
+    }
+
     var selectButton: some View {
         let isSelecting = selection != nil
 
@@ -17,6 +37,27 @@ extension RecordsView {
                     model.finishSelecting()
                 } else {
                     model.select([])
+                }
+            }
+        }
+    }
+
+    func toolRow(_ slide: PageSlideProxy) -> some View {
+        RecordsToolLayout(spacing: 8) {
+            CapsulePicker(
+                selection: layoutBinding(slide),
+                options: Self.layoutOptions
+            )
+
+            HStack(spacing: 8) {
+                if model.input.layout == .list {
+                    selectButton
+                }
+
+                filterButton(title: "絞り込み")
+
+                toolButton(systemImage: "magnifyingglass", title: "検索") {
+                    openSearch()
                 }
             }
         }
@@ -66,6 +107,24 @@ extension RecordsView {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
+    }
+
+    func layoutBinding(_ slide: PageSlideProxy) -> Binding<RecordsLayout> {
+        Binding {
+            model.input.layout
+        } set: { layout in
+            let layouts = RecordsLayout.allCases
+            let from = layouts.firstIndex(of: model.input.layout) ?? 0
+            let to = layouts.firstIndex(of: layout) ?? 0
+
+            slide.run(forward: to > from) {
+                model.chooseLayout(layout)
+
+                model.perform {
+                    await $0.saveLayout()
+                }
+            }
+        }
     }
 
     func finishSelecting() {

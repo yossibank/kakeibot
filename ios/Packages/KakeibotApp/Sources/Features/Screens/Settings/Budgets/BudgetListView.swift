@@ -4,7 +4,7 @@ import FeatureModels
 import SwiftUI
 
 public struct BudgetListView: View {
-    @State private var model: BudgetListModel
+    @State var model: BudgetListModel
 
     public init(model: BudgetListModel) {
         _model = State(initialValue: model)
@@ -19,6 +19,56 @@ public struct BudgetListView: View {
             .task {
                 await model.load()
             }
+    }
+}
+
+extension BudgetListView {
+    var periodText: String {
+        "\(model.input.month.month)月（\(model.output.periodText)）から使う額"
+    }
+
+    var recurringText: String {
+        "この月の固定費は \(Yen.text(model.output.recurringExpense))。予算の目安にできます"
+    }
+
+    @ViewBuilder
+    func amountValue(
+        _ amount: Int?,
+        size: FontSize,
+        weight: Font.Weight = .regular
+    ) -> some View {
+        if let amount {
+            AmountText(amount, font: .size(size, weight: weight), color: Palette.accentStrong)
+        } else {
+            Text("なし")
+                .displayFont(size, weight: weight)
+                .foregroundStyle(Palette.hint)
+        }
+    }
+
+    func usageLine(_ usage: BudgetUsage) -> some View {
+        VStack(spacing: 4) {
+            BudgetUsageBar(usage)
+
+            HStack {
+                Text("使った額 \(Yen.text(usage.spent))")
+
+                Spacer()
+
+                Text(usage.remainingText)
+                    .foregroundStyle(usage.tint)
+                    .contentTransition(.numericText())
+            }
+            .textFont(.caption2)
+            .monospacedDigit()
+            .foregroundStyle(Palette.subtext)
+        }
+    }
+
+    func openDrawer(_ target: BudgetListModel.Target) {
+        withAnimation(.snappy) {
+            model.startEditing(target)
+        }
     }
 }
 
@@ -126,86 +176,6 @@ private extension BudgetListView {
         }
     }
 
-    var totalCard: some View {
-        Button {
-            openDrawer(.total)
-        } label: {
-            VStack(spacing: 8) {
-                VStack(spacing: 4) {
-                    Text("月全体")
-                        .textFont(.caption2)
-                        .tracking(3)
-                        .foregroundStyle(Palette.accent)
-
-                    Text(periodText)
-                        .textFont(.caption)
-                        .foregroundStyle(Palette.subtext)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                }
-
-                amountValue(model.output.totalAmount, size: .largeTitle, weight: .bold)
-                    .editBadge()
-
-                carryoverLine
-
-                if let usage = model.output.usage(for: nil) {
-                    usageLine(usage)
-                        .padding(.horizontal, 24)
-                        .padding(.top, 4)
-                }
-
-                if model.output.recurringExpense > 0 {
-                    Label(recurringText, systemImage: "repeat")
-                        .textFont(.caption2)
-                        .monospacedDigit()
-                        .foregroundStyle(Palette.accent)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                        .padding(.horizontal, 16)
-                        .padding(.top, 4)
-                }
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 20)
-            .card()
-            .contentShape(.rect)
-            .animation(.snappy, value: model.input.carryoverFrom)
-        }
-        .buttonStyle(.plain)
-    }
-
-    @ViewBuilder
-    var carryoverLine: some View {
-        if model.output.isCarryoverOn,
-           let usage = model.output.usage(for: nil) {
-            HStack(spacing: 8) {
-                Text(usage.carryoverText)
-                    .textFont(.caption)
-                    .monospacedDigit()
-                    .foregroundStyle(Palette.subtext)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-
-                if usage.carryover != 0 {
-                    Button("0 に戻す") {
-                        model.perform {
-                            await $0.resetCarryover()
-                        }
-                    }
-                    .textFont(.caption2, weight: .semibold)
-                    .foregroundStyle(Palette.accentStrong)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Palette.panel, in: .capsule)
-                    .buttonStyle(.plain)
-                }
-            }
-            .padding(.horizontal, 16)
-            .transition(.move(edge: .top).combined(with: .opacity))
-        }
-    }
-
     func categoryRow(_ category: EntryCategory) -> some View {
         let amount = model.output.amount(for: category.id)
         let usage = model.output.usage(for: category.id)
@@ -300,59 +270,11 @@ private extension BudgetListView {
         .padding(.horizontal, 16)
         .card()
     }
-
-    func usageLine(_ usage: BudgetUsage) -> some View {
-        VStack(spacing: 4) {
-            BudgetUsageBar(usage)
-
-            HStack {
-                Text("使った額 \(Yen.text(usage.spent))")
-
-                Spacer()
-
-                Text(usage.remainingText)
-                    .foregroundStyle(usage.tint)
-                    .contentTransition(.numericText())
-            }
-            .textFont(.caption2)
-            .monospacedDigit()
-            .foregroundStyle(Palette.subtext)
-        }
-    }
-
-    @ViewBuilder
-    func amountValue(
-        _ amount: Int?,
-        size: FontSize,
-        weight: Font.Weight = .regular
-    ) -> some View {
-        if let amount {
-            AmountText(amount, font: .size(size, weight: weight), color: Palette.accentStrong)
-        } else {
-            Text("なし")
-                .displayFont(size, weight: weight)
-                .foregroundStyle(Palette.hint)
-        }
-    }
 }
 
 private extension BudgetListView {
-    var periodText: String {
-        "\(model.input.month.month)月（\(model.output.periodText)）から使う額"
-    }
-
-    var recurringText: String {
-        "この月の固定費は \(Yen.text(model.output.recurringExpense))。予算の目安にできます"
-    }
-
     var hint: SettingsFold {
         SettingsFold(\.hint, in: model)
-    }
-
-    func openDrawer(_ target: BudgetListModel.Target) {
-        withAnimation(.snappy) {
-            model.startEditing(target)
-        }
     }
 }
 

@@ -57,6 +57,14 @@ struct RecordsFilterSheet: View {
     }
 }
 
+extension RecordsFilterSheet {
+    struct TagGroup: Identifiable {
+        let category: EntryCategory
+        let icon: Icon?
+        let tags: [TagLine<EntryTag.ID>.Item]
+    }
+}
+
 private extension RecordsFilterSheet {
     struct Item: Identifiable {
         let id: AnyHashable
@@ -66,11 +74,31 @@ private extension RecordsFilterSheet {
         let isShared: Bool
         let toggle: () -> Void
     }
+}
 
-    struct TagGroup: Identifiable {
-        let category: EntryCategory
-        let icon: Icon?
-        let tags: [TagLine<EntryTag.ID>.Item]
+extension RecordsFilterSheet {
+    var list: EntryList? {
+        model.input.list.value
+    }
+
+    var filter: EntryFilter {
+        get {
+            model.state.fields.filter
+        }
+        nonmutating set {
+            model.state.fields.filter = newValue
+        }
+    }
+
+    func toggle<ID: Hashable>(
+        _ id: ID,
+        in keyPath: WritableKeyPath<EntryFilter, Set<ID>>
+    ) {
+        if filter[keyPath: keyPath].contains(id) {
+            filter[keyPath: keyPath].remove(id)
+        } else {
+            filter[keyPath: keyPath].insert(id)
+        }
     }
 }
 
@@ -106,25 +134,6 @@ private extension RecordsFilterSheet {
 
             PrimaryButton(showTitle) {
                 dismiss()
-            }
-        }
-    }
-
-    func tagGroup(_ group: TagGroup) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: 8) {
-                IconBadge(group.icon, size: 22)
-
-                Text(group.category.name)
-                    .textFont(.caption)
-                    .foregroundStyle(Palette.subtext)
-            }
-            .padding(.leading, 8)
-
-            TagRows(group.tags, selection: filter.tagIds) { id in
-                withAnimation(.snappy) {
-                    toggle(id, in: \.tagIds)
-                }
             }
         }
     }
@@ -176,21 +185,8 @@ private extension RecordsFilterSheet {
         count: 4
     )
 
-    var filter: EntryFilter {
-        get {
-            model.state.fields.filter
-        }
-        nonmutating set {
-            model.state.fields.filter = newValue
-        }
-    }
-
     var tab: RecordsModel.FilterTab {
         model.state.fields.filterTab
-    }
-
-    var list: EntryList? {
-        model.input.list.value
     }
 
     var showTitle: String {
@@ -229,23 +225,6 @@ private extension RecordsFilterSheet {
 
         case .expense, .income, .wallet:
             "選べるものがありません"
-        }
-    }
-
-    var tagGroups: [TagGroup] {
-        model.output.filterTagCategories.compactMap { category in
-            let items = model.output.filterTags(in: category.id)
-                .map { TagLine.Item(id: $0.id, name: $0.name) }
-
-            guard !items.isEmpty else {
-                return nil
-            }
-
-            return TagGroup(
-                category: category,
-                icon: list?.icons[category.iconId],
-                tags: items
-            )
         }
     }
 
@@ -295,21 +274,6 @@ private extension RecordsFilterSheet {
                     keepShownTags()
                 }
             }
-    }
-
-    func keepShownTags() {
-        filter.tagIds.formIntersection(model.output.shownFilterTagIds)
-    }
-
-    func toggle<ID: Hashable>(
-        _ id: ID,
-        in keyPath: WritableKeyPath<EntryFilter, Set<ID>>
-    ) {
-        if filter[keyPath: keyPath].contains(id) {
-            filter[keyPath: keyPath].remove(id)
-        } else {
-            filter[keyPath: keyPath].insert(id)
-        }
     }
 }
 

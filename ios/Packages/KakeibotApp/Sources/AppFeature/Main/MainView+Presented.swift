@@ -1,9 +1,20 @@
 import Core
+import DesignSystem
 import FeatureModels
 import Features
 import SwiftUI
 
 extension MainView {
+    var templateOrderBinding: Binding<TemplateOrder> {
+        Binding {
+            home.input.templateOrder
+        } set: { order in
+            home.perform {
+                await $0.setTemplateOrder(order)
+            }
+        }
+    }
+
     @ViewBuilder
     func sheetContent(for sheet: MainModel.Sheet) -> some View {
         switch sheet {
@@ -57,6 +68,68 @@ extension MainView {
 
         case let .wallet(id):
             walletSheet(id)
+        }
+    }
+
+    func openEntry(_ id: Entry.ID) {
+        model.state.presented.sheet.show(.edit(id))
+    }
+
+    func openRecurring(_ id: Recurring.ID) {
+        model.state.presented.sheet.show(.recurring(id))
+    }
+
+    func openRecurrings() {
+        model.state.presented.sheet.show(.periodRecurrings)
+    }
+
+    func showDay(_ date: LocalDate) {
+        records.open(date)
+        model.select(.records)
+    }
+
+    func open(_ route: PlannedNotification.Route) {
+        onRouteOpened()
+
+        model.perform {
+            await $0.open(route)
+        }
+    }
+
+    func openNews() {
+        model.state.presented.sheet.show(.whatsNew(seenVersion: setup.output.seenNewsVersion))
+
+        setup.perform {
+            await $0.markNewsSeen()
+        }
+    }
+
+    func tryFeature(_ action: WhatsNewRelease.Action) {
+        let destination = Self.destination(of: action)
+
+        model.perform {
+            await $0.move(to: destination.tab, opening: destination.sheet)
+        }
+    }
+
+    func useTemplate(_ template: EntryTemplate) {
+        guard template.amount != nil else {
+            model.state.presented.sheet.show(.template(template))
+            return
+        }
+
+        model.state.presented.sheet.closeAll()
+
+        home.perform {
+            await $0.record(template)
+        }
+    }
+
+    func show(_ change: EntryChange) {
+        notice.show(change)
+
+        appReview.perform {
+            await $0.ask(after: change)
         }
     }
 }

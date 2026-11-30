@@ -78,6 +78,10 @@ public extension Keypad {
 }
 
 extension Keypad {
+    var showsDone: Bool {
+        onDone != nil && !calculator.hasOperation
+    }
+
     nonisolated static func key(typed characters: String) -> AmountCalculator.Key? {
         if let operation = typedOperations[characters] {
             return .operation(operation)
@@ -244,10 +248,6 @@ private extension Keypad {
         [.doubleZero, .digit(0), .tripleZero, .equals]
     ]
 
-    var showsDone: Bool {
-        onDone != nil && !calculator.hasOperation
-    }
-
     func accessory(for key: AmountCalculator.Key) -> Accessory? {
         guard
             case let .tax(rate) = key,
@@ -258,30 +258,6 @@ private extension Keypad {
         }
 
         return accessories[index]
-    }
-
-    func background(
-        for key: AmountCalculator.Key,
-        isActive: Bool
-    ) -> Color {
-        switch key {
-        case .digit, .doubleZero, .tripleZero, .delete, .clear: Color.clear
-        case .tax: isActive ? Palette.lit.opacity(.subtle) : Color.clear
-        case .operation: Palette.lit.opacity(.subtle)
-        case .equals: showsDone ? Color.clear : Palette.goldFace
-        }
-    }
-
-    func stroke(
-        for key: AmountCalculator.Key,
-        isActive: Bool
-    ) -> Color {
-        switch key {
-        case .delete: Palette.accent.opacity(.muted)
-        case .tax: isActive ? Palette.accent : Palette.accent.opacity(.muted)
-        case .equals: showsDone ? Palette.accent.opacity(.muted) : Color.clear
-        default: Color.clear
-        }
     }
 
     func press(_ key: AmountCalculator.Key) {

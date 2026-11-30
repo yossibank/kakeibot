@@ -51,7 +51,7 @@ public struct WalletEditSheet: View {
                 onDelete: onDelete,
                 onSaved: onSave
             )
-            .onChange(of: model.state.kind) {
+            .onChange(of: model.state.fields.kind) {
                 focus = nil
             }
             .sheet(isPresented: Bindable(model.state).presented.paymentStep[.editing]) {
@@ -75,6 +75,154 @@ public struct WalletEditSheet: View {
                 await model.load()
             }
             .presentationSizing(.tallForm)
+    }
+}
+
+extension WalletEditSheet {
+    enum Field: Hashable {
+        case name
+        case text
+    }
+
+    struct Layout {
+        var iconBottom: CGFloat = 0
+    }
+
+    enum Panel: Hashable {
+        case payment
+        case valuation
+        case loanAmount
+    }
+}
+
+extension WalletEditSheet {
+    var title: String {
+        model.flow.output.isEditing ? "口座を編集" : "口座を追加"
+    }
+
+    var paymentItems: [SettingsRowList<Panel>.Item] {
+        [
+            .init(
+                panel: .payment,
+                systemImage: "repeat",
+                title: model.output.paymentTitle,
+                value: model.output.paymentText,
+                isEmpty: model.input.payment == nil
+            )
+        ]
+    }
+
+    var rowItems: [SettingsRowList<Panel>.Item] {
+        let loan = model.output.showsLoanAmount ? [loanAmountItem] : []
+        let payment = model.output.showsPayment ? paymentItems : []
+        return payment + loan
+    }
+
+    var noteColor: Color {
+        Color(hex: model.output.iconColor) ?? Palette.subtext
+    }
+
+    var content: some View {
+        SettingsEditForm(showsSave: focus == nil) {
+            SettingsPreviewSection(
+                note: "アイコンの色は、枠と振り返りのグラフに使います",
+                dot: noteColor
+            ) {
+                preview
+            }
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                proxy.frame(in: .global).maxY
+            } action: { maxY in
+                layout.iconBottom = maxY
+            }
+
+            SettingsField(
+                "名前",
+                text: Bindable(model.state).fields.name,
+                focus: $focus,
+                field: .name
+            )
+
+            SettingsFormCard {
+                kindChooser
+
+                balanceField
+            }
+
+            if model.output.showsValuation {
+                valuationField
+            }
+
+            if !rowItems.isEmpty {
+                SettingsDetailsSection {
+                    SettingsRowList(items: rowItems) { panel in
+                        open(panel)
+                    }
+                }
+            }
+        } save: {
+            saveButton
+        }
+        .overlay(alignment: .top) {
+            header
+        }
+        .contentShape(.rect)
+        .onTapGesture {
+            focus = nil
+        }
+        .backdrop()
+    }
+
+    var header: some View {
+        SettingsEditHeader(
+            isMenuOpen: Bindable(model.flow.state).presented.prompt[.menu],
+            title: title,
+            isEditing: model.flow.output.isEditing,
+            isHidden: model.flow.output.isHidden,
+            canDelete: !(model.flow.output.isHidden && model.input.hasEntries)
+        ) {
+            focus = nil
+            model.flow.close()
+        } onHide: {
+            focus = nil
+            model.flow.toggleHidden()
+        } onDelete: {
+            focus = nil
+            model.flow.state.presented.prompt.show(.delete)
+        }
+        .padding(.horizontal, SettingsSpacing.side)
+        .padding(.top, SettingsSpacing.top)
+    }
+
+    var saveButton: some View {
+        PrimaryButton(model.flow.output.saveTitle) {
+            save()
+        }
+        .disabled(!model.flow.output.canSave)
+    }
+
+    func open(_ panel: Panel) {
+        switch panel {
+        case .payment: model.state.presented.paymentStep.show(.editing)
+        case .valuation: openValuation()
+        case .loanAmount: openLoanAmount()
+        }
+    }
+
+    func closePayment() {
+        guard model.state.presented.addedWallet == nil else {
+            model.finishAddedWallet()
+            return
+        }
+
+        model.perform {
+            await $0.loadPayment()
+        }
+    }
+
+    func save() {
+        focus = nil
+        model.flow.save()
     }
 }
 

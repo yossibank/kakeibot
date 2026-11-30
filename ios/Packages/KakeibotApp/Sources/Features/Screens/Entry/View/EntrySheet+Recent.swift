@@ -6,7 +6,7 @@ import SwiftUI
 extension EntrySheet {
     @ViewBuilder
     var recentRow: some View {
-        if model.state.type == .transfer {
+        if model.state.fields.type == .transfer {
             let transfers = model.output.recentTransfers
 
             if !transfers.isEmpty {

@@ -13,7 +13,7 @@ extension EntrySheet {
             model: model,
             deck: deck,
             today: today,
-            isMemoActive: model.state.screen.isEditingMemo,
+            isMemoActive: model.state.presented.screen.isEditingMemo,
             listening: voice.state.presented.step == .listening ? voice : nil,
             preview: voice.input.preview,
             growth: layout.slipGrowth,

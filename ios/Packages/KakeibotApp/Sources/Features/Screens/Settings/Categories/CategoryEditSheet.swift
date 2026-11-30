@@ -93,6 +93,13 @@ private extension CategoryEditSheet {
     }
 }
 
+extension CategoryEditSheet {
+    func save() {
+        focus = nil
+        model.flow.save()
+    }
+}
+
 private extension CategoryEditSheet {
     var content: some View {
         SettingsEditForm(showsSave: focus == nil && isTagFocused == nil) {
@@ -181,41 +188,6 @@ private extension CategoryEditSheet {
             .buttonStyle(.plain)
         }
     }
-
-    var tags: some View {
-        SettingsFormSection("タグ") {
-            TagLine(tagItems, selection: nil) { id in
-                editTag(id)
-            } onAdd: {
-                addTag()
-            } onMove: { id, index in
-                model.moveTag(id, to: index)
-            }
-            .onPreferenceChange(TagLineMovingKey.self) { isMoving in
-                model.setMovingTag(isMoving)
-            }
-
-            if model.state.fields.tags.count > 1 {
-                SettingsNote("長押しで並べ替えられます")
-            }
-        }
-    }
-
-    func tagCard(_ edit: TagEdit) -> some View {
-        CategoryTagCard(
-            name: tagName,
-            isFocused: $isTagFocused,
-            isAdding: edit.target == .add,
-            errorMessage: model.state.tagProblem,
-            onCommit: {
-                commitTag()
-            },
-            onDelete: deleteAction(for: edit),
-            onClose: {
-                cancelTag()
-            }
-        )
-    }
 }
 
 private extension CategoryEditSheet {
@@ -249,29 +221,6 @@ private extension CategoryEditSheet {
 
     var keyboardRegions: SafeAreaRegions {
         model.state.presented.ignoresKeyboard ? .keyboard : []
-    }
-
-    var tagName: Binding<String> {
-        Binding {
-            model.state.presented.tagEdit?.name ?? ""
-        } set: { name in
-            model.inputTag(name)
-        }
-    }
-
-    var tagItems: [TagLine<UUID>.Item] {
-        model.state.fields.tags.map { TagLine.Item(id: $0.id, name: $0.draft.name) }
-    }
-
-    func deleteAction(for edit: TagEdit) -> (() -> Void)? {
-        guard case let .rename(id) = edit.target else {
-            return nil
-        }
-
-        return {
-            model.removeTag(id)
-            closeTag()
-        }
     }
 }
 

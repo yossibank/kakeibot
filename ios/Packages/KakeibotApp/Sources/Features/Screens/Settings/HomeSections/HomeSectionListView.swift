@@ -37,11 +37,11 @@ public struct HomeSectionListView: View {
             .scrollDisabled(model.state.presented.dragging != nil)
         }
         .settingsScreen(errorNotice: model.state.notices.error)
-        .animation(.snappy, value: model.state.layout)
+        .animation(.snappy, value: model.state.fields.layout)
         .transaction(value: model.input.saved.isSettled) { transaction in
             transaction.disablesAnimations = true
         }
-        .haptic(.selection, trigger: model.state.layout)
+        .haptic(.selection, trigger: model.state.fields.layout)
         .onChange(of: isPressing) { _, isPressing in
             if !isPressing {
                 finishDragging()
@@ -61,7 +61,7 @@ private extension HomeSectionListView {
 
 private extension HomeSectionListView {
     var board: some View {
-        let slots = model.state.layout.slots
+        let slots = model.state.fields.layout.slots
 
         return VStack(spacing: 0) {
             ForEach(Array(slots.enumerated()), id: \.element) { index, slot in
@@ -90,7 +90,7 @@ private extension HomeSectionListView {
     }
 
     var zones: some View {
-        let shownHeight = CGFloat(model.state.layout.visible.count) * Self.rowHeight
+        let shownHeight = CGFloat(model.state.fields.layout.visible.count) * Self.rowHeight
         let hiddenHeight = CGFloat(hiddenCount + 1) * Self.rowHeight - Self.zoneGap
 
         return VStack(spacing: Self.zoneGap) {
@@ -124,7 +124,7 @@ private extension HomeSectionListView {
     }
 
     func row(_ section: HomeSection) -> some View {
-        let isHidden = model.state.layout.isHidden(section)
+        let isHidden = model.state.fields.layout.isHidden(section)
         let opacity = isHidden ? Emphasis.medium.rawValue : 1
         let isDragging = model.state.presented.dragging?.section == section
         let scale = isDragging ? Self.liftScale : 1
@@ -191,7 +191,7 @@ private extension HomeSectionListView {
     static let liftScale: CGFloat = 1.02
 
     var hiddenCount: Int {
-        model.state.layout.order.count - model.state.layout.visible.count
+        model.state.fields.layout.order.count - model.state.fields.layout.visible.count
     }
 
     var zoneShape: RoundedRectangle {
@@ -206,7 +206,7 @@ private extension HomeSectionListView {
         guard
             let dragging = model.state.presented.dragging,
             dragging.section == section,
-            let index = model.state.layout.slots.firstIndex(of: .section(section))
+            let index = model.state.fields.layout.slots.firstIndex(of: .section(section))
         else {
             return 0
         }

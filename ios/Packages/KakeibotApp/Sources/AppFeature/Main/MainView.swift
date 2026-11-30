@@ -117,14 +117,27 @@ extension MainView {
     struct Layout {
         var orderMenuAnchor: CGRect?
     }
-}
 
-private extension MainView {
     enum NoticeSource {
         case entry
         case deletion
         case undoError
         case tab
+    }
+}
+
+extension MainView {
+    var tabErrorCounts: [Int] {
+        [
+            home.state.notices.error.count,
+            records.state.notices.error.count,
+            review.state.notices.error.count,
+            assets.state.notices.error.count
+        ]
+    }
+
+    var hasSidebar: Bool {
+        Self.hasSidebar(horizontalSizeClass)
     }
 }
 
@@ -236,39 +249,6 @@ private extension MainView {
         }
     }
 
-    var notices: some View {
-        let noticeAbove = Self.noticeAbove(hasSidebar: hasSidebar)
-        let noticeBottom = Self.noticeBottom(hasSidebar: hasSidebar)
-
-        let undo = model.state.notices.undo
-
-        return Color.clear
-            .padding(.leading, Self.noticeLeading(hasSidebar: hasSidebar))
-            .entryNotice(notice, above: noticeAbove)
-            .deletionNotice(undo.state.notices.deletion, bottom: noticeBottom) { deletion in
-                undo.perform {
-                    await $0.restore(deletion)
-                }
-            }
-            .errorBanner(undo.state.notices.error, bottom: noticeBottom)
-            .onChange(of: notice.state.notice) { _, new in
-                if new != nil {
-                    replaceNotices(with: .entry)
-                }
-            }
-            .onChange(of: undo.state.notices.deletion.id) { _, new in
-                if new != nil {
-                    replaceNotices(with: .deletion)
-                }
-            }
-            .onChange(of: undo.state.notices.error.count) {
-                replaceNotices(with: .undoError)
-            }
-            .onChange(of: tabErrorCounts) {
-                replaceNotices(with: .tab)
-            }
-    }
-
     var entryWarmup: some View {
         EntrySheet(model: model.state.submodels.draft)
             .opacity(0)
@@ -282,37 +262,6 @@ private extension MainView {
 private extension MainView {
     var isLaunchReady: Bool {
         isRevealed && model.input.launchScreen != nil
-    }
-
-    var hasSidebar: Bool {
-        Self.hasSidebar(horizontalSizeClass)
-    }
-
-    var tabErrorCounts: [Int] {
-        [
-            home.state.notices.error.count,
-            records.state.notices.error.count,
-            review.state.notices.error.count,
-            assets.state.notices.error.count
-        ]
-    }
-
-    func replaceNotices(with source: NoticeSource) {
-        if source != .entry {
-            notice.clear()
-        }
-
-        if source != .deletion {
-            model.state.notices.undo.dismissDeletion()
-        }
-
-        if source != .undoError {
-            model.state.notices.undo.clearError()
-        }
-
-        if source != .tab {
-            model.hideTabNotices()
-        }
     }
 }
 

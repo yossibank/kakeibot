@@ -11,7 +11,7 @@ extension RecurringEditSheet {
 
 private extension RecurringEditSheet {
     var transferItems: [SettingsRowList<Panel>.Item] {
-        guard model.state.type == .transfer else {
+        guard model.state.fields.type == .transfer else {
             return []
         }
 

@@ -83,6 +83,114 @@ extension WidgetGuideStage {
         "plus.forwardslash.minus"
     ]
 
+    var control: some View {
+        Grid(horizontalSpacing: 14, verticalSpacing: 14) {
+            GridRow {
+                ForEach(Self.controls.prefix(4), id: \.self) { symbol in
+                    controlButton(symbol)
+                }
+            }
+
+            GridRow {
+                ForEach(Self.controls.suffix(3), id: \.self) { symbol in
+                    controlButton(symbol)
+                }
+
+                VStack(spacing: 4) {
+                    Image(systemName: "square.and.pencil")
+                        .font(.system(size: 22, weight: .semibold))
+                        .foregroundStyle(Self.night)
+                        .frame(width: 62, height: 62)
+                        .background(.white, in: Circle())
+                        .overlay {
+                            Circle()
+                                .stroke(.white.opacity(0.5), lineWidth: 2)
+                                .padding(-5)
+                        }
+
+                    Text("記録する")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(.white)
+                }
+            }
+        }
+    }
+
+    var lockScreen: some View {
+        VStack(spacing: 4) {
+            Label(
+                "今月あと \(Yen.text(FeatureArtSample.remaining))",
+                systemImage: "yensign.circle"
+            )
+            .font(.system(size: 13, weight: .semibold))
+            .monospacedDigit()
+            .opacity(0.85)
+
+            Text("9:41")
+                .font(.system(size: 76, weight: .semibold, design: .rounded))
+                .monospacedDigit()
+
+            HStack(spacing: 12) {
+                lockCircle
+
+                lockRectangle
+            }
+            .padding(.top, 4)
+        }
+        .foregroundStyle(.white)
+    }
+
+    var lockCircle: some View {
+        ZStack {
+            Circle()
+                .stroke(.white.opacity(0.3), lineWidth: 6)
+
+            Circle()
+                .trim(from: 0, to: 0.62)
+                .stroke(.white, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+
+            VStack(spacing: 0) {
+                Text("あと")
+                    .font(.system(size: 9))
+
+                Text("4.2万")
+                    .font(.system(size: 15, weight: .bold))
+                    .monospacedDigit()
+            }
+        }
+        .padding(4)
+        .frame(width: 72, height: 72)
+        .background(.white.opacity(0.14), in: Circle())
+    }
+
+    var lockRectangle: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("今月あといくら")
+                    .font(.system(size: 12))
+
+                Spacer(minLength: 4)
+
+                Text("あと 12 日")
+                    .font(.system(size: 10))
+                    .opacity(0.7)
+            }
+
+            Text(Yen.text(FeatureArtSample.remaining))
+                .font(.system(size: 22, weight: .bold))
+                .monospacedDigit()
+
+            Text("今日の支出 \(Yen.text(FeatureArtSample.todayExpense))")
+                .font(.system(size: 11))
+                .monospacedDigit()
+                .opacity(0.7)
+        }
+        .padding(.horizontal, 12)
+        .frame(width: 176, height: 72)
+        .background(.white.opacity(0.14), in: .rect(cornerRadius: 16))
+    }
+
     static func icon(
         _ glyph: Icon.Glyph,
         color: String
@@ -122,6 +230,19 @@ private extension WidgetGuideStage {
 
         case .control:
             control
+        }
+    }
+
+    func controlButton(_ symbol: String) -> some View {
+        VStack(spacing: 4) {
+            Image(systemName: symbol)
+                .font(.system(size: 20))
+                .foregroundStyle(.white.opacity(0.85))
+                .frame(width: 62, height: 62)
+                .background(.white.opacity(0.14), in: Circle())
+
+            Text(" ")
+                .font(.system(size: 11))
         }
     }
 }

@@ -83,6 +83,27 @@ extension TemplateEditSheet {
         .disabled(!model.flow.output.canSave)
     }
 
+    @ViewBuilder
+    func drawerBody(_ panel: Panel) -> some View {
+        switch panel {
+        case .amount:
+            VStack(spacing: 12) {
+                Keypad(calculator: model.state.submodels.calculator) {
+                    closePanel()
+                } onKey: { key in
+                    model.press(key)
+                }
+            }
+
+        case .tag:
+            tagChooser
+                .padding(.bottom, 8)
+
+        case .memo:
+            EmptyView()
+        }
+    }
+
     func open(_ panel: Panel) {
         focus = nil
 
@@ -164,6 +185,19 @@ private extension TemplateEditSheet {
                     }
             }
     }
+
+    var tagChooser: some View {
+        TagLine(
+            tagItems,
+            selection: model.state.fields.tagId,
+            onSelect: { id in
+                model.toggleTag(id)
+            },
+            onAdd: {
+                model.openTags()
+            }
+        )
+    }
 }
 
 private extension TemplateEditSheet {
@@ -196,6 +230,10 @@ private extension TemplateEditSheet {
                 isEmpty: model.state.fields.memo.isEmpty
             )
         ]
+    }
+
+    var tagItems: [TagLine<EntryTag.ID>.Item] {
+        model.output.tags.map { TagLine.Item(id: $0.id, name: $0.name) }
     }
 
     func showsDone(for panel: Panel) -> Bool {

@@ -34,12 +34,12 @@ public struct ReminderView: View {
         .animation(.snappy, value: model.input.time)
         .animation(.snappy, value: model.output.isDenied)
         .animation(.snappy, value: isPickingTime)
-        .animation(.snappy, value: model.state.previewDay)
+        .animation(.snappy, value: model.state.presented.previewDay)
         .transaction(value: model.output.isSettled) { transaction in
             transaction.disablesAnimations = true
         }
         .haptic(.selection, trigger: model.input.time)
-        .haptic(.selection, trigger: model.state.previewDay)
+        .haptic(.selection, trigger: model.state.presented.previewDay)
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 model.perform {

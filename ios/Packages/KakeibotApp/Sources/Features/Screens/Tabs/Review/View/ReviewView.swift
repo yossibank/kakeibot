@@ -63,6 +63,35 @@ extension ReviewView {
         }
     }
 
+    @ViewBuilder
+    var storeReviewCard: some View {
+        if model.output.showsStoreReviewCard {
+            VStack(alignment: .leading, spacing: 12) {
+                CardHeader("使ってみていかがですか", systemImage: "star")
+
+                Text("レビューが開発の励みになります。感想をひとこといただけるとうれしいです。")
+                    .textFont(.subheadline)
+                    .foregroundStyle(Palette.text)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                HStack(spacing: 12) {
+                    CardButton("レビューを書く", style: .filled, action: writeStoreReview)
+
+                    CardButton(
+                        "閉じる",
+                        style: .outlined(Palette.subtext),
+                        action: closeStoreReviewCard
+                    )
+                    .frame(width: Self.storeReviewCloseWidth)
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .card()
+        }
+    }
+
     func shareSheet(_ share: ReviewModel.Share) -> some View {
         ReviewShareSheet(
             share: share,
@@ -200,6 +229,8 @@ private extension ReviewView {
 }
 
 private extension ReviewView {
+    static let storeReviewCloseWidth: CGFloat = 96
+
     static let scaleOptions: [CapsulePicker<ReviewPeriod.Scale>.Option] = [
         .init("週", value: .week),
         .init("月", value: .month),
@@ -228,6 +259,22 @@ private extension ReviewView {
                     await $0.saveSelection()
                 }
             }
+        }
+    }
+
+    func writeStoreReview() {
+        if let url = SettingsMenuLink.review {
+            openURL(url)
+        }
+
+        model.perform {
+            await $0.openStoreReview()
+        }
+    }
+
+    func closeStoreReviewCard() {
+        model.perform {
+            await $0.closeStoreReviewCard()
         }
     }
 }

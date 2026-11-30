@@ -12,13 +12,15 @@ extension MainView {
         return isHomeLoaded && isSetupLoaded && isLaunchChosen && areTabsLoaded
     }
 
-    var templateOrderBinding: Binding<TemplateOrder> {
-        Binding {
-            home.input.templateOrder
-        } set: { order in
-            home.perform {
-                await $0.setTemplateOrder(order)
-            }
+    static func destination(
+        of action: WhatsNewRelease.Action
+    ) -> (tab: MainModel.Tab?, sheet: MainModel.Sheet?) {
+        switch action {
+        case .entry: (.home, .new)
+        case .records: (.records, nil)
+        case .review: (.review, nil)
+        case .assets: (.assets, nil)
+        case let .setup(item): (nil, .setup(item))
         }
     }
 
@@ -33,23 +35,6 @@ extension MainView {
         }
 
         model.openLaunchSheet(preferring: Self.launchSheet)
-    }
-
-    func openEntry(_ id: Entry.ID) {
-        model.state.presented.sheet.show(.edit(id))
-    }
-
-    func openRecurring(_ id: Recurring.ID) {
-        model.state.presented.sheet.show(.recurring(id))
-    }
-
-    func openRecurrings() {
-        model.state.presented.sheet.show(.periodRecurrings)
-    }
-
-    func showDay(_ date: LocalDate) {
-        records.open(date)
-        model.select(.records)
     }
 
     func retry() {
@@ -75,51 +60,6 @@ extension MainView {
 
         setup.perform {
             await $0.markEntryOpened()
-        }
-    }
-
-    func open(_ route: PlannedNotification.Route) {
-        onRouteOpened()
-
-        model.perform {
-            await $0.open(route)
-        }
-    }
-
-    func openNews() {
-        model.state.presented.sheet.show(.whatsNew(seenVersion: setup.output.seenNewsVersion))
-
-        setup.perform {
-            await $0.markNewsSeen()
-        }
-    }
-
-    func tryFeature(_ action: WhatsNewRelease.Action) {
-        let destination = Self.destination(of: action)
-
-        model.perform {
-            await $0.move(to: destination.tab, opening: destination.sheet)
-        }
-    }
-
-    func useTemplate(_ template: EntryTemplate) {
-        guard template.amount != nil else {
-            model.state.presented.sheet.show(.template(template))
-            return
-        }
-
-        model.state.presented.sheet.closeAll()
-
-        home.perform {
-            await $0.record(template)
-        }
-    }
-
-    func show(_ change: EntryChange) {
-        notice.show(change)
-
-        appReview.perform {
-            await $0.ask(after: change)
         }
     }
 }
@@ -161,17 +101,5 @@ private extension MainView {
         _ notice: ErrorNotice
     ) -> Bool {
         list.isSettled || notice.message != nil
-    }
-
-    static func destination(
-        of action: WhatsNewRelease.Action
-    ) -> (tab: MainModel.Tab?, sheet: MainModel.Sheet?) {
-        switch action {
-        case .entry: (.home, .new)
-        case .records: (.records, nil)
-        case .review: (.review, nil)
-        case .assets: (.assets, nil)
-        case let .setup(item): (nil, .setup(item))
-        }
     }
 }

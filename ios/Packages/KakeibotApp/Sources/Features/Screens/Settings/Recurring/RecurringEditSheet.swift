@@ -169,7 +169,7 @@ private extension RecurringEditSheet {
     ]
 
     var namePrompt: String {
-        switch model.state.type {
+        switch model.state.fields.type {
         case .expense: "家賃・サブスクなど"
         case .income: "給料・年金など"
         case .transfer: "カードの引き落とし・積立など"
@@ -182,7 +182,7 @@ private extension RecurringEditSheet {
 
     var typeBinding: Binding<Entry.Kind> {
         Binding {
-            model.state.type
+            model.state.fields.type
         } set: { type in
             model.select(type)
         }

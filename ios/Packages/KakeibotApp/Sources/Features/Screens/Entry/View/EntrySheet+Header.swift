@@ -33,7 +33,7 @@ private extension EntrySheet {
     var typeBinding: Binding<Entry.Kind> {
         Binding(
             get: {
-                model.state.type
+                model.state.fields.type
             },
             set: { type in
                 var transaction = Transaction()
