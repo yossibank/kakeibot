@@ -23,6 +23,7 @@ import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenPerforming
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenWait
 import com.yossibank.kakeibot.featuremodels.shared.model.Shown
+import com.yossibank.kakeibot.featuremodels.shared.notice.Deletion
 import com.yossibank.kakeibot.featuremodels.shared.notification.NotificationPermission
 import com.yossibank.kakeibot.store.database.AppDatabase
 import com.yossibank.kakeibot.store.queries.methods.entryOptions
@@ -32,7 +33,6 @@ import com.yossibank.kakeibot.store.queries.types.EntryOptions
 import com.yossibank.kakeibot.store.writes.methods.deleteRecurring
 import com.yossibank.kakeibot.store.writes.methods.saveRecurring
 import com.yossibank.kakeibot.store.writes.methods.setRecurringHidden
-import com.yossibank.kakeibot.store.writes.types.Deletion
 
 class RecurringEditModel(
     parts: ScreenParts,
@@ -297,9 +297,11 @@ class RecurringEditModel(
     private suspend fun delete(): Deletion? {
         val id = input.editingId ?: return null
 
-        return dependencies.database.deleteRecurring(
-            id = id,
-            at = dependencies.clock.now,
+        return Deletion(
+            store = dependencies.database.deleteRecurring(
+                id = id,
+                at = dependencies.clock.now,
+            ),
         )
     }
 

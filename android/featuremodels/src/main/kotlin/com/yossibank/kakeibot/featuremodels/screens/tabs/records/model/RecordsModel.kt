@@ -100,8 +100,7 @@ class RecordsModel(
         var today: LocalDate by mutableStateOf(today)
             internal set
 
-        var list: Loadable<EntryList> by mutableStateOf(Loadable.Loading)
-            internal set
+        internal var list: Loadable<EntryList> by mutableStateOf(Loadable.Loading)
 
         var monthStartDay: MonthStartDay by mutableStateOf(MonthStartDay.first)
             internal set
@@ -117,6 +116,9 @@ class RecordsModel(
         private val input: Input,
         private val state: State,
     ) {
+        val isLoaded: Boolean
+            get() = input.list.isLoaded
+
         val weekdays: List<Weekday>
             get() = Weekday.week(startingOn = input.weekStart)
 

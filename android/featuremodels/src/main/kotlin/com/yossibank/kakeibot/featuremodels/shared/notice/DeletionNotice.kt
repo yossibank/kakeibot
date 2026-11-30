@@ -1,11 +1,10 @@
 package com.yossibank.kakeibot.featuremodels.shared.notice
 
-import com.yossibank.kakeibot.store.writes.types.Deletion
 import com.yossibank.kakeibot.store.writes.types.DeletionSubject
 import com.yossibank.kakeibot.store.writes.types.subject
 
 object DeletionNotice {
-    fun message(deletion: Deletion): String = deletion.subject?.noticeMessage ?: "削除しました"
+    fun message(deletion: Deletion): String = deletion.store.subject?.noticeMessage ?: "削除しました"
 }
 
 val DeletionSubject.noticeMessage: String

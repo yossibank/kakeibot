@@ -123,7 +123,7 @@ private fun LazyListScope.days(
             )
         }
     } else {
-        if (model.input.list.isLoaded && model.output.days.isEmpty()) {
+        if (model.output.isLoaded && model.output.days.isEmpty()) {
             item(key = "empty") {
                 EmptyCard()
             }

@@ -136,7 +136,6 @@ private fun BudgetCard(
     model: HomeModel,
     onOpenBudget: () -> Unit,
 ) {
-    val overview = model.input.overview.value
     val usage = model.output.usage
 
     Column(
@@ -149,8 +148,8 @@ private fun BudgetCard(
     ) {
         Dial(
             usage = usage,
-            monthExpense = overview?.monthExpense ?: 0,
-            isFailed = model.input.overview.isFailed,
+            monthExpense = model.output.monthExpense,
+            isFailed = model.output.isFailed,
         )
 
         BudgetLink(
@@ -196,14 +195,12 @@ private fun BudgetLink(
 
 @Composable
 private fun DialStats(model: HomeModel) {
-    val overview = model.input.overview.value
-
     Row(verticalAlignment = Alignment.CenterVertically) {
         Stat(
             title = "今日の支出",
-            amount = overview?.todayExpense ?: 0,
+            amount = model.output.todayExpense,
             type = Entry.Kind.expense,
-            isFailed = model.input.overview.isFailed,
+            isFailed = model.output.isFailed,
             modifier = Modifier.weight(1f),
         )
 
@@ -213,7 +210,7 @@ private fun DialStats(model: HomeModel) {
             title = model.output.middleTitle,
             amount = model.output.middleAmount,
             type = Entry.Kind.expense,
-            isFailed = model.input.overview.isFailed,
+            isFailed = model.output.isFailed,
             modifier = Modifier.weight(1f),
         )
 
@@ -221,9 +218,9 @@ private fun DialStats(model: HomeModel) {
 
         Stat(
             title = "今月の収入",
-            amount = overview?.monthIncome ?: 0,
+            amount = model.output.monthIncome,
             type = Entry.Kind.income,
-            isFailed = model.input.overview.isFailed,
+            isFailed = model.output.isFailed,
             modifier = Modifier.weight(1f),
         )
     }
@@ -352,7 +349,7 @@ private fun RecentCard(
             ),
         )
 
-        if (model.input.overview.isFailed) {
+        if (model.output.isFailed) {
             return@Column LoadFailedPlaceholder(onRetry = model::retry)
         }
 

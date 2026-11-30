@@ -56,8 +56,7 @@ class HomeModel(
         var today: LocalDate by mutableStateOf(today)
             internal set
 
-        var overview: Loadable<MonthOverview> by mutableStateOf(Loadable.Loading)
-            internal set
+        internal var overview: Loadable<MonthOverview> by mutableStateOf(Loadable.Loading)
     }
 
     class Output(
@@ -71,6 +70,18 @@ class HomeModel(
                 val period = input.overview.value?.period ?: return ""
                 return PeriodText.range(period)
             }
+
+        val isFailed: Boolean
+            get() = input.overview.isFailed
+
+        val todayExpense: Long
+            get() = input.overview.value?.todayExpense ?: 0L
+
+        val monthExpense: Long
+            get() = input.overview.value?.monthExpense ?: 0L
+
+        val monthIncome: Long
+            get() = input.overview.value?.monthIncome ?: 0L
 
         val usage: BudgetUsage?
             get() = input.overview.value?.budgetUsage

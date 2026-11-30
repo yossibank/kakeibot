@@ -38,7 +38,7 @@ val sqliteNatives: Configuration = configurations.create("sqliteNatives") {
 
 dependencies {
     api(project(":core"))
-    api(project(":store"))
+    implementation(project(":store"))
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.compose.runtime)
     implementation(libs.kotlinx.coroutines.core)

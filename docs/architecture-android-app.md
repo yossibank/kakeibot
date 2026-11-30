@@ -11,7 +11,7 @@
 
 | 項目 | 決まり |
 | --- | --- |
-| 依存 | `:core`・`:store` と、Compose の runtime だけに頼る。Compose の UI と `:app` には頼らない |
+| 依存 | `:core`・`:store`（`implementation`）と、Compose の runtime だけに頼る。Compose の UI と `:app` には頼らない |
 | パッケージ | `com.yossibank.kakeibot.featuremodels`。iOS の `FeatureModels/<フォルダ>/X.swift` を、`featuremodels/<フォルダ>/X.kt` に置く |
 | 置く物 | Compose の UI を使わないモデル・値の型・文言。`android.speech` で声を聞く `EntryVoiceFlow` も置く |
 | 置かない物 | 絵の番号（`R.drawable`）や、画面の座標を持つ型。`RecurringDetailRow`・`RecurringLift` は `:app` に残す |

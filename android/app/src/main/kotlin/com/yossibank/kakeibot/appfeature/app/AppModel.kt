@@ -8,17 +8,11 @@ import androidx.lifecycle.viewModelScope
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
 import com.yossibank.kakeibot.core.concepts.theme.ThemeLook
 import com.yossibank.kakeibot.core.concepts.theme.ThemeStyle
+import com.yossibank.kakeibot.featuremodels.shared.model.AppStorage
 import com.yossibank.kakeibot.featuremodels.shared.model.ModelTask
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenClock
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
 import com.yossibank.kakeibot.notifications.NotificationScheduler
-import com.yossibank.kakeibot.store.database.AppDatabase
-import com.yossibank.kakeibot.store.queries.methods.notificationInputUpdates
-import com.yossibank.kakeibot.store.queries.methods.style
-import com.yossibank.kakeibot.store.queries.methods.styleUpdates
-import com.yossibank.kakeibot.store.queries.methods.themeLook
-import com.yossibank.kakeibot.store.queries.methods.themeLookUpdates
-import com.yossibank.kakeibot.store.writes.methods.generateRecurringEntries
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -46,7 +40,7 @@ class AppModel(
         data object Opening : Launch
 
         data class Ready(
-            val database: AppDatabase,
+            val storage: AppStorage,
             val parts: ScreenParts,
         ) : Launch
 
@@ -99,32 +93,29 @@ class AppModel(
     )
 
     override fun onCleared() {
-        (state.launch as? Launch.Ready)?.database?.close()
+        (state.launch as? Launch.Ready)?.storage?.close()
     }
 
-    fun open(openDatabase: suspend () -> AppDatabase) {
+    fun open(openStorage: suspend () -> AppStorage) {
         if (runtime.opening != null || state.launch != Launch.Opening) {
             return
         }
 
         runtime.opening = viewModelScope.launch {
-            var database: AppDatabase? = null
+            var storage: AppStorage? = null
 
             try {
-                val opened = openDatabase()
+                val opened = openStorage()
 
-                database = opened
+                storage = opened
                 generateRecurring(opened)
                 input.receive(look = opened.themeLook())
                 input.receive(style = opened.style())
 
                 state.move(
                     to = Launch.Ready(
-                        database = opened,
-                        parts = ScreenParts(
-                            database = opened,
-                            clock = dependencies.clock,
-                        ),
+                        storage = opened,
+                        parts = opened.parts(clock = dependencies.clock),
                     ),
                 )
 
@@ -136,7 +127,7 @@ class AppModel(
                 state.move(to = Launch.Failed)
             } finally {
                 if (state.launch !is Launch.Ready) {
-                    database?.close()
+                    storage?.close()
                 }
 
                 runtime.opening = null
@@ -144,38 +135,38 @@ class AppModel(
         }
     }
 
-    fun retryOpen(openDatabase: suspend () -> AppDatabase) {
+    fun retryOpen(openStorage: suspend () -> AppStorage) {
         if (state.launch != Launch.Failed) {
             return
         }
 
         state.move(to = Launch.Opening)
-        open(openDatabase)
+        open(openStorage)
     }
 
     fun refreshDay() {
         input.receive(today = dependencies.currentDay())
 
-        val database = (state.launch as? Launch.Ready)?.database ?: return
+        val storage = (state.launch as? Launch.Ready)?.storage ?: return
 
         viewModelScope.launch {
-            generateRecurring(database)
+            generateRecurring(storage)
         }
 
-        observeNotifications(database)
+        observeNotifications(storage)
     }
 
-    private fun observeTheme(database: AppDatabase) {
+    private fun observeTheme(storage: AppStorage) {
         viewModelScope.launch {
-            database.themeLookUpdates().collect { input.receive(look = it) }
+            storage.themeLookUpdates().collect { input.receive(look = it) }
         }
 
         viewModelScope.launch {
-            database.styleUpdates().collect { input.receive(style = it) }
+            storage.styleUpdates().collect { input.receive(style = it) }
         }
     }
 
-    private fun observeNotifications(database: AppDatabase) {
+    private fun observeNotifications(storage: AppStorage) {
         val scheduler = dependencies.scheduler ?: return
         val day = input.today
 
@@ -183,10 +174,10 @@ class AppModel(
 
         runtime.notifications = viewModelScope.launch {
             ModelTask.quiet {
-                database.notificationInputUpdates(from = day).collect { notificationInput ->
+                storage.notificationPlanUpdates(today = day).collect { plan ->
                     withContext(Dispatchers.IO) {
                         scheduler.apply(
-                            notificationInput.plan(today = day),
+                            plan,
                             now = dependencies.clock.now,
                         )
                     }
@@ -195,9 +186,9 @@ class AppModel(
         }
     }
 
-    private suspend fun generateRecurring(database: AppDatabase) {
+    private suspend fun generateRecurring(storage: AppStorage) {
         ModelTask.quiet {
-            database.generateRecurringEntries(
+            storage.generateRecurringEntries(
                 through = input.today,
                 at = dependencies.clock.now,
             )

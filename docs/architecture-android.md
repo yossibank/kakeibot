@@ -67,18 +67,19 @@ Android は、次の技術を使う。
 
 ### 画面と保存の境目
 
-`:app` の `features/` は、`:store` を import しない。**DB を開けるのは、`:featuremodels` のモデルだけである。**
+`:app` は `:store` に頼らない。**DB を開けるのは、`:featuremodels` だけである。**
 
 | 仕組み | 中身 |
 | --- | --- |
-| `featuremodels/shared/model/` の `ScreenParts` | DB・時計・待ち（`ScreenWait`）・記録の一覧の監視を包んで、画面からモデルへ渡す。DB と監視は `internal` で、`:app` から読めない |
-| `ScreenParts` を作る所 | `AppModel` が DB を開いた時に作り、`RootView` が `MainView` に渡す。画面は、子の画面とモデルへそのまま渡す |
+| 依存 | `:featuremodels` は `:store` を `implementation` で持つ。`:app` から `:store` の型は見えず、使うとコンパイルで止まる |
+| `ScreenParts` | `featuremodels/shared/model/` に置き、DB・時計・待ち・記録の一覧の監視を包む。画面からモデルへ渡し、DB と監視は `internal` で `:app` から読めない |
+| `AppStorage` | 同じフォルダの、`AppModel` と `NotificationBootReceiver` が使う DB の口。開く・閉じる・テーマ・通知の予定・固定費の生成と、`ScreenParts` を作る `parts` を持つ |
+| `ScreenParts` を作る所 | `AppModel` が `AppStorage` を開いた時に作り、`RootView` が `MainView` に渡す。画面は、子の画面とモデルへそのまま渡す |
 | `ScreenPartsShared` | 記録の一覧の監視を 1 本にまとめた `ScreenParts` を作る。`MainView` が持ち、消える時に止める |
-| `:store` の型 | 画面は名前を書かず、モデルの値と関数に通す |
-| 画面が名前を書く `:store` の型 | `:featuremodels` に別名を置く。例は、削除の取り消しに使う `Deletion` である |
-| `make verify` の `android-features-no-store` | `features/` の下の `:store` の import を、grep で止める |
+| `:store` の型 | 画面は名前を書かず、モデルの値と関数に通す。`:store` の型を持つ `Input` の値は `internal` にし、画面が読む値を `Output` に出す |
+| 画面が名前を書く `:store` の型 | `:featuremodels` に、中身を `internal` にした自前の型を置く。例は、削除の取り消しに使う `Deletion` である |
 
-`appfeature/` と `notifications/` は、`:store` を import してよい。`:app` の依存に `:store` を残すのは、このためである。
+iOS は、`AppModel` だけが Store を import する。Android は、その口を `AppStorage` にまとめて `:featuremodels` に置く。
 
 ## 📂 部品とフォルダ
 

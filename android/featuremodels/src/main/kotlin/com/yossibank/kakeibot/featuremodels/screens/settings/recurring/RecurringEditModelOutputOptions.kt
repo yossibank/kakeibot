@@ -29,7 +29,6 @@ import com.yossibank.kakeibot.store.queries.types.EntryOptions
 import com.yossibank.kakeibot.store.writes.methods.deleteRecurring
 import com.yossibank.kakeibot.store.writes.methods.saveRecurring
 import com.yossibank.kakeibot.store.writes.methods.setRecurringHidden
-import com.yossibank.kakeibot.store.writes.types.Deletion
 import java.time.Instant
 
 val RecurringEditModel.Output.walletTitle: String
