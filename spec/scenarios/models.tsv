@@ -223,6 +223,7 @@ entry-item.counts-draft-in-live-subtotal	EntryItemModelTests/countsDraftInLiveSu
 entry-item.cycles-tax-rate-and-keeps-quantity-above-zero	EntryItemModelTests/cyclesTaxRateAndKeepsQuantityAboveZero		未移植	Android は税率を 3 つの切り替えで選び、数量の − ＋ が無い
 entry-item.marks-reduced-items-only-when-rates-are-mixed	EntryItemModelTests/marksReducedItemsOnlyWhenRatesAreMixed		未移植	Android は軽減税率の品目に、率の印を付ける
 entry-item.shows-swipe-hint-only-once	EntryItemModelTests/showsSwipeHintOnlyOnce		未移植	Android に、行を払う見本を一度だけ見せる動きが無い
+entry-item.skips-swipe-hint-when-slip-opens	EntryItemModelTests/skipsSwipeHintWhenSlipOpensWhileWaiting		未移植	Android に、行を払う見本を一度だけ見せる動きが無い
 entry-item.asks-to-scroll-only-to-existing-rows	EntryItemModelTests/asksToScrollOnlyToExistingRows		未移植	品目のシートに、編集する行へ送る動きが無い
 entry-item.clears-removed-item-notice-after-duration		EntryItemModelTest/clearsRemovedItemNoticeAfterDuration	Androidのみ	iOS は消した品目を取消の印で残し、時間で消さない
 entry-item.restores-removed-item-before-duration-ends		EntryItemModelTest/restoresRemovedItemBeforeDurationEnds	Androidのみ	iOS は消した品目を、行の「戻す」で戻す
