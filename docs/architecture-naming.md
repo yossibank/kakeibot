@@ -176,10 +176,10 @@
 | 層 | 置き場所 | 例（テーマ） |
 | --- | --- | --- |
 | 型と計算 | `Core/Concepts/<概念>/` | `Theme`・`ThemePalette+Contrast` |
-| 表の行 | `Store/Records/Rows/` | `Theme+Record` |
+| 表の行 | `Store/Records/Rows/` | `Wallet+Record` |
 | 読み出しの型 | `Core/Concepts/<概念>/` | `StampBook`（スタンプ） |
 | 読み出し | `Store/Queries/Methods/` | `AppDatabase+ThemeQuery` |
-| 書き込み | `Store/Writes/Methods/` | `AppDatabase+Theme` |
+| 書き込み | `Store/Writes/Methods/` | `AppDatabase+ThemeWrite` |
 | 見た目の部品 | `DesignSystem/` の種類か題材のフォルダ | `DesignSystem/Theme/` |
 | 画面のモデル | `FeatureModels/Screens/<画面>/` | `Settings/Themes/` |
 | 画面 | `Features/Screens/<画面>/` | `Settings/Themes/`・`Settings/ThemeStyle/` |

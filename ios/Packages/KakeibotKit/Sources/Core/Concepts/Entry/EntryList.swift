@@ -1,3 +1,5 @@
+import Foundation
+
 public struct EntryList: Sendable {
     public let days: [EntryDay]
     public let categories: [EntryCategory.ID: EntryCategory]
@@ -66,6 +68,162 @@ public extension EntryList {
             let period = month.period(startingOn: startDay)
             return days.within(period).expenseTotal
         }
+    }
+
+    func title(of entry: Entry) -> String {
+        if let category = entry.categoryId.flatMap({ categories[$0] }) {
+            return category.name
+        }
+
+        switch entry.type {
+        case .transfer: return "振替"
+        case .expense, .income: return "未分類"
+        }
+    }
+
+    func title(of recurring: Recurring) -> String? {
+        let category = recurring.categoryId.flatMap { categories[$0] }
+        return recurring.title(categoryName: category?.name)
+    }
+
+    func place(of recurring: Recurring) -> String? {
+        let wallet = wallets[recurring.walletId]
+
+        guard recurring.type == .transfer else {
+            return wallet?.name
+        }
+
+        let destination = recurring.toWalletId.flatMap { wallets[$0] }
+
+        return [wallet?.name, destination?.name].compactMap(\.self).joined(separator: " → ")
+    }
+
+    func amount(
+        of recurring: Recurring,
+        on date: LocalDate
+    ) -> Int {
+        recurring.amount(paidOn: date, entries: entries)
+    }
+
+    func upcomingCardBills(
+        recurrings: [Recurring],
+        after date: LocalDate,
+        count: Int = 1
+    ) -> [CardBill] {
+        CardBill.upcoming(
+            recurrings: recurrings,
+            wallets: Array(wallets.values),
+            entries: entries,
+            valuations: valuations,
+            adjustments: adjustments,
+            after: date,
+            count: count
+        )
+    }
+
+    func icon(of recurring: Recurring) -> Icon? {
+        let category = recurring.categoryId.flatMap { categories[$0] }
+
+        let iconId = recurring.type == .transfer
+            ? wallets[recurring.walletId]?.iconId
+            : category?.iconId
+
+        return iconId.flatMap { icons[$0] }
+    }
+
+    func icon(for template: EntryTemplate) -> Icon? {
+        let category = categories[template.categoryId]
+        return category.flatMap { icons[$0.iconId] }
+    }
+
+    func detailParts(for template: EntryTemplate) -> [String?] {
+        let category = categories[template.categoryId]?.name
+        let shown = template.tagId.flatMap { tags[$0] }.flatMap { $0.archivedAt == nil ? $0 : nil }
+        let tag = shown?.name
+        let wallet = wallets[template.walletId]?.name
+        return [category, tag, wallet]
+    }
+
+    func ordered(
+        _ templates: [EntryTemplate],
+        by order: TemplateOrder,
+        today: LocalDate
+    ) -> [EntryTemplate] {
+        let uses = order == .frequent ? templateUses(through: today) : [:]
+
+        return templates.sorted { lhs, rhs in
+            isOrdered(lhs, rhs, by: order, uses: uses)
+        }
+    }
+}
+
+private extension EntryList {
+    static let japanese = Locale(identifier: "ja_JP")
+
+    func templateUses(through today: LocalDate) -> [EntryTemplate.ID: Int] {
+        let start = today.adding(days: 1 - TemplateOrder.frequentDays)
+        var uses: [EntryTemplate.ID: Int] = [:]
+
+        for day in days where day.date >= start && day.date <= today {
+            for case let id? in day.entries.map(\.templateId) {
+                uses[id, default: 0] += 1
+            }
+        }
+
+        return uses
+    }
+
+    func categoryOrder(of template: EntryTemplate) -> Int {
+        categories[template.categoryId]?.sortOrder ?? .max
+    }
+
+    func isOrdered(
+        _ lhs: EntryTemplate,
+        _ rhs: EntryTemplate,
+        by order: TemplateOrder,
+        uses: [EntryTemplate.ID: Int]
+    ) -> Bool {
+        switch order {
+        case .manual:
+            break
+
+        case .frequent:
+            let left = uses[lhs.id, default: 0]
+            let right = uses[rhs.id, default: 0]
+
+            if left != right {
+                return left > right
+            }
+
+        case .category:
+            let left = categoryOrder(of: lhs)
+            let right = categoryOrder(of: rhs)
+
+            if left != right {
+                return left < right
+            }
+
+        case .amount:
+            let left = lhs.amount ?? -1
+            let right = rhs.amount ?? -1
+
+            if left != right {
+                return left > right
+            }
+
+        case .name:
+            let result = lhs.name.compare(
+                rhs.name,
+                options: [.caseInsensitive, .numeric, .widthInsensitive],
+                locale: Self.japanese
+            )
+
+            if result != .orderedSame {
+                return result == .orderedAscending
+            }
+        }
+
+        return lhs.sortOrder < rhs.sortOrder
     }
 }
 

@@ -35,6 +35,10 @@ public extension YearMonth {
         }
     }
 
+    var title: String {
+        "\(year)年 \(month)月"
+    }
+
     func adding(months: Int) -> YearMonth {
         YearMonth(monthIndex: monthIndex + months)
     }

@@ -1,3 +1,5 @@
+import Foundation
+
 public struct PlannedNotification: Hashable, Sendable {
     public let key: String
     public let date: LocalDate
@@ -102,4 +104,23 @@ public extension PlannedNotification.Route {
         case .receipt: "receipt"
         }
     }
+
+    var url: URL? {
+        URL(string: "\(Self.scheme)://\(link)")
+    }
+
+    init?(url: URL) {
+        guard url.scheme == Self.scheme else {
+            return nil
+        }
+
+        let host = url.host() ?? ""
+        let link = host + url.path()
+
+        self.init(link: link)
+    }
+}
+
+private extension PlannedNotification.Route {
+    static let scheme = "kakeibot"
 }

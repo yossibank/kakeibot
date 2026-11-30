@@ -151,8 +151,9 @@ KakeibotKit/
 | 同じフォルダの `Deletion` | 取り消しに使う削除の値。中の行は、Kit の中だけが読む |
 | 同じフォルダの `NamedIconDraft` | 名前とアイコンを持つ下書き。カテゴリと口座の下書きが適合する |
 | `Store/Queries/`・`Store/Sync/`・`Store/Writes/` | `Methods/` に `AppDatabase+*.swift` の拡張、`Types/` にそれ以外の型を置く |
-| `Store/Queries/Methods/` | 返す型の名前で付ける。書き込みと同じ型なら `+<型>Query` |
-| `Store/Records/` | 表の行・設定のキー・列の値の適合。`Protocols/` に並べ替え・非表示・アイコン付きの行の決まりを置く |
+| `Store/Queries/Methods/`・`Store/Writes/Methods/` | 読み出しは `AppDatabase+<型>Query`、書き込みは `AppDatabase+<型>Write` にする。`<型>` は、返す型か書く型の名前である |
+| `Store/Records/` | 表の行・設定のキー・列の値の適合。`Protocols/` に並べ替え・非表示・アイコン付きの行の決まりを置く。表の名前だけの適合は `StoreRecord.swift` にまとめ、ほかの決まりにも従う行は `Rows/` の `<型>+Record` に置く |
+| `Store/Writes/Types/` | アイコン付きの下書きの適合は、決まりの `IconBackedDraft.swift` にまとめる |
 | `Store/Migrations/` | `MigrationV<3 桁の通し番号>.swift`。欠番は 14。同期のトリガーを作る固定の SQL は `MigrationSyncTriggers.swift` |
 | `Store/Database/` | 最初の財布とカテゴリも作る。止める通知は AppFeature が送る |
 | `Store/Snapshot/` | 書き出し用の全データの読み出し、読み込み用の全置き換え |

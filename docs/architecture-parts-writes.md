@@ -10,9 +10,9 @@
 
 | 仕組み | 使いどころ | 置き場所 |
 | --- | --- | --- |
-| `AppDatabase.save(_:editing:at:)` | アイコン付きの 1 件（口座・カテゴリ・ごほうびのルール・棚のアイコン）の保存。新規と編集を 1 つにし、下書きの型ごとに 1 つずつある | `Store/Writes/Methods/AppDatabase+IconBacked.swift` |
-| `AppDatabase.reorder(_:at:)` | 並べ替えのできる表の並び順の保存 | `Store/Writes/Methods/AppDatabase+Ordering.swift` |
-| `AppDatabase.setHidden(_:isHidden:at:)` | 非表示にできる表の非表示の切り替え | `Store/Writes/Methods/AppDatabase+Ordering.swift` |
+| `AppDatabase.save(_:editing:at:)` | アイコン付きの 1 件（口座・カテゴリ・ごほうびのルール・棚のアイコン）の保存。新規と編集を 1 つにし、下書きの型ごとに 1 つずつある | `Store/Writes/Methods/AppDatabase+IconBackedWrite.swift` |
+| `AppDatabase.reorder(_:at:)` | 並べ替えのできる表の並び順の保存 | `Store/Writes/Methods/AppDatabase+OrderingWrite.swift` |
+| `AppDatabase.setHidden(_:isHidden:at:)` | 非表示にできる表の非表示の切り替え | `Store/Writes/Methods/AppDatabase+OrderingWrite.swift` |
 | `SortableRecord` | 並べ替えのできる表の行。見つからない時のエラーを持つ | `Store/Records/Protocols/` |
 | `HidableRecord` | 非表示にできる表の行。非表示の仕方を表の行が決める | `Store/Records/Protocols/` |
 | `ArchivableRecord` | `archived_at` で非表示にする表の行。`HidableRecord` の既定の実装がある | `Store/Records/Protocols/` |
