@@ -44,7 +44,7 @@ iOS で分けたファイルと変えた名前のうち、次のものは Androi
 | iOS | Android の今の形 |
 | --- | --- |
 | `AppDatabase+EntryItemQuery`（品目の読み出し） | `writes/methods/AppDatabaseEntryItem.kt` に書き込みと一緒にある |
-| `AppDatabase+ReviewRequestWrite`（レビューのお願いの記録） | `queries/methods/AppDatabaseEntryHistory.kt` にある |
+| `AppDatabase+ReviewRequest`（レビューのお願いの記録） | `queries/methods/AppDatabaseEntryHistory.kt` にある |
 | `MonthPlan`・`SettingKey` の書き出すキー（`exported`） | 無い |
 | `Core/Shared/` の `Draft`・`String+Trimmed`、`Icon.Mark` | 無い。各下書きが検証と空白の除去を持つ |
 | `Core/Shared/NamedIconDraft` | 無い。各下書きが名前とアイコンの検証を持つ |
@@ -53,7 +53,7 @@ iOS で分けたファイルと変えた名前のうち、次のものは Androi
 
 | iOS | Android |
 | --- | --- |
-| `AppDatabase+IconBackedWrite`・`AppDatabase+OrderingWrite` | `writes/methods/AppDatabaseIconBacked.kt`・`AppDatabaseOrdering.kt` |
+| `AppDatabase+IconBacked`・`AppDatabase+Ordering` | `writes/methods/AppDatabaseIconBacked.kt`・`AppDatabaseOrdering.kt` |
 | 行の型が表の操作を持つ。`SortableRecord`・`HidableRecord` など | 書き込みの束ねが表の操作を持つ。`SortableTable`・`HidableTable` など |
 | 汎用の関数に型を渡す | 汎用の関数に、`writes/types/` の束ね（`WalletTable` など）を渡す |
 | `Store/Writes/Types/IconBackedDraft` | `core/shared/IconBackedDraft.kt`・`IconHoldingDraft.kt`（既定の処理） |

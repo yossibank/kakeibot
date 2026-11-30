@@ -151,7 +151,7 @@ KakeibotKit/
 | 同じフォルダの `Deletion` | 取り消しに使う削除の値。中の行は、Kit の中だけが読む |
 | 同じフォルダの `NamedIconDraft` | 名前とアイコンを持つ下書き。カテゴリと口座の下書きが適合する |
 | `Store/Queries/`・`Store/Sync/`・`Store/Writes/` | `Methods/` に `AppDatabase+*.swift` の拡張、`Types/` にそれ以外の型を置く |
-| `Store/Queries/Methods/`・`Store/Writes/Methods/` | 読み出しは `AppDatabase+<型>Query`、書き込みは `AppDatabase+<型>Write` にする。`<型>` は、返す型か書く型の名前である |
+| `Store/Queries/Methods/`・`Store/Writes/Methods/` | 読み出しは `AppDatabase+<型>Query`、書き込みは `AppDatabase+<Core の型>` にする |
 | `Store/Records/` | 表の行・設定のキー・列の値の適合。`Protocols/` に並べ替え・非表示・アイコン付きの行の決まりを置く |
 | `Store/Records/Rows/` | ほかの決まりにも従う行の `<型>+Record`。表の名前だけの行は `StoreRecord.swift` にまとめる |
 | `Store/Writes/Types/` | アイコン付きの下書きの適合は、決まりの `IconBackedDraft.swift` にまとめる |

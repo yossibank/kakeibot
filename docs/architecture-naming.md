@@ -54,7 +54,7 @@
 | 画面 | `<画面>View.swift` か `<画面>Sheet.swift`。`body` と、そこだけで使う部品 | 大きい時だけ、画面の区切りの `+<区切り>`（`RecordsView+Day`） |
 | 部品 | 1 つの部品。`DesignSystem` と `Features` の部品が当たる | 寸法・色と表示用の値の計算の `+Values` |
 | Core | 1 つの型 | 大きい時だけ、話題の `+<話題>` |
-| Store | 読み出しは `AppDatabase+<型>Query`、書き込みは `AppDatabase+<型>Write` | 表の行は `Rows/` の `<型>+Record` |
+| Store | 読み出しは `AppDatabase+<型>Query`、書き込みは `AppDatabase+<Core の型>` | 表の行は `Rows/` の `<型>+Record` |
 | テスト | 試す型ごとに 1 つ | `<テストの型>+<話題>` |
 
 画面のモデルは、次のファイルに分ける。
@@ -157,7 +157,7 @@
 | 表の行 | `Store/Records/Rows/` | `Wallet+Record` |
 | 読み出しの型 | `Core/Concepts/<概念>/` | `StampBook`（スタンプ） |
 | 読み出し | `Store/Queries/Methods/` | `AppDatabase+ThemeQuery` |
-| 書き込み | `Store/Writes/Methods/` | `AppDatabase+ThemeWrite` |
+| 書き込み | `Store/Writes/Methods/` | `AppDatabase+Theme` |
 | 見た目の部品 | `DesignSystem/` の種類か題材のフォルダ | `DesignSystem/Theme/` |
 | 画面のモデル | `FeatureModels/Screens/<画面>/` | `Settings/Themes/` |
 | 画面 | `Features/Screens/<画面>/` | `Settings/Themes/`・`Settings/ThemeStyle/` |

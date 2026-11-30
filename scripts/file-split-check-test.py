@@ -32,7 +32,7 @@ BASE = {
     os.path.join(CORE, "Wallet.swift"): source("public struct Wallet {", 250),
     os.path.join(CORE, "ClosedRange+Weeks.swift"): source("public extension ClosedRange {", 10),
     os.path.join(KIT, "Store", "Database", "AppDatabase.swift"): source("public final class AppDatabase {", 50),
-    os.path.join(STORE, "AppDatabase+WalletWrite.swift"): source("public extension AppDatabase {", 10),
+    os.path.join(STORE, "AppDatabase+Wallet.swift"): source("public extension AppDatabase {", 10),
     os.path.join(TESTS, "WalletTests+Setup.swift"): source("extension WalletTests {", 10),
 }
 CASES = [
