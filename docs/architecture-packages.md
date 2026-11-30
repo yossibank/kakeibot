@@ -132,7 +132,7 @@ KakeibotKit/
 | `Concepts/App/` | アプリの版 |
 | `Concepts/Budget/` | 予算と消化 |
 | `Concepts/Category/` | 記録のカテゴリとタグ |
-| `Concepts/Date/` | LocalDate、期間の区切り、祝日、休日のずらし、曜日の短い名前、月の題 |
+| `Concepts/Date/` | LocalDate と期間の区切り、祝日と休日のずらし、曜日の短い名前と月の題 |
 | `Concepts/Entry/` | 記録と品目、金額の電卓、日ごとのまとめ |
 | `Concepts/Export/V1/` | 書き出しの形 |
 | `Concepts/Icon/` | アイコンとスタンプ |
