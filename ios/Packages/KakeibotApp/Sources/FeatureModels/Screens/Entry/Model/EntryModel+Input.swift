@@ -14,6 +14,7 @@ public extension EntryModel {
         public internal(set) var weekStart: Weekday = .sunday
         public internal(set) var receiptSavedCount = 0
         public internal(set) var receiptGuideHidden = false
+        public internal(set) var itemSwipeShown = false
         public internal(set) var editingId: Entry.ID?
 
         var readings: [String: String] = [:]
