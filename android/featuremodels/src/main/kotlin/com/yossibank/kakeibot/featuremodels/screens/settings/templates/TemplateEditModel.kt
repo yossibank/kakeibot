@@ -32,9 +32,10 @@ import com.yossibank.kakeibot.store.writes.methods.saveTemplate
 class TemplateEditModel(
     parts: ScreenParts,
     draft: EntryTemplateDraft,
+    saved: String? = null,
 ) : ScreenPerforming {
     val state = State(draft, parts.wait)
-    val input = Input()
+    val input = Input().apply { restored = TemplateEditModelSaved.parse(saved) }
     val output = Output(input, state)
     val flow = EditFlow(task = state.task, source = Source())
 
@@ -87,6 +88,11 @@ class TemplateEditModel(
         fun press(key: AmountCalculator.Key) {
             submodels.calculator = submodels.calculator.press(key)
         }
+
+        internal fun restore(saved: TemplateEditModelSaved) {
+            fields = Fields(form = saved.form.draft)
+            submodels.calculator = AmountCalculator(amount = saved.amount)
+        }
     }
 
     class Input {
@@ -98,6 +104,8 @@ class TemplateEditModel(
 
         var baseline: EntryTemplateDraft? by mutableStateOf(null)
             internal set
+
+        internal var restored: TemplateEditModelSaved? = null
     }
 
     class Output(
@@ -204,6 +212,8 @@ class TemplateEditModel(
             }
 
             input.baseline = output.draft
+            input.restored?.let(state::restore)
+            input.restored = null
         }
     }
 }

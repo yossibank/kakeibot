@@ -111,15 +111,13 @@ fun RecurringEditSheet(
     val notification = rememberNotificationPermission()
     val focus = LocalFocusManager.current
 
-    val model = remember(parts, editingId) {
-        RecurringEditModel(
-            parts = parts,
-            today = today,
-            type = type,
-            editingId = editingId,
-            permission = notification.permission,
-        )
-    }
+    val model = rememberRecurringEditModel(
+        parts = parts,
+        today = today,
+        type = type,
+        editingId = editingId,
+        permission = notification.permission,
+    )
 
     SideEffect {
         model.setToday(today)

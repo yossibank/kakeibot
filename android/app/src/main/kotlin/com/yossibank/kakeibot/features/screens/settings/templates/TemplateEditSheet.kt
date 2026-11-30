@@ -80,12 +80,10 @@ fun TemplateEditSheet(
     onSave: (EntryTemplate) -> Unit,
     onClose: () -> Unit,
 ) {
-    val model = remember(parts, draft) {
-        TemplateEditModel(
-            parts = parts,
-            draft = draft,
-        )
-    }
+    val model = rememberTemplateEditModel(
+        parts = parts,
+        draft = draft,
+    )
 
     val focus = LocalFocusManager.current
 

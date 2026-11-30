@@ -121,6 +121,8 @@ entry.clears-tag-when-type-changes		EntryModelTest/clearsTagWhenTypeChanges	Andr
 entry.refuses-missing-category		EntryModelTest/refusesMissingCategory	Androidのみ	カテゴリが無い時に保存を断る文のテストが iOS に無い
 entry.reports-missing-entry-on-save		EntryModelTest/reportsMissingEntryOnSave	Androidのみ	保存の時に記録が消えていた時の文のテストが iOS に無い
 entry.does-not-delete-new-entry		EntryModelTest/doesNotDeleteNewEntry	Androidのみ	新しい記録では削除が何もしない、というテストが iOS に無い
+entry-saved.keeps-typed-values-when-restored		EntryModelSavedTest/keepsTypedValuesWhenRestored	Androidのみ	画面を作り直した時に、打った値を残す。iOS は保存から作り直さない
+entry-saved.keeps-typed-values-over-edited-entry-when-restored		EntryModelSavedTest/keepsTypedValuesOverEditedEntryWhenRestored	Androidのみ	画面を作り直した時に、打った値を残す。iOS は保存から作り直さない
 entry-change.counts-type-switch-on-edited-entry		EntryModelChangeTest/countsTypeSwitchOnEditedEntry	Androidのみ	編集中は種類の切り替えを変更に数える、というテストが iOS に無い
 entry-template.closes-template-sheet-and-reloads-after-saving		EntryModelTemplateTest/closesTemplateSheetAndReloadsAfterSaving	Androidのみ	iOS はシートを閉じた後の reloadAfterSheet で、ひな形を読み直す
 entry-change.stays-unchanged-before-loading		EntryModelChangeTest/staysUnchangedBeforeLoading	Androidのみ	読み込む前は変更なしのまま、というテストが iOS に無い
@@ -462,6 +464,7 @@ recurring-edit.hides-and-deletes-existing-recurring		RecurringEditModelTest/hide
 recurring-edit.fails-to-load-missing-recurring		RecurringEditModelTest/failsToLoadMissingRecurring	Androidのみ	編集する固定費が無い時に「固定費を読めませんでした」を出す。iOS にテストが無い
 recurring-edit.uses-closing-day-only-for-card-transfer		RecurringEditModelTest/usesClosingDayOnlyForCardTransfer	Androidのみ	締め日はカードへの振替の時だけ下書きに残す。iOS にこのテストが無い
 recurring-edit.does-not-warn-before-asking-for-reminders		RecurringEditModelTest/doesNotWarnBeforeAskingForReminders	Androidのみ	まだ許可を尋ねていない時は「届かない」を出さない。iOS にこのテストが無い
+recurring-edit-saved.keeps-typed-values-when-restored		RecurringEditModelSavedTest/keepsTypedValuesWhenRestored	Androidのみ	画面を作り直した時に、打った値を残す。iOS は保存から作り直さない
 recurring-edit-prompt.closes-panel-before-asking-to-discard		RecurringEditModelPromptTest/closesPanelBeforeAskingToDiscard	Androidのみ	戻る操作はパネルを先に閉じ、閉じる操作は変わっていれば捨てる確認を出す。iOS は画面で行う
 recurring-repayment.forgets-manual-final-when-count-turns-auto		RecurringRepaymentTest/forgetsManualFinalWhenCountTurnsAuto	Androidのみ	返済の回数の値の型をモデル抜きで確かめる。iOS にこのテストが無い
 recurring-repayment.keeps-manual-final-when-loaded-or-counted		RecurringRepaymentTest/keepsManualFinalWhenLoadedOrCounted	Androidのみ	返済の回数の値の型をモデル抜きで確かめる。iOS にこのテストが無い
@@ -484,6 +487,7 @@ template-edit.names-missing-wallet-by-type		TemplateEditModelTest/namesMissingWa
 template-edit.clears-tag-when-category-changes		TemplateEditModelTest/clearsTagWhenCategoryChanges	Androidのみ	カテゴリを変えるとタグを外す。iOS のテンプレートの編集にテストが無い
 template-edit.toggles-tag-off		TemplateEditModelTest/togglesTagOff	Androidのみ	同じタグをもう一度選ぶと外れる。iOS のテンプレートの編集にテストが無い
 template-edit.keeps-bill-shift-only-for-billed-card		TemplateEditModelTest/keepsBillShiftOnlyForBilledCard	Androidのみ	請求月のずらしは請求のあるカードの時だけ残す。iOS にテストが無い
+template-edit-saved.keeps-typed-values-when-restored		TemplateEditModelSavedTest/keepsTypedValuesWhenRestored	Androidのみ	画面を作り直した時に、打った値を残す。iOS は保存から作り直さない
 template-list.*	TemplateListModelTests/*		未移植	テンプレートの一覧（非表示・並べ替え）の画面とモデルが Android に無い
 settings-menu.follows-changed-settings	SettingsMenuModelTests/followsChangedSettings		未移植	起動時の画面・通知の時刻・テーマの項目が設定のメニューに無い
 settings-menu.tells-backup-age-after-export	SettingsMenuModelTests/tellsBackupAgeAfterExport		未移植	バックアップの書き出しが Android に無い
