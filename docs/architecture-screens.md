@@ -84,7 +84,7 @@ AppModel と MainView は、共通の形に加えて、次のものを持つ。
 | 記録 | `Tabs/Records/` |
 | 振り返り | `Tabs/Review/` |
 | 資産 | `Tabs/Assets/` |
-| 入力シート | `Entry/`。紙のカードは `Slip/` |
+| 入力シート | `Entry/`。紙のカードは `Slip/`、品目のシートは `Sheet/` |
 | 設定（入口） | `Settings/Menu/` |
 | 口座 | `Settings/Wallets/` |
 | カテゴリ | `Settings/Categories/` |

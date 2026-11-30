@@ -98,6 +98,7 @@ public extension EntryModel {
             input.carryoverFrom = try await database.setting(.budgetCarryoverFrom)
             input.receiptSavedCount = try await database.setting(.receiptSavedCount)
             input.receiptGuideHidden = try await database.setting(.receiptGuideHidden)
+            input.itemSwipeShown = try await database.setting(.itemSwipeShown)
             input.budgets = try await database.budgets()
             try await loadEntry()
             try await loadHistory()

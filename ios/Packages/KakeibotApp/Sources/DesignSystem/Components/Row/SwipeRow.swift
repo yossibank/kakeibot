@@ -12,6 +12,7 @@ public struct SwipeRow<ID: Hashable, Content: View>: View {
     private let id: ID
     private let role: Role
     private let actionInset: CGFloat
+    private let isPeeking: Bool
     private let onTap: () -> Void
     private let onAction: () -> Void
     private let onDelete: (() -> Void)?
@@ -22,6 +23,7 @@ public struct SwipeRow<ID: Hashable, Content: View>: View {
         openId: Binding<ID?>,
         role: Role = .delete,
         actionInset: CGFloat = 8,
+        isPeeking: Bool = false,
         onTap: @escaping () -> Void,
         onAction: @escaping () -> Void,
         onDelete: (() -> Void)? = nil,
@@ -32,6 +34,7 @@ public struct SwipeRow<ID: Hashable, Content: View>: View {
         self.id = id
         self.role = role
         self.actionInset = actionInset
+        self.isPeeking = isPeeking
         self.onTap = onTap
         self.onAction = onAction
         self.onDelete = onDelete
@@ -85,6 +88,9 @@ public struct SwipeRow<ID: Hashable, Content: View>: View {
             withAnimation(.snappy) {
                 offset = 0
             }
+        }
+        .onChange(of: isPeeking) { _, peeking in
+            peek(peeking)
         }
         .haptic(.impact(weight: .medium), trigger: isPastAction) { _, isPast in
             isPast
@@ -208,6 +214,16 @@ private extension SwipeRow {
 
     static func gradient(_ color: Color) -> LinearGradient {
         LinearGradient(colors: [color, color.opacity(0.78)], startPoint: .top, endPoint: .bottom)
+    }
+
+    func peek(_ isPeeking: Bool) {
+        guard openId == nil else {
+            return
+        }
+
+        withAnimation(.snappy) {
+            offset = isPeeking ? -Self.actionWidth : 0
+        }
     }
 
     func delete() {

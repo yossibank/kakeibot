@@ -95,6 +95,11 @@ extension StateCase {
             message: StateMessage.notice
         ),
         StateCase(
+            name: "直下の時間で消える印",
+            member: "        public let added: TimedNotice<Int>",
+            message: StateMessage.notice
+        ),
+        StateCase(
             name: "errorNotice の名前",
             member: "        public let errorNotice: Notice",
             message: StateMessage.notice

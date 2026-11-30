@@ -119,11 +119,6 @@ struct SnapshotTests {
             )
         }
 
-        let closedModel = try await Self.model(
-            .expense,
-            digits: Self.smallDigits
-        )
-
         for (name, size) in [("entry-editing", Self.phone), ("entry-editing-narrow", Self.narrow)] {
             let editing = try await Self.editingModel()
 
@@ -154,17 +149,7 @@ struct SnapshotTests {
 
         try Self.write(itemSlip, title: "記録の入力 › 品目の入った紙のカード", to: "entry-item-slip.png")
 
-        let itemSheet = EntryItemSheet(model: itemModel)
-            .frame(width: Self.phone.width, height: Self.phone.height)
-            .environment(\.colorScheme, .light)
-
-        try Self.write(itemSheet, title: "記録の入力 › 品目のシート", to: "entry-item-sheet.png")
-
-        let itemInput = EntryItemSheet(model: itemModel, isSlipOpen: true)
-            .frame(width: Self.phone.width, height: Self.phone.height)
-            .environment(\.colorScheme, .light)
-
-        try Self.write(itemInput, title: "記録の入力 › 品目のシート › 紙のカードを開いた時", to: "entry-item-input.png")
+        try await renderItemSheet()
 
         let includedModel = try await Self.model(
             .expense,
@@ -179,12 +164,6 @@ struct SnapshotTests {
 
         try Self.write(included, title: "記録の入力 › 品目のシート › 内税の品目", to: "entry-item-included.png")
 
-        let emptySheet = EntryItemSheet(model: closedModel)
-            .frame(width: Self.phone.width, height: Self.phone.height)
-            .environment(\.colorScheme, .dark)
-
-        try Self.write(emptySheet, title: "記録の入力 › 品目のシート › 品目なし", to: "entry-item-empty.png")
-
         let help = EntryGuideCard(guide: .items) {}
             .frame(width: Self.phone.width, height: Self.phone.height)
             .background(Palette.background)
@@ -195,6 +174,107 @@ struct SnapshotTests {
         try await renderReceipt()
         try await renderSaveLabels()
         try await renderVoice()
+    }
+}
+
+private extension SnapshotTests {
+    static var keyboard: some View {
+        Text("キーボード")
+            .textFont(.subheadline, weight: .semibold)
+            .foregroundStyle(Palette.subtext)
+            .frame(maxWidth: .infinity)
+            .frame(height: 336)
+            .background(Palette.line)
+    }
+
+    static func itemCase(
+        _ name: String,
+        _ title: String,
+        change: (EntryModel, EntryItemModel) -> Void
+    ) async throws -> (String, String, EntryModel, EntryItemModel) {
+        let model = try await Self.model(.expense, digits: [])
+
+        addItems(to: model)
+
+        let items = model.newItemModel()
+
+        change(model, items)
+
+        return (name, title, model, items)
+    }
+
+    func renderItemSheet() async throws {
+        let emptyModel = try await Self.model(.expense, digits: [])
+
+        emptyModel.state.fields.memo = "スーパー山田"
+
+        let sheets: [(String, String, EntryModel, EntryItemModel)] = try await [
+            Self.itemCase("entry-item-sheet", "品目あり") { _, _ in },
+            ("entry-item-empty", "品目なし", emptyModel, emptyModel.newItemModel()),
+            Self.itemCase("entry-item-name", "① 品名") { model, items in
+                items.startAdding(in: model)
+                items.state.fields.draft.name = "ヨーグルト"
+            },
+            Self.itemCase("entry-item-amount", "② 単価と数量") { model, items in
+                items.startAdding(in: model)
+                items.choose("ヨーグルト")
+
+                for key: AmountCalculator.Key in [.digit(1), .digit(3), .digit(8)] {
+                    items.press(key)
+                }
+
+                items.changeQuantity(by: 2)
+            },
+            Self.itemCase("entry-item-editing", "品目の変更") { model, items in
+                items.edit(1, in: model)
+                items.press(.clear)
+
+                for key: AmountCalculator.Key in [.digit(2), .digit(9), .digit(8)] {
+                    items.press(key)
+                }
+            },
+            Self.itemCase("entry-item-cancelled", "消した品目") { model, items in
+                items.remove(1, from: model)
+            },
+            Self.itemCase("entry-item-added", "追加した直後") { model, items in
+                items.startAdding(in: model)
+                items.choose("ヨーグルト")
+                items.press(.digit(4))
+                items.press(.digit(1))
+                items.press(.digit(4))
+                items.submit(in: model)
+                items.close()
+            }
+        ]
+
+        for (name, title, model, items) in sheets {
+            let sheet = EntryItemSheet(model: model, items: items)
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    if name == "entry-item-name" {
+                        Self.keyboard
+                    }
+                }
+                .frame(width: Self.phone.width, height: Self.phone.height)
+                .background(Color(uiColor: .systemBackground))
+
+            try Self.write(
+                sheet.environment(\.colorScheme, .light),
+                title: "記録の入力 › 品目のシート › \(title)",
+                variant: Self.label(Self.phone),
+                to: "\(name).png"
+            )
+
+            if ["entry-item-sheet", "entry-item-amount", "entry-item-cancelled"].contains(name) {
+                try Self.write(
+                    sheet
+                        .environment(\.palette, ThemePreset.black.palette)
+                        .environment(\.colorScheme, .dark),
+                    title: "記録の入力 › 品目のシート › \(title)",
+                    variant: Self.label(Self.phone, isDark: true),
+                    to: "\(name)-dark.png"
+                )
+            }
+        }
     }
 }
 

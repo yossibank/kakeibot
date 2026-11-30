@@ -88,6 +88,7 @@ state-check の中身は、[architecture](architecture.md#確かめるスクリ�
 | --- | --- |
 | `ErrorNotice` | `notices.error` |
 | `UndoNotice`（取り消しの知らせ） | `notices` の意味の名前（`notices.deletion` など） |
+| `TimedNotice`（時間で消える印） | `notices` の意味の名前（`notices.added` など） |
 | `Shown` | `presented` の意味の名前 |
 | 中に持つモデル・`AmountCalculator` | `submodels` の意味の名前（`submodels.icon` など） |
 

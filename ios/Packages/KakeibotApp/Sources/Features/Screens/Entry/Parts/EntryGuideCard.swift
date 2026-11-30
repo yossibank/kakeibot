@@ -143,10 +143,26 @@ extension EntryGuideCard.Guide {
     static let items = Self(
         title: "品目の使い方",
         steps: [
-            .init(systemImage: "plus", title: "追加", detail: "「＋ 品目を追加」から、品名と単価・数量を入れます。"),
-            .init(systemImage: "hand.tap", title: "変更", detail: "品目を押すと、伝票で直せます。"),
-            .init(systemImage: "arrow.left", title: "削除", detail: "品目を左に滑らせると、削除できます。"),
-            .init(systemImage: "tag", title: "値引・半額", detail: "「値引」で値引の行に、「半額」で単価を半分にできます。"),
+            .init(
+                systemImage: "plus",
+                title: "追加",
+                detail: "点線の行か「＋ 品目を追加」を押し、品名を打って「次へ」。単価を打ち、数量は − ＋ で変えて「追加」します。"
+            ),
+            .init(
+                systemImage: "hand.tap",
+                title: "変更",
+                detail: "品目を押すと、その行の単価と数量を直せます。品名を押すと、品名に戻ります。"
+            ),
+            .init(
+                systemImage: "arrow.left",
+                title: "削除",
+                detail: "品目を左に滑らせるか、変更中のごみ箱で消します。消した行の「戻す」で戻せます。"
+            ),
+            .init(
+                systemImage: "tag",
+                title: "値引・税率",
+                detail: "「値引」で値引の行にします。税のキーは、押すたびに税込・8%・10% と変わります。"
+            ),
             .init(systemImage: "equal", title: "調整", detail: "差額が出た時は、合計を品目の合計にそろえます。")
         ],
         buttonTitle: "分かりました"

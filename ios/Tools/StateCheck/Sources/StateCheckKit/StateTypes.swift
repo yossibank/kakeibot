@@ -1,6 +1,6 @@
 public enum StateTypes {
     public static let wrappers: Set = ["Optional", "Array", "Set"]
-    public static let notices: Set = ["ErrorNotice", "UndoNotice"]
+    public static let notices: Set = ["ErrorNotice", "UndoNotice", "TimedNotice"]
     public static let submodels: Set = ["AmountCalculator"]
     public static let handles: Set = ["Task", "Job"]
     public static let sharedStates: Set = ["ErrorNoticeState", "SettingsBoardMovingState"]

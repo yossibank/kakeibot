@@ -76,6 +76,10 @@ public extension SettingKey where Value == Bool {
         Self(flag: .receiptGuideHidden)
     }
 
+    static var itemSwipeShown: Self {
+        Self(flag: .itemSwipeShown)
+    }
+
     static var storeReviewCardClosed: Self {
         Self(flag: .storeReviewCardClosed)
     }

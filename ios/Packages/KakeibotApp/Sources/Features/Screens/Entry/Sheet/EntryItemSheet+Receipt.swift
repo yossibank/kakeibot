@@ -10,41 +10,15 @@ extension EntryItemSheet {
 
             EntryReceiptRule(style: .dashed)
 
-            receiptItems
+            receiptLines
 
-            EntryReceiptRule(style: .dashed)
-
-            summaryLine("小計", amount: model.output.itemTotals.subtotal)
-
-            if !model.output.itemTotals.taxes.isEmpty {
-                taxModeLine
-            }
-
-            if !model.output.itemTotals.taxes.isEmpty {
-                EntryReceiptTaxGrid(
-                    taxes: model.output.itemTotals.taxes,
-                    taxIncluded: model.state.items.taxIncluded
-                )
-            }
-
-            if model.output.hasItemAdjustment {
-                adjustmentLine
-
-                if !model.output.suspectItemIndices.isEmpty {
-                    suspectHint
-                }
-            }
-
-            EntryReceiptRule(style: .double)
-
-            receiptTotal
-
-            if !model.state.items.list.isEmpty {
-                receiptCount
+            if !isInputting {
+                summary
             }
         }
         .padding(.horizontal, 20)
-        .padding(.vertical, 28)
+        .padding(.top, 28)
+        .padding(.bottom, isInputting ? 20 : 28)
         .background {
             receiptShape
                 .fill(Palette.paper)
@@ -55,138 +29,117 @@ extension EntryItemSheet {
                 .stroke(Palette.paperEdge, lineWidth: 1)
         }
     }
-
-    func itemText(
-        _ item: EntryItem.Draft,
-        isNegative: Bool
-    ) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(item.trimmedName)
-                    .textFont(.subheadline)
-                    .foregroundStyle(isNegative ? Palette.rose : Palette.text)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-
-                if showsRates, let rate = item.taxRate {
-                    EntryReceiptTaxRateBadge(rate: rate)
-                }
-            }
-
-            if let quantity = EntryModel.quantityText(for: item) {
-                Text(quantity)
-                    .textFont(.caption)
-                    .monospacedDigit()
-                    .foregroundStyle(Palette.subtext)
-            }
-        }
-        .padding(.leading, isNegative ? Self.discountIndent : 0)
-        .layoutPriority(1)
-    }
-
-    func itemBackground(
-        isEditing: Bool,
-        isSuspect: Bool
-    ) -> some View {
-        ZStack {
-            Rectangle()
-                .fill(Palette.paper)
-
-            if isEditing {
-                Rectangle()
-                    .fill(Palette.lit.opacity(.subtle))
-            } else if isSuspect {
-                Rectangle()
-                    .fill(Palette.amber.opacity(.subtle))
-                    .overlay(alignment: .leading) {
-                        Rectangle()
-                            .fill(Palette.amber)
-                            .frame(width: 2)
-                    }
-            }
-        }
-    }
 }
 
 private extension EntryItemSheet {
     var receiptHeader: some View {
-        VStack(spacing: 2) {
-            Text(dateText)
-                .textFont(.footnote)
-                .monospacedDigit()
-                .foregroundStyle(Palette.subtext)
-
+        VStack(spacing: 4) {
             TextField(
                 "店名",
                 text: Bindable(model.state).fields.store,
                 prompt: Text("店名を入れる").foregroundStyle(Palette.hint)
             )
-            .textFont(.subheadline, weight: .semibold)
+            .displayFont(style: .title3, weight: .bold)
             .foregroundStyle(Palette.text)
             .multilineTextAlignment(.center)
             .tint(Palette.accent)
             .submitLabel(.done)
             .focused($focus, equals: .store)
+
+            Text(dateText)
+                .textFont(.footnote)
+                .monospacedDigit()
+                .foregroundStyle(Palette.subtext)
         }
+        .frame(maxWidth: .infinity)
     }
 
-    @ViewBuilder
-    var receiptItems: some View {
-        if model.state.items.list.isEmpty {
-            VStack(spacing: 4) {
-                Text("品目はまだありません")
-                    .textFont(.subheadline)
-                    .foregroundStyle(Palette.subtext)
-
-                Text("下の「品目を追加」から追加できます。")
-                    .textFont(.caption)
-                    .foregroundStyle(Palette.hint)
-            }
-            .frame(maxWidth: .infinity, minHeight: 72)
-        } else {
-            VStack(spacing: 0) {
-                ForEach(
-                    Array(model.state.items.list.enumerated()),
-                    id: \.offset
-                ) { index, item in
+    var receiptLines: some View {
+        VStack(spacing: 0) {
+            ForEach(items.output.lines) { line in
+                switch line {
+                case let .item(index, item):
                     itemRow(item, at: index)
-                        .id(index)
+                        .id(line.id)
                         .transition(.move(edge: .top).combined(with: .opacity))
+
+                case let .cancelled(removed):
+                    cancelledRow(removed)
+                        .transition(.opacity)
+
+                case .live:
+                    liveLine
+                        .id(line.id)
+                }
+            }
+
+            if !isInputting {
+                writeInLine
+
+                if items.output.isEmpty {
+                    blankLine
+
+                    blankLine
                 }
             }
         }
     }
 
-    var receiptTotal: some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text("合計")
-                .textFont(.subheadline, weight: .semibold)
-                .foregroundStyle(Palette.text)
+    var writeInLine: some View {
+        Button {
+            startAdding()
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "plus")
+                    .sansFont(.caption, weight: .bold)
+                    .foregroundStyle(Palette.paper)
+                    .frame(width: 22, height: 22)
+                    .background(Palette.accent, in: .circle)
 
-            Spacer()
+                blankBar(width: Self.writeInNameWidth, color: Palette.accent.opacity(.soft))
 
-            AmountText(
-                model.output.amount,
-                font: .size(.title, weight: .bold),
-                color: Palette.accentStrong
-            )
-            .lineLimit(1)
-            .minimumScaleFactor(0.5)
+                EntryReceiptLeader()
+
+                blankBar(width: Self.blankAmountWidth, color: Palette.accent.opacity(.soft))
+            }
+            .padding(.vertical, 12)
+            .padding(.horizontal, 12)
+            .background {
+                RoundedRectangle(cornerRadius: corner.radius(8))
+                    .strokeBorder(Palette.outline, style: StrokeStyle(lineWidth: 1, dash: [5, 4]))
+            }
+            .contentShape(.rect)
         }
+        .buttonStyle(.plain)
+        .padding(.horizontal, -12)
+        .padding(.top, 8)
     }
 
-    var receiptCount: some View {
-        HStack {
-            Text("お買上点数")
-                .textFont(.caption)
-                .foregroundStyle(Palette.subtext)
+    var blankLine: some View {
+        HStack(spacing: 12) {
+            blankBar(width: Self.blankNameWidth, color: Palette.hint.opacity(.soft))
 
-            Spacer()
+            EntryReceiptLeader()
+                .opacity(Emphasis.medium.rawValue)
 
-            Text("\(model.output.itemCount)点")
-                .textFont(.caption)
-                .monospacedDigit()
-                .foregroundStyle(Palette.subtext)
+            blankBar(width: Self.blankAmountWidth, color: Palette.hint.opacity(.soft))
         }
+        .padding(.vertical, 12)
     }
+
+    func blankBar(
+        width: CGFloat,
+        color: Color
+    ) -> some View {
+        Capsule()
+            .fill(color)
+            .frame(width: width, height: Self.blankHeight)
+    }
+}
+
+private extension EntryItemSheet {
+    static let writeInNameWidth: CGFloat = 88
+    static let blankNameWidth: CGFloat = 110
+    static let blankAmountWidth: CGFloat = 44
+    static let blankHeight: CGFloat = 10
 }

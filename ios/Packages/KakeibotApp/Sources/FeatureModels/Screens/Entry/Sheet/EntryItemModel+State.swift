@@ -11,6 +11,16 @@ public extension EntryItemModel {
         case help
     }
 
+    enum Step: Hashable, Sendable {
+        case name
+        case amount
+    }
+
+    enum ScrollTarget: Hashable, Sendable {
+        case row(Int)
+        case live
+    }
+
     struct Editing: Equatable, Sendable {
         public let index: Int
 
@@ -53,15 +63,20 @@ public extension EntryItemModel {
     struct Presented: ScreenEditable {
         public var overlay = Shown<Overlay>()
         public var row = Shown<Int>()
-        public var isSlipOpen: Bool
+
+        public internal(set) var isSlipOpen: Bool
+        public internal(set) var step: Step = .name
+        public internal(set) var cancelled: EntryModel.RemovedItem?
     }
 
     @MainActor
     struct Notices {
-        public let removed: UndoNotice<EntryModel.RemovedItem>
+        public let added: TimedNotice<Int>
+        public let swipeHint: TimedNotice<Int>
 
         init(wait: ScreenWait) {
-            self.removed = UndoNotice(wait: wait)
+            self.added = TimedNotice(wait: wait, duration: EntryItemModel.addedDuration)
+            self.swipeHint = TimedNotice(wait: wait, duration: EntryItemModel.swipeHintDuration)
         }
     }
 
@@ -73,7 +88,7 @@ public extension EntryItemModel {
 
         public let notices: Notices
 
-        public internal(set) var outcome = ScreenOutcome<Int>()
+        public internal(set) var outcome = ScreenOutcome<ScrollTarget>()
 
         init(
             isSlipOpen: Bool,
@@ -115,6 +130,19 @@ public extension EntryItemModel.Draft {
         target == .unit ? unit : quantity
     }
 
+    var lineItem: EntryItem.Draft {
+        EntryItem.Draft(
+            name: trimmedName,
+            quantity: lineQuantity,
+            amount: lineAmount,
+            taxRate: taxRate
+        )
+    }
+
+    var hasPrice: Bool {
+        keptItem != nil || unit.amount > 0
+    }
+
     func isEditing(_ index: Int) -> Bool {
         editing?.index == index
     }
@@ -126,13 +154,20 @@ public extension EntryItemModel.Draft {
         }
     }
 
-    mutating func halveUnit() {
-        target = .unit
-        unit = AmountCalculator(amount: unit.amount / 2)
-    }
-
     mutating func toggleDiscount() {
         isDiscount.toggle()
+    }
+
+    mutating func cycleTaxRate() {
+        taxRate = switch taxRate {
+        case nil: .reduced
+        case .reduced: .standard
+        case .standard: nil
+        }
+    }
+
+    mutating func setQuantity(_ value: Int) {
+        quantity = AmountCalculator(amount: max(1, value))
     }
 
     mutating func shiftEditing(afterRemoving index: Int) {

@@ -3,7 +3,7 @@ import Foundation
 import Observation
 
 public extension EntryModel {
-    struct RemovedItem: Hashable {
+    struct RemovedItem: Hashable, Sendable {
         public let id = UUID()
         public let index: Int
         public let item: EntryItem.Draft
@@ -12,7 +12,7 @@ public extension EntryModel {
 
 public extension EntryModel {
     func newItemModel(isSlipOpen: Bool = false) -> EntryItemModel {
-        EntryItemModel(isSlipOpen: isSlipOpen, wait: dependencies.wait)
+        EntryItemModel(entry: output, isSlipOpen: isSlipOpen, wait: dependencies.wait)
     }
 
     func addItem(
@@ -77,6 +77,16 @@ public extension EntryModel {
     func setTaxIncluded(_ isIncluded: Bool) {
         changeItems {
             state.items.taxIncluded = isIncluded
+        }
+    }
+
+    func markItemSwipeShown() async {
+        input.itemSwipeShown = true
+
+        do {
+            try await dependencies.database.setSetting(.itemSwipeShown, to: true)
+        } catch {
+            report(error)
         }
     }
 
@@ -165,6 +175,10 @@ public extension EntryModel.Output {
 
     var showsReceipt: Bool {
         showsItems && state.keypad.target == .amount
+    }
+
+    var showsItemSwipeHint: Bool {
+        !input.itemSwipeShown && !state.items.list.isEmpty
     }
 
     var showsReceiptGuide: Bool {
