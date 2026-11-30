@@ -2,18 +2,23 @@ package com.yossibank.kakeibot.featuremodels.screens.settings.templates
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.core.concepts.entry.EntryTemplate
 import com.yossibank.kakeibot.core.concepts.entry.EntryTemplateDraft
 import com.yossibank.kakeibot.featuremodels.shared.model.EditFlow
 import com.yossibank.kakeibot.featuremodels.shared.model.EditFlowSource
+import com.yossibank.kakeibot.featuremodels.shared.model.ModelSaved
 import com.yossibank.kakeibot.featuremodels.shared.model.ModelTask
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenClock
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenPerforming
+import com.yossibank.kakeibot.featuremodels.shared.model.identifier
+import com.yossibank.kakeibot.featuremodels.shared.model.savedText
 import com.yossibank.kakeibot.store.database.AppDatabase
 import com.yossibank.kakeibot.store.queries.methods.entryOptions
 import com.yossibank.kakeibot.store.queries.methods.recurrings
 import com.yossibank.kakeibot.store.writes.methods.saveTemplate
+import kotlinx.serialization.Serializable
 
 class TemplateEditModel(
     parts: ScreenParts,
@@ -76,4 +81,57 @@ class TemplateEditModel(
             input.restored = null
         }
     }
+
+    fun saved(): String = ModelSaved.encode(
+        TemplateEditModelSaved.serializer(),
+        TemplateEditModelSaved(
+            form = TemplateDraftSaved(state.fields.form),
+            amount = state.submodels.calculator.amount,
+        ),
+    )
+}
+
+@Serializable
+internal data class TemplateEditModelSaved(
+    val form: TemplateDraftSaved,
+    val amount: Int,
+) {
+    companion object {
+        fun parse(text: String?): TemplateEditModelSaved? = ModelSaved.decode(serializer(), text)
+    }
+}
+
+@Serializable
+internal data class TemplateDraftSaved(
+    val name: String,
+    val type: Entry.Kind,
+    val amount: Int?,
+    val categoryId: String?,
+    val tagId: String?,
+    val walletId: String?,
+    val memo: String,
+    val billShift: Int,
+) {
+    constructor(draft: EntryTemplateDraft) : this(
+        name = draft.name,
+        type = draft.type,
+        amount = draft.amount,
+        categoryId = draft.categoryId.savedText,
+        tagId = draft.tagId.savedText,
+        walletId = draft.walletId.savedText,
+        memo = draft.memo,
+        billShift = draft.billShift,
+    )
+
+    val draft: EntryTemplateDraft
+        get() = EntryTemplateDraft(
+            name = name,
+            type = type,
+            amount = amount,
+            categoryId = identifier(categoryId),
+            tagId = identifier(tagId),
+            walletId = identifier(walletId),
+            memo = memo,
+            billShift = billShift,
+        )
 }

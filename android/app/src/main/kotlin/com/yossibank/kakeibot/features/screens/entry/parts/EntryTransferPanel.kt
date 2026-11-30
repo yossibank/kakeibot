@@ -52,10 +52,8 @@ import com.yossibank.kakeibot.featuremodels.screens.entry.model.BalanceLine
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.afterLine
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.currentLine
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.icon
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.idleAfterLine
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.isOverSourceBalance
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.swapWallets
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.toWallet
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.wallet
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.walletTitle

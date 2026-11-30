@@ -6,7 +6,6 @@ import androidx.compose.runtime.setValue
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
 import com.yossibank.kakeibot.core.concepts.voice.VoiceReading
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.undo
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.voiceHints
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.voiceReading
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenClock

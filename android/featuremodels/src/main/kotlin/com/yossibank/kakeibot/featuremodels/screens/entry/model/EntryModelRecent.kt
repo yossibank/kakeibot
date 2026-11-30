@@ -2,11 +2,48 @@ package com.yossibank.kakeibot.featuremodels.screens.entry.model
 
 import com.yossibank.kakeibot.core.concepts.category.EntryCategory
 import com.yossibank.kakeibot.core.concepts.entry.Entry
+import com.yossibank.kakeibot.core.concepts.recurring.billMonth
 import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.featuremodels.shared.amount.FeeChoiceRow
 
 const val recentEntryLimit = 3
 const val recentTransferLimit = 3
+
+fun EntryModel.applyRecent(entry: Entry) {
+    output.wallet(of = entry.walletId)?.let { wallet ->
+        setWallet(wallet.id)
+    }
+
+    if (output.categories.any { it.id == entry.categoryId }) {
+        state.update { withCategory(entry.categoryId) }
+    }
+
+    val tagId = output.tags.firstOrNull { it.id == entry.tagId && it.archivedAt == null }?.id
+
+    state.update {
+        copy(
+            tagId = tagId,
+            memo = entry.memo?.takeIf { it.isNotEmpty() } ?: memo,
+        )
+    }
+
+    state.setAmount(entry.amount)
+    state.focus(EntryModel.Field.amount)
+}
+
+fun EntryModel.applyTransfer(entry: Entry) {
+    state.update {
+        copy(
+            walletId = entry.walletId,
+            toWalletId = entry.toWalletId,
+            billMonth = null,
+        )
+    }
+
+    state.setAmount(entry.amount)
+    state.setFee(output.fee(of = entry))
+    state.focus(EntryModel.Field.amount)
+}
 
 val EntryModelOutput.recentEntries: List<Entry>
     get() {

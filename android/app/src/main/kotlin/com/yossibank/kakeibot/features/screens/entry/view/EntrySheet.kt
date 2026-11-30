@@ -25,9 +25,7 @@ import com.yossibank.kakeibot.designsystem.components.modal.DiscardDialog
 import com.yossibank.kakeibot.designsystem.theme.Haptic
 import com.yossibank.kakeibot.designsystem.theme.HapticEffect
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.close
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.receiveTemplate
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.setToday
 import com.yossibank.kakeibot.featuremodels.screens.entry.voice.EntryVoiceFlow
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
 import com.yossibank.kakeibot.featuremodels.shared.model.perform

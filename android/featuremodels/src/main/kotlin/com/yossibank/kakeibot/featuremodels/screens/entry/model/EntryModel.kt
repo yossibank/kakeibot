@@ -7,6 +7,7 @@ import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.core.concepts.entry.EntryItem
 import com.yossibank.kakeibot.core.concepts.entry.EntryTemplateDraft
 import com.yossibank.kakeibot.core.shared.Identifier
+import com.yossibank.kakeibot.featuremodels.shared.model.ModelTask
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenClock
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenPerforming
@@ -26,6 +27,7 @@ import com.yossibank.kakeibot.store.writes.methods.entryItems
 import com.yossibank.kakeibot.store.writes.methods.fee
 import com.yossibank.kakeibot.store.writes.methods.recentItemNames
 import com.yossibank.kakeibot.store.writes.methods.saveEntryResult
+import com.yossibank.kakeibot.store.writes.types.SavedEntry
 
 class EntryModel(
     parts: ScreenParts,
@@ -69,10 +71,6 @@ class EntryModel(
             val draft: EntryTemplateDraft,
         ) : Overlay
     }
-
-    data class Filled(
-        val voice: VoiceFilled? = null,
-    )
 
     private class Dependencies(
         val database: AppDatabase,
@@ -166,12 +164,79 @@ class EntryModel(
         }
     }
 
+    fun setToday(today: LocalDate) {
+        input.today = today
+    }
+
+    fun close(): Boolean {
+        if (output.isChanged) {
+            state.presented.overlay.show(EntryModel.Overlay.Discard)
+            return false
+        }
+
+        return true
+    }
+
     internal suspend fun loadHistory() {
         val database = dependencies.database
 
         input.recentItemNames = database.recentItemNames(limit = recentItemNameLimit)
         input.recentMemos = database.recentMemos(limit = recentMemoLimit)
         input.history = database.entryList()
+    }
+
+    internal fun startNew() {
+        state.update { withCategory(output.categories.firstOrNull()?.id) }
+        setWallet(output.usualWalletId)
+    }
+
+    internal fun fill(
+        entry: Entry,
+        items: List<EntryItem.Draft>,
+        fee: Int,
+    ) {
+        val form = EntryForm.of(
+            entry = entry,
+            items = items,
+            offering = output.offeredCategories(of = entry.type, walletId = entry.walletId),
+            allCategories = output.allCategories,
+            allTags = output.allTags,
+        )
+
+        state.load(
+            form = form,
+            amount = entry.amount,
+            fee = fee,
+        )
+    }
+
+    internal fun describe(error: Exception): String {
+        val isMissing = (error as? EntryWriteException)?.error == EntryWriteError.entryNotFound
+        return if (isMissing) "記録が見つかりませんでした" else ModelTask.saveFailed
+    }
+
+    internal fun change(
+        saved: SavedEntry,
+        fee: Entry?,
+    ): EntryChange {
+        val original = input.original
+
+        val kind = if (original == null) {
+            EntryChange.Kind.Recorded
+        } else {
+            EntryChange.Kind.Edited(
+                previous = original,
+                previousFee = input.originalFee,
+            )
+        }
+
+        return EntryChange(
+            kind = kind,
+            entry = saved.entry,
+            label = output.label(of = saved.entry),
+            fee = fee,
+            clearedNoSpendDays = saved.clearedNoSpendDays,
+        )
     }
 
     private suspend fun store(): EntryChange? {

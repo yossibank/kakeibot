@@ -2,6 +2,7 @@ package com.yossibank.kakeibot.featuremodels.screens.entry.model
 
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
 import com.yossibank.kakeibot.core.concepts.entry.AmountCalculator
+import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.core.concepts.voice.VoiceReading
 import com.yossibank.kakeibot.core.concepts.wallet.Wallet
 import com.yossibank.kakeibot.core.shared.Identifier
@@ -62,19 +63,39 @@ fun EntryModel.apply(reading: VoiceReading): VoiceUndo {
     return undo
 }
 
-fun EntryModelState.undo(undo: VoiceUndo) {
-    val restored = fields.form.copy(
-        date = undo.form.date,
-        categoryId = undo.form.categoryId,
-        tagId = undo.form.tagId,
-        walletId = undo.form.walletId,
-        memo = undo.form.memo,
-        billMonth = undo.form.billMonth,
-    )
+val EntryModelOutput.isWalletFromVoice: Boolean
+    get() = state.filled.voice?.walletId?.let { it == state.fields.form.walletId } ?: false
 
-    fill(
-        form = restored,
-        calculator = undo.calculator,
-        voiceFilled = null,
-    )
-}
+val EntryModelOutput.isDateFromVoice: Boolean
+    get() = state.filled.voice?.date?.let { it == state.fields.form.date } ?: false
+
+val EntryModelOutput.isMemoFromVoice: Boolean
+    get() = state.filled.voice?.memo?.let { it.isNotEmpty() && it == state.store } ?: false
+
+val EntryModelOutput.showsVoice: Boolean
+    get() = state.fields.form.type != Entry.Kind.transfer
+
+val EntryModelOutput.voiceHints: List<String>
+    get() {
+        val tags = allTags.filter { it.archivedAt == null }.map { it.name }
+        val memos = input.recentMemos.mapNotNull { it.lines().firstOrNull() }
+
+        return (
+            categories.map { it.name } + tags + wallets.map { it.name } +
+                templates.map { it.name } +
+                memos
+        )
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .distinct()
+    }
+
+fun EntryModelOutput.voiceReading(
+    text: String,
+    today: LocalDate,
+): VoiceReading = VoiceReading.of(
+    text = text,
+    today = today,
+    categories = categories,
+    wallets = wallets,
+)

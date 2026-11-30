@@ -28,8 +28,6 @@ import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.budgets.BudgetListModel
-import com.yossibank.kakeibot.featuremodels.screens.settings.budgets.categoriesNote
-import com.yossibank.kakeibot.featuremodels.screens.settings.budgets.unbudgetedNote
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
 import com.yossibank.kakeibot.featuremodels.shared.model.perform
 import com.yossibank.kakeibot.features.shared.settingsparts.board.SettingsUndoNotice

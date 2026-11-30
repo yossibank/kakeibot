@@ -30,42 +30,6 @@ fun EntryModel.apply(template: EntryTemplate) {
     state.focus(EntryModel.Field.amount)
 }
 
-fun EntryModel.applyRecent(entry: Entry) {
-    output.wallet(of = entry.walletId)?.let { wallet ->
-        setWallet(wallet.id)
-    }
-
-    if (output.categories.any { it.id == entry.categoryId }) {
-        state.update { withCategory(entry.categoryId) }
-    }
-
-    val tagId = output.tags.firstOrNull { it.id == entry.tagId && it.archivedAt == null }?.id
-
-    state.update {
-        copy(
-            tagId = tagId,
-            memo = entry.memo?.takeIf { it.isNotEmpty() } ?: memo,
-        )
-    }
-
-    state.setAmount(entry.amount)
-    state.focus(EntryModel.Field.amount)
-}
-
-fun EntryModel.applyTransfer(entry: Entry) {
-    state.update {
-        copy(
-            walletId = entry.walletId,
-            toWalletId = entry.toWalletId,
-            billMonth = null,
-        )
-    }
-
-    state.setAmount(entry.amount)
-    state.setFee(output.fee(of = entry))
-    state.focus(EntryModel.Field.amount)
-}
-
 fun EntryModelOutput.newTemplateDraft(): EntryTemplateDraft = EntryTemplateDraft(
     name = "",
     type = if (state.fields.form.type ==
@@ -81,3 +45,9 @@ fun EntryModelOutput.newTemplateDraft(): EntryTemplateDraft = EntryTemplateDraft
     walletId = state.fields.form.walletId,
     memo = state.fields.form.memo,
 )
+
+suspend fun EntryModel.receiveTemplate() {
+    val overlay = state.presented.overlay
+    (overlay.current as? EntryModel.Overlay.Template)?.let(overlay::close)
+    reloadTemplates()
+}

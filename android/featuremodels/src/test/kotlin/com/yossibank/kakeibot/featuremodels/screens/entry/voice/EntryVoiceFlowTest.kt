@@ -5,7 +5,6 @@ import com.yossibank.kakeibot.featuremodels.screens.entry.model.isDateFromVoice
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.isMemoFromVoice
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.isWalletFromVoice
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.loadedModel
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.store
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.wallets
 import com.yossibank.kakeibot.featuremodels.screens.entry.voice.EntryVoiceResult.Outcome
 import com.yossibank.kakeibot.featuremodels.shared.model.UndoNotice

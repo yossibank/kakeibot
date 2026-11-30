@@ -31,9 +31,6 @@ import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.budgets.BudgetListModel
-import com.yossibank.kakeibot.featuremodels.screens.settings.budgets.recurringText
-import com.yossibank.kakeibot.featuremodels.screens.settings.budgets.startText
-import com.yossibank.kakeibot.featuremodels.screens.settings.budgets.usage
 
 @Composable
 internal fun BudgetTotalCard(

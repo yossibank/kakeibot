@@ -35,12 +35,8 @@ import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.Recurring
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringPanel
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringText
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.autoPlan
-import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.isLoanRepayment
-import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.isNotificationDenied
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.open
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.plannedTotal
-import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.previewRow
-import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.select
 import com.yossibank.kakeibot.featuremodels.shared.model.EditFlow
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
 import com.yossibank.kakeibot.featuremodels.shared.model.perform

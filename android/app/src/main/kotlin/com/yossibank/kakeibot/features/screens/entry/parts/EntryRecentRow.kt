@@ -40,11 +40,8 @@ import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.apply
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.applyRecent
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.applyTransfer
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.category
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.icon
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.recentEntries
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.recentTransfers
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.templates
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.wallet
 import com.yossibank.kakeibot.featuremodels.shared.amount.AmountText
 import com.yossibank.kakeibot.core.concepts.icon.Icon as EntryIcon

@@ -35,9 +35,7 @@ import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.hasItemAdjustment
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.itemCount
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.itemTotals
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.setStore
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.setTaxIncluded
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.store
 import com.yossibank.kakeibot.featuremodels.screens.entry.sheet.EntryItemModel
 import com.yossibank.kakeibot.featuremodels.shared.amount.AmountText
 import com.yossibank.kakeibot.featuremodels.shared.period.PeriodText

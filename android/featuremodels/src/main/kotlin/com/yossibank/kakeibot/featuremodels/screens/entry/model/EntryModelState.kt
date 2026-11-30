@@ -3,8 +3,12 @@ package com.yossibank.kakeibot.featuremodels.screens.entry.model
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.yossibank.kakeibot.core.concepts.category.EntryCategory
+import com.yossibank.kakeibot.core.concepts.category.EntryTag
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
 import com.yossibank.kakeibot.core.concepts.entry.AmountCalculator
+import com.yossibank.kakeibot.core.concepts.wallet.Wallet
+import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.featuremodels.screens.entry.sheet.EntryItemModel
 import com.yossibank.kakeibot.featuremodels.shared.model.ErrorNotice
 import com.yossibank.kakeibot.featuremodels.shared.model.ModelTask
@@ -30,8 +34,12 @@ class EntryModelState(
     var focus: FieldFocus by mutableStateOf(FieldFocus())
         private set
 
-    var filled: EntryModel.Filled by mutableStateOf(EntryModel.Filled())
+    var filled: Filled by mutableStateOf(Filled())
         private set
+
+    data class Filled(
+        val voice: VoiceFilled? = null,
+    )
 
     data class Fields(
         val form: EntryForm,
@@ -98,7 +106,59 @@ class EntryModelState(
         update { cleared() }
         submodels.calculator = AmountCalculator()
         submodels.feeCalculator = AmountCalculator()
-        filled = EntryModel.Filled()
+        filled = Filled()
+    }
+
+    fun select(category: EntryCategory) {
+        update { withCategory(category.id) }
+        focus(EntryModel.Field.amount)
+    }
+
+    fun toggleTag(id: Identifier<EntryTag>) {
+        update { copy(tagId = if (tagId == id) null else id) }
+    }
+
+    fun applyRoute(route: TransferRoute) {
+        update { withWallet(route.walletId).copy(toWalletId = route.toWalletId) }
+    }
+
+    fun selectDestination(wallet: Wallet) {
+        update { copy(toWalletId = wallet.id) }
+        focus(EntryModel.Field.transfer)
+    }
+
+    fun swapWallets() {
+        update {
+            copy(
+                walletId = toWalletId,
+                toWalletId = walletId,
+                billMonth = null,
+            )
+        }
+    }
+
+    val store: String
+        get() = fields.form.store
+
+    fun setStore(store: String) {
+        update { withStore(store) }
+    }
+
+    fun undo(undo: VoiceUndo) {
+        val restored = fields.form.copy(
+            date = undo.form.date,
+            categoryId = undo.form.categoryId,
+            tagId = undo.form.tagId,
+            walletId = undo.form.walletId,
+            memo = undo.form.memo,
+            billMonth = undo.form.billMonth,
+        )
+
+        fill(
+            form = restored,
+            calculator = undo.calculator,
+            voiceFilled = null,
+        )
     }
 
     internal fun fill(
@@ -108,7 +168,7 @@ class EntryModelState(
     ) {
         fields = fields.copy(form = form)
         submodels.calculator = calculator
-        filled = EntryModel.Filled(voice = voiceFilled)
+        filled = Filled(voice = voiceFilled)
     }
 
     internal fun load(
@@ -133,7 +193,7 @@ class EntryModelState(
         }
 
         submodels.feeCalculator = AmountCalculator()
-        filled = EntryModel.Filled()
+        filled = Filled()
         focus(EntryModel.Field.amount)
     }
 }

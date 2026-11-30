@@ -2,6 +2,7 @@ package com.yossibank.kakeibot.featuremodels.screens.settings.recurring
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import com.yossibank.kakeibot.core.concepts.category.EntryCategory
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
 import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.core.concepts.recurring.Recurring
@@ -108,6 +109,62 @@ class RecurringEditModel(
 
     fun refreshAuthorization() {
         input.authorization = dependencies.permission.authorization()
+    }
+
+    fun select(type: Entry.Kind) {
+        if (type == state.fields.form.type) {
+            return
+        }
+
+        state.update { copy(type = type) }
+        state.update { copy(categoryId = output.categories.firstOrNull()?.id) }
+        presetDestination()
+        suggestHolidayShift()
+    }
+
+    fun select(category: Identifier<EntryCategory>) {
+        state.update { copy(categoryId = category) }
+        suggestHolidayShift()
+    }
+
+    internal fun chooseCountMode() {
+        if (!output.isEditing) {
+            state.setCountAuto(true)
+            return
+        }
+
+        val plan = output.autoPlan
+        val end = state.fields.form.endDate
+
+        if (plan == null || end == null) {
+            state.setCountAuto(false)
+            return
+        }
+
+        val isAuto =
+            output.autoEndDate(plan) == end && plan.finalAmount == state.repayment.manualFinal
+
+        state.setCountAuto(isAuto)
+    }
+
+    internal fun presetDestination() {
+        val form = state.fields.form
+
+        if (form.type != Entry.Kind.transfer || form.toWalletId != null) {
+            return
+        }
+
+        state.update {
+            copy(toWalletId = output.wallets.firstOrNull { it.id != form.walletId }?.id)
+        }
+    }
+
+    internal fun suggestHolidayShift() {
+        if (output.isEditing || state.fields.isHolidayShiftChosen) {
+            return
+        }
+
+        state.update { copy(holidayShift = output.suggestedHolidayShift) }
     }
 
     private suspend fun save(): Unit? {

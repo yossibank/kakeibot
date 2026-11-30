@@ -6,8 +6,6 @@ import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringEditModel
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringPanel
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringText
-import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.canUseClosingDay
-import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.isLoanRepayment
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.repaymentCount
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.scheduledEndDate
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.usesAutoCount

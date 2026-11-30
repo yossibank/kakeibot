@@ -31,7 +31,6 @@ import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.TransferRoute
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.applyRoute
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.frequentRoutes
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.wallet
 import com.yossibank.kakeibot.featuremodels.shared.amount.AmountText

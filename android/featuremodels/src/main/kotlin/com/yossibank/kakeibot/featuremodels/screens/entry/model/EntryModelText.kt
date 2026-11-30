@@ -31,7 +31,9 @@ val EntryModelOutput.saveTitle: String
             return "金額を入れてください"
         }
 
-        if (state.fields.form.type == Entry.Kind.transfer && state.fields.form.toWalletId == null) {
+        if (state.fields.form.type == Entry.Kind.transfer &&
+            state.fields.form.toWalletId == null
+        ) {
             return "${EntryText.destinationTitle}を選んでください"
         }
 
