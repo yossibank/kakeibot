@@ -228,7 +228,7 @@ struct SnapshotTests {
         await loanEdit.load()
 
         for key in [AmountCalculator.Key.digit(1), .digit(6), .digit(2), .digit(3), .digit(5)] {
-            loanEdit.state.press(key)
+            loanEdit.press(key)
         }
 
         for variant in Self.variants {
@@ -257,10 +257,10 @@ struct SnapshotTests {
 
         budgetDrawer.startEditing(.total)
         minusWallet.state.fields.name = "楽天カード"
-        minusWallet.state.setKind(.card)
+        minusWallet.setKind(.card)
 
         for key in [AmountCalculator.Key.digit(5), .digit(2), .tripleZero] {
-            minusWallet.state.press(key)
+            minusWallet.press(key)
         }
 
         for variant in Self.variants {
@@ -284,8 +284,8 @@ struct SnapshotTests {
             )
         }
 
-        templateEdit.state.setWallet(card?.id)
-        recurringEdit.state.setWallet(card?.id)
+        templateEdit.setWallet(card?.id)
+        recurringEdit.setWallet(card?.id)
 
         for variant in Self.variants {
             try Self.write(

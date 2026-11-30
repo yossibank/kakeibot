@@ -69,7 +69,7 @@ struct SnapshotTests {
         let secondDayIds = selectedDays.dropFirst().first?.entries.prefix(1).map(\.id) ?? []
         let selection = Set(firstDayIds + secondDayIds)
 
-        model.state.select(selection)
+        model.select(selection)
 
         for variant in Self.variants {
             let view = Self.recordsView(model)
@@ -77,7 +77,7 @@ struct SnapshotTests {
             try Self.write(view, variant: variant, title: "記録 › 選んでいる時", to: "records-selecting")
         }
 
-        model.state.finishSelecting()
+        model.finishSelecting()
 
         let deletions = Self.deletions(in: model)
 
@@ -102,7 +102,7 @@ struct SnapshotTests {
             }
         }
 
-        model.state.move(months: -1)
+        model.move(months: -1)
 
         try await Self.wait {
             !model.output.isCurrentMonth
@@ -327,7 +327,7 @@ private extension SnapshotTests {
             )
         }
 
-        model.state.clearFilter()
+        model.clearFilter()
     }
 
     static func recordsView(_ model: RecordsModel) -> RecordsView {

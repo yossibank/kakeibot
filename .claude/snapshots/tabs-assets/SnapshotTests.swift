@@ -105,7 +105,7 @@ struct SnapshotTests {
                 let adjust = model.adjustModel(for: wallet)
 
                 for key in keys {
-                    adjust.state.press(key)
+                    adjust.press(key)
                 }
 
                 let sheet = AssetsAdjustmentSheet(model: adjust).content

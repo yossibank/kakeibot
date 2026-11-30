@@ -446,7 +446,7 @@ private extension SnapshotTests {
             hasTemplates: true
         )
 
-        pastModel.state.setDate(LocalDate(snapshotNow, in: .current).adding(days: -3))
+        pastModel.setDate(LocalDate(snapshotNow, in: .current).adding(days: -3))
 
         for (name, size) in [
             ("entry-past-date", Self.mini),
@@ -472,7 +472,7 @@ private extension SnapshotTests {
             hasLongNames: true
         )
 
-        transferModel.state.setFee(440)
+        transferModel.setFee(440)
 
         let transfer = EntrySheet(model: transferModel)
             .frame(width: Self.narrow.width, height: Self.narrow.height)
@@ -700,7 +700,7 @@ private extension SnapshotTests {
         await model.load()
 
         for key in digits {
-            model.state.press(key)
+            model.press(key)
         }
 
         return model
@@ -744,7 +744,7 @@ private extension SnapshotTests {
             draft.state.fields.memo = memo
 
             for character in String(amount) {
-                draft.state.press(.digit(Int(String(character)) ?? 0))
+                draft.press(.digit(Int(String(character)) ?? 0))
             }
 
             _ = try #require(await draft.save())
@@ -776,7 +776,7 @@ private extension SnapshotTests {
         await draft.load()
 
         for key in smallDigits {
-            draft.state.press(key)
+            draft.press(key)
         }
 
         let saved = try #require(await draft.save())
@@ -813,11 +813,11 @@ private extension SnapshotTests {
 
     static func addItems(to model: EntryModel) {
         model.state.fields.memo = "スーパー山田"
-        model.state.addItem(name: "牛乳", quantity: 2, amount: 396, taxRate: .reduced)
-        model.state.addItem(name: "食パン", amount: 250, taxRate: .reduced)
-        model.state.addItem(name: "洗剤", amount: 398, taxRate: .standard)
-        model.state.addItem(name: "シール値引", amount: -30, taxRate: .standard)
-        model.state.addItem(name: "弁当", amount: 540)
+        model.addItem(name: "牛乳", quantity: 2, amount: 396, taxRate: .reduced)
+        model.addItem(name: "食パン", amount: 250, taxRate: .reduced)
+        model.addItem(name: "洗剤", amount: 398, taxRate: .standard)
+        model.addItem(name: "シール値引", amount: -30, taxRate: .standard)
+        model.addItem(name: "弁当", amount: 540)
     }
 
     static func write(
