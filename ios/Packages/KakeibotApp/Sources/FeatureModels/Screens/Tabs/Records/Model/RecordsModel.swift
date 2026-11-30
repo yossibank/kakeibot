@@ -27,6 +27,49 @@ public final class RecordsModel: ScreenModel {
 }
 
 public extension RecordsModel {
+    func present(_ panel: RecordsModel.Panel) {
+        state.present(panel)
+    }
+
+    func finishAddingMark() {
+        state.finishAddingMark()
+    }
+
+    func closeMarkMenu() {
+        state.closeMarkMenu()
+    }
+
+    func head(forward isForward: Bool) {
+        state.head(forward: isForward)
+    }
+
+    func openSearch() {
+        state.openSearch()
+    }
+
+    func closeSearch() {
+        state.closeSearch()
+    }
+
+    func move(months: Int) {
+        state.move(months: months)
+    }
+
+    func requestDelete(
+        _ ids: [Entry.ID],
+        delete: ([Entry.ID]) -> Void
+    ) {
+        state.requestDelete(ids, delete: delete)
+    }
+
+    func confirmDelete(delete: ([Entry.ID]) -> Void) {
+        state.confirmDelete(delete: delete)
+    }
+
+    func cancelDelete() {
+        state.cancelDelete()
+    }
+
     func open(_ date: LocalDate) {
         state.open(date, in: date.periodMonth(startingOn: input.monthStartDay))
         input.layout = .calendar
@@ -122,6 +165,41 @@ public extension RecordsModel {
             }
         ])
     }
+
+    func stamp(
+        _ icon: Icon,
+        on date: LocalDate
+    ) async {
+        do {
+            try await dependencies.database.stamp(icon.id, on: date, at: dependencies.clock.now)
+        } catch {
+            state.notices.error.show(Self.saveFailedMessage, for: error)
+        }
+    }
+
+    func removeStamp(on date: LocalDate) async {
+        do {
+            try await dependencies.database.removeStamp(on: date)
+        } catch {
+            state.notices.error.show(Self.saveFailedMessage, for: error)
+        }
+    }
+
+    func stampEditModel() -> StampEditModel {
+        StampEditModel(parts: dependencies)
+    }
+
+    func toggleNoSpendDay(on date: LocalDate) async {
+        do {
+            if input.noSpendDays.contains(date) {
+                try await dependencies.database.unmarkNoSpendDay(date)
+            } else {
+                try await dependencies.database.markNoSpendDay(date, at: dependencies.clock.now)
+            }
+        } catch {
+            state.notices.error.show(Self.saveFailedMessage, for: error)
+        }
+    }
 }
 
 extension RecordsModel {
@@ -145,6 +223,26 @@ private extension RecordsModel {
             input.monthStartDay = startDay
             state.setMonth(input.today.periodMonth(startingOn: startDay))
         }
+    }
+}
+
+public extension RecordsModel.Output {
+    var stampChoices: [Icon] {
+        guard let stampShelf = input.stampShelf else {
+            return []
+        }
+
+        return stampShelf.shelfIcons
+            .filter { $0.archivedAt == nil }
+            .compactMap { stampShelf.icons[$0.iconId] }
+    }
+
+    func stampIcon(on date: LocalDate) -> Icon? {
+        input.stampBook?.icon(on: date)
+    }
+
+    func canMarkNoSpend(on date: LocalDate) -> Bool {
+        date <= input.today && (day(on: date)?.expenseTotal ?? 0) == 0
     }
 }
 

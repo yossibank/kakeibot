@@ -33,52 +33,6 @@ public final class CategoryEditModel: ScreenPerforming {
     }
 }
 
-public extension CategoryEditModel {
-    struct EditingTag: Identifiable, Hashable, Sendable {
-        public let id: UUID
-
-        public var draft: EntryTagDraft
-    }
-
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var hasEntries = false
-        public internal(set) var baseline: Snapshot?
-        public internal(set) var isHidden = false
-
-        public let kind: EntryCategory.Kind
-        public let editingId: EntryCategory.ID?
-
-        init(
-            kind: EntryCategory.Kind,
-            editingId: EntryCategory.ID?
-        ) {
-            self.kind = kind
-            self.editingId = editingId
-        }
-    }
-
-    @MainActor
-    final class Output {
-        let input: Input
-        let state: State
-
-        init(
-            input: Input,
-            state: State
-        ) {
-            self.input = input
-            self.state = state
-        }
-    }
-
-    struct Snapshot: Equatable {
-        let draft: EntryCategoryDraft
-        let tags: [EntryTagDraft]
-    }
-}
-
 extension CategoryEditModel {
     @MainActor
     struct Source {
@@ -102,6 +56,52 @@ extension CategoryEditModel {
 }
 
 public extension CategoryEditModel {
+    func setMovingTag(_ isMoving: Bool) {
+        state.setMovingTag(isMoving)
+    }
+
+    func setIgnoresKeyboard(_ ignores: Bool) {
+        state.setIgnoresKeyboard(ignores)
+    }
+
+    func addTag(_ name: String) -> Bool {
+        state.addTag(name)
+    }
+
+    func renameTag(
+        _ id: UUID,
+        to name: String
+    ) -> Bool {
+        state.renameTag(id, to: name)
+    }
+
+    func moveTag(
+        _ id: UUID,
+        to index: Int
+    ) {
+        state.moveTag(id, to: index)
+    }
+
+    func removeTag(_ id: UUID) {
+        state.removeTag(id)
+    }
+
+    func showTag(_ target: CategoryEditModel.TagEdit.Target) {
+        state.showTag(target)
+    }
+
+    func inputTag(_ name: String) {
+        state.inputTag(name)
+    }
+
+    func commitTag() -> Bool {
+        state.commitTag()
+    }
+
+    func closeTag() {
+        state.closeTag()
+    }
+
     func start() async {
         await load()
         state.outcome.send(())
@@ -147,41 +147,19 @@ extension CategoryEditModel {
     var source: Source {
         Source(state: state, input: input, output: output, parts: dependencies)
     }
+
+    static func message(for problem: EntryTagDraft.Problem) -> String {
+        switch problem {
+        case .emptyName: "タグの名前を入れてください"
+        case .nameTooLong: "タグは \(EntryTagDraft.maxNameLength) 文字までです"
+        case .duplicateName: "同じ名前のタグがあります"
+        }
+    }
 }
 
 private extension CategoryEditModel {
     static let loadFailedMessage = "カテゴリを読めませんでした"
     static let inUseMessage = "記録があるので削除できません。非表示にできます"
-}
-
-public extension CategoryEditModel.Output {
-    var iconColor: String {
-        state.submodels.icon.state.fields.color
-    }
-
-    var draft: EntryCategoryDraft {
-        EntryCategoryDraft(
-            kind: input.kind,
-            name: state.fields.name,
-            mark: state.submodels.icon.mark,
-            color: state.submodels.icon.state.fields.color
-        )
-    }
-}
-
-extension CategoryEditModel.Output {
-    var snapshot: CategoryEditModel.Snapshot {
-        CategoryEditModel.Snapshot(
-            draft: draft,
-            tags: state.fields.tags.map(\.draft)
-        )
-    }
-}
-
-extension CategoryEditModel.EditingTag {
-    init(_ tag: EntryTag) {
-        self.init(id: UUID(), draft: EntryTagDraft(tag))
-    }
 }
 
 extension CategoryEditModel.Source: EditFlowSource {

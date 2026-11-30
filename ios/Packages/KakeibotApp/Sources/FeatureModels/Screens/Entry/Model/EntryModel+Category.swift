@@ -18,35 +18,6 @@ public extension EntryModel {
 public extension EntryModel {
     static let categoriesPerPage = 15
 
-    func apply(_ template: EntryTemplate) {
-        select(template.type)
-        state.setCategory(template.categoryId)
-        state.category.tagId = output.recordableTagId(of: template)
-        setWallet(template.walletId)
-        state.filled.templateId = template.id
-
-        state.payment.billMonth = output.billRecurring?.billMonth(
-            for: state.payment.date,
-            shift: template.billShift
-        )
-
-        if let memo = Self.filledMemo(of: template) {
-            state.fields.memo = memo
-        }
-
-        if let amount = template.amount {
-            state.keypad.setAmount(amount)
-        }
-    }
-
-    func reloadTemplates() async {
-        do {
-            input.allTemplates = try await dependencies.database.templates()
-        } catch {
-            report(error)
-        }
-    }
-
     func addCategory(_ id: EntryCategory.ID) async {
         await reloadCategories(selecting: id)
         state.outcome.send(.categoryAdded)
@@ -67,28 +38,8 @@ public extension EntryModel {
         }
     }
 
-    func newTemplateModel() -> TemplateEditModel {
-        let templateType: Entry.Kind = state.type == .income ? .income : .expense
-        let amount = output.amount
-
-        let draft = EntryTemplateDraft(
-            name: "",
-            type: templateType,
-            amount: amount > 0 ? amount : nil,
-            categoryId: state.category.id,
-            tagId: state.category.tagId,
-            walletId: state.payment.walletId,
-            memo: state.fields.memo
-        )
-
-        return TemplateEditModel(
-            parts: dependencies,
-            draft: draft
-        )
-    }
-
     func newCategoryModel() -> CategoryEditModel {
-        let kind: EntryCategory.Kind = state.type == .income ? .income : .expense
+        let kind: EntryCategory.Kind = state.fields.type == .income ? .income : .expense
 
         return CategoryEditModel(
             parts: dependencies,
@@ -153,14 +104,8 @@ public extension EntryModel {
             state.notices.error.show(Self.restoreFailedMessage, for: error)
         }
     }
-}
 
-extension EntryModel {
-    static func filledMemo(of template: EntryTemplate) -> String? {
-        template.memo.flatMap { $0.isEmpty ? nil : $0 }
-    }
-
-    public func childParts() -> ScreenParts {
+    func childParts() -> ScreenParts {
         dependencies
     }
 }
@@ -175,6 +120,117 @@ public extension EntryModel.CategoryCell {
             category.id
         } else {
             nil
+        }
+    }
+}
+
+public extension EntryModel.Output {
+    var categories: [EntryCategory] {
+        categories(for: state.fields.type)
+    }
+
+    var categoryKind: EntryCategory.Kind {
+        state.fields.type == .income ? .income : .expense
+    }
+
+    var categoryPages: [[EntryModel.CategoryCell]] {
+        let cells = categories.map(EntryModel.CategoryCell.category) + [.add, .edit]
+        let size = EntryModel.categoriesPerPage
+
+        return stride(from: 0, to: cells.count, by: size).map { start in
+            Array(cells[start..<min(start + size, cells.count)])
+        }
+    }
+
+    var selectedCategory: EntryCategory? {
+        categories.first { $0.id == state.category.id }
+    }
+
+    var tags: [EntryTag] {
+        state.category.tags(in: allTags)
+    }
+
+    func icon(for category: EntryCategory) -> Icon? {
+        input.options?.icons[category.iconId]
+    }
+
+    func icon(for template: EntryTemplate) -> Icon? {
+        category(of: template).flatMap(icon(for:))
+    }
+
+    func category(of template: EntryTemplate) -> EntryCategory? {
+        allCategories.first { $0.id == template.categoryId }
+    }
+
+    func category(of entry: Entry) -> EntryCategory? {
+        categories.first { $0.id == entry.categoryId }
+    }
+}
+
+extension EntryModel.Output {
+    var allCategories: [EntryCategory] {
+        let options = input.options
+        let own = (options?.expenseCategories ?? []) + (options?.incomeCategories ?? [])
+        return own + (options?.sharedCategories ?? [])
+    }
+
+    var allTags: [EntryTag] {
+        (input.options?.tags ?? []) + (input.options?.sharedTags ?? [])
+    }
+
+    func categories(for type: Entry.Kind) -> [EntryCategory] {
+        categories(for: type, walletId: state.payment.walletId)
+    }
+
+    func categories(
+        for type: Entry.Kind,
+        walletId: Wallet.ID?
+    ) -> [EntryCategory] {
+        let categories = switch type {
+        case .expense: offeredCategories(of: .expense, walletId: walletId)
+        case .income: offeredCategories(of: .income, walletId: walletId)
+        case .transfer: [EntryCategory]()
+        }
+
+        guard isEditing else {
+            return categories
+        }
+
+        let ids = Set([state.category.id, state.category.byType[type]].compactMap(\.self))
+
+        let kept = ids
+            .compactMap { input.history?.categories[$0] }
+            .filter { kept in
+                kept.kind.rawValue == type.rawValue
+                    && !categories.contains { $0.id == kept.id }
+            }
+
+        return (categories + kept).sorted { $0.sortOrder < $1.sortOrder }
+    }
+}
+
+private extension EntryModel.Output {
+    func walletCategories(of walletId: Wallet.ID?) -> [EntryCategory] {
+        let categories = input.options?.sharedCategories ?? []
+
+        return categories.filter { category in
+            category.walletId != nil && category.walletId == walletId
+        }
+    }
+
+    func offeredCategories(
+        of kind: EntryCategory.Kind,
+        walletId: Wallet.ID?
+    ) -> [EntryCategory] {
+        let shared = walletCategories(of: walletId)
+
+        guard shared.isEmpty else {
+            return shared.filter { $0.kind == kind }
+        }
+
+        return switch kind {
+        case .expense: input.options?.expenseCategories ?? []
+        case .income: input.options?.incomeCategories ?? []
         }
     }
 }

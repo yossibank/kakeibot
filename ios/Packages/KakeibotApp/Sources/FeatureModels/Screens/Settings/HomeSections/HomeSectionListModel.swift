@@ -16,47 +16,6 @@ public final class HomeSectionListModel {
     }
 }
 
-public extension HomeSectionListModel {
-    struct Dragging: Equatable, Sendable {
-        public let section: HomeSection
-        public let start: Int
-    }
-
-    struct Presented: Equatable, Sendable {
-        public internal(set) var dragging: Dragging?
-    }
-
-    @MainActor
-    struct Notices: ScreenNotices {
-        public let error: ErrorNotice
-
-        init(wait: ScreenWait) {
-            self.error = ErrorNotice(wait: wait)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class State: NoticesHolding {
-        public let notices: Notices
-
-        public internal(set) var presented = Presented()
-        public internal(set) var layout = HomeLayout.standard
-
-        init(wait: ScreenWait) {
-            self.notices = Notices(wait: wait)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var saved: Loadable<HomeLayout> = .loading
-
-        public let hint = SettingsFoldInput.hint(.homeSections)
-    }
-}
-
 extension HomeSectionListModel {
     struct Dependencies {
         let database: AppDatabase
@@ -70,7 +29,7 @@ public extension HomeSectionListModel {
             let hidden = try await dependencies.database.setting(.homeHiddenSections)
             let layout = HomeLayout(order: order, hidden: hidden)
 
-            state.layout = layout
+            state.fields.layout = layout
             input.saved = .loaded(layout)
         } catch {
             state.notices.error.show(SettingMessage.loadFailed)
@@ -82,7 +41,7 @@ public extension HomeSectionListModel {
         _ section: HomeSection,
         toSlot index: Int
     ) {
-        state.layout.move(section, toSlot: index)
+        state.fields.layout.move(section, toSlot: index)
     }
 
     func startDragging(_ section: HomeSection) {
@@ -90,7 +49,7 @@ public extension HomeSectionListModel {
             return
         }
 
-        let start = state.layout.slots.firstIndex(of: .section(section)) ?? 0
+        let start = state.fields.layout.slots.firstIndex(of: .section(section)) ?? 0
 
         state.presented.dragging = Dragging(section: section, start: start)
     }
@@ -115,10 +74,12 @@ public extension HomeSectionListModel {
     }
 
     func save() async {
+        let layout = state.fields.layout
+
         do {
-            try await dependencies.database.setSetting(.homeSections, to: state.layout.order)
-            try await dependencies.database.setSetting(.homeHiddenSections, to: state.layout.hidden)
-            input.saved = .loaded(state.layout)
+            try await dependencies.database.setSetting(.homeSections, to: layout.order)
+            try await dependencies.database.setSetting(.homeHiddenSections, to: layout.hidden)
+            input.saved = .loaded(layout)
         } catch {
             state.notices.error.show(SettingMessage.saveFailed, for: error)
         }

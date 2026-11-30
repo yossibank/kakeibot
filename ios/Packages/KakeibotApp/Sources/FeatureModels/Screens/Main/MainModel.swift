@@ -1,5 +1,6 @@
 import Core
 import Observation
+import Store
 
 @MainActor
 @Observable
@@ -41,81 +42,6 @@ public final class MainModel: ScreenPerforming {
     }
 }
 
-public extension MainModel {
-    enum Tab: Hashable, Sendable {
-        case home
-        case records
-        case review
-        case assets
-    }
-
-    enum Sheet: Hashable, Identifiable, Sendable {
-        case new
-        case edit(Entry.ID)
-        case settings
-        case template(EntryTemplate)
-        case newTemplate
-        case templates
-        case transfer
-        case wallet(Wallet.ID)
-        case recurring(Recurring.ID)
-        case periodRecurrings
-        case setup(SetupItem)
-        case reward
-        case whatsNew(seenVersion: String?)
-    }
-
-    struct Presented: ScreenEditable {
-        public var sheet = Shown<Sheet>()
-    }
-
-    @MainActor
-    struct Notices {
-        public let undo: DeletionUndo
-
-        public private(set) var round = 0
-    }
-
-    @MainActor
-    struct Submodels {
-        public internal(set) var draft: EntryModel
-    }
-
-    @MainActor
-    @Observable
-    final class State {
-        public var presented = Presented()
-
-        public internal(set) var notices: Notices
-        public internal(set) var submodels: Submodels
-        public internal(set) var tabs = TabSelection()
-        public internal(set) var entry = EntryLaunch()
-
-        public let round = ObservationRound()
-
-        @ObservationIgnored private var foreground = ForegroundReturn()
-
-        init(
-            draft: EntryModel,
-            undo: DeletionUndo
-        ) {
-            self.notices = Notices(undo: undo)
-            self.submodels = Submodels(draft: draft)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var today: LocalDate
-        public internal(set) var launchScreen: LaunchScreen?
-
-        init(today: LocalDate) {
-            self.today = today
-        }
-    }
-}
-
 extension MainModel {
     struct Dependencies {
         let parts: ScreenParts
@@ -127,6 +53,109 @@ extension MainModel {
 public extension MainModel {
     static let sheetCloseDelay: Duration = .milliseconds(600)
     static let entryWarmupDuration: Duration = .milliseconds(500)
+
+    func start(choosesTab: Bool) async {
+        let screen = await (try? dependencies.parts.database.setting(.launchScreen)) ?? .home
+
+        if choosesTab {
+            state.select(Self.tab(for: screen))
+        }
+
+        input.launchScreen = screen
+    }
+
+    func warmUpEntry() async {
+        try? await Task.sleep(for: dependencies.warmupDuration)
+        state.finishWarmingEntry()
+    }
+
+    func openLaunchSheet(preferring sheet: Sheet?) {
+        if let sheet {
+            state.presented.sheet.show(sheet)
+        } else if input.launchScreen == .entry {
+            state.presented.sheet.show(.new)
+        }
+    }
+
+    func open(_ route: PlannedNotification.Route) async {
+        if state.presented.sheet.current != nil {
+            await closeSheet()
+        }
+
+        switch route {
+        case .home:
+            state.select(.home)
+
+        case let .entry(date):
+            state.select(.home)
+            state.submodels.draft.state.setDate(date)
+            state.presented.sheet.show(.new)
+
+        case let .recurring(id):
+            state.presented.sheet.show(.recurring(id))
+
+        case let .template(id):
+            state.select(.home)
+            state.presented.sheet.item = await templateSheet(id)
+
+        case .newTemplate:
+            state.select(.home)
+            state.presented.sheet.show(.newTemplate)
+
+        case .receipt:
+            state.select(.home)
+            state.submodels.draft.state.setDate(input.today)
+            state.startReceipt()
+            state.presented.sheet.show(.new)
+        }
+    }
+
+    func move(
+        to tab: Tab?,
+        opening sheet: Sheet?
+    ) async {
+        await closeSheet()
+
+        if let tab {
+            state.select(tab)
+        }
+
+        if let sheet {
+            state.presented.sheet.show(sheet)
+        }
+    }
+
+    func receive(_ deletion: Deletion) {
+        state.notices.undo.state.notices.deletion.show(deletion)
+    }
+
+    func addEntry(on date: LocalDate) {
+        state.submodels.draft.state.setDate(date)
+        state.presented.sheet.show(.new)
+    }
+
+    func addTransfer() {
+        state.submodels.draft.select(.transfer)
+        state.presented.sheet.show(.transfer)
+    }
+
+    @discardableResult
+    func prepareDraft() -> Task<Void, Never> {
+        let draft = EntryModel(parts: dependencies.parts, date: input.today)
+
+        state.replaceDraft(with: draft)
+
+        return draft.perform {
+            await $0.load()
+        }
+    }
+
+    @discardableResult
+    func setToday(_ today: LocalDate) -> Task<Void, Never> {
+        state.submodels.draft.setToday(today)
+        input.today = today
+        return prepareDraft()
+    }
 
     func select(_ tab: MainModel.Tab) {
         state.select(tab)
@@ -141,47 +170,26 @@ public extension MainModel {
     }
 }
 
-extension MainModel.State {
-    func select(_ tab: MainModel.Tab) {
-        tabs.select(tab)
-    }
-
-    func changeScene(to phase: ForegroundReturn.Phase) {
-        if foreground.receive(phase) {
-            round.restart()
+private extension MainModel {
+    static func tab(for screen: LaunchScreen) -> Tab {
+        switch screen {
+        case .home, .entry: .home
+        case .records: .records
+        case .review: .review
+        case .assets: .assets
         }
     }
 
-    func hideTabNotices() {
-        notices.nextRound()
+    func closeSheet() async {
+        state.presented.sheet.closeAll()
+        try? await Task.sleep(for: dependencies.closeDelay)
     }
 
-    func finishWarmingEntry() {
-        guard entry.isWarming else {
-            return
-        }
+    func templateSheet(_ id: EntryTemplate.ID) async -> Sheet? {
+        let templates = await (try? dependencies.parts.database.templates()) ?? []
 
-        entry.finishWarming()
-    }
-
-    func startReceipt() {
-        entry.startReceipt()
-    }
-
-    func replaceDraft(with draft: EntryModel) {
-        entry.clearReceipt()
-        submodels.draft = draft
-    }
-}
-
-public extension MainModel.Sheet {
-    var id: Self {
-        self
-    }
-}
-
-extension MainModel.Notices {
-    mutating func nextRound() {
-        round += 1
+        return templates
+            .first { $0.id == id }
+            .map { .template($0) }
     }
 }

@@ -32,47 +32,8 @@ public final class EntryReceiptFlow: ScreenPerforming {
     }
 }
 
-public extension EntryReceiptFlow {
-    enum Step: Hashable, Sendable {
-        case guide
-        case camera
-        case reading
-    }
-
-    enum Outcome: Equatable {
-        case unread
-        case read(itemCount: Int, hasAmount: Bool)
-    }
-
-    struct Fields: ScreenEditable {
-        public var hidesGuide = false
-    }
-
-    struct Presented: ScreenEditable {
-        public var offer = Shown<String>()
-
-        public internal(set) var step: Step?
-    }
-
-    @MainActor
-    @Observable
-    final class State {
-        public var fields = Fields()
-        public var presented = Presented()
-
-        public internal(set) var outcome = ScreenOutcome<Outcome>()
-    }
-
-    @MainActor
-    final class Output {
-        let state: State
-
-        init(state: State) {
-            self.state = state
-        }
-    }
-
-    internal struct Dependencies {
+extension EntryReceiptFlow {
+    struct Dependencies {
         let read: ([CGImage]) async -> ReceiptReading
         let prepare: @MainActor () -> Void
         let itemsDelay: Duration
@@ -150,39 +111,5 @@ public extension EntryReceiptFlow {
         state.outcome.send(outcome)
 
         return outcome
-    }
-}
-
-extension EntryReceiptFlow.State {
-    func showOffer(_ feature: String) {
-        presented.offer.show(feature)
-    }
-
-    func closeOffer() {
-        presented.offer.closeAll()
-    }
-
-    func open(showsGuide: Bool) {
-        presented.offer.closeAll()
-        fields.hidesGuide = false
-        presented.step = showsGuide ? .guide : .camera
-    }
-
-    func openCamera() {
-        presented.step = .camera
-    }
-
-    func startReading() {
-        presented.step = .reading
-    }
-
-    func close() {
-        presented.step = nil
-    }
-}
-
-public extension EntryReceiptFlow.Output {
-    var isScanning: Bool {
-        state.presented.step == .camera
     }
 }

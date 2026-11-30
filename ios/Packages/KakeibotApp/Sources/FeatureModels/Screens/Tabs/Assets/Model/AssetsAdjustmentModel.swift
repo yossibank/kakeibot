@@ -32,67 +32,6 @@ public final class AssetsAdjustmentModel: ScreenPerforming {
     }
 }
 
-public extension AssetsAdjustmentModel {
-    @MainActor
-    struct Notices: ScreenNotices {
-        public let error: ErrorNotice
-
-        init(wait: ScreenWait) {
-            self.error = ErrorNotice(wait: wait)
-        }
-    }
-
-    @MainActor
-    struct Submodels {
-        public internal(set) var calculator = AmountCalculator()
-    }
-
-    @MainActor
-    @Observable
-    final class State: NoticesHolding {
-        public let notices: Notices
-
-        public internal(set) var submodels = Submodels()
-
-        init(wait: ScreenWait) {
-            self.notices = Notices(wait: wait)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class Input {
-        public let wallet: Wallet
-        public let balance: Int
-
-        let today: LocalDate
-
-        init(
-            wallet: Wallet,
-            balance: Int,
-            today: LocalDate
-        ) {
-            self.wallet = wallet
-            self.balance = balance
-            self.today = today
-        }
-    }
-
-    @MainActor
-    final class Output {
-        let input: Input
-        let state: State
-
-        init(
-            input: Input,
-            state: State
-        ) {
-            self.input = input
-            self.state = state
-        }
-    }
-}
-
 extension AssetsAdjustmentModel {
     @MainActor
     struct Source {
@@ -127,40 +66,10 @@ public extension AssetsAdjustmentModel {
 }
 
 extension AssetsAdjustmentModel {
+    static let saveFailedMessage = "残高を合わせられませんでした"
+
     var source: Source {
         Source(state: state, input: input, output: output, parts: dependencies)
-    }
-}
-
-private extension AssetsAdjustmentModel {
-    static let saveFailedMessage = "残高を合わせられませんでした"
-}
-
-public extension AssetsAdjustmentModel.Output {
-    var difference: Int {
-        state.submodels.calculator.amount - input.balance
-    }
-
-    var canSave: Bool {
-        difference != 0
-    }
-
-    var differenceText: String {
-        canSave ? Yen.text(difference, type: .income) : "なし"
-    }
-
-    var differenceNote: String {
-        canSave ? "差は今日の記録に入ります" : "記録の残高と同じです"
-    }
-
-    var saveTitle: String {
-        canSave ? "\(differenceText) で合わせる" : "合わせる"
-    }
-}
-
-extension AssetsAdjustmentModel.State {
-    func press(_ key: AmountCalculator.Key) {
-        submodels.calculator.press(key)
     }
 }
 

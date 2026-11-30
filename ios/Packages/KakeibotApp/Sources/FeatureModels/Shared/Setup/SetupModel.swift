@@ -24,36 +24,6 @@ public final class SetupModel: ScreenModel {
     }
 }
 
-public extension SetupModel {
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var progress: SetupProgress?
-        public internal(set) var isEntryOpened = true
-        public internal(set) var launchScreen: LaunchScreen = .home
-        public internal(set) var theme: ThemeChoice = .system
-        public internal(set) var customThemes: [Theme] = []
-
-        var cardClosed: Bool?
-        var seenNews: Loadable<String?> = .loading
-
-        let newsVersion: String
-
-        init(newsVersion: String) {
-            self.newsVersion = newsVersion
-        }
-    }
-
-    @MainActor
-    final class Output {
-        let input: Input
-
-        init(input: Input) {
-            self.input = input
-        }
-    }
-}
-
 extension SetupModel {
     struct Dependencies {
         let database: AppDatabase
@@ -152,46 +122,5 @@ private extension SetupModel {
         } catch {
             state.notices.error.show(Self.saveFailedMessage, for: error)
         }
-    }
-}
-
-public extension SetupModel.Output {
-    var cardItems: [SetupItem] {
-        guard let progress = input.progress else {
-            return []
-        }
-
-        return SetupItem.home.filter { !$0.isDone(in: progress) }
-    }
-
-    var isCardClosed: Bool {
-        input.cardClosed ?? true
-    }
-
-    var seenNewsVersion: String? {
-        input.seenNews.value ?? nil
-    }
-
-    var isLoaded: Bool {
-        input.progress != nil && input.cardClosed != nil
-    }
-
-    var showsCard: Bool {
-        !isCardClosed && !cardItems.isEmpty
-    }
-
-    var themeTitle: String {
-        input.theme.title(in: input.customThemes)
-    }
-
-    var hasUnreadNews: Bool {
-        input.seenNews.isLoaded && AppVersion.isNewer(
-            input.newsVersion,
-            than: seenNewsVersion
-        )
-    }
-
-    func isDone(_ item: SetupItem) -> Bool {
-        input.progress.map(item.isDone) ?? false
     }
 }

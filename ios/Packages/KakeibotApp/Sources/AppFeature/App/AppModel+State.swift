@@ -6,6 +6,16 @@ import Store
 import Sync
 
 extension AppModel {
+    struct ObservationStop: Equatable {
+        private(set) var isStopped = false
+    }
+
+    struct Reveal: Equatable {
+        private(set) var curtain: Curtain = .covering
+        private(set) var hasSwept = false
+        private(set) var isHomeLoaded = false
+    }
+
     enum Launch {
         case opening
         case onboarding(Opened)
@@ -50,26 +60,39 @@ extension AppModel {
             self.notices = Notices(wait: wait)
         }
     }
+}
 
-    @MainActor
-    @Observable
-    final class Input {
-        var today: LocalDate
-        var look: ThemeLook = .followsDevice
-        var style: ThemeStyle = .standard
-        var syncActivity = SyncActivity(isSyncEnabled: false, isSharing: false)
-        var isPro = false
-
-        init(today: LocalDate) {
-            self.today = today
-        }
+extension AppModel.ObservationStop {
+    mutating func stop() {
+        isStopped = true
     }
 
-    @MainActor
-    final class Runtime {
-        var syncEngine: SyncEngine?
-        var sharedSyncEngine: SyncEngine?
-        var widgetReload: Task<Void, Never>?
+    mutating func resume() -> Bool {
+        guard isStopped else {
+            return false
+        }
+
+        isStopped = false
+
+        return true
+    }
+}
+
+extension AppModel.Reveal {
+    mutating func finishSweep() {
+        hasSwept = true
+    }
+
+    mutating func leaveCurtain() {
+        curtain = .leaving
+    }
+
+    mutating func finishCurtain() {
+        curtain = .finished
+    }
+
+    mutating func markHomeLoaded() {
+        isHomeLoaded = true
     }
 }
 

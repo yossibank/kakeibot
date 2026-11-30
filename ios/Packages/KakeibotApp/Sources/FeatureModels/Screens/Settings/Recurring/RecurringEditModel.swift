@@ -41,69 +41,71 @@ public final class RecurringEditModel: ScreenPerforming {
 }
 
 public extension RecurringEditModel {
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var options: EntryOptions?
-        public internal(set) var cardBills: [Recurring] = []
-        public internal(set) var loanBalances: [Wallet.ID: Int] = [:]
-        public internal(set) var authorization: NotificationAuthorization = .allowed
-        public internal(set) var baseline: RecurringDraft?
-        public internal(set) var isHidden = false
-
-        public let today: LocalDate
-        public let editingId: Recurring.ID?
-
-        var generatedUntil: LocalDate?
-
-        @ObservationIgnored var permission = NotificationPermission.allowed
-
-        let paidWallet: Wallet.ID?
-
-        init(
-            today: LocalDate,
-            editingId: Recurring.ID?,
-            paidWallet: Wallet.ID?
-        ) {
-            self.today = today
-            self.editingId = editingId
-            self.paidWallet = paidWallet
-        }
-    }
-}
-
-extension RecurringEditModel {
-    @MainActor
-    struct Source {
-        let state: State
-        let input: Input
-        let output: Output
-        let dependencies: ScreenParts
-
-        init(
-            state: State,
-            input: Input,
-            output: Output,
-            parts: ScreenParts
-        ) {
-            self.state = state
-            self.input = input
-            self.output = output
-            self.dependencies = parts
-        }
-    }
-}
-
-public extension RecurringEditModel {
     static let remindChoices: [Int?] = [nil, 0, 1, 3, 7]
     static let destinationTitle = "振替先"
 
+    func load() async {
+        do {
+            input.options = try await dependencies.database.entryOptions()
+            input.cardBills = try await dependencies.database.recurrings()
+            try await loadLoanBalances()
+            try await loadRecurring()
+            presetPayment()
+
+            if state.fields.categoryId == nil {
+                state.fields.categoryId = output.categories.first?.id
+            }
+
+            suggestHolidayShift()
+
+            if state.fields.walletId == nil {
+                state.setWallet(output.wallets.first?.id)
+            }
+
+            presetDestination()
+            chooseCountMode()
+            input.baseline = output.draft
+        } catch is CancellationError {
+            return
+        } catch {
+            state.notices.error.show(Self.loadFailedMessage)
+        }
+    }
+
+    func setWallet(_ id: Wallet.ID?) {
+        state.setWallet(id)
+    }
+
+    func selectDestination(_ id: Wallet.ID) {
+        state.selectDestination(id)
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
+    }
+
+    func pressFee(_ key: AmountCalculator.Key) {
+        state.pressFee(key)
+    }
+
+    func setFee(_ amount: Int) {
+        state.setFee(amount)
+    }
+
+    func choose(_ shift: HolidayShift) {
+        state.choose(shift)
+    }
+
+    func toggleSchedule() {
+        state.toggleSchedule()
+    }
+
     func select(_ type: Entry.Kind) {
-        guard type != state.type else {
+        guard type != state.fields.type else {
             return
         }
 
-        state.type = type
+        state.fields.type = type
         state.fields.categoryId = output.categories.first?.id
         presetDestination()
         suggestHolidayShift()
@@ -131,94 +133,77 @@ public extension RecurringEditModel {
 }
 
 extension RecurringEditModel {
+    static let billClosingDay = 31
+    static let billPaymentDay = 27
+    static let loadFailedMessage = "固定費を読めませんでした"
+
     var source: Source {
         Source(state: state, input: input, output: output, parts: dependencies)
     }
-}
 
-extension RecurringEditModel.Source {
-    func save(permission: NotificationPermission) async -> Void? {
-        if let text = output.problemMessage {
-            state.notices.error.show(text)
-            return nil
-        }
-
-        do {
-            try await dependencies.database.saveRecurring(
-                output.draft,
-                editing: input.editingId,
-                today: input.today,
-                at: dependencies.clock.now
-            )
-
-            await requestPermissionIfReminding(permission)
-
-            return ()
-        } catch {
-            state.notices.error.show(SettingsEditMessage.saveFailed, for: error)
-            return nil
-        }
-    }
-}
-
-private extension RecurringEditModel.Source {
-    func requestPermissionIfReminding(_ permission: NotificationPermission) async {
-        guard state.fields.schedule.remindDaysBefore != nil else {
+    func presetPayment() {
+        guard
+            !output.isEditing,
+            let target = input.paidWallet
+        else {
             return
         }
 
-        await permission.requestIfUndecided()
-    }
-}
+        let wallets = output.wallets
+        let bank = wallets.first { $0.kind == .bank && $0.id != target }
+        let other = wallets.first { $0.id != target }
 
-extension RecurringEditModel.Source: EditFlowSource {
-    var isEditing: Bool {
-        output.isEditing
-    }
+        state.fields.type = .transfer
+        state.fields.categoryId = nil
+        state.fields.toWalletId = target
+        state.setWallet((bank ?? other)?.id)
+        state.fields.schedule.day = Self.billPaymentDay
 
-    var isChanged: Bool {
-        input.baseline.map { $0 != output.draft } ?? false
-    }
+        let destination = output.selectedDestination
+        let name = destination?.name ?? ""
 
-    var problem: String? {
-        output.problemMessage
-    }
-
-    var isHidden: Bool {
-        input.isHidden
-    }
-
-    func store() async -> Void? {
-        await save(permission: input.permission)
+        if destination?.kind == .card {
+            state.fields.schedule.closingDay = Self.billClosingDay
+            state.fields.memo = name
+        } else {
+            state.fields.memo = "\(name)の返済"
+        }
     }
 
-    func storeHidden(_ isHidden: Bool) async throws {
+    func presetDestination() {
+        guard
+            state.fields.type == .transfer,
+            state.fields.toWalletId == nil
+        else {
+            return
+        }
+
+        state.fields.toWalletId = output.wallets.first { $0.id != state.fields.walletId }?.id
+    }
+
+    func suggestHolidayShift() {
+        guard !output.isEditing else {
+            return
+        }
+
+        state.fields.schedule.suggest(output.suggestedHolidayShift)
+    }
+
+    func loadRecurring() async throws {
         guard let editingId = input.editingId else {
             return
         }
 
-        try await dependencies.database.setRecurringHidden(
-            editingId,
-            isHidden: isHidden,
-            today: input.today,
-            at: dependencies.clock.now
-        )
+        let recurrings = try await dependencies.database.recurrings(includingHidden: true)
+        let recurring = recurrings.first { $0.id == editingId }
 
-        input.isHidden = isHidden
-    }
-
-    func remove() async throws -> Deletion? {
-        guard let editingId = input.editingId else {
-            return nil
+        guard let recurring else {
+            throw AppDatabase.RecurringWriteError.recurringNotFound
         }
 
-        return try await dependencies.database.deleteRecurring(
-            editingId,
-            at: dependencies.clock.now
-        )
-    }
-
-    func deleteFailedMessage(for _: any Error) -> String {
-        SettingsEditMessage.saveFailed
+        input.isHidden = recurring.archivedAt != nil
+        input.generatedUntil = recurring.generatedUntil
+        state.apply(RecurringDraft(recurring))
+        state.repayment.load(final: recurring.finalAmount)
     }
 }

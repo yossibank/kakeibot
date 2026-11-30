@@ -52,6 +52,13 @@ final class AppModel: ScreenPerforming {
 }
 
 extension AppModel {
+    @MainActor
+    final class Runtime {
+        var syncEngine: SyncEngine?
+        var sharedSyncEngine: SyncEngine?
+        var widgetReload: Task<Void, Never>?
+    }
+
     struct Dependencies {
         let openDatabase: @Sendable () throws -> AppDatabase
         let clock: ScreenClock
@@ -65,6 +72,8 @@ extension AppModel {
 }
 
 extension AppModel {
+    static let widgetReloadDelay: Duration = .seconds(1)
+
     var hasDatabase: Bool {
         state.launch.database != nil
     }
@@ -161,62 +170,6 @@ extension AppModel {
         await scheduleNotifications(in: database)
     }
 
-    func rescheduleNotifications() async {
-        guard let database = state.launch.database else {
-            return
-        }
-
-        await scheduleNotifications(in: database)
-    }
-
-    func observeTheme() async {
-        guard let database = state.launch.database else {
-            return
-        }
-
-        await withDiscardingTaskGroup { group in
-            group.addTask {
-                await self.observeLook(in: database)
-            }
-
-            group.addTask {
-                await self.observeStyle(in: database)
-            }
-        }
-    }
-
-    func observeWidgets() async {
-        guard let database = state.launch.database else {
-            return
-        }
-
-        await withDiscardingTaskGroup { group in
-            group.addTask {
-                await self.observeOverviewForWidgets(in: database)
-            }
-
-            group.addTask {
-                await self.observeTemplatesForWidgets(in: database)
-            }
-
-            group.addTask {
-                await self.observeTemplateOrderForWidgets(in: database)
-            }
-        }
-    }
-
-    func observeNotifications() async {
-        guard let database = state.launch.database else {
-            return
-        }
-
-        let today = input.today
-
-        await watch(database.notificationInputUpdates(from: today)) { input in
-            await self.schedule(input)
-        }
-    }
-
     func observeSync() async {
         guard let database = state.launch.database else {
             return
@@ -252,74 +205,33 @@ extension AppModel {
 
         return isFailed
     }
-}
 
-private extension AppModel {
-    static let widgetReloadDelay: Duration = .seconds(1)
-    static let recurringFailedMessage = "固定費を自動で記録できませんでした"
-
-    func observeLook(in database: AppDatabase) async {
-        await watch(database.themeLookUpdates()) { look in
-            self.input.look = look
-            self.reloadWidgets()
-        }
-    }
-
-    func observeStyle(in database: AppDatabase) async {
-        await watch(database.styleUpdates()) { style in
-            self.input.style = style
-            self.reloadWidgets()
-        }
-    }
-
-    func observeOverviewForWidgets(in database: AppDatabase) async {
-        let today = input.today
-
-        await watch(database.monthOverviewUpdates(on: today)) { _ in
-            self.reloadWidgets()
-        }
-    }
-
-    func observeTemplatesForWidgets(in database: AppDatabase) async {
-        await watch(database.templateUpdates()) { _ in
-            self.reloadWidgets()
-        }
-    }
-
-    func observeTemplateOrderForWidgets(in database: AppDatabase) async {
-        await watch(database.settingUpdates(.templateOrder)) { _ in
-            self.reloadWidgets()
-        }
-    }
-
-    func reloadWidgets() {
-        runtime.widgetReload?.cancel()
-
-        runtime.widgetReload = Task {
-            try? await Task.sleep(for: Self.widgetReloadDelay)
-
-            guard !Task.isCancelled else {
-                return
-            }
-
-            WidgetCenter.shared.reloadAllTimelines()
-        }
-    }
-
-    func scheduleNotifications(in database: AppDatabase) async {
-        let input = try? await database.notificationInput(from: input.today)
-
-        guard let input else {
+    func observePro() async {
+        guard let database = state.launch.database else {
             return
         }
 
-        await schedule(input)
-    }
+        let status = await dependencies.proStore.status()
 
-    func schedule(_ input: NotificationInput) async {
-        let plan = input.plan(today: self.input.today)
-        await dependencies.scheduler.apply(plan, now: dependencies.clock.now, timeZone: .current)
+        await apply(status, in: database)
+
+        if !status.isUnlocked {
+            let store = dependencies.proStore
+
+            Task {
+                _ = try? await store.price()
+            }
+        }
+
+        for await status in dependencies.proStore.updates() {
+            await apply(status, in: database)
+        }
     }
+}
+
+private extension AppModel {
+    static let recurringFailedMessage = "固定費を自動で記録できませんでした"
+    static let stopSyncFailedMessage = "同期を止められませんでした。設定の「同期と共有」から止めてください"
 
     func generateRecurring(in database: AppDatabase) async {
         do {
@@ -333,6 +245,27 @@ private extension AppModel {
             }
 
             state.notices.error.show(Self.recurringFailedMessage, for: error)
+        }
+    }
+
+    func apply(
+        _ status: ProStatus,
+        in database: AppDatabase
+    ) async {
+        input.isPro = status.isUnlocked
+
+        guard status == .revoked else {
+            return
+        }
+
+        do {
+            guard try await database.isSyncEnabled() else {
+                return
+            }
+
+            try await database.turnOffSync()
+        } catch {
+            state.notices.error.show(Self.stopSyncFailedMessage)
         }
     }
 }

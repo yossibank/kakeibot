@@ -30,78 +30,6 @@ public final class RewardRuleEditModel: ScreenPerforming {
     }
 }
 
-public extension RewardRuleEditModel {
-    enum Panel: Hashable, Sendable {
-        case amount
-    }
-
-    struct Fields: ScreenEditable {
-        public var name = ""
-    }
-
-    struct Presented: ScreenEditable {
-        public var panel = Shown<Panel>()
-    }
-
-    @MainActor
-    struct Notices: ScreenNotices {
-        public let error: ErrorNotice
-
-        init(wait: ScreenWait) {
-            self.error = ErrorNotice(wait: wait)
-        }
-    }
-
-    @MainActor
-    struct Submodels {
-        public internal(set) var calculator = AmountCalculator()
-
-        public let icon = SettingsIconEditorModel(glyph: .giftbox)
-    }
-
-    @MainActor
-    @Observable
-    final class State: NoticesHolding {
-        public var fields = Fields()
-        public var presented = Presented()
-
-        public internal(set) var submodels = Submodels()
-
-        public let notices: Notices
-
-        init(wait: ScreenWait) {
-            self.notices = Notices(wait: wait)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var hasLogs = false
-        public internal(set) var baseline: RewardRuleDraft?
-        public internal(set) var isHidden = false
-
-        public let editingId: RewardRule.ID?
-
-        init(
-            editingId: RewardRule.ID?,
-            baseline: RewardRuleDraft
-        ) {
-            self.editingId = editingId
-            self.baseline = baseline
-        }
-    }
-
-    @MainActor
-    final class Output {
-        let state: State
-
-        init(state: State) {
-            self.state = state
-        }
-    }
-}
-
 extension RewardRuleEditModel {
     @MainActor
     struct Source {
@@ -169,35 +97,6 @@ extension RewardRuleEditModel {
 
 private extension RewardRuleEditModel {
     static let loadFailedMessage = "決まりを読めませんでした"
-}
-
-public extension RewardRuleEditModel.Output {
-    var amount: Int? {
-        state.submodels.calculator.amount > 0 ? state.submodels.calculator.amount : nil
-    }
-
-    var draft: RewardRuleDraft {
-        RewardRuleDraft(
-            name: state.fields.name,
-            amount: state.submodels.calculator.amount,
-            icon: state.submodels.icon.draft
-        )
-    }
-}
-
-extension RewardRuleEditModel.State {
-    func press(_ key: AmountCalculator.Key) {
-        submodels.calculator.press(key)
-    }
-
-    func apply(
-        _ rule: RewardRule,
-        icon saved: Icon
-    ) {
-        fields.name = rule.name
-        submodels.calculator = AmountCalculator(amount: rule.amount)
-        submodels.icon.apply(saved)
-    }
 }
 
 extension RewardRuleEditModel.Source: EditFlowSource {

@@ -1,6 +1,18 @@
 import Core
 import Foundation
+import Observation
 import Store
+
+public extension ReviewModel {
+    struct Share: Equatable, Identifiable, Sendable {
+        public let id: Key
+        public let name: String
+        public let icon: Icon?
+        public let amount: Int
+        public let ratio: Double
+        public let usage: BudgetUsage?
+    }
+}
 
 private extension ReviewModel {
     struct Ranked {
@@ -195,5 +207,27 @@ private extension ReviewModel.Output {
             today: input.today,
             periodEnd: period.range.upperBound
         )
+    }
+}
+
+public extension ReviewModel.Share {
+    enum Key: Hashable, Sendable {
+        case category(EntryCategory.ID)
+        case wallet(Wallet.ID)
+        case recurring
+        case move(ReviewModel.MoveKey)
+        case factor(ReviewModel.FactorKey)
+        case month(ReviewModel.MonthKey)
+    }
+}
+
+extension ReviewModel.Share.Key {
+    func contains(_ entry: Entry) -> Bool {
+        switch self {
+        case let .category(id): entry.categoryId == id
+        case let .wallet(id): entry.walletId == id
+        case .recurring: entry.recurringId != nil
+        case .move, .factor, .month: false
+        }
     }
 }

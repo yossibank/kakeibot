@@ -18,26 +18,27 @@ public final class TemplateEditModel: ScreenPerforming {
         type: Entry.Kind,
         editing id: EntryTemplate.ID? = nil
     ) {
-        self.init(parts: parts, state: State(type: type, wait: parts.wait), editing: id)
+        self.init(parts: parts, state: State(wait: parts.wait), type: type, editing: id)
     }
 
     public convenience init(
         parts: ScreenParts,
         draft: EntryTemplateDraft
     ) {
-        let state = State(type: draft.type, wait: parts.wait)
+        let state = State(wait: parts.wait)
 
         state.apply(draft)
 
-        self.init(parts: parts, state: state, editing: nil)
+        self.init(parts: parts, state: state, type: draft.type, editing: nil)
     }
 
     private init(
         parts: ScreenParts,
         state: State,
+        type: Entry.Kind,
         editing id: EntryTemplate.ID?
     ) {
-        let input = Input(editingId: id)
+        let input = Input(type: type, editingId: id)
         let output = Output(input: input, state: state)
         let source = Source(state: state, input: input, output: output, parts: parts)
 
@@ -46,23 +47,6 @@ public final class TemplateEditModel: ScreenPerforming {
         self.output = output
         self.flow = EditFlow(source: source)
         self.dependencies = parts
-    }
-}
-
-public extension TemplateEditModel {
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var options: EntryOptions?
-        public internal(set) var cardBills: [Recurring] = []
-        public internal(set) var baseline: EntryTemplateDraft?
-        public internal(set) var isHidden = false
-
-        public let editingId: EntryTemplate.ID?
-
-        init(editingId: EntryTemplate.ID?) {
-            self.editingId = editingId
-        }
     }
 }
 
@@ -89,6 +73,22 @@ extension TemplateEditModel {
 }
 
 public extension TemplateEditModel {
+    func setWallet(_ id: Wallet.ID?) {
+        state.setWallet(id)
+    }
+
+    func setCategory(_ id: EntryCategory.ID?) {
+        state.setCategory(id)
+    }
+
+    func toggleTag(_ id: EntryTag.ID) {
+        state.toggleTag(id)
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
+    }
+
     func editCategoryModel(_ category: EntryCategory) -> CategoryEditModel {
         CategoryEditModel(
             parts: dependencies,
@@ -163,6 +163,7 @@ private extension TemplateEditModel {
         }
 
         input.isHidden = template.archivedAt != nil
+        input.type = template.type
         state.apply(EntryTemplateDraft(template))
     }
 }

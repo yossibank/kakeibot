@@ -3,6 +3,19 @@ import Foundation
 import Observation
 
 public extension EntryVoiceFlow {
+    struct Rounds: Equatable, Sendable {
+        public private(set) var starts = 0
+        public private(set) var ends = 0
+
+        public init() {}
+    }
+
+    struct Silence: Equatable, Sendable {
+        public private(set) var startedAt: Date?
+
+        public init() {}
+    }
+
     struct Notice: Equatable, Identifiable {
         public let id = UUID()
 
@@ -41,47 +54,42 @@ public extension EntryVoiceFlow {
         }
     }
 
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var isAvailable = false
-        public internal(set) var transcript = EntryVoiceTranscript()
-        public internal(set) var preview: VoiceReading?
-        public internal(set) var levels = EntryVoiceFlow.quietLevels
-
-        public let silenceDuration: TimeInterval
-
-        init(silenceDuration: TimeInterval) {
-            self.silenceDuration = silenceDuration
-        }
-    }
-
-    @MainActor
-    final class Output {
-        let input: Input
-        let state: State
-
-        init(
-            input: Input,
-            state: State
-        ) {
-            self.input = input
-            self.state = state
-        }
-    }
-
     internal struct Session {
         let model: EntryModel
         let today: LocalDate
         let onApplied: @MainActor () -> Void
     }
 
-    @MainActor
-    internal final class Runtime {
-        var source: (any EntryVoiceSource)?
-        var session: Session?
-        var lastVoice: Date?
-        var silenceTask: Task<Void, Never>?
+    enum Step: Hashable, Sendable {
+        case listening
+        case reading
+        case denied
+    }
+
+    internal enum Outcome: Equatable {
+        case applied
+        case missingAmount
+        case unheard
+    }
+}
+
+public extension EntryVoiceFlow.Rounds {
+    mutating func start() {
+        starts += 1
+    }
+
+    mutating func end() {
+        ends += 1
+    }
+}
+
+public extension EntryVoiceFlow.Silence {
+    mutating func start(at date: Date) {
+        startedAt = date
+    }
+
+    mutating func clear() {
+        startedAt = nil
     }
 }
 
@@ -144,11 +152,5 @@ public extension EntryVoiceFlow.Notice {
 
     var canUndo: Bool {
         outcome == .applied
-    }
-}
-
-public extension EntryVoiceFlow.Output {
-    var isActive: Bool {
-        state.presented.step != nil
     }
 }

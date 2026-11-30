@@ -2,53 +2,19 @@ import Core
 import Observation
 
 public extension EntryModel {
-    struct Payment: Equatable {
-        public internal(set) var toWalletId: Wallet.ID?
-        public internal(set) var billMonth: YearMonth?
-
-        public private(set) var date: LocalDate
-        public private(set) var walletId: Wallet.ID?
-
-        init(date: LocalDate) {
-            self.date = date
-        }
-    }
-
-    struct CategoryChoice: Equatable {
-        public internal(set) var tagId: EntryTag.ID?
-
-        public private(set) var id: EntryCategory.ID?
-
-        private(set) var byType: [Entry.Kind: EntryCategory.ID] = [:]
-    }
-
-    enum KeypadTarget: Hashable {
+    enum Deck: Hashable, Sendable {
+        case category
+        case transfer
         case amount
         case fee
+        case wallet(WalletRole)
+        case date
     }
 
-    struct Keypad: Equatable {
-        public internal(set) var calculator = AmountCalculator()
-        public internal(set) var feeCalculator = AmountCalculator()
-        public internal(set) var target: KeypadTarget = .amount
-    }
-
-    struct Items: Equatable {
-        public internal(set) var list: [EntryItem.Draft] = []
-        public internal(set) var taxIncluded = false
-
-        var receiptStore: String?
-        var isReceiptRead = false
-    }
-
-    struct Filled {
-        public internal(set) var voice: VoiceFilled?
-
-        var templateId: EntryTemplate.ID?
-    }
-
-    struct Fields: ScreenEditable {
-        public var memo = ""
+    struct WalletDeck: Equatable, Sendable {
+        public internal(set) var isEditing = false
+        public internal(set) var isBillOpen = false
+        public internal(set) var isBillShown = false
     }
 
     struct Closing: Equatable, Sendable {
@@ -64,10 +30,6 @@ public extension EntryModel {
         case categoryMoved
         case categoryAdded
         case walletChosen
-    }
-
-    struct Presented: ScreenEditable {
-        public var overlay = Shown<Overlay>()
     }
 
     @MainActor
@@ -86,21 +48,18 @@ public extension EntryModel {
     @MainActor
     @Observable
     final class State: NoticesHolding {
-        public var fields = Fields()
-        public var presented = Presented()
+        public var fields: Fields
+        public var presented: Presented
 
         public let notices: Notices
         public let task = ModelTask()
 
         public internal(set) var outcome = ScreenOutcome<Outcome>()
         public internal(set) var closing = Closing()
-        public internal(set) var screen: Screen
-        public internal(set) var type: Entry.Kind
         public internal(set) var payment: Payment
         public internal(set) var category = CategoryChoice()
         public internal(set) var keypad = Keypad()
         public internal(set) var items = Items()
-        public internal(set) var filled = Filled()
 
         init(
             type: Entry.Kind,
@@ -108,138 +67,127 @@ public extension EntryModel {
             wait: ScreenWait
         ) {
             self.notices = Notices(wait: wait)
-            self.type = type
+            self.fields = Fields(type: type)
+            self.presented = Presented(screen: Screen(deck: EntryModel.Deck.start(for: type)))
             self.payment = Payment(date: date)
-            self.screen = Screen(deck: EntryModel.Deck.start(for: type))
         }
     }
 }
 
-public extension EntryModel.Items {
-    var totals: EntryItemTotal {
-        EntryItemTotal(list, taxIncluded: taxIncluded)
-    }
-
-    func hasItem(at index: Int) -> Bool {
-        list.indices.contains(index)
-    }
-}
-
-extension EntryModel.Items {
-    var canAdjust: Bool {
-        (0...AmountCalculator.maxValue).contains(totals.total)
-    }
-
-    mutating func forgetReadNames() {
-        for index in list.indices {
-            list[index].readName = nil
-        }
-    }
-}
-
-public extension EntryModel.Closing {
-    mutating func begin() {
-        hasBegun = true
-    }
-
-    mutating func cancel() {
-        hasBegun = false
-    }
-}
-
-public extension EntryModel.Keypad {
-    var active: AmountCalculator {
-        target == .fee ? feeCalculator : calculator
-    }
-}
-
-extension EntryModel.Keypad {
-    mutating func press(_ key: AmountCalculator.Key) {
-        switch target {
-        case .amount: calculator.press(key)
-        case .fee: feeCalculator.press(key)
+public extension EntryModel.Deck {
+    static func fields(for type: Entry.Kind) -> [Self] {
+        switch type {
+        case .transfer: [.transfer, .fee, .date, .amount]
+        case .expense, .income: [.category, .wallet(.source), .date, .amount]
         }
     }
 
-    mutating func setAmount(_ amount: Int) {
-        calculator = AmountCalculator(amount: amount)
+    static func start(for type: Entry.Kind) -> Self {
+        type == .transfer ? .transfer : .category
     }
 
-    mutating func setFee(_ amount: Int) {
-        feeCalculator = AmountCalculator(amount: amount)
+    func field(for type: Entry.Kind) -> Self {
+        switch (self, type) {
+        case (.wallet, .transfer): .transfer
+        default: self
+        }
+    }
+
+    func order(for type: Entry.Kind) -> Int {
+        let target = field(for: type)
+        return Self.fields(for: type).firstIndex(of: target) ?? 0
     }
 }
 
-extension EntryModel.CategoryChoice {
-    mutating func select(_ id: EntryCategory.ID?) {
-        guard id != self.id else {
-            return
-        }
-
-        self.id = id
-        tagId = nil
+public extension EntryModel.State {
+    var sheet: EntryModel.Sheet? {
+        presented.overlay.current?.sheet
     }
 
-    mutating func toggleTag(_ id: EntryTag.ID) {
-        tagId = tagId == id ? nil : id
-    }
-
-    mutating func remember(for type: Entry.Kind) {
-        byType[type] = id
-    }
-
-    func tags(in allTags: [EntryTag]) -> [EntryTag] {
-        allTags.filter { tag in
-            tag.categoryId == id
-                && (tag.archivedAt == nil || tag.id == tagId)
-        }
-    }
-}
-
-extension EntryModel.Payment {
-    mutating func setDate(_ date: LocalDate) {
-        guard date != self.date else {
-            return
-        }
-
-        self.date = date
-        billMonth = nil
-    }
-}
-
-private extension EntryModel.Payment {
-    mutating func setWallet(_ id: Wallet.ID?) -> Bool {
-        guard id != walletId else {
-            return false
-        }
-
-        walletId = id
-        billMonth = nil
-
-        return true
-    }
-}
-
-public extension EntryModel.Fields {
-    var store: String {
-        get {
-            memoLines[0]
-        }
-        set {
-            var lines = memoLines
-            lines[0] = newValue.replacingOccurrences(of: "\n", with: " ")
-            memo = lines.joined(separator: "\n")
-        }
-    }
-}
-
-private extension EntryModel.Fields {
-    var memoLines: [String] {
-        memo.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
+    var menuCategory: EntryCategory? {
+        presented.overlay.current?.menuCategory
     }
 }
 
 extension EntryModel.State {
+    func show(_ next: EntryModel.Deck) {
+        let isNew = next != presented.screen.deck
+        let type = fields.type
+
+        presented.screen.isForward = next.order(for: type) >= presented.screen.deck.order(for: type)
+        presented.screen.deck = next
+
+        if isNew, case .wallet = next {
+            presented.screen.wallets = EntryModel.WalletDeck()
+        }
+
+        enter(next == .fee ? .fee : .amount)
+    }
+
+    func place(_ deck: EntryModel.Deck) {
+        if presented.screen.deck != deck {
+            presented.screen.deck = deck
+        }
+    }
+
+    func resetDeck() {
+        presented.screen.deck = EntryModel.Deck.start(for: fields.type)
+        enter(.amount)
+    }
+
+    func showCategoryPage(_ page: Int?) {
+        if presented.screen.categoryPage != page {
+            presented.screen.categoryPage = page
+        }
+    }
+
+    func closeSheet() {
+        if let sheet = presented.overlay.current?.sheet {
+            presented.overlay.close(.sheet(sheet))
+        }
+    }
+
+    func editMemo(_ isEditing: Bool) {
+        if presented.screen.isEditingMemo != isEditing {
+            presented.screen.isEditingMemo = isEditing
+        }
+    }
+
+    func openMenu(for category: EntryCategory) {
+        presented.overlay.show(.menu(category))
+    }
+
+    func closeMenu() {
+        if let category = presented.overlay.current?.menuCategory {
+            presented.overlay.close(.menu(category))
+        }
+    }
+
+    func toggleWalletEditing() {
+        presented.screen.wallets.isEditing.toggle()
+    }
+
+    func openBills(_ isOpen: Bool) {
+        if presented.screen.wallets.isBillOpen != isOpen {
+            presented.screen.wallets.isBillOpen = isOpen
+        }
+    }
+
+    func showBills(_ isShown: Bool) {
+        if presented.screen.wallets.isBillShown != isShown {
+            presented.screen.wallets.isBillShown = isShown
+        }
+    }
+
+    func open(_ sheet: EntryModel.Sheet) {
+        presented.overlay.show(.sheet(sheet))
+        presented.screen.reloadsWallets = sheet.isWallet
+    }
+
+    func confirmDiscard() {
+        presented.overlay.show(.discard)
+    }
+
     func setDate(_ date: LocalDate) {
         payment.setDate(date)
     }
@@ -261,84 +209,11 @@ extension EntryModel.State {
     }
 
     func enter(_ target: EntryModel.KeypadTarget) {
-        keypad.target = type == .transfer ? target : .amount
+        keypad.target = fields.type == .transfer ? target : .amount
     }
 
     func setFee(_ amount: Int) {
         keypad.setFee(amount)
-    }
-
-    func addItem(
-        name: String,
-        quantity: Int = 1,
-        amount: Int,
-        taxRate: EntryItem.TaxRate? = nil
-    ) {
-        let draft = EntryItem.Draft(
-            name: name,
-            quantity: quantity,
-            amount: amount,
-            taxRate: taxRate
-        )
-
-        changeItems {
-            items.list.append(draft)
-        }
-    }
-
-    func updateItem(
-        at index: Int,
-        name: String,
-        quantity: Int = 1,
-        amount: Int,
-        taxRate: EntryItem.TaxRate? = nil
-    ) {
-        guard items.list.indices.contains(index) else {
-            return
-        }
-
-        changeItems {
-            items.list[index].name = name
-            items.list[index].quantity = quantity
-            items.list[index].amount = amount
-            items.list[index].taxRate = taxRate
-        }
-    }
-
-    func removeItem(at index: Int) -> EntryModel.RemovedItem? {
-        guard items.list.indices.contains(index) else {
-            return nil
-        }
-
-        let removed = EntryModel.RemovedItem(index: index, item: items.list[index])
-
-        changeItems {
-            items.list.remove(at: index)
-        }
-
-        return removed
-    }
-
-    func restoreItem(_ removed: EntryModel.RemovedItem) {
-        let index = min(removed.index, items.list.count)
-
-        changeItems {
-            items.list.insert(removed.item, at: index)
-        }
-    }
-
-    func setTaxIncluded(_ isIncluded: Bool) {
-        changeItems {
-            items.taxIncluded = isIncluded
-        }
-    }
-
-    func adjustToItems() {
-        guard items.canAdjust else {
-            return
-        }
-
-        keypad.setAmount(items.totals.total)
     }
 
     func setWallet(
@@ -368,19 +243,16 @@ extension EntryModel.State {
         items = EntryModel.Items()
         category.tagId = nil
         payment.billMonth = nil
-        filled = EntryModel.Filled()
+        fields.filled = EntryModel.Filled()
     }
 }
 
-private extension EntryModel.State {
-    func changeItems(_ change: () -> Void) {
-        let amount = keypad.calculator.amount
-        let follows = amount == 0 || amount - items.totals.total == 0
+public extension EntryModel.Closing {
+    mutating func begin() {
+        hasBegun = true
+    }
 
-        change()
-
-        if follows {
-            adjustToItems()
-        }
+    mutating func cancel() {
+        hasBegun = false
     }
 }

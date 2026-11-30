@@ -118,7 +118,7 @@ extension EntryModelTransferTests {
         model.setFee(330)
         let saved = await model.save()
 
-        #expect(model.state.type == .transfer)
+        #expect(model.state.fields.type == .transfer)
         #expect(model.output.amount == 10000)
         #expect(saved?.entry.id == transfer.id)
         #expect(saved?.fee?.id == fee.id)

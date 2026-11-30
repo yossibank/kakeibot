@@ -25,65 +25,6 @@ public final class CategoryListModel {
     }
 }
 
-public extension CategoryListModel {
-    enum Destination: Hashable, Sendable {
-        case new(EntryCategory.Kind)
-        case edit(EntryCategory.Kind, EntryCategory.ID)
-    }
-
-    struct Fields: SettingsBoardFields {
-        public var kind: EntryCategory.Kind
-        public var movingOrder: [EntryCategory.ID]?
-    }
-
-    typealias Presented = SettingsBoardShown<EntryCategory.ID, Destination>
-
-    typealias Notices = SettingsBoardNotices<EntryCategory.ID>
-
-    @MainActor
-    @Observable
-    final class State: SettingsBoardState {
-        public var fields: Fields
-        public var presented = Presented()
-
-        public let notices: Notices
-
-        init(
-            kind: EntryCategory.Kind,
-            wait: ScreenWait
-        ) {
-            self.notices = SettingsBoardNotices(wait: wait)
-            self.fields = Fields(kind: kind)
-        }
-    }
-
-    @MainActor
-    final class Output: SettingsBoardOutput {
-        public let state: State
-
-        let input: SettingsBoardSnapshotInput<CategoryList>
-
-        init(
-            input: SettingsBoardSnapshotInput<CategoryList>,
-            state: State
-        ) {
-            self.input = input
-            self.state = state
-        }
-    }
-}
-
-public extension CategoryListModel.Output {
-    var items: [EntryCategory] {
-        let categories = input.snapshot?.categories ?? []
-        return categories.filter { $0.kind == state.fields.kind }
-    }
-
-    func icon(for category: EntryCategory) -> Icon? {
-        input.snapshot?.icons[category.iconId]
-    }
-}
-
 extension CategoryListModel: SettingsBoardListModel {
     public typealias Item = EntryCategory
 

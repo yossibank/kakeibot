@@ -25,60 +25,6 @@ public final class ProPurchaseModel: ScreenPerforming {
     }
 }
 
-public extension ProPurchaseModel {
-    enum Work: Hashable, Sendable {
-        case purchase
-        case restore
-    }
-
-    @MainActor
-    struct Notices: ScreenNotices {
-        public let error: ErrorNotice
-
-        init(wait: ScreenWait) {
-            self.error = ErrorNotice(wait: wait)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class State: NoticesHolding {
-        public let notices: Notices
-
-        public internal(set) var outcome = ScreenOutcome<Work>()
-
-        public let task = ModelTask<Work>()
-
-        init(wait: ScreenWait) {
-            self.notices = Notices(wait: wait)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var price: String?
-
-        init(price: String?) {
-            self.price = price
-        }
-    }
-
-    @MainActor
-    final class Output {
-        let input: Input
-        let state: State
-
-        init(
-            input: Input,
-            state: State
-        ) {
-            self.input = input
-            self.state = state
-        }
-    }
-}
-
 extension ProPurchaseModel {
     struct Dependencies {
         let store: ProStore
@@ -170,29 +116,6 @@ private extension ProPurchaseModel {
             state.notices.error.show(failedMessage)
 
             return nil
-        }
-    }
-}
-
-public extension ProPurchaseModel.Output {
-    var isWorking: Bool {
-        state.task.isRunning
-    }
-
-    var purchaseTitle: String {
-        guard let price = input.price else {
-            return "購入する"
-        }
-
-        return "\(price) で購入する"
-    }
-}
-
-public extension ProPurchaseModel.Work {
-    var title: String {
-        switch self {
-        case .purchase: "確かめています"
-        case .restore: "購入を確かめています"
         }
     }
 }

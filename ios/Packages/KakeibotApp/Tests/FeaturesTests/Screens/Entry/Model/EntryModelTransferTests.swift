@@ -39,7 +39,7 @@ struct EntryModelTransferTests {
         await draft.load()
         draft.select(.transfer)
 
-        #expect(draft.state.type == .transfer)
+        #expect(draft.state.fields.type == .transfer)
         #expect(draft.state.payment.walletId == fresh.state.payment.walletId)
         #expect(draft.state.payment.toWalletId == fresh.state.payment.toWalletId)
         #expect(draft.state.category.id == fresh.state.category.id)

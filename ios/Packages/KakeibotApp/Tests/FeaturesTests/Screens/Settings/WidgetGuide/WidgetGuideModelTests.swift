@@ -8,7 +8,7 @@ struct WidgetGuideModelTests {
         let model = WidgetGuideModel()
 
         #expect(model.state.presented.place == .home)
-        #expect(model.state.sample == WidgetGuideSample(widget: .quickRecord, size: .medium))
+        #expect(model.state.fields.sample == WidgetGuideSample(widget: .quickRecord, size: .medium))
         #expect(model.state.presented.shownSample == nil)
     }
 
@@ -24,7 +24,7 @@ struct WidgetGuideModelTests {
 
         #expect(aligned == WidgetGuideSample(widget: .quickRecord, size: .medium))
         #expect(model.state.presented.shownSample == budget)
-        #expect(model.state.sample == budget)
+        #expect(model.state.fields.sample == budget)
     }
 
     @Test
@@ -36,7 +36,7 @@ struct WidgetGuideModelTests {
         model.state.presented.place = .home
         model.showChosenSample()
 
-        #expect(model.state.sample == budget)
+        #expect(model.state.fields.sample == budget)
         #expect(model.state.presented.shownSample == budget)
     }
 }

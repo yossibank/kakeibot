@@ -26,50 +26,6 @@ public final class StampEditModel: ScreenPerforming {
     }
 }
 
-public extension StampEditModel {
-    @MainActor
-    struct Notices: ScreenNotices {
-        public let error: ErrorNotice
-
-        init(wait: ScreenWait) {
-            self.error = ErrorNotice(wait: wait)
-        }
-    }
-
-    @MainActor
-    struct Submodels {
-        public let icon = SettingsIconEditorModel(glyph: .star)
-    }
-
-    @MainActor
-    @Observable
-    final class State: NoticesHolding {
-        public let notices: Notices
-        public let submodels = Submodels()
-
-        init(wait: ScreenWait) {
-            self.notices = Notices(wait: wait)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var baseline: IconDraft?
-        public internal(set) var isHidden = false
-
-        public let editingId: ShelfIcon.ID?
-
-        init(
-            editingId: ShelfIcon.ID?,
-            baseline: IconDraft
-        ) {
-            self.editingId = editingId
-            self.baseline = baseline
-        }
-    }
-}
-
 extension StampEditModel {
     @MainActor
     struct Source {

@@ -72,7 +72,7 @@ struct ThemeEditModelTests {
 
         model.choose("#FFFFFF", for: .background)
 
-        #expect(model.state.draft.background == "#FFFFFF")
+        #expect(model.state.fields.draft.background == "#FFFFFF")
         #expect(model.output.palette.unreadableRoles.isEmpty)
     }
 
@@ -101,8 +101,8 @@ struct ThemeEditModelTests {
             base: .night
         )
 
-        model.state.draft.name = "読めない"
-        model.state.draft.text = model.state.draft.background
+        model.state.fields.draft.name = "読めない"
+        model.state.fields.draft.text = model.state.fields.draft.background
 
         #expect(!model.flow.output.canSave)
         #expect(model.flow.output.saveTitle == "文字が読みにくい色です")

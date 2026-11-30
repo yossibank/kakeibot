@@ -41,90 +41,6 @@ public final class AssetsRewardGoalEditModel: ScreenPerforming {
     }
 }
 
-public extension AssetsRewardGoalEditModel {
-    enum Panel: Hashable, Sendable {
-        case amount
-    }
-
-    struct Fields: ScreenEditable {
-        public var name: String
-    }
-
-    struct Presented: ScreenEditable {
-        public var panel: Shown<Panel>
-    }
-
-    @MainActor
-    struct Notices: ScreenNotices {
-        public let error: ErrorNotice
-
-        init(wait: ScreenWait) {
-            self.error = ErrorNotice(wait: wait)
-        }
-    }
-
-    @MainActor
-    struct Submodels {
-        public internal(set) var calculator: AmountCalculator
-    }
-
-    @MainActor
-    @Observable
-    final class State: NoticesHolding {
-        public var fields: Fields
-        public var presented: Presented
-
-        public let notices: Notices
-
-        public internal(set) var submodels: Submodels
-
-        init(
-            name: String,
-            amount: Int,
-            panel: Panel?,
-            wait: ScreenWait
-        ) {
-            self.notices = Notices(wait: wait)
-            self.presented = Presented(panel: Shown(panel))
-            self.fields = Fields(name: name)
-            self.submodels = Submodels(calculator: AmountCalculator(amount: amount))
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class Input {
-        public let editingId: RewardGoal.ID?
-        public let baseline: RewardGoalDraft
-
-        let balance: Int
-
-        init(
-            editingId: RewardGoal.ID?,
-            baseline: RewardGoalDraft,
-            balance: Int
-        ) {
-            self.editingId = editingId
-            self.baseline = baseline
-            self.balance = balance
-        }
-    }
-
-    @MainActor
-    final class Output {
-        let input: Input
-        let state: State
-
-        init(
-            input: Input,
-            state: State
-        ) {
-            self.input = input
-            self.state = state
-        }
-    }
-}
-
 extension AssetsRewardGoalEditModel {
     @MainActor
     struct Source {
@@ -159,37 +75,11 @@ public extension AssetsRewardGoalEditModel {
 }
 
 extension AssetsRewardGoalEditModel {
+    static let deleteFailedMessage = "目標を削除できませんでした"
+    static let saveFailedMessage = "目標を保存できませんでした"
+
     var source: Source {
         Source(state: state, input: input, output: output, parts: dependencies)
-    }
-}
-
-private extension AssetsRewardGoalEditModel {
-    static let saveFailedMessage = "目標を保存できませんでした"
-    static let deleteFailedMessage = "目標を削除できませんでした"
-}
-
-public extension AssetsRewardGoalEditModel.Output {
-    var draft: RewardGoalDraft {
-        RewardGoalDraft(name: state.fields.name, targetAmount: state.submodels.calculator.amount)
-    }
-
-    var remaining: Int {
-        max(state.submodels.calculator.amount - input.balance, 0)
-    }
-
-    var progress: Double {
-        guard state.submodels.calculator.amount > 0 else {
-            return 0
-        }
-
-        return Double(input.balance) / Double(state.submodels.calculator.amount)
-    }
-}
-
-extension AssetsRewardGoalEditModel.State {
-    func press(_ key: AmountCalculator.Key) {
-        submodels.calculator.press(key)
     }
 }
 

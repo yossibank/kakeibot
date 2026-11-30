@@ -13,7 +13,7 @@ public extension EntryModel {
         case destination
     }
 
-    struct AddedWallet: Sendable {
+    struct AddedWallet: Equatable, Sendable {
         public let wallet: Wallet
         public let role: WalletRole
 
@@ -25,19 +25,13 @@ public extension EntryModel {
             self.role = role
         }
     }
-
-    struct BillChoice: Hashable {
-        public let date: LocalDate
-        public let title: String
-        public let period: ClosedRange<LocalDate>?
-    }
 }
 
 public extension EntryModel {
     func setWallet(_ id: Wallet.ID?) {
         state.setWallet(
             id,
-            offering: output.categories(for: state.type, walletId: id),
+            offering: output.categories(for: state.fields.type, walletId: id),
             allCategories: output.allCategories,
             allTags: output.allTags
         )
@@ -92,7 +86,7 @@ public extension EntryModel {
                 setWallet(wallets.first { $0.id != toWalletId }?.id ?? wallets.first?.id)
             }
 
-            if state.type == .transfer {
+            if state.fields.type == .transfer {
                 if !output.wallets.contains(where: { $0.id == state.payment.toWalletId }) {
                     state.setDestination(nil)
                 }
@@ -104,11 +98,6 @@ public extension EntryModel {
         } catch {
             report(error)
         }
-    }
-
-    func selectBill(_ date: LocalDate) {
-        let isUsual = date == output.billChoices.first?.date
-        state.payment.billMonth = isUsual ? nil : output.billRecurring?.occurrenceMonth(of: date)
     }
 
     internal func loadHistory() async throws {
@@ -142,6 +131,97 @@ public extension EntryModel {
         } catch {
             report(error)
         }
+    }
+}
+
+public extension EntryModel.Output {
+    var wallets: [Wallet] {
+        let wallets = input.options?.wallets ?? []
+
+        guard isEditing else {
+            return wallets
+        }
+
+        let kept = [state.payment.walletId, state.payment.toWalletId]
+            .compactMap(\.self)
+            .filter { id in !wallets.contains { $0.id == id } }
+            .compactMap { input.history?.wallets[$0] }
+
+        return (wallets + kept).sorted { $0.sortOrder < $1.sortOrder }
+    }
+
+    var walletSections: [EntryModel.WalletSection] {
+        Wallet.Kind.allCases.compactMap { kind in
+            let wallets = wallets.filter { $0.kind == kind }
+
+            return wallets.isEmpty
+                ? nil
+                : EntryModel.WalletSection(kind: kind, wallets: wallets)
+        }
+    }
+
+    var walletName: String {
+        wallet(state.payment.walletId)?.name ?? walletTitle
+    }
+
+    var walletTitle: String {
+        state.fields.type.walletTitle
+    }
+
+    var isUsualWallet: Bool {
+        state.fields.type == .transfer || state.payment.walletId == usualWalletId
+    }
+
+    func icon(for wallet: Wallet) -> Icon? {
+        input.options?.icons[wallet.iconId]
+    }
+
+    func isShared(_ wallet: Wallet) -> Bool {
+        input.options?.sharedWalletIds.contains(wallet.id) ?? false
+    }
+
+    func wallet(_ id: Wallet.ID?) -> Wallet? {
+        wallets.first { $0.id == id }
+    }
+}
+
+extension EntryModel.Output {
+    var usualWalletId: Wallet.ID? {
+        let recent = recentWalletIds[state.fields.type]
+        return wallets.contains { $0.id == recent } ? recent : wallets.first?.id
+    }
+
+    static func isFee(
+        _ entry: Entry,
+        of editingId: Entry.ID?
+    ) -> Bool {
+        guard let editingId else {
+            return false
+        }
+
+        return entry.transferId == editingId
+    }
+}
+
+private extension EntryModel.Output {
+    var recentWalletIds: [Entry.Kind: Wallet.ID] {
+        recentWalletsCache.value {
+            latestWalletIds
+        }
+    }
+
+    var latestWalletIds: [Entry.Kind: Wallet.ID] {
+        let entries = (input.history?.entries ?? [])
+            .filter { $0.type != .transfer && $0.transferId == nil }
+            .sorted { $0.createdAt > $1.createdAt }
+
+        var ids: [Entry.Kind: Wallet.ID] = [:]
+
+        for entry in entries where ids[entry.type] == nil {
+            ids[entry.type] = entry.walletId
+        }
+
+        return ids
     }
 }
 

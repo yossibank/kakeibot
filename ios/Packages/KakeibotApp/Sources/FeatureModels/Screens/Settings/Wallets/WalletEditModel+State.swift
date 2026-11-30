@@ -1,7 +1,16 @@
 import Core
 import Observation
+import Store
 
 public extension WalletEditModel {
+    struct BalanceSign: Equatable, Sendable {
+        public private(set) var isNegative: Bool
+
+        public init(isNegative: Bool) {
+            self.isNegative = isNegative
+        }
+    }
+
     enum Drawer: Hashable, Sendable {
         case amount
         case valuation
@@ -15,6 +24,8 @@ public extension WalletEditModel {
 
     struct Fields: ScreenEditable {
         public var name = ""
+
+        public internal(set) var kind: Wallet.Kind
     }
 
     struct Presented: ScreenEditable {
@@ -48,10 +59,9 @@ public extension WalletEditModel {
     @MainActor
     @Observable
     final class State: NoticesHolding {
-        public var fields = Fields()
+        public var fields: Fields
         public var presented = Presented()
 
-        public private(set) var kind: Wallet.Kind
         public private(set) var sign: BalanceSign
 
         public internal(set) var submodels: Submodels
@@ -63,7 +73,7 @@ public extension WalletEditModel {
             wait: ScreenWait
         ) {
             self.notices = Notices(wait: wait)
-            self.kind = kind
+            self.fields = Fields(kind: kind)
             self.sign = BalanceSign(isNegative: kind.isDebt)
 
             self.submodels = Submodels(
@@ -76,25 +86,15 @@ public extension WalletEditModel {
     }
 }
 
-public extension WalletEditModel {
-    func setNegative(_ isNegative: Bool) {
-        state.setNegative(isNegative)
+public extension WalletEditModel.BalanceSign {
+    mutating func set(_ isNegative: Bool) {
+        self.isNegative = isNegative
     }
 
-    func setKind(_ kind: Wallet.Kind) {
-        state.setKind(kind)
-    }
-
-    func press(_ key: AmountCalculator.Key) {
-        state.press(key)
-    }
-
-    func pressValuation(_ key: AmountCalculator.Key) {
-        state.pressValuation(key)
-    }
-
-    func pressLoanAmount(_ key: AmountCalculator.Key) {
-        state.pressLoanAmount(key)
+    mutating func follow(from oldKind: Wallet.Kind, to kind: Wallet.Kind) {
+        if isNegative == oldKind.isDebt {
+            isNegative = kind.isDebt
+        }
     }
 }
 
@@ -110,9 +110,9 @@ extension WalletEditModel.State {
     }
 
     func setKind(_ kind: Wallet.Kind) {
-        let oldKind = self.kind
+        let oldKind = fields.kind
 
-        self.kind = kind
+        fields.kind = kind
         sign.follow(from: oldKind, to: kind)
 
         let icon = submodels.icon
@@ -148,7 +148,7 @@ extension WalletEditModel.State {
 
     func apply(_ draft: WalletDraft) {
         fields.name = draft.name
-        kind = draft.kind
+        fields.kind = draft.kind
         submodels.icon.apply(draft.icon)
         sign.set(draft.initialBalance < 0)
         submodels.calculator = AmountCalculator(amount: abs(draft.initialBalance))

@@ -23,60 +23,6 @@ public final class TemplateListModel {
 }
 
 public extension TemplateListModel {
-    enum Destination: Hashable, Sendable {
-        case new(Entry.Kind)
-        case edit(Entry.Kind, EntryTemplate.ID)
-    }
-
-    struct Fields: SettingsBoardFields {
-        public var type: Entry.Kind = .expense
-        public var movingOrder: [EntryTemplate.ID]?
-    }
-
-    typealias Presented = SettingsBoardShown<EntryTemplate.ID, Destination>
-
-    typealias Notices = SettingsBoardNotices<EntryTemplate.ID>
-
-    @MainActor
-    @Observable
-    final class State: SettingsBoardState {
-        public var fields = TemplateListModel.Fields()
-        public var presented = Presented()
-
-        public let notices: Notices
-
-        init(wait: ScreenWait) {
-            self.notices = SettingsBoardNotices(wait: wait)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class Input: SettingsBoardInput {
-        public internal(set) var snapshot: [EntryTemplate]?
-        public internal(set) var list: EntryList?
-
-        public let hint = SettingsFoldInput.hint(.templates)
-        public let hiddenList = SettingsFoldInput.hiddenList(.templates)
-    }
-
-    @MainActor
-    final class Output: SettingsBoardOutput {
-        public let state: State
-
-        let input: Input
-
-        init(
-            input: Input,
-            state: State
-        ) {
-            self.input = input
-            self.state = state
-        }
-    }
-}
-
-public extension TemplateListModel {
     func load() async {
         do {
             input.snapshot = try await read()
@@ -98,21 +44,6 @@ public extension TemplateListModel {
                 )
             }
         ])
-    }
-}
-
-public extension TemplateListModel.Output {
-    var items: [EntryTemplate] {
-        let templates = input.snapshot ?? []
-        return templates.filter { $0.type == state.fields.type }
-    }
-
-    func icon(for template: EntryTemplate) -> Icon? {
-        input.list?.icon(for: template)
-    }
-
-    func detail(for template: EntryTemplate) -> String {
-        input.list?.detail(for: template) ?? ""
     }
 }
 

@@ -1,4 +1,5 @@
 import Core
+import Foundation
 import Store
 
 public extension RecurringEditModel {
@@ -23,16 +24,16 @@ public extension RecurringEditModel.Output {
     }
 
     var walletTitle: String {
-        state.type.walletTitle
+        state.fields.type.walletTitle
     }
 
     var draft: RecurringDraft {
         let schedule = state.fields.schedule
         let closing = canUseClosingDay ? schedule.closingDay : nil
-        let transferFee = state.type == .transfer ? fee : 0
+        let transferFee = state.fields.type == .transfer ? fee : 0
 
         return RecurringDraft(
-            type: state.type,
+            type: state.fields.type,
             amount: amount,
             categoryId: state.fields.categoryId,
             walletId: state.fields.walletId,
@@ -53,7 +54,9 @@ public extension RecurringEditModel.Output {
     }
 
     var billRecurring: Recurring? {
-        state.type == .transfer ? nil : input.cardBills.cardBill(paidBy: state.fields.walletId)
+        state.fields.type == .transfer
+            ? nil
+            : input.cardBills.cardBill(paidBy: state.fields.walletId)
     }
 
     var billDates: [LocalDate] {
@@ -68,7 +71,7 @@ public extension RecurringEditModel.Output {
     }
 
     var canUseClosingDay: Bool {
-        state.type == .transfer && selectedDestination?.kind == .card
+        state.fields.type == .transfer && selectedDestination?.kind == .card
     }
 
     var fee: Int {
@@ -80,7 +83,7 @@ public extension RecurringEditModel.Output {
     }
 
     var isLoanRepayment: Bool {
-        state.type == .transfer && selectedDestination?.kind == .loan
+        state.fields.type == .transfer && selectedDestination?.kind == .loan
     }
 
     var isNotificationDenied: Bool {
@@ -88,7 +91,7 @@ public extension RecurringEditModel.Output {
     }
 
     var categories: [EntryCategory] {
-        input.options?.categories(of: state.type) ?? []
+        input.options?.categories(of: state.fields.type) ?? []
     }
 
     var wallets: [Wallet] {
@@ -105,6 +108,64 @@ public extension RecurringEditModel.Output {
 
     var selectedDestination: Wallet? {
         wallets.first { $0.id == state.fields.toWalletId }
+    }
+
+    var previewRow: RecurringListModel.Row {
+        let schedule = state.fields.schedule
+        let type = state.fields.type
+
+        let text = RecurringText.schedule(
+            schedule.frequency,
+            month: schedule.month,
+            day: schedule.day
+        )
+
+        let holiday = RecurringText.holidayNote(schedule.holidayShift)
+        let detail = [text, holiday].rowDetail ?? text
+        let closing = canUseClosingDay ? schedule.closingDay.map(RecurringText.closingNote) : nil
+        let name = state.fields.memo.trimmingCharacters(in: .whitespaces)
+        let destination = type == .transfer ? selectedDestination?.name : nil
+        let place = [selectedWallet?.name, destination].compactMap(\.self).joined(separator: " → ")
+        let rowPlace = place.isEmpty ? nil : place
+        let wallet = state.fields.walletId ?? Wallet.ID()
+        let rowAmount = isCardBill ? nil : amount
+
+        let title = name.isEmpty
+            ? selectedCategory?.name ?? RecurringListModel.title(of: type)
+            : name
+
+        let icon = type == .transfer
+            ? selectedWallet.flatMap(icon(for:))
+            : selectedCategory.flatMap(icon(for:))
+
+        let recurring = Recurring(
+            type: type,
+            amount: amount,
+            categoryId: state.fields.categoryId,
+            walletId: wallet,
+            frequency: schedule.frequency,
+            month: schedule.month,
+            day: schedule.day,
+            holidayShift: schedule.holidayShift,
+            startDate: schedule.startDate,
+            endDate: scheduledEndDate,
+            createdAt: .distantPast,
+            updatedAt: .distantPast
+        )
+
+        let next = recurring.nextDate(onOrAfter: input.today)
+
+        return RecurringListModel.Row(
+            id: recurring.id,
+            title: title,
+            schedule: detail,
+            place: rowPlace,
+            amount: rowAmount,
+            type: type,
+            icon: icon,
+            next: next,
+            closing: closing
+        )
     }
 
     func icon(for category: EntryCategory) -> Icon? {
@@ -126,7 +187,7 @@ extension RecurringEditModel.Output {
     }
 
     var suggestedHolidayShift: HolidayShift {
-        guard state.type != .transfer else {
+        guard state.fields.type != .transfer else {
             return .next
         }
 

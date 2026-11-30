@@ -35,56 +35,6 @@ public final class BackupModel {
     }
 }
 
-public extension BackupModel {
-    @MainActor
-    @Observable
-    final class State: NoticesHolding {
-        public var presented = Presented()
-
-        public internal(set) var notices: Notices
-
-        public let task = ModelTask()
-
-        init(wait: ScreenWait) {
-            self.notices = Notices(wait: wait)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var isSyncActive = false
-        public internal(set) var previous: [Previous] = []
-
-        public let hint = SettingsFoldInput.hint(.backup)
-    }
-
-    @MainActor
-    final class Output {
-        let state: State
-
-        init(state: State) {
-            self.state = state
-        }
-    }
-
-    struct BackupFile: Equatable, Sendable {
-        public let kind: FileKind
-        public let data: Data
-        public let name: String
-    }
-
-    struct Previous: Equatable, Sendable {
-        public let url: URL
-        public let date: Date
-    }
-
-    enum FileKind: String, Sendable {
-        case json
-        case csv
-    }
-}
-
 extension BackupModel {
     struct Dependencies {
         let database: AppDatabase
@@ -119,6 +69,10 @@ public extension BackupModel {
         return months < 12 ? "\(months) か月前" : "\(months / 12) 年前"
     }
 
+    func press(_ row: BackupModel.Row) {
+        state.press(row)
+    }
+
     func observeSync() async {
         do {
             for try await activity in dependencies.database.syncActivityUpdates() {
@@ -127,14 +81,6 @@ public extension BackupModel {
         } catch {
             input.isSyncActive = false
         }
-    }
-
-    func loadPrevious() async {
-        let stash = dependencies.stash
-
-        input.previous = await Task.detached {
-            Self.previous(in: stash)
-        }.value
     }
 
     @discardableResult
@@ -189,111 +135,58 @@ public extension BackupModel {
             state.notices.error.show(Self.exportFailedMessage)
         }
     }
-
-    @discardableResult
-    func read(_ result: Result<URL, any Error>) async -> Bool {
-        state.notices.done = nil
-
-        guard case let .success(url) = result else {
-            state.notices.error.show(Self.readFailedMessage)
-            state.presented.dialog.close(.restore)
-            return false
-        }
-
-        let export = await Task.detached {
-            Result {
-                let isAccessing = url.startAccessingSecurityScopedResource()
-
-                defer {
-                    if isAccessing {
-                        url.stopAccessingSecurityScopedResource()
-                    }
-                }
-
-                return try ExportV1(json: Data(contentsOf: url))
-            }
-        }.value
-
-        return accept(export)
-    }
-
-    @discardableResult
-    func read(_ data: Data) -> Bool {
-        accept(Result { try ExportV1(json: data) })
-    }
-
-    @discardableResult
-    func readPrevious(_ item: Previous) async -> Bool {
-        state.notices.done = nil
-
-        let export = await Task.detached {
-            Result {
-                try ExportV1(json: Data(contentsOf: item.url))
-            }
-        }.value
-
-        return accept(export)
-    }
-
-    func cancelRestore() {
-        state.presented.pending = nil
-    }
-
-    func restore() async {
-        guard
-            let pending = state.presented.pending,
-            !state.task.isRunning
-        else {
-            return
-        }
-
-        guard await !isSyncActiveNow() else {
-            state.presented.pending = nil
-            state.notices.error.show(Self.syncActiveMessage)
-            return
-        }
-
-        defer {
-            state.finishWorking()
-        }
-
-        do {
-            let app = ExportV1.App(platform: .ios, version: dependencies.appVersion)
-            let stash = dependencies.stash
-
-            try await state.task.attempt {
-                try await dependencies.database.restoreBackup(
-                    pending,
-                    stashingAt: dependencies.clock.now,
-                    app: app
-                ) {
-                    try stash.save($0)
-                }
-            }
-
-            try? await dependencies.database.setSetting(.backupExportedAt, to: pending.exportedAt)
-            state.notices.done = .restored
-
-            if pending.data.needsNotifications {
-                await dependencies.permission.requestIfUndecided()
-            }
-        } catch {
-            state.notices.error.show(Self.restoreFailedMessage, for: error)
-        }
-
-        await loadPrevious()
-        state.presented.pending = nil
-    }
 }
 
-private extension BackupModel {
-    static let exportFailedMessage = "書き出せませんでした"
+extension BackupModel {
     static let readFailedMessage = "ファイルを読めませんでした"
+    static let syncActiveMessage = "同期と共有をやめると、読み込めます"
+    static let restoreFailedMessage = "バックアップを読めませんでした。いまのデータはそのままです"
     static let unknownFormatMessage = "かけいぼっとのバックアップではありません"
     static let newerVersionMessage = "新しい版のアプリで書き出したファイルです"
     static let missingTransferMessage = "元の振替が無い手数料があるため、読み込めません"
-    static let restoreFailedMessage = "バックアップを読めませんでした。いまのデータはそのままです"
-    static let syncActiveMessage = "同期と共有をやめると、読み込めます"
+
+    static func fileName(
+        of kind: FileKind,
+        at date: Date
+    ) -> String {
+        let day = text(
+            of: date,
+            format: "\(year: .defaultDigits)-\(month: .twoDigits)-\(day: .twoDigits)"
+        )
+
+        return "kakeibot-\(day).\(kind.rawValue)"
+    }
+
+    static func dayText(_ date: Date) -> String {
+        text(
+            of: date,
+            format: "\(year: .defaultDigits)/\(month: .defaultDigits)/\(day: .defaultDigits)"
+        )
+    }
+
+    static func dayTimeText(_ date: Date) -> String {
+        let hour = Date.FormatStyle.Symbol.VerbatimHour.defaultDigits(
+            clock: .twentyFourHour,
+            hourCycle: .zeroBased
+        )
+
+        let time = text(of: date, format: "\(hour: hour):\(minute: .twoDigits)")
+
+        return "\(dayText(date)) \(time)"
+    }
+
+    static func text(
+        of date: Date,
+        format: Date.FormatString
+    ) -> String {
+        let style = Date.VerbatimFormatStyle(
+            format: format,
+            timeZone: .current,
+            calendar: Calendar(identifier: .gregorian)
+        )
+
+        return date.formatted(style)
+    }
 
     nonisolated static func previous(in stash: BackupStash) -> [Previous] {
         stash.load().compactMap { item in
@@ -302,39 +195,10 @@ private extension BackupModel {
             }
         }
     }
+}
 
-    static func readMessage(for error: any Error) -> String {
-        switch error as? ExportV1.ReadError {
-        case .unknownFormat: unknownFormatMessage
-        case .unsupportedVersion: newerVersionMessage
-        case .missingTransfer: missingTransferMessage
-        case nil: readFailedMessage
-        }
-    }
-
-    func accept(_ export: Result<ExportV1, any Error>) -> Bool {
-        do {
-            state.presented.pending = try export.get()
-            state.presented.dialog.show(.restore)
-            return true
-        } catch {
-            state.notices.error.show(Self.readMessage(for: error))
-            state.presented.dialog.close(.restore)
-            return false
-        }
-    }
-
-    func isSyncActiveNow() async -> Bool {
-        do {
-            for try await activity in dependencies.database.syncActivityUpdates() {
-                return activity.isActive
-            }
-        } catch {
-            return true
-        }
-
-        return true
-    }
+private extension BackupModel {
+    static let exportFailedMessage = "書き出せませんでした"
 
     func data(
         of kind: FileKind,
@@ -351,38 +215,13 @@ private extension BackupModel {
     }
 }
 
-public extension BackupModel.Output {
-    var pendingSummary: String? {
-        guard let pending = state.presented.pending else {
-            return nil
-        }
-
-        let data = pending.data
-        let date = BackupModel.dayText(pending.exportedAt)
-        let counts = "記録 \(data.entries.count) 件・口座 \(data.wallets.count) 件"
-
-        return "\(date) に書き出した\(counts)に置き換えます。いまのデータは退避するので、読み込んだ後もこの画面から戻せます"
-    }
-
-    func previousTitle(of item: BackupModel.Previous) -> String {
-        let text = BackupModel.dayTimeText(item.date)
-        return "\(text) の退避に戻す"
-    }
-}
-
-extension BackupModel.Previous: Identifiable {
-    public var id: URL {
-        url
-    }
-}
-
 extension BackupModel: SettingsFoldModel {
     public func foldStore() -> SettingsFoldStore {
         SettingsFoldStore(dependencies.database)
     }
 }
 
-private extension ExportV1.Tables {
+extension ExportV1.Tables {
     var needsNotifications: Bool {
         let hasReminder = settings.contains { $0.key == .reminderTime }
         let hasNotice = recurrings.contains { $0.archivedAt == nil && $0.remindDaysBefore != nil }

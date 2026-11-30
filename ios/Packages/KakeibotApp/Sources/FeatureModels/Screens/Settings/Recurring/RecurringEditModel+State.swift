@@ -44,6 +44,7 @@ public extension RecurringEditModel {
         public internal(set) var walletId: Wallet.ID?
         public internal(set) var categoryId: EntryCategory.ID?
         public internal(set) var toWalletId: Wallet.ID?
+        public internal(set) var type: Entry.Kind
     }
 
     struct Presented: ScreenEditable {
@@ -72,7 +73,6 @@ public extension RecurringEditModel {
 
         public internal(set) var repayment = Repayment()
         public internal(set) var submodels = Submodels()
-        public internal(set) var type: Entry.Kind
 
         public let notices: Notices
 
@@ -83,7 +83,6 @@ public extension RecurringEditModel {
             wait: ScreenWait
         ) {
             self.notices = Notices(wait: wait)
-            self.type = type
 
             self.fields = Fields(
                 schedule: Schedule(
@@ -91,43 +90,10 @@ public extension RecurringEditModel {
                     day: today.day,
                     startDate: today,
                     isOpen: isScheduleOpen
-                )
+                ),
+                type: type
             )
         }
-    }
-}
-
-public extension RecurringEditModel {
-    func useAutoCount() {
-        state.useAutoCount()
-    }
-
-    func setWallet(_ id: Wallet.ID?) {
-        state.setWallet(id)
-    }
-
-    func selectDestination(_ id: Wallet.ID) {
-        state.selectDestination(id)
-    }
-
-    func press(_ key: AmountCalculator.Key) {
-        state.press(key)
-    }
-
-    func pressFee(_ key: AmountCalculator.Key) {
-        state.pressFee(key)
-    }
-
-    func setFee(_ amount: Int) {
-        state.setFee(amount)
-    }
-
-    func choose(_ shift: HolidayShift) {
-        state.choose(shift)
-    }
-
-    func toggleSchedule() {
-        state.toggleSchedule()
     }
 }
 
@@ -209,7 +175,7 @@ extension RecurringEditModel.State {
     }
 
     func apply(_ draft: RecurringDraft) {
-        type = draft.type
+        fields.type = draft.type
         submodels.amount = AmountCalculator(amount: draft.amount)
         fields.categoryId = draft.categoryId
         fields.walletId = draft.walletId

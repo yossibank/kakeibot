@@ -30,14 +30,6 @@ public final class AppReviewModel: ScreenPerforming {
     }
 }
 
-public extension AppReviewModel {
-    @MainActor
-    @Observable
-    final class State {
-        public internal(set) var outcome = ScreenOutcome<Void>()
-    }
-}
-
 extension AppReviewModel {
     struct Dependencies {
         let request: AppReviewRequest

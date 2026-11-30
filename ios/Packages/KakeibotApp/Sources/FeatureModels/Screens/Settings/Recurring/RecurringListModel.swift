@@ -26,51 +26,6 @@ public final class RecurringListModel {
 }
 
 public extension RecurringListModel {
-    enum Destination: Hashable, Sendable {
-        case new(Entry.Kind)
-        case edit(Entry.Kind, Recurring.ID)
-    }
-
-    struct Fields: SettingsBoardFields {
-        public var type: Entry.Kind = .expense
-        public var movingOrder: [Recurring.ID]?
-    }
-
-    typealias Presented = SettingsBoardShown<Recurring.ID, Destination>
-
-    typealias Notices = SettingsBoardNotices<Recurring.ID>
-
-    @MainActor
-    @Observable
-    final class State: SettingsBoardState {
-        public var fields = RecurringListModel.Fields()
-        public var presented = Presented()
-
-        public let notices: Notices
-
-        init(wait: ScreenWait) {
-            self.notices = SettingsBoardNotices(wait: wait)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class Input: SettingsBoardInput {
-        public internal(set) var snapshot: [Recurring]?
-        public internal(set) var list: EntryList?
-        public internal(set) var monthStartDay: MonthStartDay = .first
-
-        public let hint = SettingsFoldInput.hint(.recurrings)
-        public let hiddenList = SettingsFoldInput.hiddenList(.recurrings)
-        public let today: LocalDate
-
-        init(today: LocalDate) {
-            self.today = today
-        }
-    }
-}
-
-public extension RecurringListModel {
     static func title(of type: Entry.Kind) -> String {
         type == .transfer ? "振替" : "固定費"
     }
