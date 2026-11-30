@@ -74,15 +74,6 @@ class EntryVoiceFlow internal constructor(
         fun cleared(): Silence = copy(startedAt = null)
     }
 
-    data class Rounds(
-        val starts: Int = 0,
-        val ends: Int = 0,
-    ) {
-        fun started(): Rounds = copy(starts = starts + 1)
-
-        fun ended(): Rounds = copy(ends = ends + 1)
-    }
-
     private class Dependencies(
         val clock: ScreenClock,
         val makeSource: () -> EntryVoiceSource?,

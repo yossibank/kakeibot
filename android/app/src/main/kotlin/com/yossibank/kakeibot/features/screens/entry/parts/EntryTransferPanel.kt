@@ -56,7 +56,6 @@ import com.yossibank.kakeibot.featuremodels.screens.entry.model.idleAfterLine
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.isOverSourceBalance
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.toWallet
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.wallet
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.walletTitle
 import com.yossibank.kakeibot.featuremodels.shared.amount.AmountText
 import com.yossibank.kakeibot.featuremodels.shared.entrylist.EntryText
 import com.yossibank.kakeibot.core.concepts.icon.Icon as EntryIcon

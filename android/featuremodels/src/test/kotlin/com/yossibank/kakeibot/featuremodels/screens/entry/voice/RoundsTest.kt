@@ -6,11 +6,11 @@ import kotlin.test.assertEquals
 class RoundsTest {
     @Test
     fun countsStartsAndEndsApart() {
-        val rounds = EntryVoiceFlow.Rounds()
+        val rounds = EntryVoiceFlowState.Rounds()
             .started()
             .ended()
             .ended()
 
-        assertEquals(EntryVoiceFlow.Rounds(starts = 1, ends = 2), rounds)
+        assertEquals(EntryVoiceFlowState.Rounds(starts = 1, ends = 2), rounds)
     }
 }

@@ -58,7 +58,6 @@ import com.yossibank.kakeibot.featuremodels.screens.entry.model.fee
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.feeChoices
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.select
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.showsItems
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.walletTitle
 
 @Composable
 fun EntryDeck(

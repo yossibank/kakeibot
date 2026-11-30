@@ -127,7 +127,7 @@ class RecurringEditModel(
         suggestHolidayShift()
     }
 
-    internal fun chooseCountMode() {
+    private fun chooseCountMode() {
         if (!output.isEditing) {
             state.setCountAuto(true)
             return
@@ -147,7 +147,7 @@ class RecurringEditModel(
         state.setCountAuto(isAuto)
     }
 
-    internal fun presetDestination() {
+    private fun presetDestination() {
         val form = state.fields.form
 
         if (form.type != Entry.Kind.transfer || form.toWalletId != null) {
@@ -159,7 +159,7 @@ class RecurringEditModel(
         }
     }
 
-    internal fun suggestHolidayShift() {
+    private fun suggestHolidayShift() {
         if (output.isEditing || state.fields.isHolidayShiftChosen) {
             return
         }

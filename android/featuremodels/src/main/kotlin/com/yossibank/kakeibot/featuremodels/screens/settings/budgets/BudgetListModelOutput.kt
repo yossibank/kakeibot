@@ -134,7 +134,7 @@ class BudgetListModelOutput(
             return "この月の固定費は $amount。予算の目安にできます"
         }
 
-    internal fun spentByCategory(month: YearMonth): Map<Identifier<EntryCategory>?, Long> {
+    private fun spentByCategory(month: YearMonth): Map<Identifier<EntryCategory>?, Long> {
         val overview = input.overview ?: return emptyMap()
         val period = month.period(startingOn = overview.monthStartDay)
 

@@ -185,12 +185,17 @@ class EntryModel(
         input.history = database.entryList()
     }
 
-    internal fun startNew() {
+    internal fun describe(error: Exception): String {
+        val isMissing = (error as? EntryWriteException)?.error == EntryWriteError.entryNotFound
+        return if (isMissing) "記録が見つかりませんでした" else ModelTask.saveFailed
+    }
+
+    private fun startNew() {
         state.update { withCategory(output.categories.firstOrNull()?.id) }
         setWallet(output.usualWalletId)
     }
 
-    internal fun fill(
+    private fun fill(
         entry: Entry,
         items: List<EntryItem.Draft>,
         fee: Int,
@@ -210,12 +215,7 @@ class EntryModel(
         )
     }
 
-    internal fun describe(error: Exception): String {
-        val isMissing = (error as? EntryWriteException)?.error == EntryWriteError.entryNotFound
-        return if (isMissing) "記録が見つかりませんでした" else ModelTask.saveFailed
-    }
-
-    internal fun change(
+    private fun change(
         saved: SavedEntry,
         fee: Entry?,
     ): EntryChange {

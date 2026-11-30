@@ -14,13 +14,22 @@ class EntryVoiceFlowState(
     var phase: EntryVoiceFlow.Phase by mutableStateOf(EntryVoiceFlow.Phase.Idle)
         private set
 
-    var rounds: EntryVoiceFlow.Rounds by mutableStateOf(EntryVoiceFlow.Rounds())
+    var rounds: Rounds by mutableStateOf(Rounds())
         private set
 
     class Notices(
         wait: ScreenWait,
     ) {
         val result = UndoNotice<EntryVoiceResult>(wait)
+    }
+
+    data class Rounds(
+        val starts: Int = 0,
+        val ends: Int = 0,
+    ) {
+        fun started(): Rounds = copy(starts = starts + 1)
+
+        fun ended(): Rounds = copy(ends = ends + 1)
     }
 
     fun start() {

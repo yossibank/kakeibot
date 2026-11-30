@@ -141,7 +141,7 @@ internal fun RecurringEditModelOutput.autoEndDate(plan: RepaymentPlan): LocalDat
     from = repaymentStart,
 )
 
-internal fun RecurringEditModelOutput.manualFinalAmount(through: LocalDate?): Int? {
+private fun RecurringEditModelOutput.manualFinalAmount(through: LocalDate?): Int? {
     val end = through ?: return null
     val owed = loanOwed ?: return null
 

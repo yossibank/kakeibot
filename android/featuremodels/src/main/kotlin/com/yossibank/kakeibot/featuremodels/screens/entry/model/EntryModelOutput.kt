@@ -13,6 +13,9 @@ import com.yossibank.kakeibot.core.concepts.recurring.billDates
 import com.yossibank.kakeibot.core.concepts.recurring.cardBill
 import com.yossibank.kakeibot.core.concepts.wallet.Wallet
 import com.yossibank.kakeibot.core.shared.Identifier
+import com.yossibank.kakeibot.featuremodels.shared.amount.AmountText
+import com.yossibank.kakeibot.featuremodels.shared.amount.symbol
+import com.yossibank.kakeibot.featuremodels.shared.entrylist.EntryText
 import com.yossibank.kakeibot.featuremodels.shared.model.ModelTask
 import com.yossibank.kakeibot.featuremodels.shared.notice.EntryChange
 
@@ -70,6 +73,80 @@ class EntryModelOutput(
     fun category(of: Identifier<EntryCategory>?): EntryCategory? =
         allCategories.firstOrNull { it.id == of }
 
+    val walletTitle: String
+        get() = EntryText.walletTitle(state.fields.form.type)
+
+    val dateValue: String
+        get() = EntryText.dateValue(
+            date = state.fields.form.date,
+            today = input.today,
+        )
+
+    val canSave: Boolean
+        get() = draft?.problems?.isEmpty() == true
+
+    val opensKeypadOnSave: Boolean
+        get() = state.focus.field != EntryModel.Field.amount && isBlank
+
+    val saveTitle: String
+        get() {
+            if (isEditing) {
+                return saveAction
+            }
+
+            if (amount <= 0) {
+                return "金額を入れてください"
+            }
+
+            if (state.fields.form.type == Entry.Kind.transfer &&
+                state.fields.form.toWalletId == null
+            ) {
+                return "${EntryText.destinationTitle}を選んでください"
+            }
+
+            return saveAction
+        }
+
+    val expressionText: String?
+        get() {
+            val calculator = activeCalculator
+            val note = calculator.taxNote
+
+            if (note != null) {
+                return "${AmountText.number(note.base)} の税込み ${note.rate.rawValue}%"
+            }
+
+            if (!calculator.hasOperation) {
+                return null
+            }
+
+            return calculator.tokens.joinToString(" ") { token ->
+                when (token) {
+                    is AmountCalculator.Token.Number -> AmountText.number(token.number)
+                    is AmountCalculator.Token.Operation -> token.operation.symbol
+                }
+            }
+        }
+
+    val routeText: String
+        get() {
+            val source = wallet?.name
+            val destination = toWallet?.name
+
+            if (source == null || destination == null) {
+                return "口座を選ぶ"
+            }
+
+            return "$source → $destination"
+        }
+
+    val categoryText: String
+        get() {
+            val name = category?.name ?: return "選ぶ"
+            val tag = tags.firstOrNull { it.id == state.fields.form.tagId }?.name ?: return name
+            return "$name・$tag"
+        }
+
     internal val allTags: List<EntryTag>
         get() = (input.options?.tags ?: emptyList()) + (input.options?.sharedTags ?: emptyList())
 
@@ -81,27 +158,6 @@ class EntryModelOutput(
             includesItems = showsItems,
             hasBillChoices = hasBillChoices,
         )
-
-    internal val billRecurring: Recurring?
-        get() {
-            val walletId = state.fields.form.walletId
-
-            if (state.fields.form.type == Entry.Kind.transfer || walletId == null) {
-                return null
-            }
-
-            return input.cardBills.cardBill(paidBy = walletId)
-        }
-
-    internal val hasBillChoices: Boolean
-        get() {
-            val dates = billRecurring?.billDates(
-                used = state.fields.form.date,
-                count = Recurring.billChoiceCount,
-            )
-
-            return !dates.isNullOrEmpty()
-        }
 
     internal val snapshot: EntrySnapshot
         get() = EntrySnapshot(
@@ -165,6 +221,27 @@ class EntryModelOutput(
         wallet = { id -> wallet(of = id) },
     )
 
+    private val billRecurring: Recurring?
+        get() {
+            val walletId = state.fields.form.walletId
+
+            if (state.fields.form.type == Entry.Kind.transfer || walletId == null) {
+                return null
+            }
+
+            return input.cardBills.cardBill(paidBy = walletId)
+        }
+
+    private val hasBillChoices: Boolean
+        get() {
+            val dates = billRecurring?.billDates(
+                used = state.fields.form.date,
+                count = Recurring.billChoiceCount,
+            )
+
+            return !dates.isNullOrEmpty()
+        }
+
     private fun offeredCategories(
         of: EntryCategory.Kind,
         walletId: Identifier<Wallet>?,
@@ -182,4 +259,11 @@ class EntryModelOutput(
             EntryCategory.Kind.income -> input.options?.incomeCategories ?: emptyList()
         }
     }
+
+    private val saveAction: String
+        get() = when {
+            isEditing -> "変更を保存"
+            state.fields.form.type == Entry.Kind.transfer -> "振り替える"
+            else -> "記録する"
+        }
 }

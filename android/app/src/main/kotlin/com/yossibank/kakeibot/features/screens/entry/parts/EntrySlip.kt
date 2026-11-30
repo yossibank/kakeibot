@@ -31,16 +31,11 @@ import com.yossibank.kakeibot.designsystem.theme.Palette
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.categoryText
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.dateValue
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.expressionText
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.fee
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.field
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.isDateFromVoice
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.isWalletFromVoice
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.routeText
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.wallet
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.walletTitle
 import com.yossibank.kakeibot.featuremodels.screens.entry.voice.EntryVoiceFlow
 import com.yossibank.kakeibot.featuremodels.shared.amount.AmountText
 import com.yossibank.kakeibot.features.screens.entry.voice.EntryVoiceWave
