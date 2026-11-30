@@ -88,7 +88,7 @@ public extension EntryItemModel {
         } else {
             add(to: entry)
             state.presented.cancelled = nil
-            state.notices.added.show(entry.state.items.list.count - 1, duration: Self.addedDuration)
+            state.notices.added.show(entry.state.items.list.count - 1)
             reset(for: entry)
             state.outcome.send(.live)
         }
@@ -130,7 +130,7 @@ public extension EntryItemModel {
         }
 
         state.presented.row.closeAll()
-        state.notices.added.dismiss()
+        state.notices.added.clear()
 
         if state.fields.draft.isEditing(index) {
             reset(for: entry)
@@ -148,7 +148,7 @@ public extension EntryItemModel {
         }
 
         state.presented.cancelled = nil
-        state.notices.added.dismiss()
+        state.notices.added.clear()
         state.fields.draft.shiftEditing(afterRestoring: removed.index)
         entry.restoreItem(removed)
     }
@@ -180,7 +180,7 @@ public extension EntryItemModel {
         await entry.markItemSwipeShown()
 
         await wait.after(Self.swipeHintDelay) { [weak self] in
-            self?.state.notices.swipeHint.show(0, duration: Self.swipeHintDuration)
+            self?.state.notices.swipeHint.show(0)
         }
         .value
     }

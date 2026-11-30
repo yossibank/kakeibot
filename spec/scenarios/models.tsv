@@ -649,6 +649,9 @@ loadable.retries-only-from-failure	LoadableTests/retriesOnlyFromFailure	Loadable
 undo-notice.clears-after-duration	UndoNoticeTests/clearsAfterDuration	UndoNoticeTest/clearsAfterDuration	対応	
 undo-notice.keeps-later-notice-when-earlier-time-ends	UndoNoticeTests/keepsLaterNoticeWhenEarlierTimeEnds	UndoNoticeTest/keepsLaterNoticeWhenEarlierTimeEnds	対応	
 undo-notice.takes-item-and-clears	UndoNoticeTests/takesItemAndClears	UndoNoticeTest/takesItemAndClears	対応	
+timed-notice.clears-after-duration	TimedNoticeTests/clearsAfterDuration		未移植	Android は、時間だけで消える印の型を持たない
+timed-notice.keeps-later-value-when-earlier-time-ends	TimedNoticeTests/keepsLaterValueWhenEarlierTimeEnds		未移植	Android は、時間だけで消える印の型を持たない
+timed-notice.clears-at-once	TimedNoticeTests/clearsAtOnce		未移植	Android は、時間だけで消える印の型を持たない
 error-notice.clears-after-duration	ErrorNoticeTests/clearsAfterDuration	ErrorNoticeTest/clearsAfterDuration	対応	
 error-notice.restarts-time-when-shown-again	ErrorNoticeTests/restartsTimeWhenShownAgain	ErrorNoticeTest/restartsTimeWhenShownAgain	対応	
 error-notice.clears-on-request	ErrorNoticeTests/clearsOnRequest	ErrorNoticeTest/clearsOnRequest	対応	

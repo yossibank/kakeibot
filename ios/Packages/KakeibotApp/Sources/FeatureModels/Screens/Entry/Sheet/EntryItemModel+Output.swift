@@ -103,11 +103,11 @@ public extension EntryItemModel.Output {
     }
 
     func isAdded(_ index: Int) -> Bool {
-        state.notices.added.current == index
+        state.notices.added.isShowing(index)
     }
 
     func isPeeking(_ index: Int) -> Bool {
-        state.notices.swipeHint.current == index
+        state.notices.swipeHint.isShowing(index)
     }
 }
 

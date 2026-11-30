@@ -71,12 +71,12 @@ public extension EntryItemModel {
 
     @MainActor
     struct Notices {
-        public let added: UndoNotice<Int>
-        public let swipeHint: UndoNotice<Int>
+        public let added: TimedNotice<Int>
+        public let swipeHint: TimedNotice<Int>
 
         init(wait: ScreenWait) {
-            self.added = UndoNotice(wait: wait)
-            self.swipeHint = UndoNotice(wait: wait)
+            self.added = TimedNotice(wait: wait, duration: EntryItemModel.addedDuration)
+            self.swipeHint = TimedNotice(wait: wait, duration: EntryItemModel.swipeHintDuration)
         }
     }
 
