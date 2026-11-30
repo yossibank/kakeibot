@@ -123,7 +123,7 @@ struct EntryItemModelTests {
 
         #expect(entry.state.items.list.map(\.name) == ["牛乳", "食パン"])
         #expect(entry.state.items.list.map(\.amount) == [200, 150])
-        #expect(!items.state.presented.isSlipOpen)
+        #expect(items.state.presented.isSlipOpen)
     }
 
     @Test
@@ -305,6 +305,31 @@ struct EntryItemModelTests {
         #expect(peeking)
         #expect(saved)
         #expect(!next.output.showsItemSwipeHint)
+    }
+
+    @Test
+    func skipsSwipeHintWhenSlipOpensWhileWaiting() async throws {
+        let setup = try await EntryModelTests.Setup()
+        let clock = ManualWait()
+        let entry = EntryModel(
+            parts: ScreenParts(database: setup.database, clock: .system, wait: clock.wait),
+            date: setup.date
+        )
+        await entry.load()
+        entry.addItem(name: "牛乳", amount: 200)
+        let items = entry.newItemModel()
+
+        let hint = Task {
+            await items.showSwipeHint(in: entry)
+        }
+        await ObservationWait.until { clock.isSleeping }
+        items.startAdding(in: entry)
+        clock.advance(by: EntryItemModel.swipeHintDelay)
+        await hint.value
+        let saved = try await setup.database.setting(.itemSwipeShown)
+
+        #expect(items.state.notices.swipeHint.current == nil)
+        #expect(!saved)
     }
 
     @Test

@@ -84,7 +84,6 @@ public extension EntryItemModel {
 
         if state.fields.draft.editing != nil {
             update(in: entry)
-            close()
         } else {
             add(to: entry)
             state.presented.cancelled = nil
@@ -177,12 +176,23 @@ public extension EntryItemModel {
             return
         }
 
-        await entry.markItemSwipeShown()
+        var isShown = false
 
         await wait.after(Self.swipeHintDelay) { [weak self] in
-            self?.state.notices.swipeHint.show(0)
+            guard let self, !state.presented.isSlipOpen else {
+                return
+            }
+
+            state.notices.swipeHint.show(0)
+            isShown = true
         }
         .value
+
+        guard isShown else {
+            return
+        }
+
+        await entry.markItemSwipeShown()
     }
 
     func press(_ key: AmountCalculator.Key) {

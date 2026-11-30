@@ -182,7 +182,7 @@ private extension EntryItemSheet {
         }
 
         if draft.editing != nil {
-            items.update(in: model)
+            items.submit(in: model)
             closeSlip()
         } else {
             withAnimation(.snappy) {
