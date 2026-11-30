@@ -1,5 +1,4 @@
 import Core
-import DesignSystem
 import Foundation
 import Observation
 import Store
@@ -153,6 +152,10 @@ public extension AssetsRewardGoalEditModel {
     func save() async -> Void? {
         await source.store()
     }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
+    }
 }
 
 extension AssetsRewardGoalEditModel {
@@ -184,7 +187,7 @@ public extension AssetsRewardGoalEditModel.Output {
     }
 }
 
-public extension AssetsRewardGoalEditModel.State {
+extension AssetsRewardGoalEditModel.State {
     func press(_ key: AmountCalculator.Key) {
         submodels.calculator.press(key)
     }

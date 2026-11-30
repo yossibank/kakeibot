@@ -12,8 +12,8 @@ struct EntryNoticeModelTests {
     func undoesNewEntry() async throws {
         let setup = try await Setup()
         let model = try await setup.entryModel()
-        model.state.press(.digit(5))
-        model.state.press(.doubleZero)
+        model.press(.digit(5))
+        model.press(.doubleZero)
 
         let change = try #require(await model.save())
         setup.notice.show(change)
@@ -57,7 +57,7 @@ struct EntryNoticeModelTests {
         let setup = try await Setup()
         let saved = try await setup.saveEntry()
         let model = try await setup.entryModel(editing: saved.id)
-        model.state.press(.delete)
+        model.press(.delete)
 
         let change = try #require(await model.save())
         let edited = try setup.database.snapshot().entries
@@ -172,9 +172,9 @@ struct EntryNoticeModelTests {
     func namesTransferByWallets() async throws {
         let setup = try await Setup()
         let model = try await setup.entryModel(type: .transfer)
-        model.state.press(.digit(3))
-        model.state.press(.doubleZero)
-        model.state.press(.digit(0))
+        model.press(.digit(3))
+        model.press(.doubleZero)
+        model.press(.digit(0))
 
         let change = try #require(await model.save())
 
@@ -185,7 +185,7 @@ struct EntryNoticeModelTests {
     func clearsNotice() async throws {
         let setup = try await Setup()
         let model = try await setup.entryModel()
-        model.state.press(.digit(5))
+        model.press(.digit(5))
 
         let change = try #require(await model.save())
         setup.notice.show(change)
@@ -256,7 +256,7 @@ struct EntryNoticeModelTests {
     func clearsChangeNoticeAfterDuration() async throws {
         let setup = try await Setup()
         let model = try await setup.entryModel()
-        model.state.press(.digit(5))
+        model.press(.digit(5))
 
         let change = try #require(await model.save())
         setup.notice.show(change)
@@ -274,7 +274,7 @@ struct EntryNoticeModelTests {
     func undoesBeforeDurationEndsAndClearsUndoneSooner() async throws {
         let setup = try await Setup()
         let model = try await setup.entryModel()
-        model.state.press(.digit(5))
+        model.press(.digit(5))
 
         let change = try #require(await model.save())
         setup.notice.show(change)
@@ -296,7 +296,7 @@ struct EntryNoticeModelTests {
         let setup = try await Setup()
         try await setup.database.markNoSpendDay(setup.date, at: Date())
         let model = try await setup.entryModel()
-        model.state.press(.digit(5))
+        model.press(.digit(5))
 
         let change = try #require(await model.save())
         let cleared = try setup.database.snapshot().noSpendDays
@@ -312,7 +312,7 @@ struct EntryNoticeModelTests {
     func doesNotMakeNoSpendMarkWhenUndoingEntryOnUnmarkedDay() async throws {
         let setup = try await Setup()
         let model = try await setup.entryModel()
-        model.state.press(.digit(5))
+        model.press(.digit(5))
 
         let change = try #require(await model.save())
         setup.notice.show(change)

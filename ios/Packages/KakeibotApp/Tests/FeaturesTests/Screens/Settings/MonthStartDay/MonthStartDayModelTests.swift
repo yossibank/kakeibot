@@ -112,7 +112,7 @@ struct MonthStartDayModelTests {
         #expect(model.output.periodText == "10/10〜11/9")
         #expect(model.output.expenseTotal == 0)
 
-        model.state.move(months: -1)
+        model.move(months: -1)
 
         #expect(model.output.periodText == "9/10〜10/9")
         #expect(model.output.expenseTotal == 3500)

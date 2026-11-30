@@ -8,7 +8,7 @@ extension MainModelTests {
     func closesOpenSheetBeforeOpeningRoute() async throws {
         let setup = try await TemplateSetup()
         let model = Self.model(setup)
-        model.state.select(.records)
+        model.select(.records)
         model.state.presented.sheet.show(.settings)
         var whileWaiting: Seen?
 
@@ -31,7 +31,7 @@ extension MainModelTests {
         let setup = try await TemplateSetup()
         let model = Self.model(setup)
         let id = Recurring.ID()
-        model.state.select(.records)
+        model.select(.records)
         model.state.presented.sheet.show(.settings)
         var afterSecond: Seen?
 

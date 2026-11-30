@@ -1,11 +1,10 @@
-import DesignSystem
 import Observation
 
 @MainActor
 @Observable
 public final class ErrorNotice {
     public private(set) var message: String?
-    public private(set) var tone: NoticeBanner.Tone = .error
+    public private(set) var tone: Tone = .error
     public private(set) var count = 0
 
     @ObservationIgnored private var timer: Task<Void, Never>?
@@ -14,6 +13,13 @@ public final class ErrorNotice {
 
     public init(wait: ScreenWait) {
         self.wait = wait
+    }
+}
+
+public extension ErrorNotice {
+    enum Tone: Sendable {
+        case info
+        case error
     }
 }
 
@@ -40,7 +46,7 @@ public extension ErrorNotice {
 private extension ErrorNotice {
     func present(
         _ message: String,
-        tone: NoticeBanner.Tone
+        tone: Tone
     ) {
         self.message = message
         self.tone = tone

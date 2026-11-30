@@ -50,7 +50,7 @@ private extension BudgetKeypadDrawer {
                         await $0.finishEditing()
                     }
                 } onKey: { key in
-                    model.state.press(key)
+                    model.press(key)
                 }
 
                 PrimaryButton(model.output.saveTitle) {
@@ -92,7 +92,7 @@ private extension BudgetKeypadDrawer {
             isSelected: model.state.submodels.calculator.amount == suggestion.amount,
             width: .fill
         ) {
-            model.state.choose(suggestion)
+            model.choose(suggestion)
         } content: {
             VStack(spacing: 0) {
                 Text(suggestion.title)

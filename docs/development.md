@@ -48,6 +48,7 @@ Xcode と [Homebrew](https://brew.sh/) が要る。Android は [Android Studio](
 - コメント
 - 余白
 - 画面のモデルと `AppModel` の `State` の直下
+- 画面が `state` を読む深さと、モデルの `Task` の持ち主
 - 依存
 - iOS の警告
 - 両 OS のテストとビルド

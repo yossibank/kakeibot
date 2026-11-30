@@ -58,21 +58,21 @@ public struct ThemeListView: View {
         .backdrop()
         .toolbar(.hidden, for: .navigationBar)
         .proOffer(offer?.feature) {
-            model.state.close(offer.map { .offer($0) })
+            model.close(offer.map { .offer($0) })
         } onUnlock: {
             unlock()
         }
         .haptic(.selection, trigger: model.input.current)
         .haptic(
             .impact(weight: .medium),
-            trigger: model.state.presented.overlay.current?.menu
+            trigger: model.state.menu
         ) { _, new in
             new != nil
         }
         .navigationDestination(item: editing) { target in
             editSheet(target)
         }
-        .onChange(of: model.state.presented.overlay.current?.editing) { _, editing in
+        .onChange(of: model.state.editing) { _, editing in
             if editing == nil {
                 reload()
             }
@@ -95,7 +95,7 @@ extension ThemeListView {
     static let space = "themes"
 
     var offer: ThemeListModel.Offer? {
-        model.state.presented.overlay.current?.offer
+        model.state.offer
     }
 
     func select(_ choice: ThemeChoice) {
@@ -109,7 +109,7 @@ extension ThemeListView {
     }
 
     func edit(_ theme: Theme) {
-        model.state.present(.editing(.edit(theme)))
+        model.present(.editing(.edit(theme)))
     }
 
     func unlock() {
@@ -275,17 +275,17 @@ private extension ThemeListView {
 
     var editing: Binding<ThemeListModel.EditTarget?> {
         Binding {
-            model.state.presented.overlay.current?.editing
+            model.state.editing
         } set: { target in
             if target == nil {
-                let editing = model.state.presented.overlay.current?.editing
-                model.state.close(editing.map { .editing($0) })
+                let editing = model.state.editing
+                model.close(editing.map { .editing($0) })
             }
         }
     }
 
     var shownMenu: Menu? {
-        guard let choice = model.state.presented.overlay.current?.menu else {
+        guard let choice = model.state.menu else {
             return nil
         }
 

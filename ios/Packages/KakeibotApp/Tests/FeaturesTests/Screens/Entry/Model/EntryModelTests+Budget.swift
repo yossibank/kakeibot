@@ -12,8 +12,8 @@ extension EntryModelTests {
         let model = try await Self.budgetModel(setup, budget: 10000)
 
         let empty = model.output.budgetText
-        model.state.press(.digit(3))
-        model.state.press(.doubleZero)
+        model.press(.digit(3))
+        model.press(.doubleZero)
 
         #expect(empty == "今月あといくら ¥9,500")
         #expect(model.output.budgetText == "今月あと ¥9,500 → ¥9,200")
@@ -25,8 +25,8 @@ extension EntryModelTests {
         let setup = try await Setup()
         let model = try await Self.budgetModel(setup, budget: 1000)
 
-        model.state.press(.digit(8))
-        model.state.press(.doubleZero)
+        model.press(.digit(8))
+        model.press(.doubleZero)
 
         #expect(model.output.budgetText == "今月あと ¥500 → オーバー ¥300")
         #expect(model.output.budgetUsageAfterSave?.isOver == true)
@@ -45,11 +45,11 @@ extension EntryModelTests {
         )
 
         await model.load()
-        model.state.press(.delete)
-        model.state.press(.delete)
-        model.state.press(.delete)
-        model.state.press(.digit(7))
-        model.state.press(.doubleZero)
+        model.press(.delete)
+        model.press(.delete)
+        model.press(.delete)
+        model.press(.digit(7))
+        model.press(.doubleZero)
 
         #expect(model.output.budgetText == "今月あと ¥9,500 → ¥9,300")
         #expect(model.output.budgetUsageAfterSave?.spent == 700)
@@ -67,11 +67,11 @@ extension EntryModelTests {
         )
 
         await model.load()
-        model.state.press(.delete)
-        model.state.press(.delete)
-        model.state.press(.delete)
-        model.state.press(.digit(3))
-        model.state.press(.doubleZero)
+        model.press(.delete)
+        model.press(.delete)
+        model.press(.delete)
+        model.press(.digit(3))
+        model.press(.doubleZero)
 
         #expect(model.output.budgetText == "予算オーバー ¥100 → あと ¥100")
         #expect(model.output.budgetUsageAfterSave?.isOver == false)

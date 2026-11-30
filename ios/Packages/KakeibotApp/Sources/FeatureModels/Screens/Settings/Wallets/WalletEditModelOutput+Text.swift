@@ -1,5 +1,4 @@
 import Core
-import DesignSystem
 
 public extension WalletEditModel.Output {
     var showsPayment: Bool {

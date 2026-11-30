@@ -11,7 +11,7 @@ extension EntryModelTests {
         let setup = try await Setup()
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
-        model.state.addItem(name: "牛乳", amount: 400)
+        model.addItem(name: "牛乳", amount: 400)
 
         let change = await model.save()
         let entryId = try #require(change?.entry.id)
@@ -28,22 +28,22 @@ extension EntryModelTests {
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
 
-        model.state.addItem(name: "牛乳", amount: 396)
-        model.state.addItem(name: "パン", amount: 250)
+        model.addItem(name: "牛乳", amount: 396)
+        model.addItem(name: "パン", amount: 250)
         let followed = model.output.amount
-        model.state.updateItem(at: 1, name: "パン", amount: 200)
+        model.updateItem(at: 1, name: "パン", amount: 200)
         let updated = model.output.amount
 
         #expect(followed == 646)
         #expect(updated == 596)
 
-        model.state.press(.digit(9))
-        model.state.addItem(name: "卵", amount: 100)
+        model.press(.digit(9))
+        model.addItem(name: "卵", amount: 100)
 
         #expect(model.output.amount == 9)
         #expect(model.output.itemAdjustment == -687)
 
-        model.state.adjustToItems()
+        model.adjustToItems()
 
         #expect(model.output.amount == 696)
     }
@@ -53,12 +53,12 @@ extension EntryModelTests {
         let setup = try await Setup()
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
-        model.state.addItem(name: "牛乳", amount: 396)
-        model.state.addItem(name: "パン", amount: 250)
+        model.addItem(name: "牛乳", amount: 396)
+        model.addItem(name: "パン", amount: 250)
 
-        let removed = try #require(model.state.removeItem(at: 0))
+        let removed = try #require(model.removeItem(at: 0))
         let afterRemove = model.output.amount
-        model.state.restoreItem(removed)
+        model.restoreItem(removed)
 
         #expect(afterRemove == 250)
         #expect(model.state.items.list.map(\.name) == ["牛乳", "パン"])
@@ -82,7 +82,7 @@ extension EntryModelTests {
         await model.load()
         let loaded = model.state.items.list
         let unchanged = model.output.isChanged
-        _ = model.state.removeItem(at: 0)
+        _ = model.removeItem(at: 0)
 
         #expect(loaded == [draft])
         #expect(!unchanged)
@@ -96,10 +96,10 @@ extension EntryModelTests {
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
 
-        model.state.addItem(name: "牛乳", quantity: 2, amount: 396, taxRate: .reduced)
-        model.state.addItem(name: "食パン", amount: 250, taxRate: .reduced)
-        model.state.addItem(name: "洗剤", amount: 398, taxRate: .standard)
-        model.state.addItem(name: "弁当", amount: 540)
+        model.addItem(name: "牛乳", quantity: 2, amount: 396, taxRate: .reduced)
+        model.addItem(name: "食パン", amount: 250, taxRate: .reduced)
+        model.addItem(name: "洗剤", amount: 398, taxRate: .standard)
+        model.addItem(name: "弁当", amount: 540)
 
         #expect(model.output.itemTotals.subtotal == 1584)
         #expect(model.output.itemTotals.taxes.map(\.amount) == [51, 39])
@@ -112,10 +112,10 @@ extension EntryModelTests {
         let setup = try await Setup()
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
-        model.state.press(.digit(5))
-        model.state.addItem(name: "値引", amount: -30)
+        model.press(.digit(5))
+        model.addItem(name: "値引", amount: -30)
 
-        model.state.adjustToItems()
+        model.adjustToItems()
 
         #expect(!model.output.canAdjustToItems)
         #expect(model.output.amount == 5)
@@ -126,11 +126,11 @@ extension EntryModelTests {
         let setup = try await Setup()
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
-        model.state.addItem(name: "牛乳", quantity: 2, amount: 396)
-        model.state.addItem(name: "パン", amount: 250)
+        model.addItem(name: "牛乳", quantity: 2, amount: 396)
+        model.addItem(name: "パン", amount: 250)
 
         let matched = model.output.hasItemAdjustment
-        model.state.press(.digit(9))
+        model.press(.digit(9))
 
         #expect(model.output.itemCount == 3)
         #expect(!matched)

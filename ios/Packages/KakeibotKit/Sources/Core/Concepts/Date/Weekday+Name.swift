@@ -1,5 +1,3 @@
-import Core
-
 public extension Weekday {
     var shortName: String {
         switch self {

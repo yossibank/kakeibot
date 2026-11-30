@@ -16,13 +16,13 @@ extension EntryModelTransferTests {
         )
 
         await model.load()
-        model.state.press(.digit(5))
-        model.state.press(.doubleZero)
-        model.state.press(.digit(0))
-        model.state.enter(.fee)
-        model.state.press(.digit(1))
-        model.state.press(.digit(1))
-        model.state.press(.digit(0))
+        model.press(.digit(5))
+        model.press(.doubleZero)
+        model.press(.digit(0))
+        model.enter(.fee)
+        model.press(.digit(1))
+        model.press(.digit(1))
+        model.press(.digit(0))
 
         let saved = await model.save()
         let fee = try #require(saved?.fee)
@@ -80,10 +80,10 @@ extension EntryModelTransferTests {
         )
 
         await model.load()
-        model.state.press(.digit(3))
-        model.state.press(.doubleZero)
-        model.state.press(.digit(0))
-        model.state.setFee(110)
+        model.press(.digit(3))
+        model.press(.doubleZero)
+        model.press(.digit(0))
+        model.setFee(110)
 
         #expect(model.output.isOverSourceBalance)
     }
@@ -115,7 +115,7 @@ extension EntryModelTransferTests {
             of: $0,
             isSource: true
         ) }
-        model.state.setFee(330)
+        model.setFee(330)
         let saved = await model.save()
 
         #expect(model.state.type == .transfer)

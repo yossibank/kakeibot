@@ -1,4 +1,3 @@
-import DesignSystem
 import Store
 
 @MainActor

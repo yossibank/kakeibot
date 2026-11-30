@@ -88,7 +88,7 @@ private extension WalletEditSheet {
                     "最初の残高",
                     calculator: model.state.submodels.calculator,
                     amount: model.output.initialBalance,
-                    onPress: model.state.press,
+                    onPress: model.press,
                     onDismiss: closeAmount,
                     onDone: closeAmount
                 )
@@ -98,7 +98,7 @@ private extension WalletEditSheet {
                 amountDrawer(
                     "今の評価額",
                     calculator: model.state.submodels.valuation,
-                    onPress: model.state.pressValuation,
+                    onPress: model.pressValuation,
                     onDismiss: closeValuation
                 ) {
                     saveValuation()
@@ -113,7 +113,7 @@ private extension WalletEditSheet {
                 amountDrawer(
                     "最初に借りた額",
                     calculator: model.state.submodels.loanAmount,
-                    onPress: model.state.pressLoanAmount,
+                    onPress: model.pressLoanAmount,
                     onDismiss: closeLoanAmount,
                     onDone: closeLoanAmount
                 )

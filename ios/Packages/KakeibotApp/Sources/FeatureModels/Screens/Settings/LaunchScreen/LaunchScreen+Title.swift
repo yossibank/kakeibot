@@ -1,13 +1,8 @@
 import Core
-import DesignSystem
 
 public extension LaunchScreen {
-    static var tabItems: [FloatingTabBar<LaunchScreen>.Item] {
-        let tabs: [LaunchScreen] = [.home, .records, .review, .assets]
-
-        return tabs.map { screen in
-            .init(screen.title, systemImage: screen.systemImage, value: screen)
-        }
+    static var tabs: [LaunchScreen] {
+        [.home, .records, .review, .assets]
     }
 
     var title: String {

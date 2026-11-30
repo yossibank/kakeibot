@@ -68,7 +68,7 @@ extension WalletEditSheet {
         let stroke = isSelected ? Palette.accent : Palette.accent.opacity(.soft)
 
         return Button {
-            model.state.setKind(kind)
+            model.setKind(kind)
         } label: {
             Text(kind.title)
                 .textFont(.footnote)

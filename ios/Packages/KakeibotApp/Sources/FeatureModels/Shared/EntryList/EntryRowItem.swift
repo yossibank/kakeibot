@@ -1,5 +1,4 @@
 import Core
-import DesignSystem
 import Store
 
 public struct EntryRowItem: Identifiable, Equatable, Sendable {
@@ -8,13 +7,20 @@ public struct EntryRowItem: Identifiable, Equatable, Sendable {
     public let title: String
     public let tag: String?
     public let detail: String?
-    public let route: EntryRow.Route?
+    public let route: Route?
     public let memo: String?
     public let amount: Int
     public let type: Entry.Kind
     public let isRecurring: Bool
     public let items: [EntryItem]
     public let taxIncluded: Bool
+}
+
+public extension EntryRowItem {
+    struct Route: Equatable, Sendable {
+        public let source: String
+        public let destination: String
+    }
 }
 
 extension EntryRowItem {
@@ -87,10 +93,10 @@ private extension EntryRowItem {
     static func route(
         for entry: Entry,
         in list: EntryList
-    ) -> EntryRow.Route? {
+    ) -> Route? {
         if let transfer = transfer(of: entry, in: list) {
             return route(for: transfer, in: list).map { route in
-                EntryRow.Route(
+                Route(
                     source: route.source,
                     destination: "\(route.destination) の手数料"
                 )
@@ -105,7 +111,7 @@ private extension EntryRowItem {
             return nil
         }
 
-        return EntryRow.Route(
+        return Route(
             source: source.name,
             destination: destination.name
         )

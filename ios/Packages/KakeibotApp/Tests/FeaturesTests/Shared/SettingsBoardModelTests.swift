@@ -36,14 +36,14 @@ struct SettingsBoardModelTests {
     func asksOneConfirmationAtATime() {
         let board = FakeBoard(visible: ["a", "b"])
 
-        board.state.ask(.delete("a"))
-        board.state.ask(.hide("a"))
+        board.ask(.delete("a"))
+        board.ask(.hide("a"))
         let asked = board.state.presented.prompt
 
-        board.state.closePrompt(.delete("a"))
+        board.closePrompt(.delete("a"))
         let kept = board.state.presented.prompt
 
-        board.state.closePrompt(.hide("a"))
+        board.closePrompt(.hide("a"))
 
         #expect(asked == .hide("a"))
         #expect(asked?.hidingId == "a")
@@ -57,7 +57,7 @@ struct SettingsBoardModelTests {
         let board = FakeBoard(visible: ["a", "b"])
         board.state.presented.openId = "b"
 
-        board.state.open(.edit("a"))
+        board.open(.edit("a"))
 
         #expect(board.state.presented.destination == .edit("a"))
         #expect(board.state.presented.destination?.editingID == "a")

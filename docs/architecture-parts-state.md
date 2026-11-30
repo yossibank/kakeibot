@@ -105,7 +105,27 @@ ID の型（`…ID`・`Identifier<…>`）も裸の値として扱う。その O
 
 設定の一覧の `fields` は、iOS では `SettingsBoardFields` に適合させる。
 
-画面が直に書かない入力は、`Fields` の中で `internal(set)` か `private(set)` にする。モデルの関数で確かめてから入れる。カテゴリの編集のタグと、アイコンの絵文字と文字と、オンボーディングの道筋が当たる。
+画面が直に書かない入力は、`Fields` の中で `internal(set)` か `private(set)` にする。モデルの関数で確かめてから入れる。
+
+| モデル | 閉じた値 | 入れる関数 |
+| --- | --- | --- |
+| TemplateEdit | 口座・カテゴリ・タグ | `setWallet`（引き落としのずれも戻す）・`setCategory`（タグも外す）・`toggleTag` |
+| RecurringEdit | 口座・カテゴリ・振替先 | `setWallet`・`select(category:)`・`selectDestination` |
+| Records | 検索中の印・選んだ行 | `openSearch`・`closeSearch`・`select`・`finishSelecting` |
+| CategoryEdit | タグ・タグを動かしている印・キーボードを見ない印 | `addTag` など・`setMovingTag`・`setIgnoresKeyboard` |
+| SettingsIconEditor | 絵文字と文字 | `inputEmoji`・`inputText` |
+| Onboarding | 道筋 | `choose` |
+
+文字の欄に `Binding` で渡す値は、`public var` に残す（`name`・`memo`・`searchText`）。ほかの値に響かない選択（`billShift`・`billPage`）も残す。
+
+### 画面はモデルの関数を呼ぶ
+
+`State` の値を変える関数は `internal` にし、画面から呼ばない。画面が呼ぶ口は、モデルの `public` の関数だけにする。
+
+- モデルは、同じ名前の関数で `State` の関数に渡す（`model.setCategory(id)`）
+- 設定の一覧の `open`・`ask` などは、`SettingsBoardModel` の拡張が渡す
+- `Features` は別のモジュールなので、`State` の関数を呼ぶとビルドで止まる
+- `presented` の `Shown` の `show`・`close` は、画面が直に呼んでよい
 
 Android の入力の下書きの `data class`（`EntryForm` など）は、`fields.form` に持つ。下書きの外の印（固定費の休日の扱いを人が選んだか）も、`fields` に並べる。
 
@@ -128,11 +148,25 @@ Android の入力の下書きの `data class`（`EntryForm` など）は、`fiel
 | 実行中の印 | 聞き始めている間（声の入力） | `task`（どれを実行中かは鍵） |
 | 走らせ直すための印 | 作り直している間に来た頼み（資産） | 振る舞いを持つ値の型（`RefreshGate`） |
 | 一度だけ頼むための印 | 書いてもらった振り返りの文（振り返り） | 振る舞いを持つ値の型（`CommentRequests`） |
-| 動いている `Task`・`Job` と、認識の部品 | 黙るのを待つ `Task`・声の認識 | モデルの `Runtime`。iOS は `let runtime`、Android は `private val runtime` で持つ |
+| 動いている `Task`・`Job` と、認識の部品 | 黙るのを待つ `Task`・声の認識・資産のまとめを作り直す `Task` | モデルの `Runtime`。iOS は `let runtime`、Android は `private val runtime` で持つ |
 
 `make verify` の state-check が、`Input` の直下を見る。`Task`・`Job` と、実行中の印に見える `Bool` を止める。
 
 印に見えるのは、`needs…`・`isRefreshing` などの名前の物である。iOS で `@ObservationIgnored` を付けた物も含む。
+
+### モデルの Task は runtime に持つ
+
+iOS のモデルで `Task` を作る時は、次のどれかにする。持ち主の無い `Task` は、`run()` が終わっても動き続けるからである。
+
+| 形 | 例 | 止める時 |
+| --- | --- | --- |
+| `runtime` に持つ | 資産の `runtime.refresh`・声の `runtime.silenceTask` | `run()` の終わりか、取り消す操作で `cancel` する |
+| その場で `await` する | バックアップの `await Task.detached` | 待つ人が止まれば一緒に終わる |
+| `Task` を返す関数 | `perform`・`ScreenWait.after`・`EditFlow` の `save`・`delete` | 受け取った人が持つ。書き込みは画面を閉じても終える |
+
+`make verify` の boundary-check が、モデルの `Task` を見る。上の形に当たらない物は、スクリプトの許す一覧に置く。
+
+一覧にあるのは、主のスレッドへ渡すだけの物である。監視の回の取り消し（`ObservationRound`）と、声の大きさ（`EntryVoiceListener`）が当たる。
 
 ## 🪝 タブとメインの値の型
 
@@ -148,7 +182,7 @@ Android の入力の下書きの `data class`（`EntryForm` など）は、`fiel
 | RecurringEdit | `Repayment`（Android は `RecurringRepayment`） | 返済の回数と、回数を自動で決めるか、手で決めた最後の額。`useAutoCount` など（Android は `usingAutoCount` などの値を返す関数） |
 | EntryVoice | `Rounds` | 聞き始めと聞き終わりの回。`start`・`end` |
 | EntryVoice | `Silence` | 黙り始めた時刻。`start(at:)`・`clear`。iOS だけ |
-| Assets | `RefreshGate` | 残高のまとめを作り直している間と、その間に来た頼み。`request`・`next`。iOS だけ |
+| Assets | `RefreshGate` | 残高のまとめを作り直している間と、その間に来た頼み。`request`・`next`・`stop`。iOS だけ |
 | Review | `CommentRequests` | 理由（`reasonRequests`）と振り返り（`noteRequests`）の文を頼んだ鍵。`begin`・`cancel`。iOS だけ |
 | App | `Reveal` | 起動の幕と、輪を回し終えたか、ホームを読み終えたか。iOS だけ |
 | App | `ObservationStop` | 監視が止まったかを持ち、`stop`・`resume` で変える。iOS だけ |

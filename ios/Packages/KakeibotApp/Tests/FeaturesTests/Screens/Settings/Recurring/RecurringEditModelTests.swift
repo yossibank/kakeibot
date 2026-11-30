@@ -109,10 +109,10 @@ struct RecurringEditModelTests {
         let model = RecurringEditModel(parts: .system(setup.database), today: setup.today)
 
         await model.load()
-        model.state.press(.digit(7))
-        model.state.press(.digit(8))
-        model.state.press(.doubleZero)
-        model.state.press(.digit(0))
+        model.press(.digit(7))
+        model.press(.digit(8))
+        model.press(.doubleZero)
+        model.press(.digit(0))
         model.state.fields.memo = "家賃"
         model.state.fields.schedule.day = 27
         model.state.fields.schedule.startDate = start
@@ -135,7 +135,7 @@ struct RecurringEditModelTests {
             today: setup.today
         )
         await without.load()
-        without.state.press(.digit(5))
+        without.press(.digit(5))
         without.state.fields.memo = "家賃"
 
         _ = await without.save(permission: client.permission)
@@ -143,7 +143,7 @@ struct RecurringEditModelTests {
 
         let model = RecurringEditModel(parts: .system(setup.database), today: setup.today)
         await model.load()
-        model.state.press(.digit(5))
+        model.press(.digit(5))
         model.state.fields.memo = "保険"
         model.state.fields.schedule.remindDaysBefore = 1
 
@@ -283,7 +283,7 @@ struct RecurringEditModelTests {
         #expect(model.output.draft.finalAmount == 0)
         #expect(model.output.balanceGap == -16587)
 
-        model.state.useAutoCount()
+        model.useAutoCount()
 
         #expect(model.output.repaymentCount == 240)
         #expect(model.output.balanceGap == nil)
@@ -297,10 +297,10 @@ struct RecurringEditModelTests {
 
         await model.load()
         model.select(.transfer)
-        model.state.press(.digit(3))
-        model.state.press(.digit(0))
-        model.state.press(.doubleZero)
-        model.state.press(.digit(0))
+        model.press(.digit(3))
+        model.press(.digit(0))
+        model.press(.doubleZero)
+        model.press(.digit(0))
         model.state.fields.schedule.day = 26
         model.state.fields.schedule.startDate = start
         let saved = await model.save() != nil
@@ -321,7 +321,7 @@ struct RecurringEditModelTests {
 
         await model.load()
         model.select(.transfer)
-        model.state.press(.digit(5))
+        model.press(.digit(5))
         model.state.fields.toWalletId = model.state.fields.walletId
         let saved = await model.save() != nil
 
@@ -368,7 +368,7 @@ private extension RecurringEditModelTests {
         model.state.fields.schedule.choose(.none)
 
         for key in [AmountCalculator.Key.digit(1), .digit(6), .digit(2), .digit(3), .digit(5)] {
-            model.state.press(key)
+            model.press(key)
         }
 
         return model

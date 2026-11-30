@@ -1,5 +1,4 @@
 import Core
-import DesignSystem
 import Foundation
 import Store
 
@@ -131,9 +130,9 @@ extension EntryModel.Output {
             .map(\.amount)
 
         var seen: Set<Int> = []
-        let ordered = (used + FeeChoiceRow.defaultChoices).filter { seen.insert($0).inserted }
+        let ordered = (used + Entry.feeChoices).filter { seen.insert($0).inserted }
 
-        return Array(ordered.prefix(FeeChoiceRow.defaultChoices.count))
+        return Array(ordered.prefix(Entry.feeChoices.count))
     }
 
     func label(for entry: Entry) -> String {

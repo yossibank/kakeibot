@@ -77,7 +77,7 @@ extension EntryItemSheet {
     }
 
     func edit(_ index: Int) {
-        guard model.state.items.list.indices.contains(index) else {
+        guard model.state.items.hasItem(at: index) else {
             return
         }
 

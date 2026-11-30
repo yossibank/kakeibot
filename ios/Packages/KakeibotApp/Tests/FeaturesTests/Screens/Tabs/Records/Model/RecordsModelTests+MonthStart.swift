@@ -20,7 +20,7 @@ extension RecordsModelTests {
             model.input.list.isLoaded
         }
 
-        model.state.move(months: -3)
+        model.move(months: -3)
         let moved = model.state.cursor.month
 
         try await setup.database.setSetting(.monthStartDay, to: startDay)

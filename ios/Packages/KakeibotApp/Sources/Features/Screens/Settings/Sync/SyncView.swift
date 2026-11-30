@@ -270,7 +270,7 @@ private extension SyncView {
     }
 
     func unlock() {
-        guard let offer = model.state.presented.dialog.current?.offer else {
+        guard let offer = model.state.offer else {
             return
         }
 

@@ -85,7 +85,7 @@ private extension SettingsBoardPage {
             controller: controller,
             errorNotice: model.state.notices.error
         ) {
-            model.state.open(spec.newDestination(in: model))
+            model.open(spec.newDestination(in: model))
         } header: {
             spec.header(in: model)
         } board: {
@@ -111,7 +111,7 @@ private extension SettingsBoardPage {
             ) { item in
                 tileFace(item, isHidden: false)
             } onTap: { item in
-                model.state.open(spec.destination(editing: item))
+                model.open(spec.destination(editing: item))
             }
 
         case .swipeCards:
@@ -154,9 +154,9 @@ private extension SettingsBoardPage {
         ) { item in
             tileFace(item, isHidden: true)
         } onTap: { item in
-            model.state.open(spec.destination(editing: item))
+            model.open(spec.destination(editing: item))
         } onDeleteAll: {
-            model.state.ask(.deleteHidden)
+            model.ask(.deleteHidden)
         }
     }
 
@@ -177,7 +177,7 @@ private extension SettingsBoardPage {
 
     func swipeFace(_ item: Spec.Model.Item) -> some View {
         SwipeRow(id: item.id, openId: Bindable(model.state).presented.openId, role: .hide) {
-            model.state.open(spec.destination(editing: item))
+            model.open(spec.destination(editing: item))
         } onAction: {
             requestHide(item)
         } onDelete: {
@@ -233,7 +233,7 @@ private extension SettingsBoardPage {
         } set: { isShown in
             if !isShown,
                let prompt {
-                model.state.closePrompt(prompt)
+                model.closePrompt(prompt)
             }
         }
     }
@@ -260,7 +260,7 @@ private extension SettingsBoardPage {
             return
         }
 
-        model.state.ask(.hide(item.id))
+        model.ask(.hide(item.id))
     }
 
     func requestDelete(_ item: Spec.Model.Item) {
@@ -269,7 +269,7 @@ private extension SettingsBoardPage {
             return
         }
 
-        model.state.ask(.delete(item.id))
+        model.ask(.delete(item.id))
     }
 
     func confirmDelete(_ item: Spec.Model.Item) {

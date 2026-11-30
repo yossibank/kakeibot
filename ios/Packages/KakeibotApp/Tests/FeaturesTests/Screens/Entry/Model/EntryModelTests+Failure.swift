@@ -42,7 +42,7 @@ extension EntryModelTests {
         await model.load()
         _ = await model.save()
 
-        model.state.press(.digit(1))
+        model.press(.digit(1))
 
         #expect(model.state.notices.error.message == "金額を入れてください")
     }

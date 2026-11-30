@@ -70,7 +70,7 @@ public struct HomeTemplateShelfSheet: View {
             }
         }
         .onDisappear {
-            model.state.closeShelf()
+            model.closeShelf()
         }
     }
 }

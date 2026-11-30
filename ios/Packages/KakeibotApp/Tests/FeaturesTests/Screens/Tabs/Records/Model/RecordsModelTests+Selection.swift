@@ -82,7 +82,7 @@ extension RecordsModelTests {
         let filtered = model.output.selectingAllShown(in: [])
 
         model.state.fields.filter = EntryFilter()
-        model.state.fields.isSearching = true
+        model.openSearch()
         model.state.fields.searchText = "ランチ"
         let searched = model.output.selectingAllShown(in: [])
 

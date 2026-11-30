@@ -70,7 +70,7 @@ private extension RecordsView {
 
     func toggleItems(_ id: Entry.ID) {
         withAnimation(.smooth(duration: 0.36)) {
-            model.state.toggleItems(of: id)
+            model.toggleItems(of: id)
         }
     }
 }

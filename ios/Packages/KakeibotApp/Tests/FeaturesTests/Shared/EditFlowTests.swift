@@ -29,7 +29,7 @@ struct EditFlowTests {
         let database = try AppDatabase.inMemory()
         let model = RewardRuleEditModel(parts: .system(database))
         model.state.fields.name = "自炊した日"
-        model.state.press(.digit(5))
+        model.press(.digit(5))
         try await database.failWrites(to: "reward_rule")
 
         await model.flow.save().value
@@ -137,7 +137,7 @@ struct EditFlowTests {
         let database = try AppDatabase.inMemory()
         let model = RewardRuleEditModel(parts: .system(database))
         model.state.fields.name = "自炊した日"
-        model.state.press(.digit(5))
+        model.press(.digit(5))
         try await database.failWrites(to: "reward_rule")
 
         await model.flow.saveTogglingHidden().value
@@ -198,7 +198,7 @@ struct EditFlowTests {
         let database = try AppDatabase.inMemory()
         let model = AssetsRewardGoalEditModel(parts: .system(database))
         model.state.fields.name = "新しい靴"
-        model.state.press(.digit(8))
+        model.press(.digit(8))
 
         let first = model.flow.save()
         let second = model.flow.save()

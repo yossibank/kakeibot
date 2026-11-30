@@ -1,5 +1,4 @@
 import Core
-import DesignSystem
 import Foundation
 import Observation
 import Store
@@ -229,6 +228,14 @@ public extension BudgetListModel {
             state.notices.error.show(Self.restoreFailedMessage, for: error)
         }
     }
+
+    func choose(_ suggestion: BudgetListModel.Suggestion) {
+        state.choose(suggestion)
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
+    }
 }
 
 private extension BudgetListModel {
@@ -275,7 +282,7 @@ private extension BudgetListModel {
     }
 }
 
-public extension BudgetListModel.State {
+extension BudgetListModel.State {
     func choose(_ suggestion: BudgetListModel.Suggestion) {
         submodels.calculator = AmountCalculator(amount: suggestion.amount)
     }

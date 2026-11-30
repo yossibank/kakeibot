@@ -56,6 +56,7 @@ KakeibotApp/
 │   │   └── Shared/
 │   │       ├── Bill/
 │   │       ├── DateChoice/
+│   │       ├── EntryList/
 │   │       ├── FeatureArt/
 │   │       ├── Model/
 │   │       ├── Notice/
@@ -90,7 +91,7 @@ KakeibotApp/
 | `FeatureModels/Screens/Pro/` | Pro の購入のモデル |
 | `FeatureModels/Screens/Settings/Menu/` | 設定の入口のモデルと、確かめ用のテストデータ（`#if DEBUG`） |
 | `FeatureModels/Shared/Bill/` | これからの引き落としを月のページに分ける |
-| `FeatureModels/Shared/DateChoice/` | 休日のずらしと曜日の表示の名前 |
+| `FeatureModels/Shared/DateChoice/` | 休日のずらしの題 |
 | `FeatureModels/Shared/EntryList/` | 記録の一覧の検索と絞り込み、一覧の行に出す値、記録で選べるカテゴリ・タグ・アイコンと、口座の見出しの言葉 |
 | `FeatureModels/Shared/Model/` | 画面のモデルの監視（失敗で監視し直す）、読み込みと知らせの状態、文言に出す端末の名前（iPhone か iPad）。設定を失敗で戻す形、時計と待ち、値を覚える `Derived`・`DerivedTable` も置く |
 | 同じフォルダの `ScreenOutcome` | 保存できた・消した、の結果をモデルの `state` に置く型 |
@@ -112,7 +113,8 @@ KakeibotApp/
 | `Features/Screens/Tabs/` | Assets・Home・Records・Review |
 | `Features/Screens/WhatsNew/` | お知らせの版と機能の一覧と、それを並べるシート。`View/` にシートとカードとページ送りを置き、版とコマの置き場所は [architecture-naming](architecture-naming.md) にある |
 | `Features/Shared/Bill/` | これからの引き落としの行・月のタブ・見込みと確定の印と、その言葉 |
-| `Features/Shared/DateChoice/` | 月の始まりの日を選ぶ部品 |
+| `Features/Shared/DateChoice/` | 月の始まりの日を選ぶ部品と、週の始まりの選択肢 |
+| `Features/Shared/EntryList/` | 記録の一覧の行の値（`EntryRowItem`）を、DesignSystem の部品の値に変える |
 | `Features/Shared/FeatureArt/` | お知らせと Pro で機能を見せる絵（レシート・伝票・iPhone の枠・見本）と、縮める枠 |
 | `Features/Shared/Model/` | モデルが `state` に置いた結果の変化を、画面が受ける modifier と、タブの外枠（`tabScreen`） |
 | `Features/Shared/Notice/` | 記録・削除の知らせの帯と、取り消しの知らせ（`undoNotice`）とエラーの知らせ（`errorBanner`）。ファイルの頭は、元の型ごとに分かれる |

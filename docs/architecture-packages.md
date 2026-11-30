@@ -19,6 +19,14 @@ Android も同じ分け方で、画面のモデルを `:featuremodels` に置く
 
 `Features` は `Store` に依存しない。DB は `ScreenParts` に包んで受け取り、`FeatureModels` のモデルだけが開く。
 
+`FeatureModels` は `DesignSystem` に依存しない。`Package.swift` の依存に書かないので、ビルドで止まる。
+
+| 物 | 置き場所 |
+| --- | --- |
+| 選択肢・色・寸法などの見た目の型 | モデルは持たない。`Weekday` のような値と文言を返す |
+| 部品に渡す値（`CapsulePicker.Option` など） | `Features` が、モデルの値から組む |
+| モデルとウィジェットで共に使う文言（予算の残り・曜日の短い名前・月の題） | Core |
+
 `Store` の外には、GRDB の型を見せない。
 
 - `AppDatabase` の `writer` と、DB を受け取る `init` は Store の中だけが使う。ほかのパッケージのテストは `@testable import Store` で読む。
@@ -45,7 +53,6 @@ flowchart TD
         AppFeature --> Features
         AppFeature --> FeatureModels
         Features --> FeatureModels
-        FeatureModels --> DesignSystem
         AppFeature --> Notifications
         AppFeature --> Sync
         AppFeature --> DesignSystem
@@ -125,7 +132,7 @@ KakeibotKit/
 | `Concepts/App/` | アプリの版 |
 | `Concepts/Budget/` | 予算と消化 |
 | `Concepts/Category/` | 記録のカテゴリとタグ |
-| `Concepts/Date/` | LocalDate、期間の区切り、祝日、休日のずらし |
+| `Concepts/Date/` | LocalDate と期間の区切り、祝日と休日のずらし、曜日の短い名前と月の題 |
 | `Concepts/Entry/` | 記録と品目、金額の電卓、日ごとのまとめ |
 | `Concepts/Export/V1/` | 書き出しの形 |
 | `Concepts/Icon/` | アイコンとスタンプ |
@@ -140,7 +147,7 @@ KakeibotKit/
 | `Concepts/Voice/` | 話した文から金額・日付・カテゴリ・口座・メモを読む決まり |
 | `Concepts/Wallet/` | 財布と残高 |
 | `Core/Concepts/` の読み出しの型 | DB から読んだ値をまとめた型（`EntryList`・`MonthOverview` など）。DB を知らないので、画面も使う |
-| `Core/Shared/` | 概念をまたいで使う型。型付きの ID・割合・金額の表記、下書きの決まりと問題、文字の前後の空白を除く拡張 |
+| `Core/Shared/` | 概念をまたいで使う型。型付きの ID・割合・金額の表記、下書きの決まりと問題、文字の前後の空白を除く拡張、行の詳しさを `・` でつなぐ拡張 |
 | 同じフォルダの `Deletion` | 取り消しに使う削除の値。中の行は、Kit の中だけが読む |
 | 同じフォルダの `NamedIconDraft` | 名前とアイコンを持つ下書き。カテゴリと口座の下書きが適合する |
 | `Store/Queries/`・`Store/Sync/`・`Store/Writes/` | `Methods/` に `AppDatabase+*.swift` の拡張、`Types/` にそれ以外の型を置く |

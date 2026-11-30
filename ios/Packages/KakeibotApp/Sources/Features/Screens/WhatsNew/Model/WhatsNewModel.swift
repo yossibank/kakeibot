@@ -62,6 +62,12 @@ extension WhatsNewModel {
     }
 }
 
+extension WhatsNewModel {
+    func choose(_ version: String) {
+        state.choose(version)
+    }
+}
+
 extension WhatsNewModel.Output {
     var release: WhatsNewRelease? {
         let releases = WhatsNewRelease.all

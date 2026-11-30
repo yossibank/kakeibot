@@ -1,5 +1,4 @@
 import Core
-import DesignSystem
 import Observation
 
 public extension EntryModel {
@@ -120,6 +119,10 @@ public extension EntryModel.Items {
     var totals: EntryItemTotal {
         EntryItemTotal(list, taxIncluded: taxIncluded)
     }
+
+    func hasItem(at index: Int) -> Bool {
+        list.indices.contains(index)
+    }
 }
 
 extension EntryModel.Items {
@@ -236,7 +239,7 @@ private extension EntryModel.Fields {
     }
 }
 
-public extension EntryModel.State {
+extension EntryModel.State {
     func setDate(_ date: LocalDate) {
         payment.setDate(date)
     }
@@ -337,9 +340,7 @@ public extension EntryModel.State {
 
         keypad.setAmount(items.totals.total)
     }
-}
 
-extension EntryModel.State {
     func setWallet(
         _ id: Wallet.ID?,
         offering categories: [EntryCategory],

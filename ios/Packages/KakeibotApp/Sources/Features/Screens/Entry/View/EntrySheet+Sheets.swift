@@ -6,12 +6,12 @@ import SwiftUI
 extension EntrySheet {
     var sheetBinding: Binding<EntryModel.Sheet?> {
         Binding {
-            model.state.presented.overlay.current?.sheet
+            model.state.sheet
         } set: { sheet in
             if let sheet {
-                model.state.open(sheet)
+                model.open(sheet)
             } else {
-                model.state.closeSheet()
+                model.closeSheet()
             }
         }
     }
@@ -73,7 +73,7 @@ extension EntrySheet {
     }
 
     func open(_ sheet: EntryModel.Sheet) {
-        model.state.open(sheet)
+        model.open(sheet)
     }
 
     func reloadAfterSheet() {

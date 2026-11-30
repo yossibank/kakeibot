@@ -12,9 +12,9 @@ struct RewardRuleEditModelTests {
         let database = try AppDatabase.inMemory()
         let model = RewardRuleEditModel(parts: .system(database))
         model.state.fields.name = "自炊した日"
-        model.state.press(.digit(5))
-        model.state.press(.digit(0))
-        model.state.press(.digit(0))
+        model.press(.digit(5))
+        model.press(.digit(0))
+        model.press(.digit(0))
 
         let isSaved = await model.save() != nil
         let list = try await database.rewardRuleList()
@@ -59,7 +59,7 @@ struct RewardRuleEditModelTests {
         let database = try AppDatabase.inMemory()
         let model = RewardRuleEditModel(parts: .system(database))
         model.state.fields.name = "自炊した日"
-        model.state.press(.digit(5))
+        model.press(.digit(5))
         try await database.failWrites(to: "reward_rule")
 
         let isSaved = await model.save() != nil

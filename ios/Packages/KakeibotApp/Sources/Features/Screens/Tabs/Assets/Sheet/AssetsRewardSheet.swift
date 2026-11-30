@@ -108,7 +108,7 @@ private extension AssetsRewardSheet {
             if isSetUp {
                 Button {
                     withAnimation(.snappy) {
-                        model.state.toggleGuide()
+                        model.toggleGuide()
                     }
                 } label: {
                     HStack(spacing: 8) {

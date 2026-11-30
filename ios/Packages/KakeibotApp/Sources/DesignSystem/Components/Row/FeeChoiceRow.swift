@@ -29,10 +29,6 @@ public struct FeeChoiceRow: View {
     }
 }
 
-public extension FeeChoiceRow {
-    static let defaultChoices = [110, 220, 330, 440]
-}
-
 private extension FeeChoiceRow {
     func button(_ amount: Int) -> some View {
         let title = amount == 0 ? "なし" : Yen.text(amount)

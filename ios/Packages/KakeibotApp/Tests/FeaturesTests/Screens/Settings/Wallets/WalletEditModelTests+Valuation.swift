@@ -12,13 +12,13 @@ extension WalletEditModelTests {
         let today = LocalDate(Date(), in: .current)
         let adding = WalletEditModel(parts: .system(setup.database))
         adding.state.fields.name = "積立"
-        adding.state.setKind(.investment)
+        adding.setKind(.investment)
         let saved = try #require(await adding.save())
         try await setup.database.saveValuation(150_000, of: saved.id, on: today, at: Date())
         let model = WalletEditModel(parts: .system(setup.database), editing: saved.id)
         await model.load()
 
-        model.state.setKind(.bank)
+        model.setKind(.bank)
 
         #expect(model.output.draft.problems == [.valuedKindLocked])
     }
@@ -28,15 +28,15 @@ extension WalletEditModelTests {
         let setup = try await Setup()
         let adding = WalletEditModel(parts: .system(setup.database))
         adding.state.fields.name = "積立"
-        adding.state.setKind(.investment)
+        adding.setKind(.investment)
         let saved = try #require(await adding.save())
         let model = WalletEditModel(parts: .system(setup.database), editing: saved.id)
         await model.load()
 
-        model.state.pressValuation(.digit(5))
+        model.pressValuation(.digit(5))
         _ = await model.saveValuation()
         let isChanged = model.flow.output.isChanged
-        model.state.setKind(.bank)
+        model.setKind(.bank)
 
         #expect(!isChanged)
         #expect(!model.flow.output.canSave)
@@ -49,7 +49,7 @@ extension WalletEditModelTests {
         let today = LocalDate(Date(), in: .current)
         let adding = WalletEditModel(parts: .system(setup.database))
         adding.state.fields.name = "積立"
-        adding.state.setKind(.investment)
+        adding.setKind(.investment)
         let saved = try #require(await adding.save())
         try await setup.database.saveValuation(5, of: saved.id, on: today, at: Date())
         let model = WalletEditModel(parts: .system(setup.database), editing: saved.id)
@@ -58,7 +58,7 @@ extension WalletEditModelTests {
 
         _ = await model.deleteValuation(valuation.id)
         let isChanged = model.flow.output.isChanged
-        model.state.setKind(.bank)
+        model.setKind(.bank)
 
         #expect(!isChanged)
         #expect(model.flow.output.canSave)
@@ -69,22 +69,22 @@ extension WalletEditModelTests {
         let setup = try await Setup()
         let adding = WalletEditModel(parts: .system(setup.database))
         adding.state.fields.name = "つみたて"
-        adding.state.setKind(.investment)
-        adding.state.press(.digit(1))
-        adding.state.press(.doubleZero)
-        adding.state.press(.doubleZero)
-        adding.state.press(.digit(0))
+        adding.setKind(.investment)
+        adding.press(.digit(1))
+        adding.press(.doubleZero)
+        adding.press(.doubleZero)
+        adding.press(.digit(0))
         let saved = try #require(await adding.save())
 
         let model = WalletEditModel(parts: .system(setup.database), editing: saved.id)
         await model.load()
         model.startValuation()
         let start = model.state.submodels.valuation.amount
-        model.state.pressValuation(.clear)
-        model.state.pressValuation(.digit(1))
-        model.state.pressValuation(.digit(2))
-        model.state.pressValuation(.doubleZero)
-        model.state.pressValuation(.doubleZero)
+        model.pressValuation(.clear)
+        model.pressValuation(.digit(1))
+        model.pressValuation(.digit(2))
+        model.pressValuation(.doubleZero)
+        model.pressValuation(.doubleZero)
         let isSaved = await model.saveValuation()
 
         let reloaded = WalletEditModel(parts: .system(setup.database), editing: saved.id)
@@ -103,15 +103,15 @@ extension WalletEditModelTests {
         let setup = try await Setup()
         let adding = WalletEditModel(parts: .system(setup.database))
         adding.state.fields.name = "つみたて"
-        adding.state.setKind(.investment)
-        adding.state.press(.digit(5))
-        adding.state.press(.doubleZero)
+        adding.setKind(.investment)
+        adding.press(.digit(5))
+        adding.press(.doubleZero)
         let saved = try #require(await adding.save())
 
         let model = WalletEditModel(parts: .system(setup.database), editing: saved.id)
         await model.load()
         model.startValuation()
-        model.state.pressValuation(.digit(9))
+        model.pressValuation(.digit(9))
         _ = await model.saveValuation()
         let valued = model.input.balance
         let id = try #require(model.input.valuations.first?.id)
@@ -128,15 +128,15 @@ extension WalletEditModelTests {
         let setup = try await Setup()
         let adding = WalletEditModel(parts: .system(setup.database))
         adding.state.fields.name = "つみたて"
-        adding.state.setKind(.investment)
-        adding.state.press(.digit(5))
-        adding.state.press(.doubleZero)
+        adding.setKind(.investment)
+        adding.press(.digit(5))
+        adding.press(.doubleZero)
         let saved = try #require(await adding.save())
 
         let model = WalletEditModel(parts: .system(setup.database), editing: saved.id)
         await model.load()
         model.startValuation()
-        model.state.pressValuation(.digit(9))
+        model.pressValuation(.digit(9))
         _ = await model.saveValuation()
         let id = try #require(model.input.valuations.first?.id)
 
@@ -152,15 +152,15 @@ extension WalletEditModelTests {
         let setup = try await Setup()
         let adding = WalletEditModel(parts: .system(setup.database))
         adding.state.fields.name = "つみたて"
-        adding.state.setKind(.investment)
-        adding.state.press(.digit(5))
-        adding.state.press(.doubleZero)
+        adding.setKind(.investment)
+        adding.press(.digit(5))
+        adding.press(.doubleZero)
         let saved = try #require(await adding.save())
 
         let model = WalletEditModel(parts: .system(setup.database), editing: saved.id)
         await model.load()
         model.startValuation()
-        model.state.pressValuation(.digit(9))
+        model.pressValuation(.digit(9))
         _ = await model.saveValuation()
         let id = try #require(model.input.valuations.first?.id)
         _ = try await setup.database.deleteValuation(id)

@@ -3,7 +3,7 @@ import FeatureModels
 import SwiftUI
 
 struct MainTabBar: View {
-    let state: MainModel.State
+    let model: MainModel
     let hasSidebar: Bool
     let isAddHinted: Bool
     let onAdd: () -> Void
@@ -31,9 +31,9 @@ struct MainTabBar: View {
 private extension MainTabBar {
     var selection: Binding<MainModel.Tab> {
         Binding {
-            state.tabs.current
+            model.state.tabs.current
         } set: { tab in
-            state.select(tab)
+            model.select(tab)
         }
     }
 }

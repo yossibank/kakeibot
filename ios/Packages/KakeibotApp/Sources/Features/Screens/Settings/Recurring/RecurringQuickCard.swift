@@ -82,7 +82,7 @@ private extension RecurringQuickCard {
                     icon: model.output.icon(for: wallet),
                     isSelected: model.state.fields.walletId == wallet.id
                 ) {
-                    model.state.setWallet(wallet.id)
+                    model.setWallet(wallet.id)
                 }
             }
 
@@ -108,7 +108,7 @@ private extension RecurringQuickCard {
                 icon: model.output.icon(for: wallet),
                 isSelected: model.state.fields.toWalletId == wallet.id
             ) {
-                model.state.selectDestination(wallet.id)
+                model.selectDestination(wallet.id)
             }
         }
     }
@@ -127,7 +127,7 @@ private extension RecurringQuickCard {
     var scheduleHeader: some View {
         Button {
             withAnimation(.snappy) {
-                model.state.fields.schedule.isOpen.toggle()
+                model.toggleSchedule()
             }
         } label: {
             HStack(alignment: .firstTextBaseline) {

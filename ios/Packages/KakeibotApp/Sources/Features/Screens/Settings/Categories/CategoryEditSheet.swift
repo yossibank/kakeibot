@@ -63,7 +63,7 @@ public struct CategoryEditSheet: View {
         )
         .onChange(of: focus) {
             if focus != nil {
-                model.state.setIgnoresKeyboard(false)
+                model.setIgnoresKeyboard(false)
             }
         }
         .onOutcome(model.state.outcome) { _ in
@@ -189,10 +189,10 @@ private extension CategoryEditSheet {
             } onAdd: {
                 addTag()
             } onMove: { id, index in
-                model.state.moveTag(id, to: index)
+                model.moveTag(id, to: index)
             }
             .onPreferenceChange(TagLineMovingKey.self) { isMoving in
-                model.state.setMovingTag(isMoving)
+                model.setMovingTag(isMoving)
             }
 
             if model.state.fields.tags.count > 1 {
@@ -226,7 +226,7 @@ private extension CategoryEditSheet {
     }
 
     var graphColor: Color {
-        Color(hex: model.state.submodels.icon.state.fields.color) ?? Palette.subtext
+        Color(hex: model.output.iconColor) ?? Palette.subtext
     }
 
     var deletion: SettingsConfirmation {
@@ -255,7 +255,7 @@ private extension CategoryEditSheet {
         Binding {
             model.state.presented.tagEdit?.name ?? ""
         } set: { name in
-            model.state.inputTag(name)
+            model.inputTag(name)
         }
     }
 
@@ -269,7 +269,7 @@ private extension CategoryEditSheet {
         }
 
         return {
-            model.state.removeTag(id)
+            model.removeTag(id)
             closeTag()
         }
     }

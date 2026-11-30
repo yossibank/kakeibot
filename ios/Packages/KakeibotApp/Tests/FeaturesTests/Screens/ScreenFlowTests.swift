@@ -34,8 +34,8 @@ struct ScreenFlowTests {
         let recorded = try await setup.record(1200)
         let editor = await setup.entryModel(editing: recorded.entry.id)
 
-        editor.state.press(.delete)
-        editor.state.setDate(lastMonth)
+        editor.press(.delete)
+        editor.setDate(lastMonth)
         let edited = try #require(await editor.save())
         await tabs.wait { $0.amounts.allSatisfy { $0 == [120] } }
 
@@ -46,7 +46,7 @@ struct ScreenFlowTests {
         #expect(tabs.balance(of: setup.cash) == -120)
         #expect(tabs.assets.output.changeFromLastMonth == 0)
 
-        tabs.records.state.move(months: -1)
+        tabs.records.move(months: -1)
         tabs.review.move(by: -1)
 
         #expect(tabs.records.output.days.map(\.date) == [lastMonth])
@@ -131,8 +131,8 @@ struct ScreenFlowTests {
         let setup = try await Setup()
         let tabs = await setup.openTabs()
         let entry = await setup.entryModel()
-        entry.state.addItem(name: "牛乳", amount: 250)
-        entry.state.addItem(name: "パン", amount: 180)
+        entry.addItem(name: "牛乳", amount: 250)
+        entry.addItem(name: "パン", amount: 180)
         let recorded = try #require(await entry.save())
         await tabs.wait { $0.amounts.allSatisfy { $0 == [430] } }
 

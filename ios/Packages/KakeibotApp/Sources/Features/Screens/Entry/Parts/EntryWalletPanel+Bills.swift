@@ -43,7 +43,7 @@ private extension EntryWalletPanel {
     var billHeader: some View {
         Button {
             withAnimation(.snappy) {
-                model.state.openBills(!shown.isBillOpen)
+                model.openBills(!shown.isBillOpen)
             }
         } label: {
             HStack(spacing: 8) {

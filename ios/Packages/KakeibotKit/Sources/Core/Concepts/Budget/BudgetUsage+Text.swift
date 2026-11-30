@@ -1,5 +1,3 @@
-import Core
-
 public extension BudgetUsage {
     var remainingTitle: String {
         isOver ? "予算オーバー" : "今月あといくら"

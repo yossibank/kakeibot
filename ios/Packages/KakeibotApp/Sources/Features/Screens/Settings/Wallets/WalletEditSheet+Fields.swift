@@ -275,7 +275,7 @@ extension WalletEditSheet {
 
         return Button {
             withAnimation(.snappy) {
-                model.state.setNegative(isNegative)
+                model.setNegative(isNegative)
             }
         } label: {
             VStack(alignment: .leading, spacing: 2) {

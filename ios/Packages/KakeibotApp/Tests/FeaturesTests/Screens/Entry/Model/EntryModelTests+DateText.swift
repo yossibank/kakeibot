@@ -49,7 +49,7 @@ extension EntryModelTests {
     func switchesQuickDate(text: String, expected: String) async throws {
         let model = try await Self.newModel()
         let today = try #require(LocalDate("2026-10-12"))
-        try model.state.setDate(#require(LocalDate(text)))
+        try model.setDate(#require(LocalDate(text)))
         let quick = model.output.quickDate(today: today)
         #expect(quick == LocalDate(expected))
     }

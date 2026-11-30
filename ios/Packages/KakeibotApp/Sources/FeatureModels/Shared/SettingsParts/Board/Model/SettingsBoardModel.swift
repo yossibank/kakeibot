@@ -1,5 +1,4 @@
 import Core
-import DesignSystem
 import Store
 
 @MainActor
@@ -27,6 +26,22 @@ public protocol SettingsBoardModel: ScreenPerforming {
 }
 
 public extension SettingsBoardModel {
+    func setMovingOrder(_ order: [Item.ID]?) {
+        state.setMovingOrder(order)
+    }
+
+    func open(_ destination: State.Destination) {
+        state.open(destination)
+    }
+
+    func ask(_ prompt: SettingsBoardPrompt<Item.ID>) {
+        state.ask(prompt)
+    }
+
+    func closePrompt(_ prompt: SettingsBoardPrompt<Item.ID>) {
+        state.closePrompt(prompt)
+    }
+
     func reload() async {
         await load()
     }

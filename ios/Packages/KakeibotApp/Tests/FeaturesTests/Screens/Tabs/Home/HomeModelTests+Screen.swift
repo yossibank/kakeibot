@@ -19,13 +19,13 @@ extension HomeModelTests {
         let tally = try #require(book.tallies(in: month).first)
         let model = HomeModel(parts: .system(setup.database), today: setup.today)
 
-        let empty = model.state.takePendingDay()
+        let empty = model.takePendingDay()
 
         model.state.presented.stamp.show(tally)
-        model.state.pickStampDay(date)
+        model.pickStampDay(date)
 
-        let first = model.state.takePendingDay()
-        let second = model.state.takePendingDay()
+        let first = model.takePendingDay()
+        let second = model.takePendingDay()
 
         #expect(empty == nil)
         #expect(model.state.presented.stamp.current == nil)
@@ -41,7 +41,7 @@ extension HomeModelTests {
         model.state.fields.shelfQuery = "カフェ"
         model.state.presented.shelf.show(.editing)
         model.state.fields.templateType = .income
-        model.state.closeShelf()
+        model.closeShelf()
 
         #expect(model.state.fields.shelfQuery.isEmpty)
         #expect(model.state.presented.shelf.current == nil)
@@ -53,14 +53,14 @@ extension HomeModelTests {
         let setup = try await Setup()
         let model = HomeModel(parts: .system(setup.database), today: setup.today)
 
-        model.state.finishCustomizing()
+        model.finishCustomizing()
         let untouched = model.state.presented.glow.current
 
-        model.state.customize(.theme)
-        model.state.customize(.launchScreen)
+        model.customize(.theme)
+        model.customize(.launchScreen)
         let pending = model.state.presented.glow.current
 
-        model.state.finishCustomizing()
+        model.finishCustomizing()
 
         #expect(untouched == nil)
         #expect(pending == nil)

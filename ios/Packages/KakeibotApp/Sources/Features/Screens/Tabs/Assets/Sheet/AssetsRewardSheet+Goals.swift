@@ -13,14 +13,14 @@ extension AssetsRewardSheet {
 
                 if !model.output.waitingGoals.isEmpty {
                     ToolButton(systemImage: "plus") {
-                        model.state.editGoal(nil)
+                        model.editGoal(nil)
                     }
                 }
             }
 
             if model.output.waitingGoals.isEmpty {
                 AddButton("欲しい物を目標にする") {
-                    model.state.editGoal(nil)
+                    model.editGoal(nil)
                 }
             } else {
                 ForEach(model.output.waitingGoals) { goal in
@@ -58,7 +58,7 @@ private extension AssetsRewardSheet {
         )
         .contentShape(.rect)
         .onTapGesture {
-            model.state.editGoal(goal)
+            model.editGoal(goal)
         }
     }
 
