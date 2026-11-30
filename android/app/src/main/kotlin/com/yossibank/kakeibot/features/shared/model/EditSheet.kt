@@ -139,7 +139,7 @@ private fun UnsavedHideDialog(
                 text = "保存していない変更があります",
                 color = Palette.text,
                 style = textFont(
-                    size = FontSize.Body,
+                    size = FontSize.body,
                     weight = FontWeight.SemiBold,
                 ),
             )

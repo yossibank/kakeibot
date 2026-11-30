@@ -28,7 +28,7 @@ fun NoticeBanner(
             .clickable(onClick = onClose)
             .padding(12.dp),
         color = Palette.rose,
-        style = textFont(style = FontTextStyle.Caption),
+        style = textFont(style = FontTextStyle.caption),
     )
 }
 

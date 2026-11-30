@@ -41,13 +41,13 @@ class EntryModel(
     private val dependencies = Dependencies(parts.database, parts.clock)
 
     enum class Field {
-        Category,
-        Wallet,
-        ToWallet,
-        Date,
-        Amount,
-        Fee,
-        Transfer,
+        category,
+        wallet,
+        toWallet,
+        date,
+        amount,
+        fee,
+        transfer,
     }
 
     sealed interface Outcome {
@@ -169,8 +169,8 @@ class EntryModel(
     internal suspend fun loadHistory() {
         val database = dependencies.database
 
-        input.recentItemNames = database.recentItemNames(limit = RECENT_ITEM_NAME_LIMIT)
-        input.recentMemos = database.recentMemos(limit = RECENT_MEMO_LIMIT)
+        input.recentItemNames = database.recentItemNames(limit = recentItemNameLimit)
+        input.recentMemos = database.recentMemos(limit = recentMemoLimit)
         input.history = database.entryList()
     }
 

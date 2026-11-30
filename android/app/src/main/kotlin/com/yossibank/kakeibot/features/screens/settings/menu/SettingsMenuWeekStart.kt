@@ -38,7 +38,7 @@ fun SettingsMenuWeekStart(
         Text(
             text = "カレンダーの左端の曜日と、振り返りの 1 週間の区切りに使います。",
             color = Palette.subtext,
-            style = textFont(style = FontTextStyle.Footnote),
+            style = textFont(style = FontTextStyle.footnote),
         )
 
         FlowRow(

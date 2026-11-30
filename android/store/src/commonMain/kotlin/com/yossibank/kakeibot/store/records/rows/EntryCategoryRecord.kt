@@ -11,12 +11,12 @@ import com.yossibank.kakeibot.core.concepts.category.EntryCategory
 import com.yossibank.kakeibot.core.concepts.icon.Icon
 import com.yossibank.kakeibot.core.concepts.wallet.Wallet
 import com.yossibank.kakeibot.core.shared.Identifier
-import com.yossibank.kakeibot.store.records.protocols.ArchivableRecord
-import com.yossibank.kakeibot.store.records.protocols.TableBinding
-import com.yossibank.kakeibot.store.records.protocols.UpdatableDao
-import com.yossibank.kakeibot.store.records.protocols.decoded
-import com.yossibank.kakeibot.store.records.protocols.storedInstant
-import com.yossibank.kakeibot.store.records.protocols.storedValue
+import com.yossibank.kakeibot.store.records.interfaces.ArchivableRecord
+import com.yossibank.kakeibot.store.records.interfaces.TableBinding
+import com.yossibank.kakeibot.store.records.interfaces.UpdatableDao
+import com.yossibank.kakeibot.store.records.interfaces.decoded
+import com.yossibank.kakeibot.store.records.interfaces.storedInstant
+import com.yossibank.kakeibot.store.records.interfaces.storedValue
 import com.yossibank.kakeibot.store.records.values.databaseValue
 import com.yossibank.kakeibot.store.records.values.fromDatabaseValue
 

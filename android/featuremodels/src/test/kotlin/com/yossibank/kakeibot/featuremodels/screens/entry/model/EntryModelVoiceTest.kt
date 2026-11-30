@@ -36,7 +36,7 @@ class EntryModelVoiceTest {
         assertEquals(wallet.id, walletId)
         assertEquals("コンビニ", store)
         assertEquals(listOf(true, true, true), fromVoice)
-        assertEquals(EntryModel.Field.Amount, model.state.focus.field)
+        assertEquals(EntryModel.Field.amount, model.state.focus.field)
         assertEquals(0, model.output.amount)
         assertEquals(setup.today, model.state.fields.form.date)
         assertEquals("", model.state.fields.form.memo)
@@ -85,7 +85,7 @@ class EntryModelVoiceTest {
     fun hidesVoiceForTransfers() = modelTest(today = "2026-10-12") { setup ->
         val model = setup.loadedModel()
         val expense = model.output.showsVoice
-        model.state.focus(EntryModel.Field.Amount)
+        model.state.focus(EntryModel.Field.amount)
         val keypad = model.output.showsVoice
 
         model.select(Entry.Kind.transfer)

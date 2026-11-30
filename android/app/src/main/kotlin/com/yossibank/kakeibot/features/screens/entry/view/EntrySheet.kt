@@ -131,12 +131,12 @@ private fun EntrySheetEffects(
     }
 
     HapticEffect(
-        haptic = Haptic.LightImpact,
+        haptic = Haptic.lightImpact,
         trigger = voice.state.rounds.starts,
     )
 
     HapticEffect(
-        haptic = Haptic.LightImpact,
+        haptic = Haptic.lightImpact,
         trigger = voice.state.rounds.ends,
     )
 

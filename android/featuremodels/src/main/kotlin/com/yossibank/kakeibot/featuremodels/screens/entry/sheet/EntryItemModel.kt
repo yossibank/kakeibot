@@ -19,8 +19,8 @@ class EntryItemModel(
     val state = EntryItemModelState(wait)
 
     enum class Target {
-        Unit,
-        Quantity,
+        unit,
+        quantity,
     }
 
     data class Editing(
@@ -31,7 +31,7 @@ class EntryItemModel(
     data class Draft(
         val name: String = "",
         val taxRate: AmountCalculator.TaxRate? = null,
-        val target: Target = Target.Unit,
+        val target: Target = Target.unit,
         val unit: AmountCalculator = AmountCalculator(),
         val quantity: AmountCalculator = AmountCalculator(amount = 1),
         val isDiscount: Boolean = false,
@@ -44,7 +44,7 @@ class EntryItemModel(
             get() = maxOf(1, quantity.amount)
 
         val activeCalculator: AmountCalculator
-            get() = if (target == Target.Unit) unit else quantity
+            get() = if (target == Target.unit) unit else quantity
 
         val lineQuantity: Int
             get() = keptItem?.quantity ?: quantityValue
@@ -69,12 +69,12 @@ class EntryItemModel(
         fun isEditing(index: Int): Boolean = editing?.index == index
 
         fun pressed(key: AmountCalculator.Key): Draft = when (target) {
-            Target.Unit -> copy(unit = unit.press(key))
-            Target.Quantity -> copy(quantity = quantity.press(key))
+            Target.unit -> copy(unit = unit.press(key))
+            Target.quantity -> copy(quantity = quantity.press(key))
         }
 
         fun halved(): Draft = copy(
-            target = Target.Unit,
+            target = Target.unit,
             unit = AmountCalculator(amount = unit.amount / 2),
         )
 

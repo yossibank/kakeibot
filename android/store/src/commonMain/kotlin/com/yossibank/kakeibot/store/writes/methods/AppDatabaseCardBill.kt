@@ -7,12 +7,11 @@ import com.yossibank.kakeibot.core.concepts.recurring.Recurring
 import com.yossibank.kakeibot.core.concepts.recurring.amount
 import com.yossibank.kakeibot.core.concepts.recurring.billMonth
 import com.yossibank.kakeibot.core.concepts.recurring.billingPeriod
-import com.yossibank.kakeibot.core.concepts.recurring.isRecorded
 import com.yossibank.kakeibot.core.concepts.recurring.occurrences
 import com.yossibank.kakeibot.core.concepts.wallet.Wallet
 import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.store.database.AppDatabase
-import com.yossibank.kakeibot.store.records.protocols.decoded
+import com.yossibank.kakeibot.store.records.interfaces.decoded
 import com.yossibank.kakeibot.store.records.rows.EntryRecord
 import com.yossibank.kakeibot.store.records.rows.RecurringRecord
 import com.yossibank.kakeibot.store.records.rows.entry
@@ -244,9 +243,9 @@ private fun Recurring.candidates(
     entry: Entry,
     through: LocalDate,
 ): List<Recurring.Occurrence> {
-    val shift = MAX_HOLIDAY_SHIFT_DAYS
+    val shift = maxHolidayShiftDays
     val paidStart = entry.date.adding(days = -shift)
-    val searchEnd = entry.date.adding(days = BILL_SEARCH_DAYS)
+    val searchEnd = entry.date.adding(days = billSearchDays)
     val paidEnd = minOf(searchEnd, through)
 
     val paid = occurrences(
@@ -278,7 +277,7 @@ private fun Recurring.candidates(
     return paid + carried
 }
 
-private const val MAX_PERIOD_DAYS = 31
-private const val MAX_PAYMENT_LAG_DAYS = 31
-private const val MAX_HOLIDAY_SHIFT_DAYS = 10
-private const val BILL_SEARCH_DAYS = MAX_PERIOD_DAYS + MAX_PAYMENT_LAG_DAYS + MAX_HOLIDAY_SHIFT_DAYS
+private const val maxPeriodDays = 31
+private const val maxPaymentLagDays = 31
+private const val maxHolidayShiftDays = 10
+private const val billSearchDays = maxPeriodDays + maxPaymentLagDays + maxHolidayShiftDays

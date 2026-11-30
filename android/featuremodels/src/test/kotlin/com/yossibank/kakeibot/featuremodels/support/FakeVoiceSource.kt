@@ -34,7 +34,7 @@ internal class FakeVoiceSource : EntryVoiceSource {
 
     override fun close() = Unit
 
-    override fun download(): Outcome = Outcome.Unsupported
+    override fun download(): Outcome = Outcome.unsupported
 
     fun hear(level: Float) {
         receive?.invoke(EntryVoiceEvent.Level(level))

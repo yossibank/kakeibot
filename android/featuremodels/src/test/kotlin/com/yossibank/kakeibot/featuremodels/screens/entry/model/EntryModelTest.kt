@@ -66,7 +66,7 @@ class EntryModelTest {
 
         assertEquals(options.expenseCategories.first().id, model.state.fields.form.categoryId)
         assertEquals(options.wallets.first().id, model.state.fields.form.walletId)
-        assertEquals(EntryModel.Field.Category, model.state.focus.field)
+        assertEquals(EntryModel.Field.category, model.state.focus.field)
         assertTrue(model.output.isBlank)
         assertTrue(model.output.showsRecent)
     }
@@ -340,7 +340,7 @@ class EntryModelTest {
 
         assertEquals(7, model.output.amount)
         assertEquals("おやつ", model.state.fields.form.memo)
-        assertEquals(EntryModel.Field.Amount, model.state.focus.field)
+        assertEquals(EntryModel.Field.amount, model.state.focus.field)
     }
 
     @Test

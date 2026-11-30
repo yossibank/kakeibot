@@ -40,12 +40,12 @@ internal fun TotalCard(
         Text(
             text = "今月の${type.title}",
             color = Palette.accent,
-            style = textFont(style = FontTextStyle.Caption2),
+            style = textFont(style = FontTextStyle.caption2),
         )
 
         AmountText(
             amount = total.clamped,
-            style = displayFont(size = FontSize.Headline),
+            style = displayFont(size = FontSize.headline),
             color = Palette.accentStrong,
         )
     }
@@ -71,7 +71,7 @@ internal fun EmptyNote(text: String) {
         Text(
             text = text,
             color = Palette.subtext,
-            style = textFont(style = FontTextStyle.Subheadline),
+            style = textFont(style = FontTextStyle.subheadline),
         )
     }
 }

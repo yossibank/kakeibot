@@ -5,9 +5,8 @@ import com.yossibank.kakeibot.core.concepts.entry.EntryTemplateDraft
 import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.store.database.AppDatabase
 import com.yossibank.kakeibot.store.database.write
-import com.yossibank.kakeibot.store.records.protocols.decoded
-import com.yossibank.kakeibot.store.records.protocols.nextSortOrder
-import com.yossibank.kakeibot.store.records.protocols.reorder
+import com.yossibank.kakeibot.store.records.interfaces.decoded
+import com.yossibank.kakeibot.store.records.interfaces.nextSortOrder
 import com.yossibank.kakeibot.store.records.rows.EntryRecord
 import com.yossibank.kakeibot.store.records.rows.EntryTemplateRecord
 import com.yossibank.kakeibot.store.records.rows.entry

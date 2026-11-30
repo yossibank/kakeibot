@@ -52,12 +52,12 @@ private fun BalanceBar(bar: ReviewModel.BalanceBar) {
                 text = bar.title,
                 modifier = Modifier.weight(1f),
                 color = Palette.subtext,
-                style = textFont(style = FontTextStyle.Caption),
+                style = textFont(style = FontTextStyle.caption),
             )
 
             AmountText(
                 amount = bar.amount.clamped,
-                style = displayFont(size = FontSize.Body),
+                style = displayFont(size = FontSize.body),
                 type = bar.type,
             )
         }
@@ -67,7 +67,7 @@ private fun BalanceBar(bar: ReviewModel.BalanceBar) {
                 .fillMaxWidth()
                 .height(6.dp)
                 .clip(CircleShape)
-                .background(tint.opacity(Emphasis.Faint)),
+                .background(tint.opacity(Emphasis.faint)),
         ) {
             Box(
                 modifier = Modifier

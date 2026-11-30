@@ -35,7 +35,7 @@ fun EntryTransferArea(
             Text(
                 text = "チャージ・カードの支払い・口座のあいだの移動",
                 color = Palette.subtext,
-                style = textFont(size = FontSize.Caption),
+                style = textFont(size = FontSize.caption),
             )
         }
 

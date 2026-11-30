@@ -27,7 +27,7 @@ class EntryModelOutput(
 
     val activeCalculator: AmountCalculator
         get() = if (state.focus.field ==
-            EntryModel.Field.Fee
+            EntryModel.Field.fee
         ) {
             state.submodels.feeCalculator
         } else {

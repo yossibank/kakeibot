@@ -89,7 +89,7 @@ private fun HiddenHeader(
             Text(
                 text = "長押しで上に動かすと戻せます",
                 color = Palette.subtext,
-                style = textFont(style = FontTextStyle.Caption2),
+                style = textFont(style = FontTextStyle.caption2),
             )
         }
     }
@@ -122,7 +122,7 @@ private fun RowScope.ToggleButton(
             text = "非表示の固定費（$count）",
             color = Palette.accent,
             style = textFont(
-                style = FontTextStyle.Caption,
+                style = FontTextStyle.caption,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -148,7 +148,7 @@ private fun DeleteAllButton(onDeleteAll: () -> Unit) {
         Text(
             text = "まとめて削除",
             color = Palette.rose,
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
     }
 }

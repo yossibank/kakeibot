@@ -33,11 +33,11 @@ fun IconTile(
         modifier = modifier
             .size(size)
             .background(
-                color = color.opacity(Emphasis.Subtle),
+                color = color.opacity(Emphasis.subtle),
                 shape = shape,
             ).border(
                 width = 1.dp,
-                color = color.opacity(Emphasis.Medium),
+                color = color.opacity(Emphasis.medium),
                 shape = shape,
             ),
         contentAlignment = Alignment.Center,

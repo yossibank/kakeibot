@@ -84,7 +84,7 @@ private fun OpenFailedView(onRetry: () -> Unit) {
         Text(
             text = "データを開けませんでした",
             color = Palette.text,
-            style = textFont(style = FontTextStyle.Title3),
+            style = textFont(style = FontTextStyle.title3),
         )
 
         Text(

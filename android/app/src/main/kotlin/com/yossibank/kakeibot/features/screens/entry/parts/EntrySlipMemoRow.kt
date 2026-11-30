@@ -5,42 +5,27 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.R
-import com.yossibank.kakeibot.core.concepts.entry.Entry
-import com.yossibank.kakeibot.designsystem.components.icon.IconTile
 import com.yossibank.kakeibot.designsystem.components.input.PlaceholderTextField
-import com.yossibank.kakeibot.designsystem.components.surface.card
 import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.Palette
-import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
@@ -49,7 +34,6 @@ import com.yossibank.kakeibot.featuremodels.screens.entry.model.itemAdjustment
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.itemTotal
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.showsItems
 import com.yossibank.kakeibot.featuremodels.shared.amount.AmountText
-import com.yossibank.kakeibot.features.screens.entry.voice.EntryVoiceWave
 
 @Composable
 fun EntrySlipMemoRow(
@@ -76,7 +60,7 @@ fun EntrySlipMemoRow(
             value = model.state.fields.form.memo,
             onChange = { memo -> model.state.update { copy(memo = memo) } },
             placeholder = "店名や買ったものをメモ",
-            style = textFont(size = FontSize.Body),
+            style = textFont(size = FontSize.body),
             modifier = Modifier
                 .weight(1f)
                 .voiceUnderline(model.output.isMemoFromVoice),
@@ -96,7 +80,7 @@ fun EntrySlipMemoRow(
                     .clip(CircleShape)
                     .border(
                         width = 1.dp,
-                        color = Palette.accent.opacity(Emphasis.Medium),
+                        color = Palette.accent.opacity(Emphasis.medium),
                         shape = CircleShape,
                     ).clickable(onClick = onVoice),
                 contentAlignment = Alignment.Center,
@@ -119,10 +103,10 @@ private fun ItemButton(
 ) {
     val adjustment = model.output.itemAdjustment
     val tint = if (adjustment == 0L) Palette.accent else Palette.amber
-    val fill = tint.opacity(Emphasis.Subtle)
+    val fill = tint.opacity(Emphasis.subtle)
 
     val style = textFont(
-        size = FontSize.Caption,
+        size = FontSize.caption,
         weight = FontWeight.SemiBold,
     )
 

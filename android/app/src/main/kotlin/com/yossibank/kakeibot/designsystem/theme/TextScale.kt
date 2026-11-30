@@ -4,13 +4,13 @@ import androidx.compose.runtime.compositionLocalOf
 import kotlin.math.floor
 
 object TextScale {
-    const val FLOOR = 0.8
-    const val AMOUNT_FLOOR = 0.5
+    const val defaultFloor = 0.8
+    const val amountFloor = 0.5
 
     fun fitting(
         available: Float,
         needed: Float,
-        floor: Double = FLOOR,
+        floor: Double = defaultFloor,
     ): Double {
         if (needed <= 0 || !available.isFinite()) {
             return 1.0

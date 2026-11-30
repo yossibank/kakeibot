@@ -76,8 +76,8 @@ data class LocalDate private constructor(
     }
 
     companion object {
-        private const val SECONDS_PER_DAY = 86400L
-        private const val DAYS_PER_400_YEARS = 146_097L
+        private const val secondsPerDay = 86400L
+        private const val daysPer400Years = 146_097L
         private val unixEpochDayNumber = YearMonth.ofMonthIndex(1970 * 12).firstDayNumber
 
         fun of(
@@ -133,7 +133,7 @@ data class LocalDate private constructor(
         ): LocalDate {
             val offset = timeZone.rules.getOffset(instant).totalSeconds
             val localSeconds = instant.epochSecond + offset
-            val days = Math.floorDiv(localSeconds, SECONDS_PER_DAY).toInt()
+            val days = Math.floorDiv(localSeconds, secondsPerDay).toInt()
             return ofDayNumber(unixEpochDayNumber + days)
         }
 
@@ -146,7 +146,7 @@ data class LocalDate private constructor(
         )
 
         internal fun ofDayNumber(dayNumber: Int): LocalDate {
-            val estimatedYear = (dayNumber.toLong() * 400 / DAYS_PER_400_YEARS).toInt() + 1
+            val estimatedYear = (dayNumber.toLong() * 400 / daysPer400Years).toInt() + 1
             var yearMonth = YearMonth.ofMonthIndex(estimatedYear * 12)
 
             while (yearMonth.firstDayNumber > dayNumber) {

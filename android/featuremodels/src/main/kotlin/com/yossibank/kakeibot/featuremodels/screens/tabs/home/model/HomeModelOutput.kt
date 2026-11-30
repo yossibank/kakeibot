@@ -54,7 +54,7 @@ class HomeModelOutput(
 
         list?.entries.orEmpty()
             .sortedWith(recentOrder)
-            .take(RECENT_LIMIT)
+            .take(recentLimit)
             .mapNotNull { entry ->
                 list?.let {
                     EntryRowItem.of(
@@ -73,7 +73,7 @@ class HomeModelOutput(
     }
 
     private companion object {
-        const val RECENT_LIMIT = 5
+        const val recentLimit = 5
 
         val recentOrder: Comparator<Entry> =
             compareByDescending<Entry> { it.date }.thenByDescending { it.createdAt }

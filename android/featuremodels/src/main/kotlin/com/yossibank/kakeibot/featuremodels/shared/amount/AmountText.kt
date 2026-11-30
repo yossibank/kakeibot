@@ -6,13 +6,13 @@ import java.util.Locale
 import kotlin.math.abs
 
 object AmountText {
-    private const val COMPACT_FLOOR = 1_000_000
+    private const val compactFloor = 1_000_000
 
     private val locale = Locale.JAPAN
 
     enum class Sign {
-        Auto,
-        Plus,
+        auto,
+        plus,
     }
 
     fun number(value: Int): String = NumberFormat.getIntegerInstance(locale).format(value)
@@ -20,7 +20,7 @@ object AmountText {
     fun text(
         amount: Int,
         type: Entry.Kind? = null,
-        sign: Sign = Sign.Auto,
+        sign: Sign = Sign.auto,
     ): String {
         val mark = mark(
             amount = amount,
@@ -34,9 +34,9 @@ object AmountText {
     fun compactText(
         amount: Int,
         type: Entry.Kind? = null,
-        sign: Sign = Sign.Auto,
+        sign: Sign = Sign.auto,
     ): String {
-        if (abs(amount) < COMPACT_FLOOR) {
+        if (abs(amount) < compactFloor) {
             return text(
                 amount = amount,
                 type = type,
@@ -59,7 +59,7 @@ object AmountText {
         sign: Sign,
     ): String = when {
         amount < 0 -> "−"
-        type == Entry.Kind.income || (sign == Sign.Plus && amount > 0) -> "+"
+        type == Entry.Kind.income || (sign == Sign.plus && amount > 0) -> "+"
         else -> ""
     }
 }

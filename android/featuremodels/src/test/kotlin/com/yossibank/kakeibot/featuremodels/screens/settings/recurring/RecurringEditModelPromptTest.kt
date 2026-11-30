@@ -13,13 +13,13 @@ class RecurringEditModelPromptTest {
     fun opensOnePanelAtATime() = modelTest(today = "2026-10-17") { setup ->
         val model = setup.editModel()
 
-        model.open(RecurringPanel.Amount)
-        model.open(RecurringPanel.Holiday)
+        model.open(RecurringPanel.amount)
+        model.open(RecurringPanel.holiday)
         val opened = model.state.presented.panel.current
 
         model.state.presented.panel.closeAll()
 
-        assertEquals(RecurringPanel.Holiday, opened)
+        assertEquals(RecurringPanel.holiday, opened)
         assertNull(model.state.presented.panel.current)
     }
 
@@ -55,14 +55,14 @@ class RecurringEditModelPromptTest {
         val model = setup.editModel()
         val closed = model.state.presented.panel.current
 
-        model.open(RecurringPanel.Amount)
+        model.open(RecurringPanel.amount)
         model.flow.state.presented.prompt.show(EditFlow.Prompt.delete)
         val opened = model.state.presented.panel.current
 
         model.state.presented.panel.closeAll()
 
         assertNull(closed)
-        assertEquals(RecurringPanel.Amount, opened)
+        assertEquals(RecurringPanel.amount, opened)
         assertNull(model.state.presented.panel.current)
         assertEquals(EditFlow.Prompt.delete, model.flow.state.presented.prompt.current)
     }
@@ -72,11 +72,11 @@ class RecurringEditModelPromptTest {
         val model = setup.editModel()
         model.load()
 
-        model.open(RecurringPanel.Amount)
+        model.open(RecurringPanel.amount)
         model.flow.back()
         val afterBack = model.flow.state.presented.prompt.current
         model.state.press(AmountCalculator.Key.Digit(5))
-        model.open(RecurringPanel.Amount)
+        model.open(RecurringPanel.amount)
         model.flow.close()
 
         assertNull(afterBack)

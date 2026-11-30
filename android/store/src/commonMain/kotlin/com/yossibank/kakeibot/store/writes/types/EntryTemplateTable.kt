@@ -3,8 +3,8 @@ package com.yossibank.kakeibot.store.writes.types
 import com.yossibank.kakeibot.core.concepts.entry.EntryTemplate
 import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.store.database.AppDatabase
-import com.yossibank.kakeibot.store.records.protocols.ArchivableTable
-import com.yossibank.kakeibot.store.records.protocols.decoded
+import com.yossibank.kakeibot.store.records.interfaces.ArchivableTable
+import com.yossibank.kakeibot.store.records.interfaces.decoded
 import com.yossibank.kakeibot.store.records.rows.EntryTemplateRecord
 import com.yossibank.kakeibot.store.records.rows.entryTemplate
 import com.yossibank.kakeibot.store.records.rows.record

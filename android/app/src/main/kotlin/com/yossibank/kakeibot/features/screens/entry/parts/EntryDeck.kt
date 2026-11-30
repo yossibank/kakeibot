@@ -43,7 +43,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.R
 import com.yossibank.kakeibot.core.concepts.entry.AmountCalculator
-import com.yossibank.kakeibot.core.concepts.wallet.Wallet
 import com.yossibank.kakeibot.designsystem.components.date.MonthCalendar
 import com.yossibank.kakeibot.designsystem.components.input.Keypad
 import com.yossibank.kakeibot.designsystem.components.row.FeeChoiceRow
@@ -129,19 +128,19 @@ private fun DeckHeader(
     ) {
         DeckTitle(
             text = when (field) {
-                EntryModel.Field.Category -> "カテゴリを選ぶ"
-                EntryModel.Field.Wallet -> "${model.output.walletTitle}を選ぶ"
-                EntryModel.Field.ToWallet -> "振替先を選ぶ"
-                EntryModel.Field.Date -> "日付を選ぶ"
-                EntryModel.Field.Amount -> "金額を入力"
-                EntryModel.Field.Fee -> "手数料を入力"
-                EntryModel.Field.Transfer -> "振替元と振替先"
+                EntryModel.Field.category -> "カテゴリを選ぶ"
+                EntryModel.Field.wallet -> "${model.output.walletTitle}を選ぶ"
+                EntryModel.Field.toWallet -> "振替先を選ぶ"
+                EntryModel.Field.date -> "日付を選ぶ"
+                EntryModel.Field.amount -> "金額を入力"
+                EntryModel.Field.fee -> "手数料を入力"
+                EntryModel.Field.transfer -> "振替元と振替先"
             },
         )
 
         Spacer(modifier = Modifier.weight(1f))
 
-        if (field == EntryModel.Field.Amount && model.output.showsItems) {
+        if (field == EntryModel.Field.amount && model.output.showsItems) {
             ItemPill(onOpen = onOpenItems)
         }
     }
@@ -154,33 +153,33 @@ private fun DeckContent(
     onSaveTemplate: () -> Unit,
 ) {
     when (field) {
-        EntryModel.Field.Category -> CategoryArea(
+        EntryModel.Field.category -> CategoryArea(
             model = model,
             onSaveTemplate = onSaveTemplate,
         )
 
-        EntryModel.Field.Wallet -> WalletList(
+        EntryModel.Field.wallet -> WalletList(
             model = model,
             selection = model.state.fields.form.walletId,
             onSelect = { model.select(wallet = it) },
         )
 
-        EntryModel.Field.ToWallet -> WalletList(
+        EntryModel.Field.toWallet -> WalletList(
             model = model,
             selection = model.state.fields.form.toWalletId,
             onSelect = model.state::selectDestination,
         )
 
-        EntryModel.Field.Date -> DateCalendar(model = model)
+        EntryModel.Field.date -> DateCalendar(model = model)
 
-        EntryModel.Field.Amount -> AmountKeypad(
+        EntryModel.Field.amount -> AmountKeypad(
             calculator = model.state.submodels.calculator,
             onKey = model.state::press,
         )
 
-        EntryModel.Field.Transfer -> EntryTransferArea(model = model)
+        EntryModel.Field.transfer -> EntryTransferArea(model = model)
 
-        EntryModel.Field.Fee -> FeeDeck(model = model)
+        EntryModel.Field.fee -> FeeDeck(model = model)
     }
 }
 
@@ -208,10 +207,10 @@ private fun ItemPill(onOpen: () -> Unit) {
         modifier = Modifier
             .height(28.dp)
             .clip(CircleShape)
-            .background(Palette.accent.opacity(Emphasis.Subtle))
+            .background(Palette.accent.opacity(Emphasis.subtle))
             .border(
                 width = 1.dp,
-                color = Palette.accent.opacity(Emphasis.Medium),
+                color = Palette.accent.opacity(Emphasis.medium),
                 shape = CircleShape,
             ).clickable(onClick = onOpen)
             .padding(
@@ -240,7 +239,7 @@ private fun ItemPill(onOpen: () -> Unit) {
             text = "品目に分ける",
             color = Palette.accent,
             style = textFont(
-                size = FontSize.Caption,
+                size = FontSize.caption,
                 weight = FontWeight.Bold,
             ),
         )
@@ -253,7 +252,7 @@ private fun DeckTitle(text: String) {
         text = text,
         color = Palette.subtext,
         style = textFont(
-            size = FontSize.Caption,
+            size = FontSize.caption,
             weight = FontWeight.SemiBold,
         ),
     )
@@ -265,8 +264,8 @@ private fun AmountKeypad(
     onKey: (AmountCalculator.Key) -> Unit,
 ) {
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val spacing = 8.dp * (KEY_ROWS - 1)
-        val height = ((maxHeight - spacing) / KEY_ROWS).coerceIn(minKeyHeight, maxKeyHeight)
+        val spacing = 8.dp * (keyRows - 1)
+        val height = ((maxHeight - spacing) / keyRows).coerceIn(minKeyHeight, maxKeyHeight)
 
         Keypad(
             calculator = calculator,
@@ -305,7 +304,7 @@ private fun CategoryArea(
 
 @Composable
 private fun SaveTemplateChip(onSelect: () -> Unit) {
-    val rim = Palette.accent.opacity(Emphasis.Medium)
+    val rim = Palette.accent.opacity(Emphasis.medium)
 
     Row(
         modifier = Modifier
@@ -338,7 +337,7 @@ private fun SaveTemplateChip(onSelect: () -> Unit) {
             text = "今の入力を保存",
             color = Palette.accent,
             style = textFont(
-                size = FontSize.Caption,
+                size = FontSize.caption,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -369,14 +368,14 @@ private fun deckTransition(isForward: Boolean): ContentTransform {
 }
 
 private fun <T> snappy(visibilityThreshold: T? = null): SpringSpec<T> = spring(
-    dampingRatio = SNAPPY_DAMPING,
-    stiffness = SNAPPY_STIFFNESS,
+    dampingRatio = snappyDamping,
+    stiffness = snappyStiffness,
     visibilityThreshold = visibilityThreshold,
 )
 
-private const val KEY_ROWS = 5
-private const val SNAPPY_DAMPING = 0.85f
-private const val SNAPPY_STIFFNESS = 158f
+private const val keyRows = 5
+private const val snappyDamping = 0.85f
+private const val snappyStiffness = 158f
 
 private val minKeyHeight: Dp = 36.dp
 private val maxKeyHeight: Dp = 72.dp

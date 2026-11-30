@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -23,7 +22,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.R
 import com.yossibank.kakeibot.designsystem.components.surface.card
@@ -145,7 +143,7 @@ private fun IntroHeader(
                 .size(40.dp)
                 .border(
                     width = 1.dp,
-                    color = Palette.accent.opacity(Emphasis.Muted),
+                    color = Palette.accent.opacity(Emphasis.muted),
                     shape = CircleShape,
                 ),
             contentAlignment = Alignment.Center,
@@ -164,7 +162,7 @@ private fun IntroHeader(
                     text = line,
                     color = Palette.accentStrong,
                     style = displayFont(
-                        size = FontSize.Body,
+                        size = FontSize.body,
                         weight = FontWeight.Medium,
                     ),
                 )
@@ -203,7 +201,7 @@ private fun NoteRow(note: SettingsIntroNote) {
         FittedText(
             text = note.text,
             color = Palette.text,
-            style = textFont(style = FontTextStyle.Footnote),
+            style = textFont(style = FontTextStyle.footnote),
         )
     }
 }

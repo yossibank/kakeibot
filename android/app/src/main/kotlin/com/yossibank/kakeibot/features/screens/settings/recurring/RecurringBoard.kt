@@ -89,7 +89,7 @@ fun RecurringHideTarget(
     lift: RecurringLift,
     modifier: Modifier = Modifier,
 ) {
-    val fill = if (lift.isOverHide) Palette.amber else Palette.amber.opacity(Emphasis.Soft)
+    val fill = if (lift.isOverHide) Palette.amber else Palette.amber.opacity(Emphasis.soft)
     val text = if (lift.isOverHide) Palette.backgroundTop else Palette.amber
 
     Row(
@@ -113,7 +113,7 @@ fun RecurringHideTarget(
             text = "ここで離すと止めて非表示",
             color = text,
             style = textFont(
-                size = FontSize.Body,
+                size = FontSize.body,
                 weight = FontWeight.SemiBold,
             ),
         )

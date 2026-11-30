@@ -2,8 +2,8 @@ package com.yossibank.kakeibot.store.writes.types
 
 import com.yossibank.kakeibot.core.concepts.reward.RewardRule
 import com.yossibank.kakeibot.core.concepts.reward.RewardRuleDraft
-import com.yossibank.kakeibot.store.records.protocols.IconBackedTable
-import com.yossibank.kakeibot.store.records.protocols.decoded
+import com.yossibank.kakeibot.store.records.interfaces.IconBackedTable
+import com.yossibank.kakeibot.store.records.interfaces.decoded
 import com.yossibank.kakeibot.store.records.rows.RewardRuleRecord
 import com.yossibank.kakeibot.store.records.rows.record
 import com.yossibank.kakeibot.store.records.rows.rewardRule

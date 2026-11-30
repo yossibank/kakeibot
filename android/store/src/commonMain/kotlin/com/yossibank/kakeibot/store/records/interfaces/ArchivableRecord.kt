@@ -1,4 +1,4 @@
-package com.yossibank.kakeibot.store.records.protocols
+package com.yossibank.kakeibot.store.records.interfaces
 
 interface ArchivableRecord : SortableRecord {
     val archivedAt: String?

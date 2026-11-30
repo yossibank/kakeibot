@@ -13,6 +13,6 @@ val LocalThemeStyle = staticCompositionLocalOf { ThemeStyle.standard }
 
 val bodyFont: TextStyle
     @Composable
-    get() = textFont(style = FontTextStyle.Body)
+    get() = textFont(style = FontTextStyle.body)
 
 fun ThemeCorner.radius(base: Dp): Dp = (base.value * scale).roundToInt().dp

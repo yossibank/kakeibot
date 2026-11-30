@@ -182,7 +182,7 @@ private fun ColumnScope.EntryDeckContent(
         text = model.state.notices.error.message,
         modifier = Modifier.clickable(onClick = model.state.notices.error::clear),
         color = if (isInfo) Palette.accent else Palette.rose,
-        style = textFont(size = FontSize.Caption),
+        style = textFont(size = FontSize.caption),
     )
 
     if (!voice.output.isActive && model.output.showsRecent && model.output.hasRecent) {
@@ -206,7 +206,7 @@ private fun DeckPanel(
             .background(Palette.panel)
             .border(
                 width = 1.dp,
-                color = Palette.accent.opacity(Emphasis.Soft),
+                color = Palette.accent.opacity(Emphasis.soft),
                 shape = shape,
             ).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),

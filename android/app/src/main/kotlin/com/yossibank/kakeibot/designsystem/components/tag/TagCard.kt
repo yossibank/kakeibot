@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,9 +29,9 @@ import com.yossibank.kakeibot.designsystem.theme.radius
 import com.yossibank.kakeibot.designsystem.theme.textFont
 
 enum class TagCardStyle {
-    Plain,
-    Selected,
-    Add,
+    plain,
+    selected,
+    add,
 }
 
 enum class TagCardSize(
@@ -43,16 +42,16 @@ enum class TagCardSize(
     internal val hole: Dp,
     internal val holeTop: Dp,
 ) {
-    Regular(
-        font = FontSize.Caption,
+    regular(
+        font = FontSize.caption,
         height = 30.dp,
         minWidth = 56.dp,
         padding = 8.dp,
         hole = 4.dp,
         holeTop = 4.dp,
     ),
-    Small(
-        font = FontSize.Micro,
+    small(
+        font = FontSize.micro,
         height = 18.dp,
         minWidth = 0.dp,
         padding = 4.dp,
@@ -64,15 +63,15 @@ enum class TagCardSize(
 @Composable
 fun TagCard(
     title: String,
-    style: TagCardStyle = TagCardStyle.Plain,
+    style: TagCardStyle = TagCardStyle.plain,
     modifier: Modifier = Modifier,
-    size: TagCardSize = TagCardSize.Regular,
+    size: TagCardSize = TagCardSize.regular,
 ) {
     val radius = LocalThemeStyle.current.corner.radius(4.dp)
     val shape = RoundedCornerShape(radius)
     val stroke = style.stroke
 
-    val outlined = if (style == TagCardStyle.Add) {
+    val outlined = if (style == TagCardStyle.add) {
         modifier.drawBehind {
             drawRoundRect(
                 color = stroke,
@@ -140,21 +139,21 @@ private fun BoxScope.TagHole(
 
 private val TagCardStyle.foreground: Color
     @Composable get() = when (this) {
-        TagCardStyle.Plain -> Palette.subtext
-        TagCardStyle.Selected -> Palette.accentStrong
-        TagCardStyle.Add -> Palette.accent
+        TagCardStyle.plain -> Palette.subtext
+        TagCardStyle.selected -> Palette.accentStrong
+        TagCardStyle.add -> Palette.accent
     }
 
 private val TagCardStyle.fill: Color
     @Composable get() = when (this) {
-        TagCardStyle.Plain -> Palette.panel
-        TagCardStyle.Selected -> Palette.accent.opacity(Emphasis.Soft)
-        TagCardStyle.Add -> Color.Transparent
+        TagCardStyle.plain -> Palette.panel
+        TagCardStyle.selected -> Palette.accent.opacity(Emphasis.soft)
+        TagCardStyle.add -> Color.Transparent
     }
 
 private val TagCardStyle.stroke: Color
     @Composable get() = when (this) {
-        TagCardStyle.Plain -> Palette.accent.opacity(Emphasis.Muted)
-        TagCardStyle.Selected -> Palette.accent
-        TagCardStyle.Add -> Palette.accent.opacity(Emphasis.Medium)
+        TagCardStyle.plain -> Palette.accent.opacity(Emphasis.muted)
+        TagCardStyle.selected -> Palette.accent
+        TagCardStyle.add -> Palette.accent.opacity(Emphasis.medium)
     }

@@ -30,16 +30,16 @@ class LatestSchemaTest {
 
         for ((index, kind) in Wallet.Kind.entries.withIndex()) {
             val accepted = database.accepts(
-                INSERT_WALLET,
+                insertWallet,
                 id(index + 10),
                 kind.rawValue,
             )
 
-            assertTrue(accepted, HINT)
+            assertTrue(accepted, hint)
         }
 
         val unknown = database.accepts(
-            INSERT_WALLET,
+            insertWallet,
             id(99),
             "unknown",
         )
@@ -55,16 +55,16 @@ class LatestSchemaTest {
 
         for ((index, kind) in EntryCategory.Kind.entries.withIndex()) {
             val accepted = database.accepts(
-                INSERT_CATEGORY,
+                insertCategory,
                 id(index + 10),
                 kind.rawValue,
             )
 
-            assertTrue(accepted, HINT)
+            assertTrue(accepted, hint)
         }
 
         val unknown = database.accepts(
-            INSERT_CATEGORY,
+            insertCategory,
             id(99),
             "unknown",
         )
@@ -82,17 +82,17 @@ class LatestSchemaTest {
             val month = if (frequency == Recurring.Frequency.yearly) 1 else null
 
             val accepted = database.accepts(
-                INSERT_RECURRING,
+                insertRecurring,
                 id(index + 10),
                 frequency.rawValue,
                 month,
             )
 
-            assertTrue(accepted, HINT)
+            assertTrue(accepted, hint)
         }
 
         val unknown = database.accepts(
-            INSERT_RECURRING,
+            insertRecurring,
             id(99),
             "unknown",
             null,
@@ -111,21 +111,21 @@ class LatestSchemaTest {
             val isTransfer = kind == Entry.Kind.transfer
 
             val accepted = database.accepts(
-                INSERT_ENTRY,
+                insertEntry,
                 id(index + 10),
                 kind.rawValue,
-                if (isTransfer) null else CATEGORY_ID,
-                if (isTransfer) TO_WALLET_ID else null,
+                if (isTransfer) null else categoryId,
+                if (isTransfer) toWalletId else null,
             )
 
-            assertTrue(accepted, HINT)
+            assertTrue(accepted, hint)
         }
 
         val unknown = database.accepts(
-            INSERT_ENTRY,
+            insertEntry,
             id(99),
             "unknown",
-            CATEGORY_ID,
+            categoryId,
             null,
         )
 
@@ -139,7 +139,7 @@ class LatestSchemaTest {
         val database = AppDatabase.inMemory()
         val expected = iosSchema()
 
-        val names = database.rows(TABLE_QUERY).map { it["name"] as String }
+        val names = database.rows(tableQuery).map { it["name"] as String }
         val actual = names.map { database.table(it) }
 
         assertEquals(expected.map { it.name }.sorted(), names.sorted())
@@ -148,7 +148,7 @@ class LatestSchemaTest {
             assertEquals(expected.single { it.name == table.name }, table, table.name)
         }
 
-        val triggers = database.rows(TRIGGER_QUERY).map { it["name"] as String }
+        val triggers = database.rows(triggerQuery).map { it["name"] as String }
 
         assertTrue("budget_whole_month_insert" in triggers)
         assertTrue("budget_whole_month_update" in triggers)
@@ -187,10 +187,10 @@ class LatestSchemaTest {
     private suspend fun makeDatabase(): AppDatabase {
         val database = AppDatabase.inMemory()
 
-        database.execute(INSERT_ICON, ICON_ID)
-        database.execute(INSERT_WALLET, WALLET_ID, "cash")
-        database.execute(INSERT_WALLET, TO_WALLET_ID, "bank")
-        database.execute(INSERT_CATEGORY, CATEGORY_ID, "expense")
+        database.execute(insertIcon, iconId)
+        database.execute(insertWallet, walletId, "cash")
+        database.execute(insertWallet, toWalletId, "bank")
+        database.execute(insertCategory, categoryId, "expense")
 
         return database
     }
@@ -308,46 +308,46 @@ class LatestSchemaTest {
     private fun JsonObject.flag(key: String): Boolean = getValue(key).jsonPrimitive.boolean
 
     private companion object {
-        const val HINT = "enum に case を足したら、トリガーを作り直す"
+        const val hint = "enum に case を足したら、トリガーを作り直す"
 
-        val ICON_ID = id(1)
-        val WALLET_ID = id(2)
-        val TO_WALLET_ID = id(3)
-        val CATEGORY_ID = id(4)
+        val iconId = id(1)
+        val walletId = id(2)
+        val toWalletId = id(3)
+        val categoryId = id(4)
 
-        const val TIMESTAMPS = "'2026-10-12T00:00:00Z', '2026-10-12T00:00:00Z'"
+        const val timestamps = "'2026-10-12T00:00:00Z', '2026-10-12T00:00:00Z'"
 
-        const val INSERT_ICON = """
+        const val insertIcon = """
             INSERT INTO icon (id, emoji, text, color, created_at, updated_at)
-            VALUES (?, '🎯', NULL, '#000000', $TIMESTAMPS)
+            VALUES (?, '🎯', NULL, '#000000', $timestamps)
         """
 
-        val INSERT_WALLET = """
+        val insertWallet = """
             INSERT INTO wallet (id, name, kind, icon_id, initial_balance, sort_order, created_at, updated_at)
-            VALUES (?, '財布', ?, '$ICON_ID', 0, 0, $TIMESTAMPS)
+            VALUES (?, '財布', ?, '$iconId', 0, 0, $timestamps)
         """
 
-        val INSERT_CATEGORY = """
+        val insertCategory = """
             INSERT INTO category (id, kind, name, icon_id, sort_order, created_at, updated_at)
-            VALUES (?, ?, '食費', '$ICON_ID', 0, $TIMESTAMPS)
+            VALUES (?, ?, '食費', '$iconId', 0, $timestamps)
         """
 
-        val INSERT_RECURRING = """
+        val insertRecurring = """
             INSERT INTO recurring (id, type, amount, category_id, wallet_id, frequency, month, day, start_date, created_at, updated_at)
-            VALUES (?, 'expense', 1, '$CATEGORY_ID', '$WALLET_ID', ?, ?, 1, '2026-10-12', $TIMESTAMPS)
+            VALUES (?, 'expense', 1, '$categoryId', '$walletId', ?, ?, 1, '2026-10-12', $timestamps)
         """
 
-        val INSERT_ENTRY = """
+        val insertEntry = """
             INSERT INTO entry (id, type, amount, category_id, wallet_id, to_wallet_id, date, created_at, updated_at)
-            VALUES (?, ?, 1, ?, '$WALLET_ID', ?, '2026-10-12', $TIMESTAMPS)
+            VALUES (?, ?, 1, ?, '$walletId', ?, '2026-10-12', $timestamps)
         """
 
-        const val TABLE_QUERY = """
+        const val tableQuery = """
             SELECT name FROM sqlite_master
             WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name <> 'room_master_table'
         """
 
-        const val TRIGGER_QUERY = "SELECT name FROM sqlite_master WHERE type = 'trigger'"
+        const val triggerQuery = "SELECT name FROM sqlite_master WHERE type = 'trigger'"
 
         fun id(number: Int): String = "00000000-0000-4000-8000-%012d".format(number)
     }

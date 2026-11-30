@@ -6,7 +6,7 @@ import com.yossibank.kakeibot.core.concepts.wallet.balance
 import com.yossibank.kakeibot.core.concepts.wallet.entriesByWallet
 import com.yossibank.kakeibot.core.concepts.wallet.role
 
-const val FREQUENT_ROUTE_LIMIT = 6
+const val frequentRouteLimit = 6
 
 val EntryModelOutput.frequentRoutes: List<TransferRoute>
     get() {
@@ -32,7 +32,7 @@ val EntryModelOutput.frequentRoutes: List<TransferRoute>
                     counts[it.value] ?: 0
                 }.thenBy { it.index },
             )
-            .take(FREQUENT_ROUTE_LIMIT)
+            .take(frequentRouteLimit)
             .map { it.value }
     }
 

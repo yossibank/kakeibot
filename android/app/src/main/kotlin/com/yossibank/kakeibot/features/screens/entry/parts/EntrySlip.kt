@@ -76,8 +76,8 @@ fun EntrySlip(
             title = "日付",
             value = model.output.dateValue,
             isFromVoice = model.output.isDateFromVoice,
-            isActive = model.state.focus.field == EntryModel.Field.Date,
-            onSelect = { model.state.focus(EntryModel.Field.Date) },
+            isActive = model.state.focus.field == EntryModel.Field.date,
+            onSelect = { model.state.focus(EntryModel.Field.date) },
         ) {
             DayTile(day = model.state.fields.form.date.day)
         }
@@ -109,8 +109,8 @@ private fun CategoryFields(
         value = preview?.categoryId
             ?.let { id -> model.output.categories.firstOrNull { it.id == id }?.name }
             ?: model.output.categoryText,
-        isActive = model.state.focus.field == EntryModel.Field.Category,
-        onSelect = { model.state.focus(EntryModel.Field.Category) },
+        isActive = model.state.focus.field == EntryModel.Field.category,
+        onSelect = { model.state.focus(EntryModel.Field.category) },
     ) {
         IconTile(
             icon = model.output.category?.let { model.output.icon(of = it.iconId) },
@@ -124,8 +124,8 @@ private fun CategoryFields(
         title = model.output.walletTitle,
         value = model.output.wallet?.name ?: "選ぶ",
         isFromVoice = model.output.isWalletFromVoice,
-        isActive = model.state.focus.field == EntryModel.Field.Wallet,
-        onSelect = { model.state.focus(EntryModel.Field.Wallet) },
+        isActive = model.state.focus.field == EntryModel.Field.wallet,
+        onSelect = { model.state.focus(EntryModel.Field.wallet) },
     ) {
         IconTile(
             icon = model.output.wallet?.let { model.output.icon(of = it.iconId) },
@@ -141,8 +141,8 @@ private fun TransferFields(model: EntryModel) {
     SlipRow(
         title = "振替",
         value = model.output.routeText,
-        isActive = field == EntryModel.Field.Transfer,
-        onSelect = { model.state.focus(EntryModel.Field.Transfer) },
+        isActive = field == EntryModel.Field.transfer,
+        onSelect = { model.state.focus(EntryModel.Field.transfer) },
     ) {
         SymbolTile(icon = R.drawable.ic_swap)
     }
@@ -152,8 +152,8 @@ private fun TransferFields(model: EntryModel) {
     SlipRow(
         title = "手数料",
         value = if (model.output.fee > 0) AmountText.text(model.output.fee) else "なし",
-        isActive = model.state.focus.field == EntryModel.Field.Fee,
-        onSelect = { model.state.focus(EntryModel.Field.Fee) },
+        isActive = model.state.focus.field == EntryModel.Field.fee,
+        onSelect = { model.state.focus(EntryModel.Field.fee) },
     ) {
         SymbolTile(icon = R.drawable.ic_bank)
     }
@@ -180,7 +180,7 @@ private fun SlipRow(
             text = title,
             color = if (isActive) Palette.accent else Palette.subtext,
             style = textFont(
-                size = FontSize.Small,
+                size = FontSize.small,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -192,7 +192,7 @@ private fun SlipRow(
             modifier = Modifier.voiceUnderline(isFromVoice),
             color = Palette.text,
             style = textFont(
-                size = FontSize.Body,
+                size = FontSize.body,
                 weight = FontWeight.Medium,
             ),
         )
@@ -211,13 +211,13 @@ private fun AmountRow(
     model: EntryModel,
     listening: EntryVoiceFlow.Phase.Listening?,
 ) {
-    val isActive = model.state.focus.field == EntryModel.Field.Amount
+    val isActive = model.state.focus.field == EntryModel.Field.amount
 
     EntrySlipActiveRow(
         isActive = isActive,
         modifier = Modifier
             .height(80.dp)
-            .clickable { model.state.focus(EntryModel.Field.Amount) },
+            .clickable { model.state.focus(EntryModel.Field.amount) },
     ) {
         YenMark()
 
@@ -225,7 +225,7 @@ private fun AmountRow(
             text = "金額",
             color = if (isActive) Palette.accent else Palette.subtext,
             style = textFont(
-                size = FontSize.Small,
+                size = FontSize.small,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -240,7 +240,7 @@ private fun AmountRow(
         AmountText(
             amount = amount,
             style = displayFont(
-                size = FontSize.Display,
+                size = FontSize.display,
                 weight = FontWeight.Bold,
             ),
             color = if (amount > 0) Palette.accentStrong else Palette.hint,
@@ -263,7 +263,7 @@ private fun YenMark() {
             text = "¥",
             color = Palette.backgroundTop,
             style = textFont(
-                size = FontSize.Body,
+                size = FontSize.body,
                 weight = FontWeight.Bold,
             ),
         )
@@ -275,7 +275,7 @@ private fun RowScope.AmountStatus(
     model: EntryModel,
     listening: EntryVoiceFlow.Phase.Listening?,
 ) {
-    val isFee = model.state.focus.field == EntryModel.Field.Fee
+    val isFee = model.state.focus.field == EntryModel.Field.fee
     val expression = if (isFee) null else model.output.expressionText
 
     if (listening != null) {
@@ -290,7 +290,7 @@ private fun RowScope.AmountStatus(
             text = expression ?: "",
             modifier = Modifier.weight(1f),
             color = Palette.hint,
-            style = textFont(size = FontSize.Caption),
+            style = textFont(size = FontSize.caption),
         )
     }
 }

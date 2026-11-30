@@ -13,9 +13,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -67,7 +64,7 @@ fun RecordsView(
             Text(
                 text = "記録",
                 color = Palette.accentStrong,
-                style = displayFont(size = FontSize.Headline),
+                style = displayFont(size = FontSize.headline),
             )
         }
 
@@ -185,16 +182,16 @@ private fun SummaryCard(model: RecordsModel) {
                 text = model.output.balanceTitle,
                 modifier = Modifier.weight(1f),
                 color = Palette.subtext,
-                style = textFont(style = FontTextStyle.Caption),
+                style = textFont(style = FontTextStyle.caption),
             )
 
             AmountText(
                 amount = balance,
                 style = displayFont(
-                    size = FontSize.Body,
+                    size = FontSize.body,
                     weight = FontWeight.SemiBold,
                 ),
-                sign = AmountText.Sign.Plus,
+                sign = AmountText.Sign.plus,
                 color = ReviewText.balanceColor(model.output.balance),
             )
         }
@@ -216,12 +213,12 @@ private fun SummaryValue(
         Text(
             text = title,
             color = Palette.subtext,
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
 
         AmountText(
             amount = amount,
-            style = displayFont(size = FontSize.Body),
+            style = displayFont(size = FontSize.body),
             type = type,
         )
     }
@@ -240,7 +237,7 @@ private fun EmptyCard() {
             ),
         color = Palette.subtext,
         textAlign = TextAlign.Center,
-        style = textFont(style = FontTextStyle.Subheadline),
+        style = textFont(style = FontTextStyle.subheadline),
     )
 }
 

@@ -27,7 +27,7 @@ fun EntryModel.apply(template: EntryTemplate) {
     }
 
     template.amount?.let(state::setAmount)
-    state.focus(EntryModel.Field.Amount)
+    state.focus(EntryModel.Field.amount)
 }
 
 fun EntryModel.applyRecent(entry: Entry) {
@@ -49,7 +49,7 @@ fun EntryModel.applyRecent(entry: Entry) {
     }
 
     state.setAmount(entry.amount)
-    state.focus(EntryModel.Field.Amount)
+    state.focus(EntryModel.Field.amount)
 }
 
 fun EntryModel.applyTransfer(entry: Entry) {
@@ -63,7 +63,7 @@ fun EntryModel.applyTransfer(entry: Entry) {
 
     state.setAmount(entry.amount)
     state.setFee(output.fee(of = entry))
-    state.focus(EntryModel.Field.Amount)
+    state.focus(EntryModel.Field.amount)
 }
 
 fun EntryModelOutput.newTemplateDraft(): EntryTemplateDraft = EntryTemplateDraft(

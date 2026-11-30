@@ -6,7 +6,7 @@ import com.yossibank.kakeibot.core.concepts.voice.VoiceReading
 import com.yossibank.kakeibot.core.concepts.wallet.Wallet
 import com.yossibank.kakeibot.core.shared.Identifier
 
-const val RECENT_MEMO_LIMIT = 6
+const val recentMemoLimit = 6
 
 data class VoiceUndo(
     val form: EntryForm,
@@ -56,7 +56,7 @@ fun EntryModel.apply(reading: VoiceReading): VoiceUndo {
     )
 
     if (isAmountValid) {
-        state.focus(EntryModel.Field.Amount)
+        state.focus(EntryModel.Field.amount)
     }
 
     return undo

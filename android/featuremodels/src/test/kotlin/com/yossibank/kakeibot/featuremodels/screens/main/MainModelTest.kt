@@ -42,7 +42,7 @@ class MainModelTest {
     @Test
     fun opensHomeRouteWithoutWaiting() = runTest {
         val model = MainModel()
-        model.state.select(MainModel.Tab.Records)
+        model.state.select(MainModel.Tab.records)
         var tabAfterRoute: MainModel.Tab? = null
 
         val route = model.perform { it.open(PlannedNotification.Route.Home) }
@@ -51,16 +51,16 @@ class MainModelTest {
         route.join()
         probe.join()
 
-        assertEquals(MainModel.Tab.Home, tabAfterRoute)
+        assertEquals(MainModel.Tab.home, tabAfterRoute)
         assertNull(model.state.presented.sheet.current)
-        assertEquals(setOf(MainModel.Tab.Home, MainModel.Tab.Records), model.state.tabs.visited)
+        assertEquals(setOf(MainModel.Tab.home, MainModel.Tab.records), model.state.tabs.visited)
         assertEquals(0, currentTime)
     }
 
     @Test
     fun opensEntryRouteOnHomeWithDate() = modelTest(today = "2026-10-17") { setup ->
         val model = MainModel()
-        model.state.select(MainModel.Tab.Assets)
+        model.state.select(MainModel.Tab.assets)
 
         model.open(PlannedNotification.Route.Entry(date = date))
 
@@ -73,7 +73,7 @@ class MainModelTest {
             date = sheet?.date ?: setup.today,
         )
 
-        assertEquals(MainModel.Tab.Home, model.state.tabs.current)
+        assertEquals(MainModel.Tab.home, model.state.tabs.current)
         assertEquals(MainModel.Sheet.Entry(editing = null, date = date), sheet)
         assertEquals(date, entry.state.fields.form.date)
         assertEquals(setup.today, entry.input.today)
@@ -83,13 +83,13 @@ class MainModelTest {
     fun opensRecurringRouteOnCurrentTab() = runTest {
         val model = MainModel()
         val id = Identifier<Recurring>()
-        model.state.select(MainModel.Tab.Review)
+        model.state.select(MainModel.Tab.review)
 
         model.open(PlannedNotification.Route.Recurring(id = id))
         val first = model.state.presented.sheet.current
         model.open(PlannedNotification.Route.Recurring(id = id))
 
-        assertEquals(MainModel.Tab.Review, model.state.tabs.current)
+        assertEquals(MainModel.Tab.review, model.state.tabs.current)
         assertEquals(MainModel.Sheet.Settings(recurring = id, round = 1), first)
         assertEquals(
             MainModel.Sheet.Settings(recurring = id, round = 2),
@@ -100,7 +100,7 @@ class MainModelTest {
     @Test
     fun closesOpenSheetBeforeOpeningRoute() = runTest {
         val model = MainModel(sheet = MainModel.Sheet.Settings())
-        model.state.select(MainModel.Tab.Records)
+        model.state.select(MainModel.Tab.records)
         var whileWaiting: Seen? = null
 
         val route = model.perform { it.open(PlannedNotification.Route.Entry(date = date)) }
@@ -109,8 +109,8 @@ class MainModelTest {
         route.join()
         probe.join()
 
-        assertEquals(Seen(sheet = null, tab = MainModel.Tab.Records), whileWaiting)
-        assertEquals(Seen(sheet = entry, tab = MainModel.Tab.Home), seen(model))
+        assertEquals(Seen(sheet = null, tab = MainModel.Tab.records), whileWaiting)
+        assertEquals(Seen(sheet = entry, tab = MainModel.Tab.home), seen(model))
         assertEquals(MainModel.sheetCloseDelay.inWholeMilliseconds, currentTime)
     }
 
@@ -118,7 +118,7 @@ class MainModelTest {
     fun opensSecondRouteWhileFirstWaits() = runTest {
         val model = MainModel(sheet = MainModel.Sheet.Settings())
         val id = Identifier<Recurring>()
-        model.state.select(MainModel.Tab.Records)
+        model.state.select(MainModel.Tab.records)
         var afterSecond: Seen? = null
 
         val first = model.perform { it.open(PlannedNotification.Route.Entry(date = date)) }
@@ -133,22 +133,22 @@ class MainModelTest {
 
         val recurring = MainModel.Sheet.Settings(recurring = id, round = 1)
 
-        assertEquals(Seen(sheet = recurring, tab = MainModel.Tab.Records), afterSecond)
-        assertEquals(Seen(sheet = entry, tab = MainModel.Tab.Home), seen(model))
+        assertEquals(Seen(sheet = recurring, tab = MainModel.Tab.records), afterSecond)
+        assertEquals(Seen(sheet = entry, tab = MainModel.Tab.home), seen(model))
     }
 
     @Test
     fun restartsObservationWhenReturningFromBackground() {
         val model = MainModel()
 
-        model.state.changeScene(to = ForegroundReturn.Phase.Inactive)
-        model.state.changeScene(to = ForegroundReturn.Phase.Active)
+        model.state.changeScene(to = ForegroundReturn.Phase.inactive)
+        model.state.changeScene(to = ForegroundReturn.Phase.active)
         val afterInactive = model.state.observation.count
-        model.state.changeScene(to = ForegroundReturn.Phase.Background)
-        model.state.changeScene(to = ForegroundReturn.Phase.Inactive)
-        model.state.changeScene(to = ForegroundReturn.Phase.Active)
+        model.state.changeScene(to = ForegroundReturn.Phase.background)
+        model.state.changeScene(to = ForegroundReturn.Phase.inactive)
+        model.state.changeScene(to = ForegroundReturn.Phase.active)
         val afterBackground = model.state.observation.count
-        model.state.changeScene(to = ForegroundReturn.Phase.Active)
+        model.state.changeScene(to = ForegroundReturn.Phase.active)
 
         assertEquals(0, afterInactive)
         assertEquals(1, afterBackground)
@@ -188,18 +188,18 @@ class MainModelTest {
         val id = Identifier<Entry>()
 
         val model = MainModel()
-        model.state.select(MainModel.Tab.Review)
+        model.state.select(MainModel.Tab.review)
         model.openEntry(editing = id)
 
         val saved = model.saved()
         val restored = MainModel.restore(saved)
         val dated = MainModel(sheet = entry)
 
-        restored.state.select(MainModel.Tab.Assets)
+        restored.state.select(MainModel.Tab.assets)
 
-        assertEquals(MainModel.Tab.Assets, restored.state.tabs.current)
+        assertEquals(MainModel.Tab.assets, restored.state.tabs.current)
         assertEquals(
-            MainModel.Tab.entries.toSet() - MainModel.Tab.Records,
+            MainModel.Tab.entries.toSet() - MainModel.Tab.records,
             restored.state.tabs.visited,
         )
         assertEquals(MainModel.Sheet.Entry(editing = id), restored.state.presented.sheet.current)

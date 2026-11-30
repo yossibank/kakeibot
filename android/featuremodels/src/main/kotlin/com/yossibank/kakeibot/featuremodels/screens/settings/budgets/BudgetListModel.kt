@@ -201,7 +201,7 @@ class BudgetListModel(
         val target = state.presented.editing ?: return false
         val month = output.month ?: return false
 
-        val saved = state.task.attempt(failure = SAVE_FAILED) {
+        val saved = state.task.attempt(failure = saveFailed) {
             dependencies.database.setBudget(
                 amount = amount,
                 categoryId = target.categoryId,
@@ -229,7 +229,7 @@ class BudgetListModel(
 
     private suspend fun saveCarryoverFrom(
         start: YearMonth?,
-        failure: String = SAVE_FAILED,
+        failure: String = saveFailed,
     ): Boolean {
         val saved = state.task.attempt(failure = failure) {
             dependencies.database.setSetting(
@@ -244,6 +244,6 @@ class BudgetListModel(
     companion object {
         const val loadFailedMessage = "予算を読めませんでした"
 
-        private const val SAVE_FAILED = "予算を保存できませんでした"
+        private const val saveFailed = "予算を保存できませんでした"
     }
 }

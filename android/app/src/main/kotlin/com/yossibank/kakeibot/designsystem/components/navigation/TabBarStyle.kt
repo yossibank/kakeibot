@@ -21,8 +21,8 @@ internal object TabBarStyle {
         @ReadOnlyComposable
         get() = Brush.verticalGradient(
             colors = listOf(
-                Palette.accent.opacity(Emphasis.Strong),
-                Palette.accent.opacity(Emphasis.Muted),
+                Palette.accent.opacity(Emphasis.strong),
+                Palette.accent.opacity(Emphasis.muted),
             ),
         )
 
@@ -31,8 +31,8 @@ internal object TabBarStyle {
         @ReadOnlyComposable
         get() = Brush.verticalGradient(
             colors = listOf(
-                Palette.accentStrong.opacity(Emphasis.Strong),
-                Palette.accent.opacity(Emphasis.Soft),
+                Palette.accentStrong.opacity(Emphasis.strong),
+                Palette.accent.opacity(Emphasis.soft),
             ),
         )
 

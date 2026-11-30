@@ -6,7 +6,7 @@ import com.yossibank.kakeibot.core.shared.Identifier
 
 fun EntryModelState.select(category: EntryCategory) {
     update { withCategory(category.id) }
-    focus(EntryModel.Field.Amount)
+    focus(EntryModel.Field.amount)
 }
 
 fun EntryModelState.toggleTag(id: Identifier<EntryTag>) {

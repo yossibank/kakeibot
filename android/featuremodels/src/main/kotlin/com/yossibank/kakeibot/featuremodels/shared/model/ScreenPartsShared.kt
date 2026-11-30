@@ -9,7 +9,7 @@ class ScreenPartsShared(
     private val entryList = SharedObservation(
         values = parts.database.entryListUpdates(),
         started = SharingStarted.WhileSubscribed(
-            stopTimeoutMillis = STOP_MILLIS,
+            stopTimeoutMillis = stopMillis,
             replayExpirationMillis = 0,
         ),
     )
@@ -26,6 +26,6 @@ class ScreenPartsShared(
     }
 
     private companion object {
-        const val STOP_MILLIS = 5_000L
+        const val stopMillis = 5_000L
     }
 }

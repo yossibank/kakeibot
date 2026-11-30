@@ -1,6 +1,5 @@
 package com.yossibank.kakeibot.features.screens.entry.sheet
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,53 +9,31 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
-import androidx.compose.material3.SwipeToDismissBox
-import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.R
 import com.yossibank.kakeibot.core.concepts.entry.AmountCalculator
-import com.yossibank.kakeibot.core.concepts.entry.EntryItem
 import com.yossibank.kakeibot.designsystem.components.button.CircleIconButton
 import com.yossibank.kakeibot.designsystem.components.input.Keypad
 import com.yossibank.kakeibot.designsystem.components.input.PlaceholderTextField
-import com.yossibank.kakeibot.designsystem.components.input.SegmentSwitch
 import com.yossibank.kakeibot.designsystem.components.text.FittedText
 import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
@@ -70,7 +47,6 @@ import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.itemNameSuggestions
 import com.yossibank.kakeibot.featuremodels.screens.entry.sheet.EntryItemModel
 import com.yossibank.kakeibot.featuremodels.shared.amount.AmountText
-import kotlinx.coroutines.delay
 
 @Composable
 fun EntryItemSlip(
@@ -139,7 +115,7 @@ private fun SlipHeader(items: EntryItemModel) {
             modifier = Modifier.weight(1f),
             color = Palette.text,
             style = textFont(
-                size = FontSize.Small,
+                size = FontSize.small,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -228,7 +204,7 @@ private fun SubmitButton(
                     Palette.accent
                 } else {
                     Palette.accent.opacity(
-                        Emphasis.Muted,
+                        Emphasis.muted,
                     )
                 },
             )
@@ -242,7 +218,7 @@ private fun SubmitButton(
             text = if (items.state.fields.draft.editing == null) "追加" else "変更",
             color = Palette.backgroundTop,
             style = textFont(
-                size = FontSize.Body,
+                size = FontSize.body,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -258,14 +234,14 @@ private fun NameField(items: EntryItemModel) {
         value = items.state.fields.draft.name,
         onChange = { items.state.setName(it) },
         placeholder = "品名",
-        style = textFont(size = FontSize.Body),
+        style = textFont(size = FontSize.body),
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
             .background(Palette.panel)
             .border(
                 width = 1.dp,
-                color = Palette.accent.opacity(Emphasis.Soft),
+                color = Palette.accent.opacity(Emphasis.soft),
                 shape = shape,
             ).padding(
                 horizontal = 12.dp,
@@ -284,8 +260,8 @@ private fun Equation(items: EntryItemModel) {
         Token(
             label = "単価",
             value = AmountText.text(items.state.fields.draft.unit.amount),
-            isSelected = items.state.fields.draft.target == EntryItemModel.Target.Unit,
-            onSelect = { items.state.enter(EntryItemModel.Target.Unit) },
+            isSelected = items.state.fields.draft.target == EntryItemModel.Target.unit,
+            onSelect = { items.state.enter(EntryItemModel.Target.unit) },
         )
 
         Operator(text = "×")
@@ -293,8 +269,8 @@ private fun Equation(items: EntryItemModel) {
         Token(
             label = "数量",
             value = items.state.fields.draft.quantityValue.toString(),
-            isSelected = items.state.fields.draft.target == EntryItemModel.Target.Quantity,
-            onSelect = { items.state.enter(EntryItemModel.Target.Quantity) },
+            isSelected = items.state.fields.draft.target == EntryItemModel.Target.quantity,
+            onSelect = { items.state.enter(EntryItemModel.Target.quantity) },
         )
 
         Spacer(modifier = Modifier.weight(1f))
@@ -305,7 +281,7 @@ private fun Equation(items: EntryItemModel) {
             text = AmountText.text(items.state.fields.draft.lineAmount.toInt()),
             color = if (items.state.fields.draft.isDiscount) Palette.rose else Palette.accentStrong,
             style = displayFont(
-                size = FontSize.Body,
+                size = FontSize.body,
                 weight = FontWeight.Bold,
             ),
         )
@@ -320,7 +296,7 @@ private fun Token(
     onSelect: () -> Unit,
 ) {
     val shape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(8.dp))
-    val fill = if (isSelected) Palette.accent.opacity(Emphasis.Subtle) else Color.Transparent
+    val fill = if (isSelected) Palette.accent.opacity(Emphasis.subtle) else Color.Transparent
 
     Row(
         modifier = Modifier
@@ -334,14 +310,14 @@ private fun Token(
         Text(
             text = label,
             color = if (isSelected) Palette.accent else Palette.subtext,
-            style = textFont(size = FontSize.Caption),
+            style = textFont(size = FontSize.caption),
         )
 
         FittedText(
             text = value,
             color = if (isSelected) Palette.accentStrong else Palette.text,
             style = displayFont(
-                size = FontSize.Body,
+                size = FontSize.body,
                 weight = FontWeight.Bold,
             ),
         )
@@ -353,7 +329,7 @@ private fun Operator(text: String) {
     Text(
         text = text,
         color = Palette.subtext,
-        style = textFont(size = FontSize.Body),
+        style = textFont(size = FontSize.body),
     )
 }
 
@@ -363,8 +339,8 @@ private fun EntryItemChip(
     isSelected: Boolean,
     onSelect: () -> Unit,
 ) {
-    val fill = if (isSelected) Palette.accent.opacity(Emphasis.Soft) else Color.Transparent
-    val rim = if (isSelected) Palette.accent else Palette.accent.opacity(Emphasis.Muted)
+    val fill = if (isSelected) Palette.accent.opacity(Emphasis.soft) else Color.Transparent
+    val rim = if (isSelected) Palette.accent else Palette.accent.opacity(Emphasis.muted)
 
     Box(
         modifier = Modifier
@@ -383,7 +359,7 @@ private fun EntryItemChip(
             text = title,
             color = if (isSelected) Palette.accentStrong else Palette.text,
             style = textFont(
-                size = FontSize.Caption,
+                size = FontSize.caption,
                 weight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
             ),
         )

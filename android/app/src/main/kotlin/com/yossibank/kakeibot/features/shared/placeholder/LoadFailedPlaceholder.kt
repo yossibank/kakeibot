@@ -40,7 +40,7 @@ fun LoadFailedPlaceholder(
         Text(
             text = "読めませんでした",
             color = Palette.subtext,
-            style = textFont(style = FontTextStyle.Footnote),
+            style = textFont(style = FontTextStyle.footnote),
         )
 
         Box(
@@ -54,7 +54,7 @@ fun LoadFailedPlaceholder(
             Text(
                 text = "もう一度読み込む",
                 color = Palette.accent,
-                style = textFont(style = FontTextStyle.Caption),
+                style = textFont(style = FontTextStyle.caption),
             )
         }
     }

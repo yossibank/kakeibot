@@ -4,7 +4,7 @@ import com.yossibank.kakeibot.core.concepts.entry.AmountCalculator
 import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.core.concepts.entry.EntryItemTotal
 
-const val ITEM_SUGGESTION_LIMIT = 8
+const val itemSuggestionLimit = 8
 
 val EntryModelOutput.showsItems: Boolean
     get() = state.fields.form.type != Entry.Kind.transfer
@@ -39,5 +39,5 @@ fun EntryModelOutput.itemNameSuggestions(text: String): List<String> {
         input.recentItemNames.filter { it != trimmed && it.contains(trimmed, ignoreCase = true) }
     }
 
-    return names.take(ITEM_SUGGESTION_LIMIT)
+    return names.take(itemSuggestionLimit)
 }

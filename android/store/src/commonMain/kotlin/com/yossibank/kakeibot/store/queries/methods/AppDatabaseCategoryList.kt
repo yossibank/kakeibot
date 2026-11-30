@@ -4,7 +4,7 @@ import com.yossibank.kakeibot.store.database.AppDatabase
 import com.yossibank.kakeibot.store.database.observation
 import com.yossibank.kakeibot.store.database.read
 import com.yossibank.kakeibot.store.queries.types.CategoryList
-import com.yossibank.kakeibot.store.records.protocols.decoded
+import com.yossibank.kakeibot.store.records.interfaces.decoded
 import com.yossibank.kakeibot.store.records.rows.EntryCategoryRecord
 import com.yossibank.kakeibot.store.records.rows.EntryTagRecord
 import com.yossibank.kakeibot.store.records.rows.entryCategory

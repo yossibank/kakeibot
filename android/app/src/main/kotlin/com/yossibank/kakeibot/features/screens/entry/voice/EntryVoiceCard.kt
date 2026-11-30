@@ -38,7 +38,6 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
-import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.radius
 import com.yossibank.kakeibot.designsystem.theme.textFont
@@ -66,7 +65,7 @@ fun EntryVoiceCard(
             .background(Palette.paper)
             .border(
                 width = 1.dp,
-                color = Palette.accent.opacity(Emphasis.Soft),
+                color = Palette.accent.opacity(Emphasis.soft),
                 shape = shape,
             ).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -147,13 +146,13 @@ private fun Transcript(transcript: String) {
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = transcript.ifEmpty { "話してください\n$EXAMPLE" },
+            text = transcript.ifEmpty { "話してください\n$example" },
             color = if (transcript.isEmpty()) Palette.hint else Palette.text,
             textAlign = TextAlign.Center,
             maxLines = 3,
             overflow = TextOverflow.Ellipsis,
             style = textFont(
-                size = if (transcript.isEmpty()) FontSize.Small else FontSize.Body,
+                size = if (transcript.isEmpty()) FontSize.small else FontSize.body,
                 weight = FontWeight.Medium,
             ),
         )
@@ -214,7 +213,7 @@ private fun Reading(text: String) {
             text = "読んでいます",
             color = Palette.accent,
             style = textFont(
-                size = FontSize.Small,
+                size = FontSize.small,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -224,7 +223,7 @@ private fun Reading(text: String) {
                 text = text,
                 color = Palette.text,
                 textAlign = TextAlign.Center,
-                style = textFont(size = FontSize.Body),
+                style = textFont(size = FontSize.body),
             )
         }
     }
@@ -253,7 +252,7 @@ private fun ColumnScope.Denied(
             text = "マイクが使えません",
             color = Palette.text,
             style = textFont(
-                size = FontSize.Body,
+                size = FontSize.body,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -262,7 +261,7 @@ private fun ColumnScope.Denied(
             text = "声で記録するには、端末の設定で\nかけいぼっとの「マイク」を許可してください",
             color = Palette.subtext,
             textAlign = TextAlign.Center,
-            style = textFont(size = FontSize.Small),
+            style = textFont(size = FontSize.small),
         )
     }
 
@@ -286,7 +285,7 @@ private fun RowScope.Chip(
     label: String,
     value: String?,
 ) {
-    val fill = if (value != null) Palette.accent.opacity(Emphasis.Subtle) else Color.Transparent
+    val fill = if (value != null) Palette.accent.opacity(Emphasis.subtle) else Color.Transparent
 
     Box(
         modifier = Modifier
@@ -300,9 +299,9 @@ private fun RowScope.Chip(
                     if (value !=
                         null
                     ) {
-                        Emphasis.Medium
+                        Emphasis.medium
                     } else {
-                        Emphasis.Soft
+                        Emphasis.soft
                     },
                 ),
                 shape = CircleShape,
@@ -313,7 +312,7 @@ private fun RowScope.Chip(
             text = value ?: label,
             color = if (value != null) Palette.accentStrong else Palette.hint,
             style = textFont(
-                size = FontSize.Caption,
+                size = FontSize.caption,
                 weight = if (value != null) FontWeight.SemiBold else FontWeight.Normal,
             ),
         )
@@ -334,7 +333,7 @@ private fun RowScope.CardButton(
             .background(if (isFilled) Palette.accent else Color.Transparent)
             .border(
                 width = 1.dp,
-                color = if (isFilled) Palette.accent else Palette.subtext.opacity(Emphasis.Medium),
+                color = if (isFilled) Palette.accent else Palette.subtext.opacity(Emphasis.medium),
                 shape = CircleShape,
             ).clickable(onClick = onSelect),
         contentAlignment = Alignment.Center,
@@ -343,11 +342,11 @@ private fun RowScope.CardButton(
             text = title,
             color = if (isFilled) Palette.backgroundTop else Palette.subtext,
             style = textFont(
-                size = FontSize.Small,
+                size = FontSize.small,
                 weight = FontWeight.SemiBold,
             ),
         )
     }
 }
 
-private const val EXAMPLE = "例：昨日 ランチ 980円 カードで"
+private const val example = "例：昨日 ランチ 980円 カードで"

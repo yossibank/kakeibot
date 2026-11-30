@@ -72,7 +72,7 @@ fun EntryRow(
 
         AmountText(
             amount = amount,
-            style = displayFont(size = FontSize.Body),
+            style = displayFont(size = FontSize.body),
             type = type,
         )
     }
@@ -128,7 +128,7 @@ private fun RowScope.Texts(
                 color = Palette.text,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                style = textFont(style = FontTextStyle.Subheadline),
+                style = textFont(style = FontTextStyle.subheadline),
             )
 
             if (isRecurring) {
@@ -136,7 +136,7 @@ private fun RowScope.Texts(
                     painter = painterResource(R.drawable.ic_repeat),
                     contentDescription = null,
                     modifier = Modifier.size(14.dp),
-                    tint = Palette.accent.opacity(Emphasis.Strong),
+                    tint = Palette.accent.opacity(Emphasis.strong),
                 )
             }
         }
@@ -215,7 +215,7 @@ private fun Details(
 private fun SmallTag(title: String) {
     TagCard(
         title = title,
-        size = TagCardSize.Small,
+        size = TagCardSize.small,
     )
 }
 
@@ -228,6 +228,6 @@ private fun Note(text: String?) {
     FittedText(
         text = text,
         color = Palette.subtext,
-        style = textFont(style = FontTextStyle.Caption),
+        style = textFont(style = FontTextStyle.caption),
     )
 }

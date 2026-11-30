@@ -88,7 +88,7 @@ private fun MonthHeader(
             modifier = Modifier.weight(1f),
             color = Palette.accentStrong,
             textAlign = TextAlign.Center,
-            style = displayFont(size = FontSize.Body),
+            style = displayFont(size = FontSize.body),
         )
 
         MonthButton(
@@ -107,7 +107,7 @@ private fun WeekdayHeader() {
                 modifier = Modifier.weight(1f),
                 color = Palette.subtext,
                 textAlign = TextAlign.Center,
-                style = textFont(size = FontSize.Caption),
+                style = textFont(size = FontSize.caption),
             )
         }
     }
@@ -189,7 +189,7 @@ private fun DayCell(
         Text(
             text = day.day.toString(),
             color = if (isSelected) Palette.backgroundTop else Palette.text,
-            style = displayFont(size = FontSize.Body),
+            style = displayFont(size = FontSize.body),
         )
     }
 }

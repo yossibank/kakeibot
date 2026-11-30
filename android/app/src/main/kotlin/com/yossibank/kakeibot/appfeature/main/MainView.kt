@@ -70,15 +70,15 @@ fun MainView(
 @Composable
 private fun SceneEffect(model: MainModel) {
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        model.state.changeScene(to = ForegroundReturn.Phase.Active)
+        model.state.changeScene(to = ForegroundReturn.Phase.active)
     }
 
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
-        model.state.changeScene(to = ForegroundReturn.Phase.Inactive)
+        model.state.changeScene(to = ForegroundReturn.Phase.inactive)
     }
 
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
-        model.state.changeScene(to = ForegroundReturn.Phase.Background)
+        model.state.changeScene(to = ForegroundReturn.Phase.background)
     }
 }
 
@@ -164,7 +164,7 @@ private fun MainSheets(
 
     SheetLayer(
         item = sheet as? MainModel.Sheet.Entry,
-        modifier = Modifier.zIndex(SHEET_LAYER),
+        modifier = Modifier.zIndex(sheetLayer),
     ) { entry ->
         EntrySheet(
             parts = parts,
@@ -178,7 +178,7 @@ private fun MainSheets(
 
     SheetLayer(
         item = sheet as? MainModel.Sheet.Settings,
-        modifier = Modifier.zIndex(SHEET_LAYER),
+        modifier = Modifier.zIndex(sheetLayer),
     ) { settings ->
         key(settings.round) {
             SettingsMenuSheet(
@@ -192,7 +192,7 @@ private fun MainSheets(
 
     SheetLayer(
         item = sheet as? MainModel.Sheet.Budget,
-        modifier = Modifier.zIndex(SHEET_LAYER),
+        modifier = Modifier.zIndex(sheetLayer),
     ) {
         BudgetListView(
             parts = parts,
@@ -215,7 +215,7 @@ private fun MainTabs(
         ) {
             TabContent {
                 when (tab) {
-                    MainModel.Tab.Home -> {
+                    MainModel.Tab.home -> {
                         HomeView(
                             parts = parts,
                             today = today,
@@ -230,7 +230,7 @@ private fun MainTabs(
                         )
                     }
 
-                    MainModel.Tab.Records -> {
+                    MainModel.Tab.records -> {
                         RecordsView(
                             parts = parts,
                             today = today,
@@ -238,14 +238,14 @@ private fun MainTabs(
                         )
                     }
 
-                    MainModel.Tab.Review -> {
+                    MainModel.Tab.review -> {
                         ReviewView(
                             parts = parts,
                             today = today,
                         )
                     }
 
-                    MainModel.Tab.Assets -> {
+                    MainModel.Tab.assets -> {
                         AssetsView(
                             parts = parts,
                             today = today,
@@ -257,4 +257,4 @@ private fun MainTabs(
     }
 }
 
-private const val SHEET_LAYER = 3f
+private const val sheetLayer = 3f

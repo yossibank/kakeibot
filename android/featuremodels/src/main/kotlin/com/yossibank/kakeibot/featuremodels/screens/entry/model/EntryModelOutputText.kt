@@ -19,7 +19,7 @@ val EntryModelOutput.canSave: Boolean
     get() = draft?.problems?.isEmpty() == true
 
 val EntryModelOutput.opensKeypadOnSave: Boolean
-    get() = state.focus.field != EntryModel.Field.Amount && isBlank
+    get() = state.focus.field != EntryModel.Field.amount && isBlank
 
 val EntryModelOutput.saveTitle: String
     get() {

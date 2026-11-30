@@ -53,6 +53,6 @@ class EntryVoiceFlowInterpretationTest {
         flow.finish()
 
         assertEquals(980, model.output.amount)
-        assertEquals(Outcome.Applied, flow.state.notices.result.current?.outcome)
+        assertEquals(Outcome.applied, flow.state.notices.result.current?.outcome)
     }
 }

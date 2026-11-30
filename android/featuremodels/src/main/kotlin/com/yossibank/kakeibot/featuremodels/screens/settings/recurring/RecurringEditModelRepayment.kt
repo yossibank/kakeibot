@@ -7,7 +7,7 @@ import com.yossibank.kakeibot.core.concepts.recurring.endDate
 import com.yossibank.kakeibot.core.concepts.recurring.maxCount
 
 fun RecurringEditModel.open(panel: RecurringPanel) {
-    if (panel == RecurringPanel.Count) {
+    if (panel == RecurringPanel.count) {
         prepareCount()
     }
 

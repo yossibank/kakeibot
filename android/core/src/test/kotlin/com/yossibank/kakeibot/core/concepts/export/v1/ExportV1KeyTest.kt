@@ -15,12 +15,12 @@ class ExportV1KeyTest {
 
         val written = keyPaths(ExportV1.of(fixture).json())
 
-        assertEquals(emptyList(), (written - expected).sorted(), HINT)
-        assertEquals(emptyList(), (expected - written).sorted(), HINT)
+        assertEquals(emptyList(), (written - expected).sorted(), hint)
+        assertEquals(emptyList(), (expected - written).sorted(), hint)
     }
 
     private companion object {
-        const val HINT = "書き出しのキーを変えたら、見本と export-format.md も直す"
+        const val hint = "書き出しのキーを変えたら、見本と export-format.md も直す"
 
         fun keyPaths(data: ByteArray): Set<String> {
             val root = Json.parseToJsonElement(data.toString(Charsets.UTF_8))

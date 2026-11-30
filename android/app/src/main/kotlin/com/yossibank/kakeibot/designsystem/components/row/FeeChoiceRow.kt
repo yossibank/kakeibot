@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,8 +37,8 @@ fun FeeChoiceRow(
     ) {
         (listOf(0) + choices).forEach { amount ->
             val isSelected = amount == selection
-            val fill = if (isSelected) Palette.accent.opacity(Emphasis.Soft) else Color.Transparent
-            val rim = if (isSelected) Palette.accent else Palette.accent.opacity(Emphasis.Muted)
+            val fill = if (isSelected) Palette.accent.opacity(Emphasis.soft) else Color.Transparent
+            val rim = if (isSelected) Palette.accent else Palette.accent.opacity(Emphasis.muted)
 
             Box(
                 modifier = Modifier
@@ -58,7 +57,7 @@ fun FeeChoiceRow(
                     text = if (amount == 0) "なし" else AmountText.text(amount),
                     color = if (isSelected) Palette.accentStrong else Palette.text,
                     style = textFont(
-                        size = FontSize.Caption,
+                        size = FontSize.caption,
                         weight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                     ),
                 )

@@ -49,7 +49,7 @@ suspend fun EntryModel.recordAgain() {
     }
 
     input.baseline = output.snapshot
-    state.notices.error.inform(RECORD_AGAIN_MESSAGE)
+    state.notices.error.inform(recordAgainMessage)
 }
 
 suspend fun EntryModel.startNext() {
@@ -99,4 +99,4 @@ internal fun EntryModel.describe(error: Exception): String {
     return if (isMissing) "記録が見つかりませんでした" else ModelTask.saveFailed
 }
 
-private const val RECORD_AGAIN_MESSAGE = "同じ内容で新しい記録にしました"
+private const val recordAgainMessage = "同じ内容で新しい記録にしました"

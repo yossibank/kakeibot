@@ -46,7 +46,7 @@ class EntryNoticeModel(
         val change = (shown as? Notice.Changed)?.change ?: return
         val undone = ModelTask.quiet { undo(change) }
 
-        state.show(if (undone == null) Notice.Failed(UNDO_FAILED_MESSAGE) else Notice.Undone)
+        state.show(if (undone == null) Notice.Failed(undoFailedMessage) else Notice.Undone)
     }
 
     fun clear() {
@@ -95,7 +95,7 @@ class EntryNoticeModel(
     }
 
     companion object {
-        private const val UNDO_FAILED_MESSAGE = "取り消せませんでした"
+        private const val undoFailedMessage = "取り消せませんでした"
     }
 }
 

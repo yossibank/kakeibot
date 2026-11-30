@@ -22,7 +22,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.R
 import com.yossibank.kakeibot.core.concepts.entry.Entry
@@ -64,7 +63,7 @@ fun EntryRecentRow(
             modifier = Modifier.padding(horizontal = 4.dp),
             color = Palette.subtext,
             style = textFont(
-                size = FontSize.Caption,
+                size = FontSize.caption,
                 weight = FontWeight.Bold,
             ),
         )
@@ -176,7 +175,7 @@ private fun RecentCard(
             .background(Palette.card)
             .border(
                 width = 1.dp,
-                color = Palette.accent.opacity(Emphasis.Soft),
+                color = Palette.accent.opacity(Emphasis.soft),
                 shape = shape,
             ).clickable(onClick = onUse)
             .padding(
@@ -202,7 +201,7 @@ private fun RecentCard(
                     text = detail,
                     color = Palette.subtext,
                     modifier = Modifier.weight(1f, fill = false),
-                    style = textFont(size = FontSize.Micro),
+                    style = textFont(size = FontSize.micro),
                 )
 
                 Spacer(modifier = Modifier.size(8.dp))
@@ -235,7 +234,7 @@ private fun RecentCardTitle(
             text = title,
             color = Palette.text,
             style = textFont(
-                size = FontSize.Caption,
+                size = FontSize.caption,
                 weight = FontWeight.Bold,
             ),
         )
@@ -249,7 +248,7 @@ private fun AmountLabel(amount: Int?) {
             text = AmountText.text(amount),
             color = Palette.accentStrong,
             style = displayFont(
-                size = FontSize.Small,
+                size = FontSize.small,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -258,7 +257,7 @@ private fun AmountLabel(amount: Int?) {
             text = "毎回入れる",
             color = Palette.hint,
             style = textFont(
-                size = FontSize.Micro,
+                size = FontSize.micro,
                 weight = FontWeight.SemiBold,
             ),
         )

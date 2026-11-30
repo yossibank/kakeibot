@@ -2,47 +2,33 @@ package com.yossibank.kakeibot.features.screens.entry.parts
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.yossibank.kakeibot.R
-import com.yossibank.kakeibot.core.concepts.entry.Entry
-import com.yossibank.kakeibot.designsystem.components.icon.IconTile
-import com.yossibank.kakeibot.designsystem.components.surface.card
 import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.Palette
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
-import com.yossibank.kakeibot.designsystem.theme.textFont
-import com.yossibank.kakeibot.features.screens.entry.voice.EntryVoiceWave
 
 @Composable
 fun EntrySlipActiveRow(
@@ -50,7 +36,7 @@ fun EntrySlipActiveRow(
     modifier: Modifier = Modifier,
     content: @Composable RowScope.() -> Unit,
 ) {
-    val fill = if (isActive) Palette.accent.opacity(Emphasis.Subtle) else Color.Transparent
+    val fill = if (isActive) Palette.accent.opacity(Emphasis.subtle) else Color.Transparent
 
     Row(
         modifier = modifier
@@ -88,7 +74,7 @@ internal fun SymbolTile(icon: Int) {
         modifier = Modifier
             .size(30.dp)
             .background(
-                color = Palette.accent.opacity(Emphasis.Subtle),
+                color = Palette.accent.opacity(Emphasis.subtle),
                 shape = shape,
             ),
         contentAlignment = Alignment.Center,
@@ -110,11 +96,11 @@ internal fun DayTile(day: Int) {
         modifier = Modifier
             .size(30.dp)
             .background(
-                color = Palette.accent.opacity(Emphasis.Subtle),
+                color = Palette.accent.opacity(Emphasis.subtle),
                 shape = shape,
             ).border(
                 width = 1.dp,
-                color = Palette.accent.opacity(Emphasis.Medium),
+                color = Palette.accent.opacity(Emphasis.medium),
                 shape = shape,
             ),
         contentAlignment = Alignment.Center,
@@ -123,7 +109,7 @@ internal fun DayTile(day: Int) {
             text = day.toString(),
             color = Palette.accentStrong,
             style = displayFont(
-                size = FontSize.Small,
+                size = FontSize.small,
                 weight = FontWeight.Bold,
             ),
         )
@@ -136,7 +122,7 @@ internal fun Modifier.voiceUnderline(isOn: Boolean): Modifier {
         return this
     }
 
-    val color = Palette.accent.opacity(Emphasis.Medium)
+    val color = Palette.accent.opacity(Emphasis.medium)
 
     return drawBehind {
         val y = size.height - 1.dp.toPx()

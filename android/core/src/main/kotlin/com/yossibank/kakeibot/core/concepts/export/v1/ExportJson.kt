@@ -14,7 +14,7 @@ import java.math.BigDecimal
 import java.time.Instant
 
 internal object ExportJson {
-    private const val INDENT = "  "
+    private const val indent = "  "
 
     fun write(element: JsonElement): String {
         val out = StringBuilder()
@@ -132,12 +132,12 @@ internal object ExportJson {
                 out.append(",\n")
             }
 
-            out.append(INDENT.repeat(depth + 1))
+            out.append(indent.repeat(depth + 1))
             appendItem(item)
         }
 
         out.append('\n')
-        out.append(INDENT.repeat(depth))
+        out.append(indent.repeat(depth))
         out.append(close)
     }
 

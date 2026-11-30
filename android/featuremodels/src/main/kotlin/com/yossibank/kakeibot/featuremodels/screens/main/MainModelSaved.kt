@@ -6,7 +6,7 @@ import com.yossibank.kakeibot.core.shared.Identifier
 fun MainModel.saved(): List<String> {
     val tabs = listOf(
         state.tabs.current.name,
-        state.tabs.visited.joinToString(SEPARATOR) { it.name },
+        state.tabs.visited.joinToString(tabSeparator) { it.name },
     )
 
     return tabs + saved(state.presented.sheet.current)
@@ -14,38 +14,38 @@ fun MainModel.saved(): List<String> {
 
 fun MainModel.Companion.restore(saved: List<String>): MainModel = MainModel(
     tab = MainModel.Tab.valueOf(saved[0]),
-    visitedTabs = saved[1].split(SEPARATOR).map(MainModel.Tab::valueOf).toSet(),
+    visitedTabs = saved[1].split(tabSeparator).map(MainModel.Tab::valueOf).toSet(),
     sheet = sheet(saved.drop(2)),
 )
 
 private fun saved(sheet: MainModel.Sheet?): List<String> = when (sheet) {
     is MainModel.Sheet.Entry -> listOf(
-        ENTRY,
+        entrySheet,
         sheet.editing?.toString().orEmpty(),
         sheet.date?.toString().orEmpty(),
     )
 
-    MainModel.Sheet.Budget -> listOf(BUDGET)
+    MainModel.Sheet.Budget -> listOf(budgetSheet)
 
-    is MainModel.Sheet.Settings -> listOf(SETTINGS)
+    is MainModel.Sheet.Settings -> listOf(settingsSheet)
 
     null -> emptyList()
 }
 
 private fun sheet(names: List<String>): MainModel.Sheet? = when (names.firstOrNull()) {
-    ENTRY -> MainModel.Sheet.Entry(
+    entrySheet -> MainModel.Sheet.Entry(
         editing = names.getOrNull(1)?.let { Identifier.parse(it) },
         date = names.getOrNull(2)?.let { LocalDate.parse(it) },
     )
 
-    BUDGET -> MainModel.Sheet.Budget
+    budgetSheet -> MainModel.Sheet.Budget
 
-    SETTINGS -> MainModel.Sheet.Settings()
+    settingsSheet -> MainModel.Sheet.Settings()
 
     else -> null
 }
 
-private const val ENTRY = "entry"
-private const val BUDGET = "budget"
-private const val SETTINGS = "settings"
-private const val SEPARATOR = ","
+private const val entrySheet = "entry"
+private const val budgetSheet = "budget"
+private const val settingsSheet = "settings"
+private const val tabSeparator = ","

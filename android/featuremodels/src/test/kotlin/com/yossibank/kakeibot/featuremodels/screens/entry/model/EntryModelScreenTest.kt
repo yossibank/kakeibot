@@ -13,17 +13,17 @@ class EntryModelScreenTest {
     fun showsFieldWithItsDirectionAndKeypadTarget() = modelTest(today = "2026-10-12") { setup ->
         val model = setup.transferModel()
 
-        model.state.focus(EntryModel.Field.Fee)
+        model.state.focus(EntryModel.Field.fee)
         model.press(3)
         val fee = model.state.focus.field
         val feeForward = model.state.focus.isForward
-        model.state.focus(EntryModel.Field.Transfer)
+        model.state.focus(EntryModel.Field.transfer)
         model.press(5)
 
-        assertEquals(EntryModel.Field.Fee, fee)
+        assertEquals(EntryModel.Field.fee, fee)
         assertTrue(feeForward)
         assertEquals(3, model.output.fee)
-        assertEquals(EntryModel.Field.Transfer, model.state.focus.field)
+        assertEquals(EntryModel.Field.transfer, model.state.focus.field)
         assertFalse(model.state.focus.isForward)
         assertEquals(5, model.output.amount)
     }
@@ -31,17 +31,17 @@ class EntryModelScreenTest {
     @Test
     fun startsFromFirstFieldWhenTypeChanges() = modelTest(today = "2026-10-12") { setup ->
         val model = setup.loadedModel()
-        model.state.focus(EntryModel.Field.Date)
+        model.state.focus(EntryModel.Field.date)
 
         model.select(type = Entry.Kind.transfer)
         val transfer = model.state.focus.field
-        model.state.focus(EntryModel.Field.Fee)
+        model.state.focus(EntryModel.Field.fee)
         model.press(3)
         model.select(type = Entry.Kind.income)
         model.press(5)
 
-        assertEquals(EntryModel.Field.Transfer, transfer)
-        assertEquals(EntryModel.Field.Category, model.state.focus.field)
+        assertEquals(EntryModel.Field.transfer, transfer)
+        assertEquals(EntryModel.Field.category, model.state.focus.field)
         assertEquals(3, model.state.submodels.feeCalculator.amount)
         assertEquals(5, model.output.amount)
     }

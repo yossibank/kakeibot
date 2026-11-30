@@ -116,7 +116,7 @@ class RecurringListModel(
         val order = state.fields.movingOrder ?: return
         val others = input.recurrings.map { it.id }.filter { it !in order }
 
-        state.task.attempt(failure = ORDER_FAILED) {
+        state.task.attempt(failure = orderFailed) {
             dependencies.database.reorder(
                 RecurringTable,
                 ids = order + others,
@@ -133,7 +133,7 @@ class RecurringListModel(
         val isHidden = setHidden(
             id = id,
             isHidden = true,
-            failure = HIDE_FAILED,
+            failure = hideFailed,
         )
 
         if (isHidden) {
@@ -146,13 +146,13 @@ class RecurringListModel(
     suspend fun show(id: Identifier<Recurring>): Boolean = setHidden(
         id = id,
         isHidden = false,
-        failure = SHOW_FAILED,
+        failure = showFailed,
     )
 
     suspend fun delete(id: Identifier<Recurring>): Deletion? {
         state.cancelMoving()
 
-        val deletion = state.task.attempt(failure = DELETE_FAILED) { remove(id) }
+        val deletion = state.task.attempt(failure = deleteFailed) { remove(id) }
 
         deletion?.let(state.notices.deleted::show) ?: state.notices.deleted.dismiss()
 
@@ -167,7 +167,7 @@ class RecurringListModel(
         }
 
         if (deletions.any { it == null }) {
-            state.notices.error.show(BULK_DELETE_FAILED)
+            state.notices.error.show(bulkDeleteFailed)
         }
 
         val deletion = deletions.filterNotNull().takeIf { it.isNotEmpty() }?.let(Deletion::merging)
@@ -229,11 +229,11 @@ class RecurringListModel(
     companion object {
         const val loadFailedMessage = "固定費を読めませんでした"
 
-        private const val HIDE_FAILED = "非表示にできませんでした"
-        private const val SHOW_FAILED = "表示に戻せませんでした"
-        private const val DELETE_FAILED = "削除できませんでした"
-        private const val ORDER_FAILED = "並びを保存できませんでした"
-        private const val BULK_DELETE_FAILED = "削除できないものがありました"
+        private const val hideFailed = "非表示にできませんでした"
+        private const val showFailed = "表示に戻せませんでした"
+        private const val deleteFailed = "削除できませんでした"
+        private const val orderFailed = "並びを保存できませんでした"
+        private const val bulkDeleteFailed = "削除できないものがありました"
 
         fun title(type: Entry.Kind): String = if (type == Entry.Kind.transfer) "振替" else "固定費"
     }

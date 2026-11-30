@@ -39,7 +39,7 @@ fun CircleIconButton(
             .background(fill)
             .border(
                 width = 1.dp,
-                color = Palette.accent.opacity(Emphasis.Muted),
+                color = Palette.accent.opacity(Emphasis.muted),
                 shape = CircleShape,
             ).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,

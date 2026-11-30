@@ -26,11 +26,11 @@ class NotificationScheduler(
         }
 
         val wanted = plan
-            .map { PREFIX + it.identifier to it }
+            .map { prefix + it.identifier to it }
             .filter { (_, notification) -> fireTime(notification, zone) > now }
             .toMap()
 
-        val pending = store.getStringSet(KEY_PENDING, emptySet()).orEmpty()
+        val pending = store.getStringSet(keyPending, emptySet()).orEmpty()
 
         pending
             .filter { it !in wanted }
@@ -49,14 +49,14 @@ class NotificationScheduler(
             )
         }
 
-        store.edit { putStringSet(KEY_PENDING, wanted.keys) }
+        store.edit { putStringSet(keyPending, wanted.keys) }
     }
 
     private val alarms: AlarmManager
         get() = context.getSystemService(AlarmManager::class.java)
 
     private val store
-        get() = context.getSharedPreferences(STORE_NAME, Context.MODE_PRIVATE)
+        get() = context.getSharedPreferences(storeName, Context.MODE_PRIVATE)
 
     private fun fireTime(
         notification: PlannedNotification,
@@ -79,9 +79,9 @@ class NotificationScheduler(
     ): PendingIntent {
         val intent = Intent(context, NotificationReceiver::class.java)
             .setAction(identifier)
-            .putExtra(NotificationReceiver.EXTRA_TITLE, notification.title)
-            .putExtra(NotificationReceiver.EXTRA_BODY, notification.body)
-            .putExtra(NotificationReceiver.EXTRA_LINK, notification.route.link)
+            .putExtra(NotificationReceiver.extraTitle, notification.title)
+            .putExtra(NotificationReceiver.extraBody, notification.body)
+            .putExtra(NotificationReceiver.extraLink, notification.route.link)
 
         return PendingIntent.getBroadcast(
             context,
@@ -103,8 +103,8 @@ class NotificationScheduler(
     }
 
     private companion object {
-        const val PREFIX = "kakeibot."
-        const val STORE_NAME = "notifications"
-        const val KEY_PENDING = "pending"
+        const val prefix = "kakeibot."
+        const val storeName = "notifications"
+        const val keyPending = "pending"
     }
 }

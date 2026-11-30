@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -79,7 +78,7 @@ fun <Item : Any> BottomDrawer(
                     .background(Palette.backgroundTop)
                     .border(
                         width = 1.dp,
-                        color = Palette.accent.opacity(Emphasis.Soft),
+                        color = Palette.accent.opacity(Emphasis.soft),
                         shape = drawerShape,
                     ).pointerInput(Unit) {}
                     .navigationBarsPadding()
@@ -111,7 +110,7 @@ private fun Scrim(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Palette.scrim.opacity(Emphasis.Muted))
+                .background(Palette.scrim.opacity(Emphasis.muted))
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -131,7 +130,7 @@ private fun DrawerHeader(
             text = title,
             modifier = Modifier.align(Alignment.Center),
             color = Palette.accentStrong,
-            style = displayFont(size = FontSize.Body),
+            style = displayFont(size = FontSize.body),
         )
 
         CircleIconButton(

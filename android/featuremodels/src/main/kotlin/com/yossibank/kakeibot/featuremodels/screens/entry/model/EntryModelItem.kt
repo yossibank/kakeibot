@@ -3,7 +3,7 @@ package com.yossibank.kakeibot.featuremodels.screens.entry.model
 import com.yossibank.kakeibot.core.concepts.entry.EntryItem
 import com.yossibank.kakeibot.featuremodels.shared.amount.AmountText
 
-const val RECENT_ITEM_NAME_LIMIT = 50
+const val recentItemNameLimit = 50
 
 val EntryModelState.store: String
     get() = fields.form.store

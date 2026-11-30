@@ -13,8 +13,8 @@ import kotlin.time.Duration.Companion.milliseconds
 import com.yossibank.kakeibot.core.concepts.entry.Entry as Record
 
 class MainModel(
-    tab: Tab = Tab.Home,
-    visitedTabs: Set<Tab> = setOf(Tab.Home),
+    tab: Tab = Tab.home,
+    visitedTabs: Set<Tab> = setOf(Tab.home),
     sheet: Sheet? = null,
     closeDelay: Duration = sheetCloseDelay,
 ) : ScreenPerforming {
@@ -25,10 +25,10 @@ class MainModel(
     enum class Tab(
         val title: String,
     ) {
-        Home("ホーム"),
-        Records("記録"),
-        Review("振り返り"),
-        Assets("資産"),
+        home("ホーム"),
+        records("記録"),
+        review("振り返り"),
+        assets("資産"),
     }
 
     sealed interface Sheet {
@@ -46,8 +46,8 @@ class MainModel(
     }
 
     data class TabSelection(
-        val current: Tab = Tab.Home,
-        val visited: Set<Tab> = setOf(Tab.Home),
+        val current: Tab = Tab.home,
+        val visited: Set<Tab> = setOf(Tab.home),
     ) {
         fun selected(tab: Tab): TabSelection = TabSelection(
             current = tab,
@@ -70,12 +70,12 @@ class MainModel(
             }
 
             is PlannedNotification.Route.Entry -> {
-                state.select(Tab.Home)
+                state.select(Tab.home)
                 state.presented.sheet.show(Sheet.Entry(editing = null, date = route.date))
             }
 
             else -> {
-                state.select(Tab.Home)
+                state.select(Tab.home)
             }
         }
     }

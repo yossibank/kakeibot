@@ -6,11 +6,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 object ModelWait {
-    private const val TIMEOUT_NANOS = 5_000_000_000L
-    private const val INTERVAL_MILLIS = 5L
+    private const val timeoutNanos = 5_000_000_000L
+    private const val intervalMillis = 5L
 
     suspend fun until(condition: () -> Boolean) {
-        val deadline = System.nanoTime() + TIMEOUT_NANOS
+        val deadline = System.nanoTime() + timeoutNanos
 
         while (true) {
             Snapshot.sendApplyNotifications()
@@ -22,7 +22,7 @@ object ModelWait {
             check(System.nanoTime() < deadline) { "待った値にならなかった" }
 
             withContext(Dispatchers.Default) {
-                delay(INTERVAL_MILLIS)
+                delay(intervalMillis)
             }
         }
     }

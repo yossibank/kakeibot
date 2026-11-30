@@ -5,8 +5,8 @@ import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.featuremodels.shared.amount.FeeChoiceRow
 
-const val RECENT_ENTRY_LIMIT = 3
-const val RECENT_TRANSFER_LIMIT = 3
+const val recentEntryLimit = 3
+const val recentTransferLimit = 3
 
 val EntryModelOutput.recentEntries: List<Entry>
     get() {
@@ -36,7 +36,7 @@ val EntryModelOutput.recentEntries: List<Entry>
                         memo = entry.memo,
                     ),
                 )
-            }.take(RECENT_ENTRY_LIMIT)
+            }.take(recentEntryLimit)
     }
 
 val EntryModelOutput.recentTransfers: List<Entry>
@@ -61,7 +61,7 @@ val EntryModelOutput.recentTransfers: List<Entry>
                 seen.add(
                     "${entry.walletId}>${entry.toWalletId}>${entry.amount}>${fees[entry.id] ?: 0}",
                 )
-            }.take(RECENT_TRANSFER_LIMIT)
+            }.take(recentTransferLimit)
     }
 
 val EntryModelOutput.feeChoices: List<Int>

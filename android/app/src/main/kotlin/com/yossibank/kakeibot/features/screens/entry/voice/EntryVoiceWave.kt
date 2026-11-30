@@ -39,11 +39,11 @@ fun EntryVoiceWave(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(1.dp)
-                .background(Palette.accent.opacity(Emphasis.Soft)),
+                .background(Palette.accent.opacity(Emphasis.soft)),
         )
 
         Row(
-            horizontalArrangement = Arrangement.spacedBy(GAP),
+            horizontalArrangement = Arrangement.spacedBy(gap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             for (offset in -reach..reach) {
@@ -71,14 +71,14 @@ private fun Bar(
         label = "level",
     )
 
-    val glow = Palette.accent.opacity(Emphasis.Strong)
+    val glow = Palette.accent.opacity(Emphasis.strong)
 
     Box(
         modifier = Modifier
-            .width(BAR_WIDTH)
-            .height(BAR_WIDTH + (height - BAR_WIDTH) * animated)
+            .width(barWidth)
+            .height(barWidth + (height - barWidth) * animated)
             .shadow(
-                elevation = GLOW * animated,
+                elevation = glowElevation * animated,
                 shape = CircleShape,
                 ambientColor = glow,
                 spotColor = glow,
@@ -93,11 +93,11 @@ private fun level(
     reach: Int,
 ): Float {
     val level = levels.getOrElse(distance) { 0f }
-    val fade = 1f - TAPER * distance / maxOf(reach, 1)
+    val fade = 1f - taper * distance / maxOf(reach, 1)
     return level * fade
 }
 
-private val BAR_WIDTH: Dp = 4.dp
-private val GAP: Dp = 3.dp
-private val GLOW: Dp = 6.dp
-private const val TAPER = 0.6f
+private val barWidth: Dp = 4.dp
+private val gap: Dp = 3.dp
+private val glowElevation: Dp = 6.dp
+private const val taper = 0.6f

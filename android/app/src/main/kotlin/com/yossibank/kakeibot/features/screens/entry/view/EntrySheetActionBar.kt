@@ -42,7 +42,7 @@ internal fun ActionBar(model: EntryModel) {
             title = model.output.saveTitle,
             onClick = {
                 if (model.output.opensKeypadOnSave) {
-                    model.state.focus(EntryModel.Field.Amount)
+                    model.state.focus(EntryModel.Field.amount)
                 } else {
                     model.perform { it.save() }
                 }
@@ -81,11 +81,11 @@ private fun SideButton(
             .size(
                 width = sideWidth,
                 height = Metrics.buttonHeight,
-            ).alpha(if (isEnabled) 1f else DISABLED_ALPHA)
+            ).alpha(if (isEnabled) 1f else disabledAlpha)
             .clip(CircleShape)
             .border(
                 width = 1.dp,
-                color = Palette.accent.opacity(Emphasis.Medium),
+                color = Palette.accent.opacity(Emphasis.medium),
                 shape = CircleShape,
             ).clickable(
                 enabled = isEnabled,
@@ -108,7 +108,7 @@ private fun SideButton(
             text = title,
             color = Palette.accent,
             style = textFont(
-                style = FontTextStyle.Caption2,
+                style = FontTextStyle.caption2,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -117,4 +117,4 @@ private fun SideButton(
 
 private val sideWidth = 64.dp
 
-private const val DISABLED_ALPHA = 0.4f
+private const val disabledAlpha = 0.4f

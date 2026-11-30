@@ -16,14 +16,14 @@ import com.yossibank.kakeibot.featuremodels.screens.tabs.review.model.ReviewMode
 
 @Composable
 fun ReviewDonut(rows: List<ReviewModel.Row>) {
-    val track = Palette.accent.opacity(Emphasis.Subtle)
-    val other = Palette.subtext.opacity(Emphasis.Medium)
+    val track = Palette.accent.opacity(Emphasis.subtle)
+    val other = Palette.subtext.opacity(Emphasis.medium)
 
-    val slices = rows.take(DONUT_SLICES).map { row ->
+    val slices = rows.take(donutSlices).map { row ->
         (row.color?.let { colorOf(hex = it) } ?: other) to row.ratio
     }
 
-    val rest = rows.drop(DONUT_SLICES).sumOf { it.ratio }
+    val rest = rows.drop(donutSlices).sumOf { it.ratio }
 
     Canvas(modifier = Modifier.size(200.dp)) {
         val stroke = 22.dp.toPx()
@@ -57,7 +57,7 @@ fun ReviewDonut(rows: List<ReviewModel.Row>) {
                 drawArc(
                     color = color,
                     startAngle = start,
-                    sweepAngle = (sweep - GAP_DEGREES).coerceAtLeast(0.5f),
+                    sweepAngle = (sweep - gapDegrees).coerceAtLeast(0.5f),
                     useCenter = false,
                     topLeft = corner,
                     size = box,
@@ -70,5 +70,5 @@ fun ReviewDonut(rows: List<ReviewModel.Row>) {
     }
 }
 
-private const val DONUT_SLICES = 5
-private const val GAP_DEGREES = 1.5f
+private const val donutSlices = 5
+private const val gapDegrees = 1.5f

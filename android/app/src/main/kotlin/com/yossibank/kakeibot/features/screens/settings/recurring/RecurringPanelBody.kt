@@ -47,9 +47,9 @@ fun RecurringPanelBody(
     onClose: () -> Unit,
 ) {
     when (panel) {
-        RecurringPanel.Amount -> AmountKeypad(model = model)
+        RecurringPanel.amount -> AmountKeypad(model = model)
 
-        RecurringPanel.Start -> MonthCalendar(
+        RecurringPanel.start -> MonthCalendar(
             selection = model.state.fields.form.startDate,
             today = model.input.today,
             onSelect = { date ->
@@ -58,29 +58,29 @@ fun RecurringPanelBody(
             },
         )
 
-        RecurringPanel.End -> EndChooser(
+        RecurringPanel.end -> EndChooser(
             model = model,
             onClose = onClose,
         )
 
-        RecurringPanel.Holiday -> HolidayChooser(
+        RecurringPanel.holiday -> HolidayChooser(
             model = model,
             onClose = onClose,
         )
 
-        RecurringPanel.Closing -> ClosingChooser(
+        RecurringPanel.closing -> ClosingChooser(
             model = model,
             onClose = onClose,
         )
 
-        RecurringPanel.Fee -> FeeKeypad(model = model)
+        RecurringPanel.fee -> FeeKeypad(model = model)
 
-        RecurringPanel.Count -> CountKeypad(
+        RecurringPanel.count -> CountKeypad(
             model = model,
             onClose = onClose,
         )
 
-        RecurringPanel.Remind -> RemindChoices(
+        RecurringPanel.remind -> RemindChoices(
             model = model,
             onClose = onClose,
         )
@@ -234,7 +234,7 @@ private fun CountKeypad(
             text = "${model.output.countCalculator.amount} 回",
             color = Palette.accentStrong,
             style = displayFont(
-                size = FontSize.LargeTitle,
+                size = FontSize.largeTitle,
                 weight = FontWeight.Bold,
             ),
         )
@@ -323,7 +323,7 @@ private fun KeypadValue(amount: Int) {
     AmountText(
         amount = amount,
         style = displayFont(
-            size = FontSize.LargeTitle,
+            size = FontSize.largeTitle,
             weight = FontWeight.Bold,
         ),
         color = Palette.accentStrong,
@@ -336,6 +336,6 @@ private fun Note(text: String) {
         text = text,
         color = Palette.subtext,
         textAlign = TextAlign.Center,
-        style = textFont(style = FontTextStyle.Caption),
+        style = textFont(style = FontTextStyle.caption),
     )
 }

@@ -79,7 +79,7 @@ class RecurringEditModel(
     }
 
     suspend fun load() {
-        state.task.attempt(failure = LOAD_FAILED) {
+        state.task.attempt(failure = loadFailed) {
             input.options = dependencies.database.entryOptions()
             input.cardBills = dependencies.database.recurrings()
             loadLoanBalances()
@@ -189,6 +189,6 @@ class RecurringEditModel(
     companion object {
         val remindChoices: List<Int?> = listOf(null, 0, 1, 3, 7)
 
-        private const val LOAD_FAILED = "固定費を読めませんでした"
+        private const val loadFailed = "固定費を読めませんでした"
     }
 }

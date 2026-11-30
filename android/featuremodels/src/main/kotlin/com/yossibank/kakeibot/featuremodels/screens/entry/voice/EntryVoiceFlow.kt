@@ -46,7 +46,7 @@ class EntryVoiceFlow internal constructor(
         makeSource = { EntryVoiceRecognizer.make(context) },
         wait = wait,
         sleep = { millis -> delay(millis) },
-        silenceMillis = SILENCE_MILLIS,
+        silenceMillis = defaultSilenceMillis,
     )
 
     sealed interface Phase {
@@ -112,7 +112,7 @@ class EntryVoiceFlow internal constructor(
         val source = dependencies.makeSource() ?: return
 
         clearNotice()
-        model.state.focus(EntryModel.Field.Amount)
+        model.state.focus(EntryModel.Field.amount)
         runtime.source = source
 
         runtime.session = Session(
@@ -234,7 +234,7 @@ class EntryVoiceFlow internal constructor(
 
     private fun fail(error: Int) {
         val outcome = EntryVoiceSpeech.outcome(error = error) {
-            runtime.source?.download() ?: EntryVoiceResult.Outcome.Unsupported
+            runtime.source?.download() ?: EntryVoiceResult.Outcome.unsupported
         }
 
         reset()
@@ -256,7 +256,7 @@ class EntryVoiceFlow internal constructor(
     private fun follow(level: Float) {
         val listening = output.listening ?: return
 
-        if (level >= VOICE_LEVEL) {
+        if (level >= voiceLevel) {
             runtime.silenceJob?.cancel()
             runtime.silenceJob = null
 
@@ -305,10 +305,10 @@ class EntryVoiceFlow internal constructor(
     }
 
     private companion object {
-        const val SILENCE_MILLIS = 1_000L
-        const val VOICE_LEVEL = 0.2f
-        const val LEVEL_COUNT = 16
+        const val defaultSilenceMillis = 1_000L
+        const val voiceLevel = 0.2f
+        const val levelCount = 16
 
-        val quietLevels: List<Float> = List(LEVEL_COUNT) { 0f }
+        val quietLevels: List<Float> = List(levelCount) { 0f }
     }
 }

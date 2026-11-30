@@ -70,7 +70,7 @@ class EntryModelState(
 
     fun select(date: LocalDate) {
         update { withDate(date) }
-        focus(EntryModel.Field.Amount)
+        focus(EntryModel.Field.amount)
     }
 
     fun openItems() {
@@ -79,7 +79,7 @@ class EntryModelState(
     }
 
     fun press(key: AmountCalculator.Key) {
-        if (focus.field == EntryModel.Field.Fee) {
+        if (focus.field == EntryModel.Field.fee) {
             submodels.feeCalculator = submodels.feeCalculator.press(key)
         } else {
             submodels.calculator = submodels.calculator.press(key)
@@ -134,6 +134,6 @@ class EntryModelState(
 
         submodels.feeCalculator = AmountCalculator()
         filled = EntryModel.Filled()
-        focus(EntryModel.Field.Amount)
+        focus(EntryModel.Field.amount)
     }
 }

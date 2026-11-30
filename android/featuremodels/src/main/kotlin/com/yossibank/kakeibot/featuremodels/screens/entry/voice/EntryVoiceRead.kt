@@ -36,14 +36,14 @@ internal fun EntryModel.read(
 
     if (reading.amount == null) {
         return EntryVoiceResult(
-            outcome = Outcome.MissingAmount,
+            outcome = Outcome.missingAmount,
             count = reading.count,
             text = text,
         )
     }
 
     return EntryVoiceResult(
-        outcome = Outcome.Applied,
+        outcome = Outcome.applied,
         count = reading.count,
         text = text,
         undo = undo,
@@ -51,7 +51,7 @@ internal fun EntryModel.read(
 }
 
 private fun unheard(text: String): EntryVoiceResult = EntryVoiceResult(
-    outcome = Outcome.Unheard,
+    outcome = Outcome.unheard,
     count = 0,
     text = text,
 )

@@ -75,7 +75,7 @@ private fun BudgetListModelOutput.averageSpent(categoryId: Identifier<EntryCateg
     val month = month ?: return 0L
     val firstDate = overview.list?.days?.minOfOrNull { it.date } ?: return 0L
 
-    val months = (1..AVERAGE_MONTHS)
+    val months = (1..averageMonths)
         .map { month.adding(months = -it) }
         .filter { it.period(startingOn = overview.monthStartDay).endInclusive >= firstDate }
 
@@ -90,10 +90,10 @@ private fun BudgetListModelOutput.averageSpent(categoryId: Identifier<EntryCateg
         )
     }
 
-    val unit = months.size.toLong() * AVERAGE_UNIT
+    val unit = months.size.toLong() * averageUnit
 
-    return (total + unit - 1) / unit * AVERAGE_UNIT
+    return (total + unit - 1) / unit * averageUnit
 }
 
-private const val AVERAGE_MONTHS = 3
-private const val AVERAGE_UNIT = 100
+private const val averageMonths = 3
+private const val averageUnit = 100

@@ -9,11 +9,11 @@ import androidx.room.Query
 import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.core.concepts.reward.RewardGoal
 import com.yossibank.kakeibot.core.shared.Identifier
-import com.yossibank.kakeibot.store.records.protocols.TableBinding
-import com.yossibank.kakeibot.store.records.protocols.UpdatableDao
-import com.yossibank.kakeibot.store.records.protocols.decoded
-import com.yossibank.kakeibot.store.records.protocols.storedInstant
-import com.yossibank.kakeibot.store.records.protocols.storedValue
+import com.yossibank.kakeibot.store.records.interfaces.TableBinding
+import com.yossibank.kakeibot.store.records.interfaces.UpdatableDao
+import com.yossibank.kakeibot.store.records.interfaces.decoded
+import com.yossibank.kakeibot.store.records.interfaces.storedInstant
+import com.yossibank.kakeibot.store.records.interfaces.storedValue
 import com.yossibank.kakeibot.store.records.values.databaseValue
 import com.yossibank.kakeibot.store.records.values.fromDatabaseValue
 

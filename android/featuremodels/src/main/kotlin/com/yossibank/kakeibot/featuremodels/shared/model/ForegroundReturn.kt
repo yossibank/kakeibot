@@ -4,26 +4,26 @@ class ForegroundReturn {
     private var wasBackground = false
 
     enum class Phase {
-        Active,
-        Inactive,
-        Background,
+        active,
+        inactive,
+        background,
     }
 
     fun receive(phase: Phase): Boolean = when (phase) {
-        Phase.Background -> {
+        Phase.background -> {
             wasBackground = true
 
             false
         }
 
-        Phase.Active -> {
+        Phase.active -> {
             val isReturn = wasBackground
             wasBackground = false
 
             isReturn
         }
 
-        Phase.Inactive -> {
+        Phase.inactive -> {
             false
         }
     }

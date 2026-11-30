@@ -203,7 +203,7 @@ private fun RecurringNotices(
                     .clickable(onClick = model.state.notices.error::clear)
                     .padding(12.dp),
                 color = Palette.rose,
-                style = textFont(style = FontTextStyle.Caption),
+                style = textFont(style = FontTextStyle.caption),
             )
         }
     }

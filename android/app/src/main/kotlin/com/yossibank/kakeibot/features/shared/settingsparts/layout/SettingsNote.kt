@@ -20,7 +20,7 @@ fun SettingsNote(
         modifier = modifier.padding(horizontal = 8.dp),
         color = Palette.accent,
         style = textFont(
-            style = FontTextStyle.Caption,
+            style = FontTextStyle.caption,
             weight = FontWeight.SemiBold,
         ),
     )

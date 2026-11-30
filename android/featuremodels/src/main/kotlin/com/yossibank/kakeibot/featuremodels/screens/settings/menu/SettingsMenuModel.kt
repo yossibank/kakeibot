@@ -21,7 +21,7 @@ import kotlinx.coroutines.launch
 
 class SettingsMenuModel(
     parts: ScreenParts,
-    screen: Screen = Screen.Menu,
+    screen: Screen = Screen.menu,
 ) : SettingsFoldModel {
     val state = SettingsMenuModelState(screen, parts.wait)
     val input = SettingsMenuModelInput()
@@ -31,11 +31,11 @@ class SettingsMenuModel(
     enum class Screen(
         val title: String,
     ) {
-        Menu("設定"),
-        Budgets("設定"),
-        MonthStart("月の始まり"),
-        WeekStart("週の始まり"),
-        Recurrings("設定"),
+        menu("設定"),
+        budgets("設定"),
+        monthStart("月の始まり"),
+        weekStart("週の始まり"),
+        recurrings("設定"),
     }
 
     private class Dependencies(

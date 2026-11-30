@@ -41,13 +41,13 @@ fun SettingsRow(
             text = title,
             modifier = Modifier.weight(1f),
             color = Palette.text,
-            style = textFont(style = FontTextStyle.Body),
+            style = textFont(style = FontTextStyle.body),
         )
 
         FittedText(
             text = value,
             color = Palette.subtext,
-            style = textFont(style = FontTextStyle.Subheadline),
+            style = textFont(style = FontTextStyle.subheadline),
         )
 
         Icon(

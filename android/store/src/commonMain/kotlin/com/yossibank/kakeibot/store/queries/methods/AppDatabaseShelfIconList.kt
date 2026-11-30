@@ -4,7 +4,7 @@ import com.yossibank.kakeibot.store.database.AppDatabase
 import com.yossibank.kakeibot.store.database.observation
 import com.yossibank.kakeibot.store.database.read
 import com.yossibank.kakeibot.store.queries.types.ShelfIconList
-import com.yossibank.kakeibot.store.records.protocols.decoded
+import com.yossibank.kakeibot.store.records.interfaces.decoded
 import com.yossibank.kakeibot.store.records.rows.ShelfIconRecord
 import com.yossibank.kakeibot.store.records.rows.shelfIcon
 import kotlinx.coroutines.flow.Flow

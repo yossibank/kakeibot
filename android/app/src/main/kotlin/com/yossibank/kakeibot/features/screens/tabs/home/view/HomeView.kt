@@ -1,25 +1,16 @@
 package com.yossibank.kakeibot.features.screens.tabs.home.view
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -33,7 +24,6 @@ import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.designsystem.components.budget.budgetText
 import com.yossibank.kakeibot.designsystem.components.dial.HalfDial
-import com.yossibank.kakeibot.designsystem.components.entry.EntryRow
 import com.yossibank.kakeibot.designsystem.components.notice.noticeBanner
 import com.yossibank.kakeibot.designsystem.components.surface.Hairline
 import com.yossibank.kakeibot.designsystem.components.surface.VerticalRule
@@ -112,7 +102,7 @@ private fun TitleRow(
             text = model.output.month?.let { "${it.month}月" } ?: "",
             modifier = Modifier.alignByBaseline(),
             color = Palette.accentStrong,
-            style = displayFont(size = FontSize.Headline),
+            style = displayFont(size = FontSize.headline),
         )
 
         Text(
@@ -121,7 +111,7 @@ private fun TitleRow(
                 .alignByBaseline()
                 .weight(1f),
             color = Palette.subtext,
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
 
         RoundIconButton(
@@ -181,7 +171,7 @@ private fun BudgetLink(
         Text(
             text = usage?.budgetText ?: "予算を決めると、あといくら使えるかが出ます",
             color = if (usage == null) Palette.accent else Palette.subtext,
-            style = textFont(style = FontTextStyle.Subheadline),
+            style = textFont(style = FontTextStyle.subheadline),
         )
 
         Icon(
@@ -257,13 +247,13 @@ private fun Dial(
                     else -> "今月あといくら"
                 },
                 color = Palette.accent,
-                style = textFont(style = FontTextStyle.Caption),
+                style = textFont(style = FontTextStyle.caption),
             )
 
             if (isFailed) {
                 UnknownAmount(
                     style = displayFont(
-                        size = FontSize.Display,
+                        size = FontSize.display,
                         weight = FontWeight.Bold,
                     ),
                 )
@@ -271,7 +261,7 @@ private fun Dial(
                 AmountText(
                     amount = (usage?.let { abs(it.remaining) } ?: monthExpense).clamped,
                     style = displayFont(
-                        size = FontSize.Display,
+                        size = FontSize.display,
                         weight = FontWeight.Bold,
                     ),
                     color = color,
@@ -297,15 +287,15 @@ private fun Stat(
         Text(
             text = title,
             color = Palette.subtext,
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
 
         if (isFailed) {
-            UnknownAmount(style = displayFont(size = FontSize.Body))
+            UnknownAmount(style = displayFont(size = FontSize.body))
         } else {
             AmountText(
                 amount = amount.clamped,
-                style = displayFont(size = FontSize.Body),
+                style = displayFont(size = FontSize.body),
                 type = type,
             )
         }
@@ -344,7 +334,7 @@ private fun RecentCard(
             modifier = Modifier.padding(bottom = 8.dp),
             color = Palette.accent,
             style = textFont(
-                style = FontTextStyle.Caption,
+                style = FontTextStyle.caption,
                 weight = FontWeight.SemiBold,
             ),
         )

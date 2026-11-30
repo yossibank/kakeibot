@@ -2,8 +2,8 @@ package com.yossibank.kakeibot.store.writes.types
 
 import com.yossibank.kakeibot.core.concepts.wallet.Wallet
 import com.yossibank.kakeibot.core.concepts.wallet.WalletDraft
-import com.yossibank.kakeibot.store.records.protocols.IconBackedTable
-import com.yossibank.kakeibot.store.records.protocols.decoded
+import com.yossibank.kakeibot.store.records.interfaces.IconBackedTable
+import com.yossibank.kakeibot.store.records.interfaces.decoded
 import com.yossibank.kakeibot.store.records.rows.WalletRecord
 import com.yossibank.kakeibot.store.records.rows.record
 import com.yossibank.kakeibot.store.records.rows.wallet

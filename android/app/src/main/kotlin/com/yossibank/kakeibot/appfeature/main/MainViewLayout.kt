@@ -21,24 +21,24 @@ import com.yossibank.kakeibot.featuremodels.screens.main.MainModel
 
 internal val tabItems: List<FloatingTabBar.Item<MainModel.Tab>> = listOf(
     FloatingTabBar.Item(
-        title = MainModel.Tab.Home.title,
+        title = MainModel.Tab.home.title,
         icon = R.drawable.ic_tab_home,
-        value = MainModel.Tab.Home,
+        value = MainModel.Tab.home,
     ),
     FloatingTabBar.Item(
-        title = MainModel.Tab.Records.title,
+        title = MainModel.Tab.records.title,
         icon = R.drawable.ic_tab_records,
-        value = MainModel.Tab.Records,
+        value = MainModel.Tab.records,
     ),
     FloatingTabBar.Item(
-        title = MainModel.Tab.Review.title,
+        title = MainModel.Tab.review.title,
         icon = R.drawable.ic_tab_review,
-        value = MainModel.Tab.Review,
+        value = MainModel.Tab.review,
     ),
     FloatingTabBar.Item(
-        title = MainModel.Tab.Assets.title,
+        title = MainModel.Tab.assets.title,
         icon = R.drawable.ic_tab_assets,
-        value = MainModel.Tab.Assets,
+        value = MainModel.Tab.assets,
     ),
 )
 

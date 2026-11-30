@@ -7,40 +7,40 @@ import kotlin.math.max
 enum class FontSize(
     val rawValue: Float,
 ) {
-    Micro(9f),
-    Caption(11f),
-    Small(13f),
-    Body(16f),
-    Headline(20f),
-    Title(28f),
-    LargeTitle(32f),
-    Display(40f),
+    micro(9f),
+    caption(11f),
+    small(13f),
+    body(16f),
+    headline(20f),
+    title(28f),
+    largeTitle(32f),
+    display(40f),
     ;
 
     companion object {
-        const val MINIMUM_POINTS = 10f
+        const val minimumPoints = 10f
 
         fun points(
             base: Float,
             scale: Double,
             shared: Double,
-        ): Float = (max(base * scale, MINIMUM_POINTS.toDouble()) * shared).toFloat()
+        ): Float = (max(base * scale, minimumPoints.toDouble()) * shared).toFloat()
     }
 }
 
 enum class FontTextStyle(
     val baseSize: Float,
 ) {
-    LargeTitle(34f),
-    Title(28f),
-    Title2(22f),
-    Title3(20f),
-    Body(17f),
-    Callout(16f),
-    Subheadline(15f),
-    Footnote(13f),
-    Caption(12f),
-    Caption2(11f),
+    largeTitle(34f),
+    title(28f),
+    title2(22f),
+    title3(20f),
+    body(17f),
+    callout(16f),
+    subheadline(15f),
+    footnote(13f),
+    caption(12f),
+    caption2(11f),
 }
 
 internal val ThemeFont.family: FontFamily

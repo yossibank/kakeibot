@@ -41,7 +41,7 @@ enum class TemplateCardSize(
     internal val cornerRadius: Dp,
     internal val nameLines: Int,
 ) {
-    Regular(
+    regular(
         height = 116.dp,
         padding = 12.dp,
         spacing = 8.dp,
@@ -52,7 +52,7 @@ enum class TemplateCardSize(
         cornerRadius = 20.dp,
         nameLines = 2,
     ),
-    Large(
+    large(
         height = 172.dp,
         padding = 24.dp,
         spacing = 16.dp,
@@ -66,13 +66,13 @@ enum class TemplateCardSize(
     ;
 
     internal val nameSize: FontSize
-        get() = if (this == Regular) FontSize.Body else FontSize.Headline
+        get() = if (this == regular) FontSize.body else FontSize.headline
 
     internal val amountSize: FontSize
-        get() = if (this == Regular) FontSize.Headline else FontSize.LargeTitle
+        get() = if (this == regular) FontSize.headline else FontSize.largeTitle
 
     internal val emptyAmountSize: FontSize
-        get() = if (this == Regular) FontSize.Small else FontSize.Body
+        get() = if (this == regular) FontSize.small else FontSize.body
 }
 
 @Composable
@@ -80,7 +80,7 @@ fun TemplateCard(
     icon: Icon?,
     detail: String,
     modifier: Modifier = Modifier,
-    size: TemplateCardSize = TemplateCardSize.Regular,
+    size: TemplateCardSize = TemplateCardSize.regular,
     name: @Composable () -> Unit,
     amount: @Composable () -> Unit,
 ) {
@@ -107,7 +107,7 @@ fun TemplateCard(
                 FittedText(
                     text = detail,
                     color = Palette.subtext,
-                    style = textFont(style = FontTextStyle.Caption).copy(letterSpacing = 1.sp),
+                    style = textFont(style = FontTextStyle.caption).copy(letterSpacing = 1.sp),
                 )
             }
         }
@@ -116,7 +116,7 @@ fun TemplateCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(0.5.dp)
-                .background(Palette.accent.opacity(Emphasis.Soft)),
+                .background(Palette.accent.opacity(Emphasis.soft)),
         )
 
         Box(

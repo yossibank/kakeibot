@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -124,7 +123,7 @@ private fun <Value> Tabs(
     } ?: selectedIndex
 
     HapticEffect(
-        haptic = Haptic.Selection,
+        haptic = Haptic.selection,
         trigger = highlightedIndex,
     )
 
@@ -170,7 +169,7 @@ private fun Indicator(
 ) {
     val density = LocalDensity.current
     val isDragging = dragX != null
-    val fill = Palette.accent.opacity(if (isDragging) Emphasis.Soft else Emphasis.Subtle)
+    val fill = Palette.accent.opacity(if (isDragging) Emphasis.soft else Emphasis.subtle)
 
     val target = if (dragX == null) {
         itemWidth * (selectedIndex ?: 0)
@@ -246,7 +245,7 @@ private fun <Value> TabItem(
             FittedText(
                 text = item.title,
                 color = titleColor,
-                style = textFont(size = FontSize.Caption).copy(letterSpacing = 0.05.em),
+                style = textFont(size = FontSize.caption).copy(letterSpacing = 0.05.em),
             )
         }
     }
@@ -265,7 +264,7 @@ private fun AddButton(onAdd: () -> Unit) {
     )
 
     HapticEffect(
-        haptic = Haptic.Impact,
+        haptic = Haptic.impact,
         trigger = addCount,
     )
 
@@ -274,7 +273,7 @@ private fun AddButton(onAdd: () -> Unit) {
             .size(FloatingTabBar.height)
             .scale(scale)
             .glow(
-                color = Palette.glow.opacity(Emphasis.Muted),
+                color = Palette.glow.opacity(Emphasis.muted),
                 radius = 14.dp,
             )
             .glass(tint = Palette.backgroundBottom)
@@ -306,7 +305,7 @@ private fun AddMark() {
     DialTicks(
         count = 12,
         length = 4.dp,
-        color = Palette.accent.opacity(Emphasis.Strong),
+        color = Palette.accent.opacity(Emphasis.strong),
         lineWidth = 1.dp,
         modifier = Modifier
             .fillMaxSize()

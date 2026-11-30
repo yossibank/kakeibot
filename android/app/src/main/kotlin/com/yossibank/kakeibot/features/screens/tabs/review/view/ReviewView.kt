@@ -1,34 +1,19 @@
 package com.yossibank.kakeibot.features.screens.tabs.review.view
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.yossibank.kakeibot.R
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
 import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.core.concepts.review.ReviewKind
@@ -41,13 +26,11 @@ import com.yossibank.kakeibot.designsystem.components.surface.VerticalRule
 import com.yossibank.kakeibot.designsystem.components.surface.card
 import com.yossibank.kakeibot.designsystem.components.text.AmountText
 import com.yossibank.kakeibot.designsystem.components.text.FittedText
-import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Metrics
 import com.yossibank.kakeibot.designsystem.theme.Palette
 import com.yossibank.kakeibot.designsystem.theme.displayFont
-import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.tabs.review.model.ReviewModel
 import com.yossibank.kakeibot.featuremodels.screens.tabs.review.parts.ReviewText
@@ -80,7 +63,7 @@ fun ReviewView(
                     text = "振り返り",
                     modifier = Modifier.weight(1f),
                     color = Palette.accentStrong,
-                    style = displayFont(size = FontSize.Headline),
+                    style = displayFont(size = FontSize.headline),
                 )
 
                 SegmentSwitch(
@@ -159,13 +142,13 @@ private fun TotalsCard(model: ReviewModel) {
             Text(
                 text = ReviewText.balanceTitle(summary.balance),
                 color = Palette.subtext,
-                style = textFont(style = FontTextStyle.Caption),
+                style = textFont(style = FontTextStyle.caption),
             )
 
             AmountText(
                 amount = summary.balance.clamped,
-                style = displayFont(size = FontSize.Body),
-                sign = AmountText.Sign.Plus,
+                style = displayFont(size = FontSize.body),
+                sign = AmountText.Sign.plus,
                 color = ReviewText.balanceColor(summary.balance),
             )
         }
@@ -187,12 +170,12 @@ private fun Total(
         Text(
             text = title,
             color = Palette.subtext,
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
 
         AmountText(
             amount = amount.clamped,
-            style = displayFont(size = FontSize.Body),
+            style = displayFont(size = FontSize.body),
             type = type,
         )
     }
@@ -234,7 +217,7 @@ private fun BreakdownCard(model: ReviewModel) {
                 text = "この期間の記録はまだありません",
                 modifier = Modifier.padding(vertical = 8.dp),
                 color = Palette.subtext,
-                style = textFont(style = FontTextStyle.Subheadline),
+                style = textFont(style = FontTextStyle.subheadline),
             )
         }
 
@@ -262,7 +245,7 @@ private fun BreakdownHeader(
             modifier = Modifier.weight(1f),
             color = Palette.accent,
             style = textFont(
-                style = FontTextStyle.Caption,
+                style = FontTextStyle.caption,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -300,16 +283,16 @@ private fun BreakdownTotal(
                     title(of = model.input.kind)
                 },
                 color = Palette.subtext,
-                style = textFont(style = FontTextStyle.Caption),
+                style = textFont(style = FontTextStyle.caption),
             )
 
             AmountText(
                 amount = total.clamped,
                 style = displayFont(
-                    size = FontSize.Headline,
+                    size = FontSize.headline,
                     weight = FontWeight.Bold,
                 ),
-                sign = if (isBalance) AmountText.Sign.Plus else AmountText.Sign.Auto,
+                sign = if (isBalance) AmountText.Sign.plus else AmountText.Sign.auto,
                 color = if (isBalance) ReviewText.balanceColor(total) else Palette.accentStrong,
             )
         }
@@ -334,20 +317,20 @@ private fun CategoryRow(row: ReviewModel.Row) {
             text = row.name,
             modifier = Modifier.weight(1f),
             color = Palette.text,
-            style = textFont(style = FontTextStyle.Subheadline),
+            style = textFont(style = FontTextStyle.subheadline),
         )
 
         row.percent?.let { percent ->
             Text(
                 text = percent,
                 color = Palette.subtext,
-                style = textFont(style = FontTextStyle.Caption),
+                style = textFont(style = FontTextStyle.caption),
             )
         }
 
         AmountText(
             amount = row.amount.clamped,
-            style = displayFont(size = FontSize.Body),
+            style = displayFont(size = FontSize.body),
             color = Palette.text,
         )
     }

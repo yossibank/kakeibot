@@ -51,7 +51,7 @@ fun UndoNotice(
             .background(Palette.panel)
             .border(
                 width = 1.dp,
-                color = tint.opacity(Emphasis.Medium),
+                color = tint.opacity(Emphasis.medium),
                 shape = shape,
             ).clickable(
                 enabled = onTap != null,
@@ -96,7 +96,7 @@ private fun RowScope.NoticeTexts(
             text = title,
             color = Palette.text,
             style = textFont(
-                size = FontSize.Small,
+                size = FontSize.small,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -107,7 +107,7 @@ private fun RowScope.NoticeTexts(
                 color = Palette.subtext,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                style = textFont(size = FontSize.Caption),
+                style = textFont(size = FontSize.caption),
             )
         }
 
@@ -115,7 +115,7 @@ private fun RowScope.NoticeTexts(
             Text(
                 text = hint,
                 color = Palette.hint,
-                style = textFont(size = FontSize.Caption),
+                style = textFont(size = FontSize.caption),
             )
         }
     }
@@ -129,7 +129,7 @@ private fun UndoButton(onUndo: () -> Unit) {
             .clip(CircleShape)
             .border(
                 width = 1.dp,
-                color = Palette.accent.opacity(Emphasis.Muted),
+                color = Palette.accent.opacity(Emphasis.muted),
                 shape = CircleShape,
             ).clickable(onClick = onUndo)
             .padding(
@@ -138,7 +138,7 @@ private fun UndoButton(onUndo: () -> Unit) {
             ),
         color = Palette.accentStrong,
         style = textFont(
-            size = FontSize.Small,
+            size = FontSize.small,
             weight = FontWeight.SemiBold,
         ),
     )

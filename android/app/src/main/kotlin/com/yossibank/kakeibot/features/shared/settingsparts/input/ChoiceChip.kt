@@ -31,8 +31,8 @@ fun ChoiceChip(
     modifier: Modifier = Modifier,
     leading: @Composable () -> Unit = {},
 ) {
-    val fill = if (isSelected) SolidColor(Palette.accent.opacity(Emphasis.Soft)) else Palette.card
-    val rim = if (isSelected) Palette.accent else Palette.accent.opacity(Emphasis.Muted)
+    val fill = if (isSelected) SolidColor(Palette.accent.opacity(Emphasis.soft)) else Palette.card
+    val rim = if (isSelected) Palette.accent else Palette.accent.opacity(Emphasis.muted)
 
     Row(
         modifier = modifier
@@ -57,7 +57,7 @@ fun ChoiceChip(
             text = title,
             color = if (isSelected) Palette.accentStrong else Palette.text,
             style = textFont(
-                size = FontSize.Small,
+                size = FontSize.small,
                 weight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
             ),
         )

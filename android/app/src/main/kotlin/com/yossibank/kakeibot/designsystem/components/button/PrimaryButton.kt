@@ -62,7 +62,7 @@ fun PrimaryButton(
             text = title,
             color = Palette.backgroundTop,
             style = textFont(
-                size = FontSize.Body,
+                size = FontSize.body,
                 weight = FontWeight.SemiBold,
             ),
         )

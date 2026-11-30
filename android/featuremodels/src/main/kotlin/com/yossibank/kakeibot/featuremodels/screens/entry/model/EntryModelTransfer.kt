@@ -20,7 +20,7 @@ fun EntryModelState.applyRoute(route: TransferRoute) {
 
 fun EntryModelState.selectDestination(wallet: Wallet) {
     update { copy(toWalletId = wallet.id) }
-    focus(EntryModel.Field.Transfer)
+    focus(EntryModel.Field.transfer)
 }
 
 fun EntryModelState.swapWallets() {

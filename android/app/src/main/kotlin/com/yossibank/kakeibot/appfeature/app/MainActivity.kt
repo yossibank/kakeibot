@@ -18,9 +18,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         link = if (savedInstanceState == null) {
-            intent.getStringExtra(EXTRA_LINK)
+            intent.getStringExtra(extraLink)
         } else {
-            savedInstanceState.getString(EXTRA_LINK)
+            savedInstanceState.getString(extraLink)
         }
 
         setContent {
@@ -34,16 +34,16 @@ class MainActivity : ComponentActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
 
-        outState.putString(EXTRA_LINK, link)
+        outState.putString(extraLink, link)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
 
-        link = intent.getStringExtra(EXTRA_LINK)
+        link = intent.getStringExtra(extraLink)
     }
 
     companion object {
-        const val EXTRA_LINK = "link"
+        const val extraLink = "link"
     }
 }

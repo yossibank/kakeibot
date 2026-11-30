@@ -18,12 +18,12 @@ fun FittedText(
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified,
     textAlign: TextAlign? = null,
-    floor: Double = TextScale.FLOOR,
+    floor: Double = TextScale.defaultFloor,
 ) {
     val sizes = TextAutoSize.StepBased(
         minFontSize = style.fontSize * floor,
         maxFontSize = style.fontSize,
-        stepSize = STEP.sp,
+        stepSize = step.sp,
     )
 
     Text(
@@ -39,4 +39,4 @@ fun FittedText(
     )
 }
 
-private const val STEP = 0.5f
+private const val step = 0.5f

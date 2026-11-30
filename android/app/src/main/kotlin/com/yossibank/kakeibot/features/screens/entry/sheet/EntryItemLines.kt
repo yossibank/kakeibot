@@ -1,10 +1,8 @@
 package com.yossibank.kakeibot.features.screens.entry.sheet
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,18 +11,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
@@ -33,38 +22,21 @@ import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.R
-import com.yossibank.kakeibot.core.concepts.entry.AmountCalculator
 import com.yossibank.kakeibot.core.concepts.entry.EntryItem
-import com.yossibank.kakeibot.designsystem.components.input.Keypad
-import com.yossibank.kakeibot.designsystem.components.input.PlaceholderTextField
-import com.yossibank.kakeibot.designsystem.components.input.SegmentSwitch
-import com.yossibank.kakeibot.designsystem.components.surface.Hairline
 import com.yossibank.kakeibot.designsystem.components.text.FittedText
 import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
-import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
-import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
-import com.yossibank.kakeibot.designsystem.theme.radius
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.adjustToItems
@@ -72,7 +44,6 @@ import com.yossibank.kakeibot.featuremodels.screens.entry.model.canAdjustToItems
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.itemAdjustment
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.quantityText
 import com.yossibank.kakeibot.featuremodels.shared.amount.AmountText
-import kotlinx.coroutines.delay
 
 @Composable
 internal fun ItemRow(
@@ -131,13 +102,13 @@ internal fun SummaryLine(
             text = title,
             modifier = Modifier.weight(1f),
             color = Palette.subtext,
-            style = textFont(size = FontSize.Small),
+            style = textFont(size = FontSize.small),
         )
 
         Text(
             text = detail ?: AmountText.text(amount?.toInt() ?: 0),
             color = Palette.text,
-            style = textFont(size = FontSize.Small),
+            style = textFont(size = FontSize.small),
         )
     }
 }
@@ -151,7 +122,7 @@ internal fun AdjustmentLine(model: EntryModel) {
         Text(
             text = "差額",
             color = Palette.amber,
-            style = textFont(size = FontSize.Small),
+            style = textFont(size = FontSize.small),
         )
 
         if (model.output.canAdjustToItems) {
@@ -161,7 +132,7 @@ internal fun AdjustmentLine(model: EntryModel) {
                     .clip(CircleShape)
                     .border(
                         width = 1.dp,
-                        color = Palette.accent.opacity(Emphasis.Medium),
+                        color = Palette.accent.opacity(Emphasis.medium),
                         shape = CircleShape,
                     ).clickable(onClick = model::adjustToItems)
                     .padding(horizontal = 12.dp),
@@ -171,7 +142,7 @@ internal fun AdjustmentLine(model: EntryModel) {
                     text = "調整",
                     color = Palette.accent,
                     style = textFont(
-                        size = FontSize.Caption,
+                        size = FontSize.caption,
                         weight = FontWeight.SemiBold,
                     ),
                 )
@@ -183,7 +154,7 @@ internal fun AdjustmentLine(model: EntryModel) {
         Text(
             text = AmountText.text(model.output.itemAdjustment.toInt()),
             color = Palette.amber,
-            style = textFont(size = FontSize.Small),
+            style = textFont(size = FontSize.small),
         )
     }
 }
@@ -196,7 +167,7 @@ private fun ItemLine(
     onSelect: () -> Unit,
 ) {
     val isNegative = item.amount < 0
-    val fill = if (isEditing) Palette.accent.opacity(Emphasis.Subtle) else Color.Transparent
+    val fill = if (isEditing) Palette.accent.opacity(Emphasis.subtle) else Color.Transparent
 
     Row(
         modifier = Modifier
@@ -225,7 +196,7 @@ private fun ItemLine(
                 Text(
                     text = text,
                     color = Palette.subtext,
-                    style = textFont(size = FontSize.Caption),
+                    style = textFont(size = FontSize.caption),
                 )
             }
         }
@@ -233,7 +204,7 @@ private fun ItemLine(
         Text(
             text = AmountText.text(item.amount),
             color = if (isNegative) Palette.rose else Palette.text,
-            style = textFont(size = FontSize.Small),
+            style = textFont(size = FontSize.small),
         )
     }
 }
@@ -250,7 +221,7 @@ private fun ItemName(
         FittedText(
             text = item.trimmedName,
             color = if (item.amount < 0) Palette.rose else Palette.text,
-            style = textFont(size = FontSize.Small),
+            style = textFont(size = FontSize.small),
         )
 
         val rate = item.taxRate
@@ -259,7 +230,7 @@ private fun ItemName(
             Text(
                 text = "${rate.rawValue}%",
                 color = Palette.subtext,
-                style = textFont(size = FontSize.Micro),
+                style = textFont(size = FontSize.micro),
             )
         }
     }

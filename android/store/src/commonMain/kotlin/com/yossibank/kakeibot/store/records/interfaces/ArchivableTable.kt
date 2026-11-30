@@ -1,4 +1,4 @@
-package com.yossibank.kakeibot.store.records.protocols
+package com.yossibank.kakeibot.store.records.interfaces
 
 import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.store.database.AppDatabase

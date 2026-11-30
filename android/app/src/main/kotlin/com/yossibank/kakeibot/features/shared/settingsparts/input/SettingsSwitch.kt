@@ -63,13 +63,13 @@ fun SettingsSwitch(
             Text(
                 text = title,
                 color = Palette.text,
-                style = textFont(style = FontTextStyle.Subheadline),
+                style = textFont(style = FontTextStyle.subheadline),
             )
 
             Text(
                 text = detail,
                 color = Palette.subtext,
-                style = textFont(style = FontTextStyle.Caption),
+                style = textFont(style = FontTextStyle.caption),
             )
         }
 
@@ -80,7 +80,7 @@ fun SettingsSwitch(
 @Composable
 private fun SwitchTrack(isOn: Boolean) {
     val track by animateColorAsState(
-        targetValue = if (isOn) Palette.accent else Palette.accent.opacity(Emphasis.Soft),
+        targetValue = if (isOn) Palette.accent else Palette.accent.opacity(Emphasis.soft),
         label = "switch-track",
     )
 

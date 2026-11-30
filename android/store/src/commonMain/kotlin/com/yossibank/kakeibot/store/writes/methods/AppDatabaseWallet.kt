@@ -1,13 +1,10 @@
 package com.yossibank.kakeibot.store.writes.methods
 
 import com.yossibank.kakeibot.core.concepts.wallet.Wallet
-import com.yossibank.kakeibot.core.concepts.wallet.WalletDraft
 import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.store.database.AppDatabase
 import com.yossibank.kakeibot.store.database.write
-import com.yossibank.kakeibot.store.records.protocols.decoded
-import com.yossibank.kakeibot.store.records.protocols.nextSortOrder
-import com.yossibank.kakeibot.store.records.protocols.reorder
+import com.yossibank.kakeibot.store.records.interfaces.decoded
 import com.yossibank.kakeibot.store.records.rows.AdjustmentRecord
 import com.yossibank.kakeibot.store.records.rows.EntryCategoryRecord
 import com.yossibank.kakeibot.store.records.rows.EntryTagRecord
@@ -21,7 +18,6 @@ import com.yossibank.kakeibot.store.records.rows.entryCategory
 import com.yossibank.kakeibot.store.records.rows.entryTag
 import com.yossibank.kakeibot.store.records.rows.entryTemplate
 import com.yossibank.kakeibot.store.records.rows.icon
-import com.yossibank.kakeibot.store.records.rows.record
 import com.yossibank.kakeibot.store.records.rows.recurring
 import com.yossibank.kakeibot.store.records.rows.valuation
 import com.yossibank.kakeibot.store.records.rows.wallet

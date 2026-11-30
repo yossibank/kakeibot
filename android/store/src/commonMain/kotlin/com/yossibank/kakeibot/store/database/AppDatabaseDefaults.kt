@@ -6,7 +6,7 @@ import com.yossibank.kakeibot.core.concepts.entry.EntryTemplate
 import com.yossibank.kakeibot.core.concepts.icon.Icon
 import com.yossibank.kakeibot.core.concepts.icon.ShelfIcon
 import com.yossibank.kakeibot.core.concepts.wallet.Wallet
-import com.yossibank.kakeibot.store.records.protocols.decoded
+import com.yossibank.kakeibot.store.records.interfaces.decoded
 import com.yossibank.kakeibot.store.records.rows.EntryCategoryRecord
 import com.yossibank.kakeibot.store.records.rows.WalletRecord
 import com.yossibank.kakeibot.store.records.rows.entryCategory

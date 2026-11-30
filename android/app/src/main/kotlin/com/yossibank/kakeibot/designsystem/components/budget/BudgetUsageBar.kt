@@ -31,7 +31,7 @@ fun BudgetUsageBar(
             .fillMaxWidth()
             .height(6.dp)
             .clip(CircleShape)
-            .background(usage.tint.opacity(Emphasis.Faint)),
+            .background(usage.tint.opacity(Emphasis.faint)),
     ) {
         Box(
             modifier = Modifier

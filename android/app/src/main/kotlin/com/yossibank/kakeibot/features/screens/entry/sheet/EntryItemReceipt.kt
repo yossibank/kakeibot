@@ -105,7 +105,7 @@ private fun ReceiptHeader(model: EntryModel) {
         Text(
             text = "${date.year}/${PeriodText.weekdayDate(date)}",
             color = Palette.subtext,
-            style = textFont(size = FontSize.Caption),
+            style = textFont(size = FontSize.caption),
         )
 
         StoreField(model = model)
@@ -128,13 +128,13 @@ private fun ReceiptItems(
             Text(
                 text = "品目はまだありません",
                 color = Palette.subtext,
-                style = textFont(size = FontSize.Small),
+                style = textFont(size = FontSize.small),
             )
 
             Text(
                 text = "下の「品目を追加」から追加できます。",
                 color = Palette.hint,
-                style = textFont(size = FontSize.Caption),
+                style = textFont(size = FontSize.caption),
             )
         }
     } else {
@@ -189,7 +189,7 @@ private fun TaxModeLine(model: EntryModel) {
             text = "税の計算",
             modifier = Modifier.weight(1f),
             color = Palette.subtext,
-            style = textFont(size = FontSize.Caption),
+            style = textFont(size = FontSize.caption),
         )
 
         SegmentSwitch(
@@ -208,7 +208,7 @@ private fun ReceiptTotal(model: EntryModel) {
             modifier = Modifier.weight(1f),
             color = Palette.text,
             style = textFont(
-                size = FontSize.Small,
+                size = FontSize.small,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -217,7 +217,7 @@ private fun ReceiptTotal(model: EntryModel) {
             text = AmountText.text(model.output.amount),
             color = Palette.accentStrong,
             style = displayFont(
-                size = FontSize.Display,
+                size = FontSize.display,
                 weight = FontWeight.Bold,
             ),
         )
@@ -232,13 +232,13 @@ private fun ReceiptCount(model: EntryModel) {
                 text = "お買上点数",
                 modifier = Modifier.weight(1f),
                 color = Palette.subtext,
-                style = textFont(size = FontSize.Caption),
+                style = textFont(size = FontSize.caption),
             )
 
             Text(
                 text = "${model.output.itemCount}点",
                 color = Palette.subtext,
-                style = textFont(size = FontSize.Caption),
+                style = textFont(size = FontSize.caption),
             )
         }
     }
@@ -247,7 +247,7 @@ private fun ReceiptCount(model: EntryModel) {
 @Composable
 private fun StoreField(model: EntryModel) {
     val style = textFont(
-        size = FontSize.Body,
+        size = FontSize.body,
         weight = FontWeight.SemiBold,
     ).copy(textAlign = TextAlign.Center)
 

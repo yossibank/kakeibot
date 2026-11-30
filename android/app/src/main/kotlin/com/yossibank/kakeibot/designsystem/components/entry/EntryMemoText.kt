@@ -59,12 +59,12 @@ fun EntryMemoText(
     var lineHeight by remember { mutableFloatStateOf(0f) }
     val canExpand = isExpanded || isTruncated
     val angle by animateFloatAsState(if (isExpanded) 270f else 90f)
-    val toggleWidth = with(LocalDensity.current) { TOGGLE_WIDTH.toSp() }
+    val toggleSp = with(LocalDensity.current) { toggleWidth.toSp() }
     val shown = shownText(text = text, isExpanded = isExpanded)
-    val room = roomContent(width = toggleWidth)
+    val room = roomContent(width = toggleSp)
 
     HapticEffect(
-        haptic = Haptic.Selection,
+        haptic = Haptic.selection,
         trigger = isExpanded,
     )
 
@@ -88,14 +88,14 @@ fun EntryMemoText(
                     lineHeight = { lineHeight },
                 ),
             color = Palette.subtext,
-            maxLines = if (isExpanded) Int.MAX_VALUE else LINE_LIMIT,
+            maxLines = if (isExpanded) Int.MAX_VALUE else lineLimit,
             inlineContent = room,
             onTextLayout = { layout ->
                 val last = layout.lineCount - 1
                 isTruncated = layout.hasVisualOverflow
                 lineHeight = layout.getLineBottom(last) - layout.getLineTop(last)
             },
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
 
         MemoLine()
@@ -114,7 +114,7 @@ private fun BoxScope.MemoLine() {
                 .width(2.dp)
                 .fillMaxHeight()
                 .background(
-                    color = Palette.accent.opacity(Emphasis.Medium),
+                    color = Palette.accent.opacity(Emphasis.medium),
                     shape = CircleShape,
                 ),
         )
@@ -129,7 +129,7 @@ private fun BoxScope.ToggleMark(angle: Float) {
         modifier = Modifier
             .align(Alignment.BottomEnd)
             .size(
-                width = TOGGLE_WIDTH,
+                width = toggleWidth,
                 height = 16.dp,
             ).padding(4.dp)
             .rotate(angle),
@@ -144,7 +144,7 @@ private fun Modifier.fade(
     drawContent()
 
     if (isShown()) {
-        val fade = FADE_WIDTH.toPx()
+        val fade = fadeWidth.toPx()
         val height = lineHeight()
 
         drawRect(
@@ -174,12 +174,12 @@ private fun shownText(
     append(text)
 
     if (isExpanded) {
-        appendInlineContent(ROOM)
+        appendInlineContent(roomId)
     }
 }
 
 private fun roomContent(width: TextUnit): Map<String, InlineTextContent> = mapOf(
-    ROOM to InlineTextContent(
+    roomId to InlineTextContent(
         Placeholder(
             width = width,
             height = width / 20,
@@ -188,8 +188,8 @@ private fun roomContent(width: TextUnit): Map<String, InlineTextContent> = mapOf
     ) {},
 )
 
-private const val LINE_LIMIT = 2
-private const val ROOM = "room"
+private const val lineLimit = 2
+private const val roomId = "room"
 
-private val FADE_WIDTH = 72.dp
-private val TOGGLE_WIDTH = 20.dp
+private val fadeWidth = 72.dp
+private val toggleWidth = 20.dp

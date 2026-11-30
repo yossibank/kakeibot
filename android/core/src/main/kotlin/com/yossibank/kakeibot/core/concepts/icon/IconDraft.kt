@@ -108,7 +108,7 @@ data class IconDraft(
 
                 when {
                     trimmed.isEmpty() -> listOf(DraftProblem.emptyMark)
-                    characterCount(trimmed) > MAX_TEXT_LENGTH -> listOf(DraftProblem.textTooLong)
+                    characterCount(trimmed) > maxTextLength -> listOf(DraftProblem.textTooLong)
                     else -> emptyList()
                 }
             }
@@ -138,7 +138,7 @@ data class IconDraft(
     }
 
     companion object {
-        const val MAX_TEXT_LENGTH = 3
+        const val maxTextLength = 3
 
         private fun trimmed(value: String): String = value.trim()
 

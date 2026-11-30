@@ -13,15 +13,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.R
-import com.yossibank.kakeibot.core.concepts.date.LocalDate
-import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.core.concepts.icon.Icon
-import com.yossibank.kakeibot.core.concepts.recurring.Recurring
-import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.designsystem.components.icon.IconTile
 import com.yossibank.kakeibot.designsystem.components.surface.card
 import com.yossibank.kakeibot.designsystem.components.text.AmountText
@@ -62,7 +57,7 @@ fun RecurringRowCard(
             FittedText(
                 text = row.schedule,
                 color = Palette.subtext,
-                style = textFont(style = FontTextStyle.Caption),
+                style = textFont(style = FontTextStyle.caption),
             )
 
             PlaceLine(
@@ -80,7 +75,7 @@ private fun TitleLine(row: RecurringRow) {
             text = row.title,
             modifier = Modifier.weight(1f),
             color = Palette.text,
-            style = textFont(style = FontTextStyle.Subheadline),
+            style = textFont(style = FontTextStyle.subheadline),
         )
 
         val amount = row.amount
@@ -88,14 +83,14 @@ private fun TitleLine(row: RecurringRow) {
         if (amount != null) {
             AmountText(
                 amount = amount,
-                style = textFont(style = FontTextStyle.Body),
+                style = textFont(style = FontTextStyle.body),
                 type = row.type,
             )
         } else {
             Text(
                 text = "利用分",
                 color = Palette.subtext,
-                style = textFont(style = FontTextStyle.Subheadline),
+                style = textFont(style = FontTextStyle.subheadline),
             )
         }
     }
@@ -111,7 +106,7 @@ private fun PlaceLine(
             text = row.place ?: "",
             modifier = Modifier.weight(1f),
             color = Palette.subtext,
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
 
         if (isPaused) {
@@ -129,14 +124,14 @@ private fun PlaceLine(
                 Text(
                     text = "止めています",
                     color = Palette.amber,
-                    style = textFont(style = FontTextStyle.Caption2),
+                    style = textFont(style = FontTextStyle.caption2),
                 )
             }
         } else {
             FittedText(
                 text = nextText(row),
                 color = Palette.subtext,
-                style = textFont(style = FontTextStyle.Caption2),
+                style = textFont(style = FontTextStyle.caption2),
             )
         }
     }

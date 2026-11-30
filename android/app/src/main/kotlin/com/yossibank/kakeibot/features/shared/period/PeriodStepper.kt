@@ -51,14 +51,14 @@ fun PeriodStepper(
             Text(
                 text = title,
                 color = Palette.accentStrong,
-                style = displayFont(size = FontSize.Headline),
+                style = displayFont(size = FontSize.headline),
             )
 
             if (caption != null) {
                 Text(
                     text = caption,
                     color = Palette.subtext,
-                    style = textFont(style = FontTextStyle.Caption),
+                    style = textFont(style = FontTextStyle.caption),
                 )
             }
         }
@@ -93,7 +93,7 @@ private fun StepButton(
             modifier = Modifier
                 .size(24.dp)
                 .rotate(rotation),
-            tint = if (isEnabled) Palette.accent else Palette.accent.opacity(Emphasis.Muted),
+            tint = if (isEnabled) Palette.accent else Palette.accent.opacity(Emphasis.muted),
         )
     }
 }
