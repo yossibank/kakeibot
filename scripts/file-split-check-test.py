@@ -13,10 +13,19 @@ DESIGN = os.path.join(APP, "DesignSystem", "Components")
 CORE = os.path.join(KIT, "Core", "Concepts", "Wallet")
 STORE = os.path.join(KIT, "Store", "Writes", "Methods")
 TESTS = os.path.join("ios", "Packages", "KakeibotKit", "Tests", "CoreTests")
+KOTLIN = os.path.join("com", "yossibank", "kakeibot")
+KT_SHARED = os.path.join("android", "featuremodels", "src", "main", "kotlin", KOTLIN, "featuremodels", "shared", "model")
+KT_MODEL = os.path.join("android", "featuremodels", "src", "main", "kotlin", KOTLIN, "featuremodels", "screens", "entry", "model")
+KT_VIEW = os.path.join("android", "app", "src", "main", "kotlin", KOTLIN, "features", "screens", "entry", "view")
+KT_TESTS = os.path.join("android", "featuremodels", "src", "test", "kotlin", KOTLIN, "featuremodels", "screens", "entry", "model")
 
 
 def source(head, lines):
     return head + "\n" + "    let value = 0\n" * lines + "}\n"
+
+
+def kotlin(head, lines):
+    return head + "\n" + "    val value = 0\n" * lines + "}\n"
 
 
 BASE = {
@@ -34,6 +43,17 @@ BASE = {
     os.path.join(KIT, "Store", "Database", "AppDatabase.swift"): source("public final class AppDatabase {", 50),
     os.path.join(STORE, "AppDatabase+Wallet.swift"): source("public extension AppDatabase {", 10),
     os.path.join(TESTS, "WalletTests+Setup.swift"): source("extension WalletTests {", 10),
+    os.path.join(KT_MODEL, "EntryModel.kt"): kotlin("class EntryModel {", 250),
+    os.path.join(KT_MODEL, "EntryModelState.kt"): kotlin("class EntryModelState {", 250),
+    os.path.join(KT_MODEL, "EntryModelInput.kt"): kotlin("class EntryModelInput {", 10),
+    os.path.join(KT_MODEL, "EntryModelOutput.kt"): kotlin("class EntryModelOutput {", 250),
+    os.path.join(KT_MODEL, "EntryModelWallet.kt"): kotlin("fun EntryModel.setWallet() {", 100),
+    os.path.join(KT_MODEL, "EntryModelSaved.kt"): kotlin("internal data class EntryModelSaved {", 100),
+    os.path.join(KT_VIEW, "EntrySheet.kt"): kotlin("fun EntrySheet() {", 250),
+    os.path.join(KT_VIEW, "EntrySheetDeck.kt"): kotlin("fun EntrySheetDeck() {", 100),
+    os.path.join(KT_TESTS, "EntryModelOutputTest.kt"): kotlin("class EntryModelOutputTest {", 350),
+    os.path.join(KT_SHARED, "EditFlow.kt"): kotlin("class EditFlow {\n    class State {\n    }", 150),
+    os.path.join(KT_SHARED, "EditFlowSource.kt"): kotlin("interface EditFlowSource {", 20),
 }
 CASES = [
     (
@@ -50,6 +70,26 @@ CASES = [
         "古い Output の話題のファイル",
         {os.path.join(MODEL, "EntryModelOutput+Wallet.swift"): source("extension EntryModel.Output {", 10)},
         "error: <型>ModelOutput+<話題> は使わない",
+    ),
+    (
+        "400 行を超えた Kotlin のファイル",
+        {os.path.join(KT_VIEW, "EntryCard.kt"): kotlin("fun EntryCard() {", 401)},
+        "error: 1 つのファイルは 400 行までにする",
+    ),
+    (
+        "古い Output の話題の Kotlin のファイル",
+        {os.path.join(KT_MODEL, "EntryModelOutputWallet.kt"): kotlin("val EntryModelOutput.wallets: Int get() {", 10)},
+        "error: <型>ModelOutput<話題>.kt は使わない",
+    ),
+    (
+        "モデルの中の State",
+        {os.path.join(KT_MODEL, "EntryModel.kt"): kotlin("class EntryModel {\n    class State {\n    }", 250)},
+        "error: EntryModel の中に State を置かない",
+    ),
+    (
+        "型の無い枠のファイル",
+        {os.path.join(KT_MODEL, "EntryModelInput.kt"): kotlin("class EntryInput {", 10)},
+        "error: EntryModelInput.kt に class EntryModelInput が無い",
     ),
 ]
 NOTICE_CASES = [
@@ -87,6 +127,31 @@ NOTICE_CASES = [
         "本体に戻せる Core の拡張",
         {os.path.join(CORE, "Wallet+Balance.swift"): source("public extension Wallet {", 20)},
         "notice: Wallet のファイルに戻せる",
+    ),
+    (
+        "300 行を超えた Kotlin のファイル",
+        {os.path.join(KT_VIEW, "EntryCard.kt"): kotlin("fun EntryCard() {", 301)},
+        "notice: 300 行を超えた",
+    ),
+    (
+        "本体に戻せる Kotlin の話題",
+        {os.path.join(KT_MODEL, "EntryModelVoice.kt"): kotlin("suspend fun EntryModel.listen() {", 20)},
+        "notice: 話題のファイルは EntryModel に戻せる",
+    ),
+    (
+        "Output に戻せる出す値だけの話題",
+        {os.path.join(KT_MODEL, "EntryModelRecent.kt"): kotlin("val EntryModelOutput.recent: Int get() {", 20)},
+        "notice: 話題のファイルは EntryModelOutput に戻せる",
+    ),
+    (
+        "State に戻せる Kotlin の Fields",
+        {os.path.join(KT_MODEL, "EntryModelFields.kt"): kotlin("class EntryModelFields {", 20)},
+        "notice: EntryModelState に戻せる",
+    ),
+    (
+        "本体に戻せる画面の区切り",
+        {os.path.join(KT_VIEW, "EntrySheetHeader.kt"): kotlin("fun EntrySheetHeader() {", 20)},
+        "notice: EntrySheet のファイルに戻せる",
     ),
 ]
 
