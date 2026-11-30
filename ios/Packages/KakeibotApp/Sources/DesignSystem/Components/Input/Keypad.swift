@@ -295,17 +295,6 @@ private extension Keypad {
     }
 }
 
-public extension AmountCalculator.Operation {
-    var symbol: String {
-        switch self {
-        case .add: "＋"
-        case .subtract: "−"
-        case .multiply: "×"
-        case .divide: "÷"
-        }
-    }
-}
-
 #Preview {
     let calculator = AmountCalculator(amount: 1280)
 

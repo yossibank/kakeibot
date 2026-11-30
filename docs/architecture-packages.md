@@ -19,6 +19,14 @@ Android も同じ分け方で、画面のモデルを `:featuremodels` に置く
 
 `Features` は `Store` に依存しない。DB は `ScreenParts` に包んで受け取り、`FeatureModels` のモデルだけが開く。
 
+`FeatureModels` は `DesignSystem` に依存しない。`Package.swift` の依存に書かないので、ビルドで止まる。
+
+| 物 | 置き場所 |
+| --- | --- |
+| 選択肢・色・寸法などの見た目の型 | モデルは持たない。`Weekday` のような値と文言を返す |
+| 部品に渡す値（`CapsulePicker.Option` など） | `Features` が、モデルの値から組む |
+| モデルとウィジェットで共に使う文言（予算の残り・曜日の短い名前・月の題） | Core |
+
 `Store` の外には、GRDB の型を見せない。
 
 - `AppDatabase` の `writer` と、DB を受け取る `init` は Store の中だけが使う。ほかのパッケージのテストは `@testable import Store` で読む。
@@ -45,7 +53,6 @@ flowchart TD
         AppFeature --> Features
         AppFeature --> FeatureModels
         Features --> FeatureModels
-        FeatureModels --> DesignSystem
         AppFeature --> Notifications
         AppFeature --> Sync
         AppFeature --> DesignSystem

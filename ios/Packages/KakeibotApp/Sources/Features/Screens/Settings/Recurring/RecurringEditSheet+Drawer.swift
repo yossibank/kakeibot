@@ -55,7 +55,7 @@ private extension RecurringEditSheet {
             SettingsKeypadAmount(model.output.fee)
 
             FeeChoiceRow(
-                choices: FeeChoiceRow.defaultChoices,
+                choices: Entry.feeChoices,
                 selection: model.output.fee
             ) { amount in
                 model.state.setFee(amount)

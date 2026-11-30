@@ -1,5 +1,4 @@
 import Core
-import DesignSystem
 import Store
 
 public extension BudgetListModel {
