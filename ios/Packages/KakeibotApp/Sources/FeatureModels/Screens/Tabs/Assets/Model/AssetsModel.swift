@@ -179,6 +179,10 @@ private extension AssetsModel {
         }
 
         await drainRefresh()
+
+        if Task.isCancelled {
+            state.refresh.stop()
+        }
     }
 
     func drainRefresh() async {

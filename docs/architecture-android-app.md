@@ -19,7 +19,7 @@
 
 iOS も Android も、画面のモデルは見た目の部品のモジュールを読めない。Android の `designsystem` は `:app` にあり、`:featuremodels` から読めない。
 
-そこで、モデルが使う次の物は `:featuremodels` に置く。`designsystem` も、ここから読む。iOS は同じ物を Core に置く。
+そこで、モデルが使う次の物は `:featuremodels` に置く。`designsystem` も、ここから読む。
 
 | iOS | Android の `featuremodels/shared/` |
 | --- | --- |

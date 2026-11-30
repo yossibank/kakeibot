@@ -71,7 +71,7 @@ def check_chains(path, relative, errors):
     for index, text in logical_lines(lines):
         for chain in deep_chains(text):
             errors.append(
-                f"{relative}:{index + 1}: error: 画面は state の先を {CHAIN_LIMIT} 段より深く読み書きしない"
+                f"{relative}:{index + 1}: error: 画面は state の先を {CHAIN_LIMIT - 1} 段より深く読み書きしない"
                 f"（モデルの関数か output に置く）: {chain}"
             )
             break
