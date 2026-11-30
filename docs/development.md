@@ -31,6 +31,7 @@ Xcode と [Homebrew](https://brew.sh/) が要る。Android は [Android Studio](
 | 変更の確認（見るものは表の下にある。出力は成否と失敗の箇所と飛ばした段だけ） | `make verify` |
 | 文書の一致と書き方とそろえる語、JSON の整形、テストと筋書きの一覧の一致を確かめる（文書だけの変更） | `make verify-docs` |
 | 筋書きの一覧の、区分ごとの件数と違いの一覧 | `make scenarios` |
+| ファイルの大きさと分け方の知らせ（止めない。下の注） | `make layout-report` |
 | iOS のビルド（シミュレーター） | `make build` |
 | テストのコンパイルだけ（走らせない） | `make test-build` |
 | テスト（`ios/Kakeibot.xctestplan`、シミュレーター。出力は `.build/test.log` にも残る） | `make test` |
@@ -47,8 +48,9 @@ Xcode と [Homebrew](https://brew.sh/) が要る。Android は [Android Studio](
 - 書き方と設計と並び
 - コメント
 - 余白
-- 画面のモデルと `AppModel` の `State` の直下
+- 画面のモデルと `AppModel` の `State` の直下と `Input`
 - Android の入力を持つモデルの作り方
+- ファイルの大きさと、`+` のファイルの分け方
 - 画面が `state` を読む深さと、モデルの `Task` の持ち主
 - 依存
 - iOS の警告
@@ -60,7 +62,33 @@ Xcode と [Homebrew](https://brew.sh/) が要る。Android は [Android Studio](
 - `make verify` は失敗にならず、最後の行に飛ばした段の名前が出る。
 - Xcode でビルドする、ほかの `make` は `NG` を出して止まる。
 
+`make layout-report` は、file-split-check の `--report` を流す。`make verify` は止める物だけを出す。知らせは、このコマンドで見る。
+
+知らせの決まりは、[ファイルの分け方](architecture-naming.md#-ファイルの分け方)にある。
+
+State の検査の Swift の側は、`ios/Tools/StateCheck` の Swift のパッケージである。swift-syntax で構文木を読み、デバッグのビルドで `swift run` する。
+
+初めのビルドは 80 秒ほどかかり、2 回目からは 5 秒ほどで終わる。Kotlin の側は、今までどおり `scripts/state-check.py` が見る。
+
 `make snapshot` は claude-config の `ui-snapshot` を使う。セットは `.claude/snapshots/` の下の名前で、出力は `.build/snapshots/<セット>/` に出る。
+
+## 📏 決まりの守らせ方
+
+決まりは、次の順で強い物に守らせる。
+
+1. コンパイラ・モジュールの分け方・アクセス制御
+2. 構文木を読む検査（swift-syntax）
+3. 正規表現の検査
+4. 文書
+
+検査が守らせている決まりは、文書に理由だけを残す。決まりの一覧や、モデルごとの例外の表は書かない。
+
+| 種類 | 扱い |
+| --- | --- |
+| 不具合につながる物 | `make verify` で止める |
+| ファイルの大きさや並びなど、整え方 | 知らせるだけにする。`make layout-report` で見る |
+
+決まりの数には、上限を置く。部品の語尾の表は、20 語までにする。決まりを足す時は、守らせる検査を一緒に足すか、ほかの決まりを 1 つ消す。
 
 ## 🪜 スクリーンショットを撮って置く
 

@@ -43,7 +43,7 @@ Core の行の型（`Entry`・`Wallet` など）は、GRDB を知らない。Sto
 
 同期は表の列をそのまま送るので、表と合えば同期も合う。
 
-`Features` と `AppFeature` には `MemberImportVisibility` を付ける。import していないモジュールの関数は呼べない。`import Store` が `AppModel` の 4 ファイルだけなのは、`make verify` が確かめる。
+`Features` と `AppFeature` には `MemberImportVisibility` を付ける。import していないモジュールの関数は呼べない。`import Store` が `AppModel` の 6 ファイルだけなのは、`make verify` が確かめる。
 
 テストのターゲットを除いた依存は、次の図のとおりである。
 
@@ -152,7 +152,8 @@ KakeibotKit/
 | 同じフォルダの `NamedIconDraft` | 名前とアイコンを持つ下書き。カテゴリと口座の下書きが適合する |
 | `Store/Queries/`・`Store/Sync/`・`Store/Writes/` | `Methods/` に `AppDatabase+*.swift` の拡張、`Types/` にそれ以外の型を置く |
 | `Store/Queries/Methods/`・`Store/Writes/Methods/` | 読み出しは `AppDatabase+<型>Query`、書き込みは `AppDatabase+<型>Write` にする。`<型>` は、返す型か書く型の名前である |
-| `Store/Records/` | 表の行・設定のキー・列の値の適合。`Protocols/` に並べ替え・非表示・アイコン付きの行の決まりを置く。表の名前だけの適合は `StoreRecord.swift` にまとめ、ほかの決まりにも従う行は `Rows/` の `<型>+Record` に置く |
+| `Store/Records/` | 表の行・設定のキー・列の値の適合。`Protocols/` に並べ替え・非表示・アイコン付きの行の決まりを置く |
+| `Store/Records/Rows/` | ほかの決まりにも従う行の `<型>+Record`。表の名前だけの行は `StoreRecord.swift` にまとめる |
 | `Store/Writes/Types/` | アイコン付きの下書きの適合は、決まりの `IconBackedDraft.swift` にまとめる |
 | `Store/Migrations/` | `MigrationV<3 桁の通し番号>.swift`。欠番は 14。同期のトリガーを作る固定の SQL は `MigrationSyncTriggers.swift` |
 | `Store/Database/` | 最初の財布とカテゴリも作る。止める通知は AppFeature が送る |

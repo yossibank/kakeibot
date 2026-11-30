@@ -24,9 +24,9 @@ iOS も Android も、画面のモデルは見た目の部品のモジュール�
 | iOS | Android の `featuremodels/shared/` |
 | --- | --- |
 | DesignSystem の `AmountText` の金額の文字 | `amount/AmountText.kt` の `object AmountText` と `clamped`。Composable の `AmountText` は `designsystem/components/text/` に残す |
-| Core の `AmountCalculatorOperation+Symbol` | `amount/AmountCalculatorOperationSymbol.kt` |
-| Core の `Entry+FeeChoices` | `amount/FeeChoiceRow.kt` の `object FeeChoiceRow`。Composable は `designsystem/components/row/` に残す |
-| Core の `Weekday+Name` | `datechoice/WeekdayName.kt` |
+| Core の `AmountCalculator.Operation` の `symbol` | `amount/AmountCalculatorOperationSymbol.kt` |
+| Core の `Entry.feeChoices` | `amount/FeeChoiceRow.kt` の `object FeeChoiceRow`。Composable は `designsystem/components/row/` に残す |
+| Core の `Weekday` の `shortName` | `datechoice/WeekdayName.kt` |
 | Features の `Deletion+Notice` の文 | `notice/DeletionNotice.kt`。削除の知らせの文を出す |
 | FeatureModels の `EntryNoticeModel`・`EntryChange` | `notice/` の同じ名前のファイル。知らせは `State` の `UndoNotice` に持ち、知らせごとの秒で消す |
 

@@ -24,19 +24,7 @@
 
 モデルだけが書く、表示中のものの続きも `presented` に置く。iOS は `public internal(set)` にし、画面は読むだけにする。
 
-画面が何も書かない時は、`presented` も `public internal(set)` にする。
-
-| モデル | `presented` の値 |
-| --- | --- |
-| Backup | 書き出すファイル（`file`）・読み込む前の確認の中身（`pending`）・押した行（`pressed`） |
-| BudgetList | 金額を入れている予算（`editing`） |
-| CategoryEdit | 編集中のタグ（`tagEdit`）と、その問題（`tagRejection`） |
-| HomeSectionList | 引いている区画（`dragging`） |
-| ThemeList | 勧めるアイコン（`suggestedIcon`）・押している行（`pressing`） |
-| ThemeStyle | Pro の案内を出している字体（`fontOffer`）と、その見本（`preview`） |
-| WalletEdit | 引き落としを聞いている、足したばかりの口座（`addedWallet`） |
-| WidgetGuide | 見えている見本（`shownSample`） |
-| EntryReceiptFlow・EntryVoiceFlow | 今の段（`step`） |
+画面が何も書かない時は、`presented` も `public internal(set)` にする。今の段（`step`・`page`）と、見せている見本も `presented` に置く。
 
 ### どれを実行中かは task の鍵で持つ
 
@@ -60,6 +48,8 @@ iOS だけ。実行中の印と、どれを実行中かを別の値で持たな�
 - 部品の型（`ObservationRound` など）
 - 振る舞いを持つ値の型（1 概念 1 プロパティ）
 
+振る舞いを持つ値の型は、関数か計算プロパティを持つ、モデルの入れ子の型である。
+
 書けるのはモデルだけにする。Swift は `private(set)` か `internal(set)` にする。Kotlin は `private set` にする。
 
 裸の値は直下に置かない。裸の値とは、`Bool`・数・文字列・日付のことである。その Optional・配列・Set も含む。
@@ -76,7 +66,11 @@ iOS だけ。実行中の印と、どれを実行中かを別の値で持たな�
 
 値の型には、モデル抜きのテストを書く。
 
-`make verify` の state-check が、直下の知らせ・裸の値・書ける `var` を見る。中身は [architecture](architecture.md#確かめるスクリプト) にある。型の無い値で裸と見るのは、文字どおりの値（`false`・`0`・`""`）と `mutableIntStateOf` などである。
+`make verify` の state-check が、直下の物と書ける `var` を見る。iOS は、枠と振る舞いを持つ値の型のほかを止める。Core の型（`Entry.Kind`）や、関数の無い enum も止める。
+
+state-check の中身は、[architecture](architecture.md#確かめるスクリプト) にある。
+
+作る時に決まる値（テンプレートの種類）は `input`、画面で選ぶ値（入力の種類・口座の種類）は `fields` に置く。
 
 画面のモデルに加えて、アプリ全体の `AppModel` の `State` も見る。
 
@@ -152,7 +146,7 @@ Android の入力の下書きの `data class`（`EntryForm` など）は、`fiel
 
 `make verify` の state-check が、`Input` の直下を見る。`Task`・`Job` と、実行中の印に見える `Bool` を止める。
 
-印に見えるのは、`needs…`・`isRefreshing` などの名前の物である。iOS で `@ObservationIgnored` を付けた物も含む。
+iOS は、`@ObservationIgnored` を付けた値も止める。外から来ない値は、`Runtime` か `State` の値の型に置く。
 
 ### モデルの Task は runtime に持つ
 
@@ -170,25 +164,6 @@ iOS のモデルで `Task` を作る時は、次のどれかにする。持ち�
 
 ## 🪝 タブとメインの値の型
 
-| モデル | 値の型 | 中身 |
-| --- | --- | --- |
-| Review | `PeriodCursor` | 期間のずれ（iOS は動く向きも）。`move(by:)`・`restart`・`moveToCurrent` |
-| Records | `MonthCursor` | 表示中の月（iOS は動く向きも、Android は今月を nil） |
-| Home | `PendingDay` | スタンプのシートで選んだ日。`pick`・`take` |
-| Main | `TabSelection` | 今のタブと訪れたタブ。`select` |
-| Main | `EntryLaunch` | 入力をレシートで始めるかと、先に温めている間か。iOS だけ |
-| Entry | `Closing` | 保存か削除で閉じ始めた印。`begin`・`cancel`。iOS だけ |
-| Entry | `FieldFocus` | 今の欄と、欄を進む向き。`moved`。Android だけ |
-| RecurringEdit | `Repayment`（Android は `RecurringRepayment`） | 返済の回数と、回数を自動で決めるか、手で決めた最後の額。`useAutoCount` など（Android は `usingAutoCount` などの値を返す関数） |
-| EntryVoice | `Rounds` | 聞き始めと聞き終わりの回。`start`・`end` |
-| EntryVoice | `Silence` | 黙り始めた時刻。`start(at:)`・`clear`。iOS だけ |
-| Assets | `RefreshGate` | 残高のまとめを作り直している間と、その間に来た頼み。`request`・`next`・`stop`。iOS だけ |
-| Review | `CommentRequests` | 理由（`reasonRequests`）と振り返り（`noteRequests`）の文を頼んだ鍵。`begin`・`cancel`。iOS だけ |
-| App | `Reveal` | 起動の幕と、輪を回し終えたか、ホームを読み終えたか。iOS だけ |
-| App | `ObservationStop` | 監視が止まったかを持ち、`stop`・`resume` で変える。iOS だけ |
-| WalletEdit | `BalanceSign` | 初めの残高の正負。種類を変えた時は、`follow` で新しい種類の向きに合わせる（iOS だけ） |
-| Sync | `SwitchRequest` | 同期のスイッチを押してから、切り替え終わるまでの向き。`ask`・`clear`。iOS だけ |
-| SettingsMenuValue | `Choice` | 保存中の選んだ値。`begin`・`end`・`clear`・`value(over:)`。iOS だけ |
-| SettingsIconEditor | `Fields` | 印の種類・絵柄・色。絵文字と文字は `inputEmoji`・`inputText` で絞る（iOS だけ） |
+振る舞いを持つ値の型は、モデルの `+State` に置き、モデル抜きのテストを書く。例は `PeriodCursor`・`PendingDay`・`RefreshGate` である。
 
 Main の知らせを隠す回は、`notices.round` に置く。
