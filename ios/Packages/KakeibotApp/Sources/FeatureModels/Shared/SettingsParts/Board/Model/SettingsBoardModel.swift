@@ -41,9 +41,7 @@ public extension SettingsBoardModel {
     func closePrompt(_ prompt: SettingsBoardPrompt<Item.ID>) {
         state.closePrompt(prompt)
     }
-}
 
-public extension SettingsBoardModel {
     func reload() async {
         await load()
     }

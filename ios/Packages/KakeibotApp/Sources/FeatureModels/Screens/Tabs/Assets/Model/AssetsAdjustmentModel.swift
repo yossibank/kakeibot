@@ -120,6 +120,10 @@ public extension AssetsAdjustmentModel {
     func save() async -> Void? {
         await source.store()
     }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
+    }
 }
 
 extension AssetsAdjustmentModel {
@@ -157,12 +161,6 @@ public extension AssetsAdjustmentModel.Output {
 extension AssetsAdjustmentModel.State {
     func press(_ key: AmountCalculator.Key) {
         submodels.calculator.press(key)
-    }
-}
-
-public extension AssetsAdjustmentModel {
-    func press(_ key: AmountCalculator.Key) {
-        state.press(key)
     }
 }
 

@@ -61,6 +61,18 @@ public extension ThemeListModel {
             await select(choice)
         }
     }
+
+    func press(_ choice: ThemeChoice?) {
+        state.press(choice)
+    }
+
+    func present(_ overlay: ThemeListModel.Overlay) {
+        state.present(overlay)
+    }
+
+    func close(_ overlay: ThemeListModel.Overlay?) {
+        state.close(overlay)
+    }
 }
 
 public extension ThemeListModel.Overlay {
@@ -121,6 +133,20 @@ public extension ThemeListModel.Offer {
     }
 }
 
+public extension ThemeListModel.State {
+    var menu: ThemeChoice? {
+        presented.overlay.current?.menu
+    }
+
+    var editing: ThemeListModel.EditTarget? {
+        presented.overlay.current?.editing
+    }
+
+    var offer: ThemeListModel.Offer? {
+        presented.overlay.current?.offer
+    }
+}
+
 extension ThemeListModel.State {
     func press(_ choice: ThemeChoice?) {
         if presented.pressing != choice {
@@ -139,33 +165,5 @@ extension ThemeListModel.State {
            presented.overlay.current == overlay {
             presented.overlay.closeAll()
         }
-    }
-}
-
-public extension ThemeListModel {
-    func press(_ choice: ThemeChoice?) {
-        state.press(choice)
-    }
-
-    func present(_ overlay: ThemeListModel.Overlay) {
-        state.present(overlay)
-    }
-
-    func close(_ overlay: ThemeListModel.Overlay?) {
-        state.close(overlay)
-    }
-}
-
-public extension ThemeListModel.State {
-    var menu: ThemeChoice? {
-        presented.overlay.current?.menu
-    }
-
-    var editing: ThemeListModel.EditTarget? {
-        presented.overlay.current?.editing
-    }
-
-    var offer: ThemeListModel.Offer? {
-        presented.overlay.current?.offer
     }
 }

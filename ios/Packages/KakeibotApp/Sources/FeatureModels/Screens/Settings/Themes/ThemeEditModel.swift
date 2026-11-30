@@ -113,6 +113,17 @@ public extension ThemeEditModel {
     func save() async -> Void? {
         await source.store()
     }
+
+    func rename(_ name: String) {
+        state.rename(name)
+    }
+
+    func choose(
+        _ hex: String,
+        for slot: ThemeEditModel.Slot
+    ) {
+        state.choose(hex, for: slot)
+    }
 }
 
 extension ThemeEditModel {
@@ -206,19 +217,6 @@ extension ThemeEditModel.State {
         }
 
         draft = next
-    }
-}
-
-public extension ThemeEditModel {
-    func rename(_ name: String) {
-        state.rename(name)
-    }
-
-    func choose(
-        _ hex: String,
-        for slot: ThemeEditModel.Slot
-    ) {
-        state.choose(hex, for: slot)
     }
 }
 

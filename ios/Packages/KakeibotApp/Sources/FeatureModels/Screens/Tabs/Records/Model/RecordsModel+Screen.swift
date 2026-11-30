@@ -31,6 +31,36 @@ public extension RecordsModel {
     }
 }
 
+public extension RecordsModel {
+    func present(_ panel: RecordsModel.Panel) {
+        state.present(panel)
+    }
+
+    func finishAddingMark() {
+        state.finishAddingMark()
+    }
+
+    func closeMarkMenu() {
+        state.closeMarkMenu()
+    }
+
+    func select(_ ids: Set<Entry.ID>) {
+        state.select(ids)
+    }
+
+    func finishSelecting() {
+        state.finishSelecting()
+    }
+
+    func toggleItems(of id: Entry.ID) {
+        state.toggleItems(of: id)
+    }
+
+    func head(forward isForward: Bool) {
+        state.head(forward: isForward)
+    }
+}
+
 public extension RecordsModel.Panel {
     enum Key: Hashable, Sendable {
         case markMenu(LocalDate)
@@ -129,36 +159,6 @@ extension RecordsModel.State {
         if cursor.isMovingForward != isForward {
             cursor.head(forward: isForward)
         }
-    }
-}
-
-public extension RecordsModel {
-    func present(_ panel: RecordsModel.Panel) {
-        state.present(panel)
-    }
-
-    func finishAddingMark() {
-        state.finishAddingMark()
-    }
-
-    func closeMarkMenu() {
-        state.closeMarkMenu()
-    }
-
-    func select(_ ids: Set<Entry.ID>) {
-        state.select(ids)
-    }
-
-    func finishSelecting() {
-        state.finishSelecting()
-    }
-
-    func toggleItems(of id: Entry.ID) {
-        state.toggleItems(of: id)
-    }
-
-    func head(forward isForward: Bool) {
-        state.head(forward: isForward)
     }
 }
 

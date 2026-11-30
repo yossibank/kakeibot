@@ -80,6 +80,86 @@ public extension EntryModel {
         state.screen.reloadsWallets = false
         await reloadAfterSheet(wallets: needsWallets, adding: added)
     }
+
+    func show(_ next: EntryModel.Deck) {
+        state.show(next)
+    }
+
+    func place(_ deck: EntryModel.Deck) {
+        state.place(deck)
+    }
+
+    func resetDeck() {
+        state.resetDeck()
+    }
+
+    func showCategoryPage(_ page: Int?) {
+        state.showCategoryPage(page)
+    }
+
+    func closeSheet() {
+        state.closeSheet()
+    }
+
+    func editMemo(_ isEditing: Bool) {
+        state.editMemo(isEditing)
+    }
+
+    func openMenu(for category: EntryCategory) {
+        state.openMenu(for: category)
+    }
+
+    func closeMenu() {
+        state.closeMenu()
+    }
+
+    func toggleWalletEditing() {
+        state.toggleWalletEditing()
+    }
+
+    func openBills(_ isOpen: Bool) {
+        state.openBills(isOpen)
+    }
+
+    func showBills(_ isShown: Bool) {
+        state.showBills(isShown)
+    }
+
+    func open(_ sheet: EntryModel.Sheet) {
+        state.open(sheet)
+    }
+
+    func confirmDiscard() {
+        state.confirmDiscard()
+    }
+
+    func setDate(_ date: LocalDate) {
+        state.setDate(date)
+    }
+
+    func setDestination(_ id: Wallet.ID?) {
+        state.setDestination(id)
+    }
+
+    func setCategory(_ id: EntryCategory.ID?) {
+        state.setCategory(id)
+    }
+
+    func toggleTag(_ id: EntryTag.ID) {
+        state.toggleTag(id)
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
+    }
+
+    func enter(_ target: EntryModel.KeypadTarget) {
+        state.enter(target)
+    }
+
+    func setFee(_ amount: Int) {
+        state.setFee(amount)
+    }
 }
 
 public extension EntryModel.Overlay {
@@ -137,6 +217,16 @@ public extension EntryModel.Deck {
     func order(for type: Entry.Kind) -> Int {
         let target = field(for: type)
         return Self.fields(for: type).firstIndex(of: target) ?? 0
+    }
+}
+
+public extension EntryModel.State {
+    var sheet: EntryModel.Sheet? {
+        presented.overlay.current?.sheet
+    }
+
+    var menuCategory: EntryCategory? {
+        presented.overlay.current?.menuCategory
     }
 }
 
@@ -216,69 +306,5 @@ extension EntryModel.State {
 
     func confirmDiscard() {
         presented.overlay.show(.discard)
-    }
-}
-
-public extension EntryModel {
-    func show(_ next: EntryModel.Deck) {
-        state.show(next)
-    }
-
-    func place(_ deck: EntryModel.Deck) {
-        state.place(deck)
-    }
-
-    func resetDeck() {
-        state.resetDeck()
-    }
-
-    func showCategoryPage(_ page: Int?) {
-        state.showCategoryPage(page)
-    }
-
-    func closeSheet() {
-        state.closeSheet()
-    }
-
-    func editMemo(_ isEditing: Bool) {
-        state.editMemo(isEditing)
-    }
-
-    func openMenu(for category: EntryCategory) {
-        state.openMenu(for: category)
-    }
-
-    func closeMenu() {
-        state.closeMenu()
-    }
-
-    func toggleWalletEditing() {
-        state.toggleWalletEditing()
-    }
-
-    func openBills(_ isOpen: Bool) {
-        state.openBills(isOpen)
-    }
-
-    func showBills(_ isShown: Bool) {
-        state.showBills(isShown)
-    }
-
-    func open(_ sheet: EntryModel.Sheet) {
-        state.open(sheet)
-    }
-
-    func confirmDiscard() {
-        state.confirmDiscard()
-    }
-}
-
-public extension EntryModel.State {
-    var sheet: EntryModel.Sheet? {
-        presented.overlay.current?.sheet
-    }
-
-    var menuCategory: EntryCategory? {
-        presented.overlay.current?.menuCategory
     }
 }

@@ -155,6 +155,10 @@ public extension RewardRuleEditModel {
     func save() async -> Void? {
         await source.store()
     }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
+    }
 }
 
 extension RewardRuleEditModel {
@@ -185,15 +189,7 @@ extension RewardRuleEditModel.State {
     func press(_ key: AmountCalculator.Key) {
         submodels.calculator.press(key)
     }
-}
 
-public extension RewardRuleEditModel {
-    func press(_ key: AmountCalculator.Key) {
-        state.press(key)
-    }
-}
-
-extension RewardRuleEditModel.State {
     func apply(
         _ rule: RewardRule,
         icon saved: Icon

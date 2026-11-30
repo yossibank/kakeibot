@@ -34,6 +34,28 @@ public extension AssetsModel {
     }
 }
 
+public extension AssetsModel {
+    func present(_ sheet: AssetsModel.Sheet) {
+        state.present(sheet)
+    }
+
+    func editGoal(_ goal: RewardGoal?) {
+        state.editGoal(goal)
+    }
+
+    func toggleGuide() {
+        state.toggleGuide()
+    }
+
+    func open(afterSheet opening: AssetsModel.Opening) {
+        state.open(afterSheet: opening)
+    }
+
+    func takePending() -> AssetsModel.Opening? {
+        state.takePending()
+    }
+}
+
 public extension AssetsModel.GoalTarget {
     var id: RewardGoal.ID? {
         goal?.id
@@ -92,28 +114,6 @@ extension AssetsModel.State {
         presented.pending = nil
 
         return pending
-    }
-}
-
-public extension AssetsModel {
-    func present(_ sheet: AssetsModel.Sheet) {
-        state.present(sheet)
-    }
-
-    func editGoal(_ goal: RewardGoal?) {
-        state.editGoal(goal)
-    }
-
-    func toggleGuide() {
-        state.toggleGuide()
-    }
-
-    func open(afterSheet opening: AssetsModel.Opening) {
-        state.open(afterSheet: opening)
-    }
-
-    func takePending() -> AssetsModel.Opening? {
-        state.takePending()
     }
 }
 

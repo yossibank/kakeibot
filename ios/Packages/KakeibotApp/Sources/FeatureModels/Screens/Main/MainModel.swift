@@ -127,6 +127,18 @@ extension MainModel {
 public extension MainModel {
     static let sheetCloseDelay: Duration = .milliseconds(600)
     static let entryWarmupDuration: Duration = .milliseconds(500)
+
+    func select(_ tab: MainModel.Tab) {
+        state.select(tab)
+    }
+
+    func changeScene(to phase: ForegroundReturn.Phase) {
+        state.changeScene(to: phase)
+    }
+
+    func hideTabNotices() {
+        state.hideTabNotices()
+    }
 }
 
 extension MainModel.State {
@@ -143,23 +155,7 @@ extension MainModel.State {
     func hideTabNotices() {
         notices.nextRound()
     }
-}
 
-public extension MainModel {
-    func select(_ tab: MainModel.Tab) {
-        state.select(tab)
-    }
-
-    func changeScene(to phase: ForegroundReturn.Phase) {
-        state.changeScene(to: phase)
-    }
-
-    func hideTabNotices() {
-        state.hideTabNotices()
-    }
-}
-
-extension MainModel.State {
     func finishWarmingEntry() {
         guard entry.isWarming else {
             return

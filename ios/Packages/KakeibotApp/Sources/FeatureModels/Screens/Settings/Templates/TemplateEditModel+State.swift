@@ -59,6 +59,24 @@ public extension TemplateEditModel {
     }
 }
 
+public extension TemplateEditModel {
+    func setWallet(_ id: Wallet.ID?) {
+        state.setWallet(id)
+    }
+
+    func setCategory(_ id: EntryCategory.ID?) {
+        state.setCategory(id)
+    }
+
+    func toggleTag(_ id: EntryTag.ID) {
+        state.toggleTag(id)
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
+    }
+}
+
 extension TemplateEditModel.State {
     func setWallet(_ id: Wallet.ID?) {
         guard id != fields.walletId else {
@@ -85,27 +103,7 @@ extension TemplateEditModel.State {
     func press(_ key: AmountCalculator.Key) {
         submodels.calculator.press(key)
     }
-}
 
-public extension TemplateEditModel {
-    func setWallet(_ id: Wallet.ID?) {
-        state.setWallet(id)
-    }
-
-    func setCategory(_ id: EntryCategory.ID?) {
-        state.setCategory(id)
-    }
-
-    func toggleTag(_ id: EntryTag.ID) {
-        state.toggleTag(id)
-    }
-
-    func press(_ key: AmountCalculator.Key) {
-        state.press(key)
-    }
-}
-
-extension TemplateEditModel.State {
     func apply(_ draft: EntryTemplateDraft) {
         fields.name = draft.name
         type = draft.type

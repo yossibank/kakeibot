@@ -97,6 +97,40 @@ public extension RecurringEditModel {
     }
 }
 
+public extension RecurringEditModel {
+    func useAutoCount() {
+        state.useAutoCount()
+    }
+
+    func setWallet(_ id: Wallet.ID?) {
+        state.setWallet(id)
+    }
+
+    func selectDestination(_ id: Wallet.ID) {
+        state.selectDestination(id)
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
+    }
+
+    func pressFee(_ key: AmountCalculator.Key) {
+        state.pressFee(key)
+    }
+
+    func setFee(_ amount: Int) {
+        state.setFee(amount)
+    }
+
+    func choose(_ shift: HolidayShift) {
+        state.choose(shift)
+    }
+
+    func toggleSchedule() {
+        state.toggleSchedule()
+    }
+}
+
 extension RecurringEditModel.Repayment {
     mutating func useAutoCount() {
         isCountAuto = true
@@ -122,9 +156,7 @@ extension RecurringEditModel.Schedule {
         holidayShift = shift
         isHolidayShiftChosen = true
     }
-}
 
-extension RecurringEditModel.Schedule {
     mutating func suggest(_ shift: HolidayShift) {
         guard !isHolidayShiftChosen else {
             return
@@ -175,43 +207,7 @@ extension RecurringEditModel.State {
     func toggleSchedule() {
         fields.schedule.isOpen.toggle()
     }
-}
 
-public extension RecurringEditModel {
-    func useAutoCount() {
-        state.useAutoCount()
-    }
-
-    func setWallet(_ id: Wallet.ID?) {
-        state.setWallet(id)
-    }
-
-    func selectDestination(_ id: Wallet.ID) {
-        state.selectDestination(id)
-    }
-
-    func press(_ key: AmountCalculator.Key) {
-        state.press(key)
-    }
-
-    func pressFee(_ key: AmountCalculator.Key) {
-        state.pressFee(key)
-    }
-
-    func setFee(_ amount: Int) {
-        state.setFee(amount)
-    }
-
-    func choose(_ shift: HolidayShift) {
-        state.choose(shift)
-    }
-
-    func toggleSchedule() {
-        state.toggleSchedule()
-    }
-}
-
-extension RecurringEditModel.State {
     func apply(_ draft: RecurringDraft) {
         type = draft.type
         submodels.amount = AmountCalculator(amount: draft.amount)

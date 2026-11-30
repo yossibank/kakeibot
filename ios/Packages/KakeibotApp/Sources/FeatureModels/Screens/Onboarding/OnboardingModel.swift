@@ -183,6 +183,10 @@ public extension OnboardingModel {
             return false
         }
     }
+
+    func open(_ item: SetupItem) {
+        state.open(item)
+    }
 }
 
 private extension OnboardingModel {
@@ -228,12 +232,6 @@ public extension OnboardingModel.Output {
 extension OnboardingModel.State {
     func open(_ item: SetupItem) {
         fields.path.append(item)
-    }
-}
-
-public extension OnboardingModel {
-    func open(_ item: SetupItem) {
-        state.open(item)
     }
 }
 

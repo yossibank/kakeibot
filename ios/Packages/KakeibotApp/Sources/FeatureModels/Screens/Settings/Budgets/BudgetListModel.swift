@@ -228,6 +228,14 @@ public extension BudgetListModel {
             state.notices.error.show(Self.restoreFailedMessage, for: error)
         }
     }
+
+    func choose(_ suggestion: BudgetListModel.Suggestion) {
+        state.choose(suggestion)
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
+    }
 }
 
 private extension BudgetListModel {
@@ -281,16 +289,6 @@ extension BudgetListModel.State {
 
     func press(_ key: AmountCalculator.Key) {
         submodels.calculator.press(key)
-    }
-}
-
-public extension BudgetListModel {
-    func choose(_ suggestion: BudgetListModel.Suggestion) {
-        state.choose(suggestion)
-    }
-
-    func press(_ key: AmountCalculator.Key) {
-        state.press(key)
     }
 }
 

@@ -76,6 +76,28 @@ public extension WalletEditModel {
     }
 }
 
+public extension WalletEditModel {
+    func setNegative(_ isNegative: Bool) {
+        state.setNegative(isNegative)
+    }
+
+    func setKind(_ kind: Wallet.Kind) {
+        state.setKind(kind)
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
+    }
+
+    func pressValuation(_ key: AmountCalculator.Key) {
+        state.pressValuation(key)
+    }
+
+    func pressLoanAmount(_ key: AmountCalculator.Key) {
+        state.pressLoanAmount(key)
+    }
+}
+
 public extension WalletEditModel.State {
     var isNegative: Bool {
         sign.isNegative
@@ -123,31 +145,7 @@ extension WalletEditModel.State {
     func pressLoanAmount(_ key: AmountCalculator.Key) {
         submodels.loanAmount.press(key)
     }
-}
 
-public extension WalletEditModel {
-    func setNegative(_ isNegative: Bool) {
-        state.setNegative(isNegative)
-    }
-
-    func setKind(_ kind: Wallet.Kind) {
-        state.setKind(kind)
-    }
-
-    func press(_ key: AmountCalculator.Key) {
-        state.press(key)
-    }
-
-    func pressValuation(_ key: AmountCalculator.Key) {
-        state.pressValuation(key)
-    }
-
-    func pressLoanAmount(_ key: AmountCalculator.Key) {
-        state.pressLoanAmount(key)
-    }
-}
-
-extension WalletEditModel.State {
     func apply(_ draft: WalletDraft) {
         fields.name = draft.name
         kind = draft.kind

@@ -38,6 +38,12 @@ public extension BackupModel {
     }
 }
 
+public extension BackupModel {
+    func press(_ row: BackupModel.Row) {
+        state.press(row)
+    }
+}
+
 public extension BackupModel.Done {
     var message: String {
         switch self {
@@ -59,15 +65,7 @@ extension BackupModel.State {
             presented.pressed = row
         }
     }
-}
 
-public extension BackupModel {
-    func press(_ row: BackupModel.Row) {
-        state.press(row)
-    }
-}
-
-extension BackupModel.State {
     func finishWorking() {
         if presented.pressed != nil {
             presented.pressed = nil

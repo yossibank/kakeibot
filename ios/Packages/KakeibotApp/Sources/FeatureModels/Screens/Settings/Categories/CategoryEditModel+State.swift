@@ -53,6 +53,54 @@ public extension CategoryEditModel {
     }
 }
 
+public extension CategoryEditModel {
+    func setMovingTag(_ isMoving: Bool) {
+        state.setMovingTag(isMoving)
+    }
+
+    func setIgnoresKeyboard(_ ignores: Bool) {
+        state.setIgnoresKeyboard(ignores)
+    }
+
+    func addTag(_ name: String) -> Bool {
+        state.addTag(name)
+    }
+
+    func renameTag(
+        _ id: UUID,
+        to name: String
+    ) -> Bool {
+        state.renameTag(id, to: name)
+    }
+
+    func moveTag(
+        _ id: UUID,
+        to index: Int
+    ) {
+        state.moveTag(id, to: index)
+    }
+
+    func removeTag(_ id: UUID) {
+        state.removeTag(id)
+    }
+
+    func showTag(_ target: CategoryEditModel.TagEdit.Target) {
+        state.showTag(target)
+    }
+
+    func inputTag(_ name: String) {
+        state.inputTag(name)
+    }
+
+    func commitTag() -> Bool {
+        state.commitTag()
+    }
+
+    func closeTag() {
+        state.closeTag()
+    }
+}
+
 private extension CategoryEditModel {
     static func message(for problem: EntryTagDraft.Problem) -> String {
         switch problem {
@@ -185,57 +233,7 @@ extension CategoryEditModel.State {
             presented.tagEdit = nil
         }
     }
-}
 
-public extension CategoryEditModel {
-    func setMovingTag(_ isMoving: Bool) {
-        state.setMovingTag(isMoving)
-    }
-
-    func setIgnoresKeyboard(_ ignores: Bool) {
-        state.setIgnoresKeyboard(ignores)
-    }
-
-    func addTag(_ name: String) -> Bool {
-        state.addTag(name)
-    }
-
-    func renameTag(
-        _ id: UUID,
-        to name: String
-    ) -> Bool {
-        state.renameTag(id, to: name)
-    }
-
-    func moveTag(
-        _ id: UUID,
-        to index: Int
-    ) {
-        state.moveTag(id, to: index)
-    }
-
-    func removeTag(_ id: UUID) {
-        state.removeTag(id)
-    }
-
-    func showTag(_ target: CategoryEditModel.TagEdit.Target) {
-        state.showTag(target)
-    }
-
-    func inputTag(_ name: String) {
-        state.inputTag(name)
-    }
-
-    func commitTag() -> Bool {
-        state.commitTag()
-    }
-
-    func closeTag() {
-        state.closeTag()
-    }
-}
-
-extension CategoryEditModel.State {
     func apply(
         _ draft: EntryCategoryDraft,
         tags: [CategoryEditModel.EditingTag]

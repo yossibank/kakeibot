@@ -86,16 +86,16 @@ public extension SyncModel.Offer {
     }
 }
 
+public extension SyncModel.State {
+    var offer: SyncModel.Offer? {
+        presented.dialog.current?.offer
+    }
+}
+
 extension SyncModel.State {
     func closeChoice() {
         if let choice = presented.dialog.current?.choice {
             presented.dialog.close(.choice(choice))
         }
-    }
-}
-
-public extension SyncModel.State {
-    var offer: SyncModel.Offer? {
-        presented.dialog.current?.offer
     }
 }

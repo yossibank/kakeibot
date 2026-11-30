@@ -152,6 +152,10 @@ public extension AssetsRewardGoalEditModel {
     func save() async -> Void? {
         await source.store()
     }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
+    }
 }
 
 extension AssetsRewardGoalEditModel {
@@ -186,12 +190,6 @@ public extension AssetsRewardGoalEditModel.Output {
 extension AssetsRewardGoalEditModel.State {
     func press(_ key: AmountCalculator.Key) {
         submodels.calculator.press(key)
-    }
-}
-
-public extension AssetsRewardGoalEditModel {
-    func press(_ key: AmountCalculator.Key) {
-        state.press(key)
     }
 }
 
