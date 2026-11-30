@@ -9,26 +9,26 @@ import com.yossibank.kakeibot.store.queries.types.icon
 import com.yossibank.kakeibot.store.queries.types.place
 import com.yossibank.kakeibot.store.queries.types.title
 
-val RecurringListModel.Output.rows: List<RecurringRow>
+val RecurringListModelOutput.rows: List<RecurringRow>
     get() {
         val list = input.list ?: return emptyList()
         return shown.map { row(of = it, list = list) }
     }
 
-val RecurringListModel.Output.hiddenRows: List<RecurringRow>
+val RecurringListModelOutput.hiddenRows: List<RecurringRow>
     get() {
         val list = input.list ?: return emptyList()
         return hidden.map { row(of = it, list = list) }
     }
 
-private val RecurringListModel.Output.shown: List<Recurring>
+private val RecurringListModelOutput.shown: List<Recurring>
     get() {
         val order = state.fields.movingOrder ?: return visible
         val byId = visible.associateBy { it.id }
         return order.mapNotNull { byId[it] }
     }
 
-private fun RecurringListModel.Output.row(
+private fun RecurringListModelOutput.row(
     of: Recurring,
     list: EntryList,
 ): RecurringRow {

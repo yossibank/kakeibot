@@ -6,31 +6,31 @@ import com.yossibank.kakeibot.core.concepts.entry.EntryItemTotal
 
 const val ITEM_SUGGESTION_LIMIT = 8
 
-val EntryModel.Output.showsItems: Boolean
+val EntryModelOutput.showsItems: Boolean
     get() = state.fields.form.type != Entry.Kind.transfer
 
-val EntryModel.Output.itemTotals: EntryItemTotal
+val EntryModelOutput.itemTotals: EntryItemTotal
     get() = EntryItemTotal(
         items = state.fields.form.items,
         taxIncluded = state.fields.form.taxIncluded,
     )
 
-val EntryModel.Output.itemTotal: Long
+val EntryModelOutput.itemTotal: Long
     get() = itemTotals.total
 
-val EntryModel.Output.itemAdjustment: Long
+val EntryModelOutput.itemAdjustment: Long
     get() = amount - itemTotal
 
-val EntryModel.Output.itemCount: Int
+val EntryModelOutput.itemCount: Int
     get() = state.fields.form.items.sumOf { it.quantity }
 
-val EntryModel.Output.hasItemAdjustment: Boolean
+val EntryModelOutput.hasItemAdjustment: Boolean
     get() = state.fields.form.items.isNotEmpty() && itemAdjustment != 0L
 
-val EntryModel.Output.canAdjustToItems: Boolean
+val EntryModelOutput.canAdjustToItems: Boolean
     get() = itemTotal in 0..AmountCalculator.maxValue.toLong()
 
-fun EntryModel.Output.itemNameSuggestions(text: String): List<String> {
+fun EntryModelOutput.itemNameSuggestions(text: String): List<String> {
     val trimmed = text.trim()
 
     val names = if (trimmed.isEmpty()) {

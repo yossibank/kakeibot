@@ -62,7 +62,7 @@ fun EntryModel.apply(reading: VoiceReading): VoiceUndo {
     return undo
 }
 
-fun EntryModel.State.undo(undo: VoiceUndo) {
+fun EntryModelState.undo(undo: VoiceUndo) {
     val restored = fields.form.copy(
         date = undo.form.date,
         categoryId = undo.form.categoryId,

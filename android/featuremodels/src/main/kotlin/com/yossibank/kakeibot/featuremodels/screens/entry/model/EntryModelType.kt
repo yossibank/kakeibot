@@ -7,13 +7,13 @@ fun EntryModel.Field.field(of: Entry.Kind): EntryModel.Field {
     return if (isWallet && of == Entry.Kind.transfer) EntryModel.Field.Transfer else this
 }
 
-val EntryModel.Output.startField: EntryModel.Field
+val EntryModelOutput.startField: EntryModel.Field
     get() {
         val isTransfer = state.fields.form.type == Entry.Kind.transfer
         return if (isTransfer) EntryModel.Field.Transfer else EntryModel.Field.Category
     }
 
-val EntryModel.Output.showsRecent: Boolean
+val EntryModelOutput.showsRecent: Boolean
     get() = isBlank && state.focus.field == startField
 
 fun EntryModel.select(type: Entry.Kind) {

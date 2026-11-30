@@ -1,7 +1,6 @@
 package com.yossibank.kakeibot.featuremodels.screens.entry.voice
 
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.amount
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.isDateFromVoice
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.isMemoFromVoice
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.isWalletFromVoice

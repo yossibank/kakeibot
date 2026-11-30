@@ -1,6 +1,5 @@
 package com.yossibank.kakeibot.featuremodels.screens.entry.voice
 
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.amount
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.loadedModel
 import com.yossibank.kakeibot.featuremodels.screens.entry.voice.EntryVoiceResult.Outcome
 import com.yossibank.kakeibot.featuremodels.support.FakeVoiceSource

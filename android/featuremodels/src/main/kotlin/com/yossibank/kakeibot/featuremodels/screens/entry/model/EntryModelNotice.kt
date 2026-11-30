@@ -4,7 +4,7 @@ import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.featuremodels.shared.notice.EntryChange
 import com.yossibank.kakeibot.store.writes.types.SavedEntry
 
-internal fun EntryModel.Output.label(of: Entry): String = EntryChange.label(
+internal fun EntryModelOutput.label(of: Entry): String = EntryChange.label(
     entry = of,
     category = { id -> allCategories.firstOrNull { it.id == id } },
     wallet = { id -> wallet(of = id) },

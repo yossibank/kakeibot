@@ -8,7 +8,7 @@ import com.yossibank.kakeibot.core.concepts.wallet.role
 
 const val FREQUENT_ROUTE_LIMIT = 6
 
-val EntryModel.Output.frequentRoutes: List<TransferRoute>
+val EntryModelOutput.frequentRoutes: List<TransferRoute>
     get() {
         val shown = wallets.map { it.id }.toSet()
 
@@ -36,7 +36,7 @@ val EntryModel.Output.frequentRoutes: List<TransferRoute>
             .map { it.value }
     }
 
-fun EntryModel.Output.balance(of: Wallet): Long? {
+fun EntryModelOutput.balance(of: Wallet): Long? {
     val list = input.history ?: return null
     val editing = input.editingId
 
@@ -52,7 +52,7 @@ fun EntryModel.Output.balance(of: Wallet): Long? {
     )
 }
 
-val EntryModel.Output.isOverSourceBalance: Boolean
+val EntryModelOutput.isOverSourceBalance: Boolean
     get() {
         if (state.fields.form.type != Entry.Kind.transfer || amount <= 0) {
             return false
@@ -63,7 +63,7 @@ val EntryModel.Output.isOverSourceBalance: Boolean
         return amount + fee > balance
     }
 
-val EntryModel.Output.loanRemaining: Long?
+val EntryModelOutput.loanRemaining: Long?
     get() {
         val wallet = toWallet ?: return null
         val balance = balance(of = wallet) ?: return null
@@ -77,7 +77,7 @@ val EntryModel.Output.loanRemaining: Long?
         return -balance
     }
 
-fun EntryModel.Output.currentLine(of: Wallet): BalanceLine? {
+fun EntryModelOutput.currentLine(of: Wallet): BalanceLine? {
     val balance = balance(of = of) ?: return null
 
     return when (of.kind.role) {
@@ -87,7 +87,7 @@ fun EntryModel.Output.currentLine(of: Wallet): BalanceLine? {
     }
 }
 
-fun EntryModel.Output.afterLine(
+fun EntryModelOutput.afterLine(
     of: Wallet,
     isSource: Boolean,
 ): BalanceLine? {
@@ -102,7 +102,7 @@ fun EntryModel.Output.afterLine(
     return BalanceLine(afterTitle(of = of, isSource = isSource), shown)
 }
 
-fun EntryModel.Output.idleAfterLine(
+fun EntryModelOutput.idleAfterLine(
     of: Wallet,
     isSource: Boolean,
 ): BalanceLine? = currentLine(of = of)?.let { current ->

@@ -21,22 +21,22 @@ internal data class EntrySnapshot(
     val feeCalculator: AmountCalculator,
 )
 
-val EntryModel.Output.templates: List<EntryTemplate>
+val EntryModelOutput.templates: List<EntryTemplate>
     get() = input.allTemplates.filter { it.type == state.fields.form.type }
 
-val EntryModel.Output.tags: List<EntryTag>
+val EntryModelOutput.tags: List<EntryTag>
     get() = allTags.filter { tag ->
         tag.categoryId == state.fields.form.categoryId &&
             (tag.archivedAt == null || tag.id == state.fields.form.tagId)
     }
 
-val EntryModel.Output.categories: List<EntryCategory>
+val EntryModelOutput.categories: List<EntryCategory>
     get() = categories(of = state.fields.form.type, walletId = state.fields.form.walletId)
 
-val EntryModel.Output.isChanged: Boolean
+val EntryModelOutput.isChanged: Boolean
     get() = input.baseline?.let { it != snapshot } ?: false
 
-val EntryModel.Output.wallets: List<Wallet>
+val EntryModelOutput.wallets: List<Wallet>
     get() {
         val wallets = input.options?.wallets ?: emptyList()
 
@@ -51,23 +51,23 @@ val EntryModel.Output.wallets: List<Wallet>
         return (wallets + kept).sortedBy { it.sortOrder }
     }
 
-val EntryModel.Output.category: EntryCategory?
+val EntryModelOutput.category: EntryCategory?
     get() = categories.firstOrNull { it.id == state.fields.form.categoryId }
 
-val EntryModel.Output.wallet: Wallet?
+val EntryModelOutput.wallet: Wallet?
     get() = wallets.firstOrNull { it.id == state.fields.form.walletId }
 
-val EntryModel.Output.toWallet: Wallet?
+val EntryModelOutput.toWallet: Wallet?
     get() = wallets.firstOrNull { it.id == state.fields.form.toWalletId }
 
-fun EntryModel.Output.icon(of: Identifier<Icon>): Icon? = input.options?.icons?.get(of)
+fun EntryModelOutput.icon(of: Identifier<Icon>): Icon? = input.options?.icons?.get(of)
 
-fun EntryModel.Output.category(of: Identifier<EntryCategory>?): EntryCategory? =
+fun EntryModelOutput.category(of: Identifier<EntryCategory>?): EntryCategory? =
     allCategories.firstOrNull { it.id == of }
 
-fun EntryModel.Output.wallet(of: Identifier<Wallet>?): Wallet? = wallets.firstOrNull { it.id == of }
+fun EntryModelOutput.wallet(of: Identifier<Wallet>?): Wallet? = wallets.firstOrNull { it.id == of }
 
-internal val EntryModel.Output.usualWalletId: Identifier<Wallet>?
+internal val EntryModelOutput.usualWalletId: Identifier<Wallet>?
     get() {
         val type = state.fields.form.type
 
@@ -79,10 +79,10 @@ internal val EntryModel.Output.usualWalletId: Identifier<Wallet>?
         return if (wallets.any { it.id == recent }) recent else wallets.firstOrNull()?.id
     }
 
-internal val EntryModel.Output.allTags: List<EntryTag>
+internal val EntryModelOutput.allTags: List<EntryTag>
     get() = (input.options?.tags ?: emptyList()) + (input.options?.sharedTags ?: emptyList())
 
-internal val EntryModel.Output.draft: EntryDraft?
+internal val EntryModelOutput.draft: EntryDraft?
     get() = state.fields.form.draft(
         amount = amount,
         fee = fee,
@@ -91,7 +91,7 @@ internal val EntryModel.Output.draft: EntryDraft?
         hasBillChoices = hasBillChoices,
     )
 
-internal val EntryModel.Output.billRecurring: Recurring?
+internal val EntryModelOutput.billRecurring: Recurring?
     get() {
         val walletId = state.fields.form.walletId
 
@@ -102,7 +102,7 @@ internal val EntryModel.Output.billRecurring: Recurring?
         return input.cardBills.cardBill(paidBy = walletId)
     }
 
-internal val EntryModel.Output.hasBillChoices: Boolean
+internal val EntryModelOutput.hasBillChoices: Boolean
     get() {
         val dates = billRecurring?.billDates(
             used = state.fields.form.date,
@@ -112,7 +112,7 @@ internal val EntryModel.Output.hasBillChoices: Boolean
         return !dates.isNullOrEmpty()
     }
 
-internal val EntryModel.Output.snapshot: EntrySnapshot
+internal val EntryModelOutput.snapshot: EntrySnapshot
     get() = EntrySnapshot(
         form = state.fields.form.copy(
             templateId = null,
@@ -122,12 +122,12 @@ internal val EntryModel.Output.snapshot: EntrySnapshot
         feeCalculator = state.submodels.feeCalculator,
     )
 
-internal val EntryModel.Output.allCategories: List<EntryCategory>
+internal val EntryModelOutput.allCategories: List<EntryCategory>
     get() = (input.options?.expenseCategories ?: emptyList()) +
         (input.options?.incomeCategories ?: emptyList()) +
         (input.options?.sharedCategories ?: emptyList())
 
-internal fun EntryModel.Output.categories(
+internal fun EntryModelOutput.categories(
     of: Entry.Kind,
     walletId: Identifier<Wallet>?,
 ): List<EntryCategory> {
@@ -146,7 +146,7 @@ internal fun EntryModel.Output.categories(
     return (offered + kept).sortedBy { it.sortOrder }
 }
 
-internal fun EntryModel.Output.offeredCategories(
+internal fun EntryModelOutput.offeredCategories(
     of: Entry.Kind,
     walletId: Identifier<Wallet>?,
 ): List<EntryCategory> = when (of) {
@@ -155,7 +155,7 @@ internal fun EntryModel.Output.offeredCategories(
     Entry.Kind.transfer -> emptyList()
 }
 
-internal fun EntryModel.Output.message(of: EntryDraft.Problem): String = when (of) {
+internal fun EntryModelOutput.message(of: EntryDraft.Problem): String = when (of) {
     EntryDraft.Problem.amountNotPositive -> "金額を入れてください"
     EntryDraft.Problem.missingCategory -> "カテゴリを選んでください"
     EntryDraft.Problem.missingDestination -> "振替先を選んでください"
@@ -163,7 +163,7 @@ internal fun EntryModel.Output.message(of: EntryDraft.Problem): String = when (o
     else -> ModelTask.saveFailed
 }
 
-private fun EntryModel.Output.offeredCategories(
+private fun EntryModelOutput.offeredCategories(
     of: EntryCategory.Kind,
     walletId: Identifier<Wallet>?,
 ): List<EntryCategory> {

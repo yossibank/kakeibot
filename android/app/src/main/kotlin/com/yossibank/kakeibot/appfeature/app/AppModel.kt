@@ -1,13 +1,10 @@
 package com.yossibank.kakeibot.appfeature.app
 
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
-import com.yossibank.kakeibot.core.concepts.theme.ThemeLook
-import com.yossibank.kakeibot.core.concepts.theme.ThemeStyle
 import com.yossibank.kakeibot.featuremodels.shared.model.AppStorage
 import com.yossibank.kakeibot.featuremodels.shared.model.ModelTask
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenClock
@@ -25,8 +22,8 @@ class AppModel(
     scheduler: NotificationScheduler? = null,
     clock: ScreenClock = ScreenClock.system,
 ) : ViewModel() {
-    val state = State()
-    val input = Input(today = currentDay())
+    val state = AppModelState()
+    val input = AppModelInput(today = currentDay())
 
     private val runtime = Runtime()
 
@@ -45,40 +42,6 @@ class AppModel(
         ) : Launch
 
         data object Failed : Launch
-    }
-
-    class State {
-        var launch: Launch by mutableStateOf(Launch.Opening)
-            private set
-
-        fun move(to: Launch) {
-            launch = to
-        }
-    }
-
-    class Input(
-        today: LocalDate,
-    ) {
-        var today: LocalDate by mutableStateOf(today)
-            private set
-
-        var look: ThemeLook by mutableStateOf(ThemeLook.followsDevice)
-            private set
-
-        var style: ThemeStyle by mutableStateOf(ThemeStyle.standard)
-            private set
-
-        fun receive(today: LocalDate) {
-            this.today = today
-        }
-
-        fun receive(look: ThemeLook) {
-            this.look = look
-        }
-
-        fun receive(style: ThemeStyle) {
-            this.style = style
-        }
     }
 
     private class Runtime {

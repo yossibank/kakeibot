@@ -8,10 +8,10 @@ import com.yossibank.kakeibot.core.concepts.recurring.endDate
 import com.yossibank.kakeibot.core.concepts.recurring.scheduledAmount
 import com.yossibank.kakeibot.featuremodels.shared.amount.clamped
 
-val RecurringEditModel.Output.countCalculator: AmountCalculator
+val RecurringEditModelOutput.countCalculator: AmountCalculator
     get() = state.repayment.count
 
-val RecurringEditModel.Output.loanOwed: Int?
+val RecurringEditModelOutput.loanOwed: Int?
     get() {
         if (!isLoanRepayment) {
             return null
@@ -22,7 +22,7 @@ val RecurringEditModel.Output.loanOwed: Int?
         return if (balance < 0) (-balance).clamped else null
     }
 
-val RecurringEditModel.Output.autoPlan: RepaymentPlan?
+val RecurringEditModelOutput.autoPlan: RepaymentPlan?
     get() = loanOwed?.let {
         RepaymentPlan.of(
             owed = it,
@@ -30,16 +30,16 @@ val RecurringEditModel.Output.autoPlan: RepaymentPlan?
         )
     }
 
-val RecurringEditModel.Output.usesAutoCount: Boolean
+val RecurringEditModelOutput.usesAutoCount: Boolean
     get() = state.repayment.isCountAuto && autoPlan != null
 
-val RecurringEditModel.Output.repaymentStart: LocalDate
+val RecurringEditModelOutput.repaymentStart: LocalDate
     get() {
         val next = input.generatedUntil?.adding(days = 1) ?: state.fields.form.startDate
         return maxOf(state.fields.form.startDate, next)
     }
 
-val RecurringEditModel.Output.scheduledEndDate: LocalDate?
+val RecurringEditModelOutput.scheduledEndDate: LocalDate?
     get() {
         val plan = autoPlan
 
@@ -50,7 +50,7 @@ val RecurringEditModel.Output.scheduledEndDate: LocalDate?
         return autoEndDate(plan)
     }
 
-val RecurringEditModel.Output.finalAmount: Int?
+val RecurringEditModelOutput.finalAmount: Int?
     get() {
         if (!isLoanRepayment) {
             return null
@@ -59,7 +59,7 @@ val RecurringEditModel.Output.finalAmount: Int?
         return if (usesAutoCount) autoPlan?.finalAmount else state.repayment.manualFinal
     }
 
-val RecurringEditModel.Output.repaymentCount: Int?
+val RecurringEditModelOutput.repaymentCount: Int?
     get() {
         val end = scheduledEndDate ?: return null
 
@@ -72,7 +72,7 @@ val RecurringEditModel.Output.repaymentCount: Int?
         ).size
     }
 
-val RecurringEditModel.Output.plannedTotal: Long?
+val RecurringEditModelOutput.plannedTotal: Long?
     get() {
         val end = scheduledEndDate ?: return null
 
@@ -88,14 +88,14 @@ val RecurringEditModel.Output.plannedTotal: Long?
             ).sumOf { planned.scheduledAmount(paidOn = it).toLong() }
     }
 
-val RecurringEditModel.Output.balanceGap: Long?
+val RecurringEditModelOutput.balanceGap: Long?
     get() {
         val owed = loanOwed ?: return null
         val total = plannedTotal ?: return null
         return if (total != owed.toLong()) total - owed else null
     }
 
-internal fun RecurringEditModel.Output.autoEndDate(plan: RepaymentPlan): LocalDate? = recurring(
+internal fun RecurringEditModelOutput.autoEndDate(plan: RepaymentPlan): LocalDate? = recurring(
     endDate = null,
     finalAmount = null,
 ).endDate(
@@ -103,7 +103,7 @@ internal fun RecurringEditModel.Output.autoEndDate(plan: RepaymentPlan): LocalDa
     from = repaymentStart,
 )
 
-internal fun RecurringEditModel.Output.manualFinalAmount(through: LocalDate?): Int? {
+internal fun RecurringEditModelOutput.manualFinalAmount(through: LocalDate?): Int? {
     val end = through ?: return null
     val owed = loanOwed ?: return null
 

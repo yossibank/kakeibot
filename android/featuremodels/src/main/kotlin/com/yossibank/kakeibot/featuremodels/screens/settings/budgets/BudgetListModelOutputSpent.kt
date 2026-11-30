@@ -8,7 +8,7 @@ import com.yossibank.kakeibot.core.concepts.entry.within
 import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.featuremodels.shared.amount.clamped
 
-val BudgetListModel.Output.suggestions: List<BudgetListModel.Suggestion>
+val BudgetListModelOutput.suggestions: List<BudgetListModel.Suggestion>
     get() {
         val target = state.presented.editing ?: return emptyList()
         val month = month ?: return emptyList()
@@ -32,7 +32,7 @@ val BudgetListModel.Output.suggestions: List<BudgetListModel.Suggestion>
         ).filter { it.amount > 0 && seen.add(it.amount) }
     }
 
-fun BudgetListModel.Output.usage(categoryId: Identifier<EntryCategory>?): BudgetUsage? {
+fun BudgetListModelOutput.usage(categoryId: Identifier<EntryCategory>?): BudgetUsage? {
     val overview = input.overview ?: return null
     val budget = amount(categoryId) ?: return null
 
@@ -45,7 +45,7 @@ fun BudgetListModel.Output.usage(categoryId: Identifier<EntryCategory>?): Budget
     )
 }
 
-internal fun BudgetListModel.Output.spentByCategory(
+internal fun BudgetListModelOutput.spentByCategory(
     month: YearMonth,
 ): Map<Identifier<EntryCategory>?, Long> {
     val overview = input.overview ?: return emptyMap()
@@ -65,12 +65,12 @@ internal fun BudgetListModel.Output.spentByCategory(
     return byCategory + (null to expenses.sumOf { it.amount.toLong() })
 }
 
-private fun BudgetListModel.Output.spent(
+private fun BudgetListModelOutput.spent(
     categoryId: Identifier<EntryCategory>?,
     month: YearMonth,
 ): Long = spentByCategory(month)[categoryId] ?: 0L
 
-private fun BudgetListModel.Output.averageSpent(categoryId: Identifier<EntryCategory>?): Long {
+private fun BudgetListModelOutput.averageSpent(categoryId: Identifier<EntryCategory>?): Long {
     val overview = input.overview ?: return 0L
     val month = month ?: return 0L
     val firstDate = overview.list?.days?.minOfOrNull { it.date } ?: return 0L

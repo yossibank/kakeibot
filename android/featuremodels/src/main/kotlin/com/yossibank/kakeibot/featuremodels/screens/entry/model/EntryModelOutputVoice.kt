@@ -4,19 +4,19 @@ import com.yossibank.kakeibot.core.concepts.date.LocalDate
 import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.core.concepts.voice.VoiceReading
 
-val EntryModel.Output.isWalletFromVoice: Boolean
+val EntryModelOutput.isWalletFromVoice: Boolean
     get() = state.filled.voice?.walletId?.let { it == state.fields.form.walletId } ?: false
 
-val EntryModel.Output.isDateFromVoice: Boolean
+val EntryModelOutput.isDateFromVoice: Boolean
     get() = state.filled.voice?.date?.let { it == state.fields.form.date } ?: false
 
-val EntryModel.Output.isMemoFromVoice: Boolean
+val EntryModelOutput.isMemoFromVoice: Boolean
     get() = state.filled.voice?.memo?.let { it.isNotEmpty() && it == state.store } ?: false
 
-val EntryModel.Output.showsVoice: Boolean
+val EntryModelOutput.showsVoice: Boolean
     get() = state.fields.form.type != Entry.Kind.transfer
 
-val EntryModel.Output.voiceHints: List<String>
+val EntryModelOutput.voiceHints: List<String>
     get() {
         val tags = allTags.filter { it.archivedAt == null }.map { it.name }
         val memos = input.recentMemos.mapNotNull { it.lines().firstOrNull() }
@@ -31,7 +31,7 @@ val EntryModel.Output.voiceHints: List<String>
             .distinct()
     }
 
-fun EntryModel.Output.voiceReading(
+fun EntryModelOutput.voiceReading(
     text: String,
     today: LocalDate,
 ): VoiceReading = VoiceReading.of(

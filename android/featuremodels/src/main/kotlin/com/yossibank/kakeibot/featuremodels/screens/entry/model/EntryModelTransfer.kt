@@ -14,16 +14,16 @@ fun EntryModel.payOffLoan() {
     state.setAmount(minOf(remaining, AmountCalculator.maxValue.toLong()).toInt())
 }
 
-fun EntryModel.State.applyRoute(route: TransferRoute) {
+fun EntryModelState.applyRoute(route: TransferRoute) {
     update { withWallet(route.walletId).copy(toWalletId = route.toWalletId) }
 }
 
-fun EntryModel.State.selectDestination(wallet: Wallet) {
+fun EntryModelState.selectDestination(wallet: Wallet) {
     update { copy(toWalletId = wallet.id) }
     focus(EntryModel.Field.Transfer)
 }
 
-fun EntryModel.State.swapWallets() {
+fun EntryModelState.swapWallets() {
     update {
         copy(
             walletId = toWalletId,

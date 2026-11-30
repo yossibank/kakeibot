@@ -6,22 +6,22 @@ import com.yossibank.kakeibot.featuremodels.shared.amount.AmountText
 import com.yossibank.kakeibot.featuremodels.shared.amount.symbol
 import com.yossibank.kakeibot.featuremodels.shared.entrylist.EntryText
 
-val EntryModel.Output.walletTitle: String
+val EntryModelOutput.walletTitle: String
     get() = EntryText.walletTitle(state.fields.form.type)
 
-val EntryModel.Output.dateValue: String
+val EntryModelOutput.dateValue: String
     get() = EntryText.dateValue(
         date = state.fields.form.date,
         today = input.today,
     )
 
-val EntryModel.Output.canSave: Boolean
+val EntryModelOutput.canSave: Boolean
     get() = draft?.problems?.isEmpty() == true
 
-val EntryModel.Output.opensKeypadOnSave: Boolean
+val EntryModelOutput.opensKeypadOnSave: Boolean
     get() = state.focus.field != EntryModel.Field.Amount && isBlank
 
-val EntryModel.Output.saveTitle: String
+val EntryModelOutput.saveTitle: String
     get() {
         if (isEditing) {
             return saveAction
@@ -38,7 +38,7 @@ val EntryModel.Output.saveTitle: String
         return saveAction
     }
 
-val EntryModel.Output.expressionText: String?
+val EntryModelOutput.expressionText: String?
     get() {
         val calculator = activeCalculator
         val note = calculator.taxNote
@@ -59,7 +59,7 @@ val EntryModel.Output.expressionText: String?
         }
     }
 
-val EntryModel.Output.routeText: String
+val EntryModelOutput.routeText: String
     get() {
         val source = wallet?.name
         val destination = toWallet?.name
@@ -71,14 +71,14 @@ val EntryModel.Output.routeText: String
         return "$source → $destination"
     }
 
-val EntryModel.Output.categoryText: String
+val EntryModelOutput.categoryText: String
     get() {
         val name = category?.name ?: return "選ぶ"
         val tag = tags.firstOrNull { it.id == state.fields.form.tagId }?.name ?: return name
         return "$name・$tag"
     }
 
-private val EntryModel.Output.saveAction: String
+private val EntryModelOutput.saveAction: String
     get() = when {
         isEditing -> "変更を保存"
         state.fields.form.type == Entry.Kind.transfer -> "振り替える"

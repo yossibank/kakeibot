@@ -66,7 +66,7 @@ fun EntryModel.applyTransfer(entry: Entry) {
     state.focus(EntryModel.Field.Amount)
 }
 
-fun EntryModel.Output.newTemplateDraft(): EntryTemplateDraft = EntryTemplateDraft(
+fun EntryModelOutput.newTemplateDraft(): EntryTemplateDraft = EntryTemplateDraft(
     name = "",
     type = if (state.fields.form.type ==
         Entry.Kind.income

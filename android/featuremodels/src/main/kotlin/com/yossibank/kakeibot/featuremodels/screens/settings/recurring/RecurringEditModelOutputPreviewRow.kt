@@ -4,7 +4,7 @@ import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.core.concepts.recurring.nextDate
 import com.yossibank.kakeibot.core.shared.Identifier
 
-val RecurringEditModel.Output.previewRow: RecurringRow
+val RecurringEditModelOutput.previewRow: RecurringRow
     get() {
         val isTransfer = state.fields.form.type == Entry.Kind.transfer
 

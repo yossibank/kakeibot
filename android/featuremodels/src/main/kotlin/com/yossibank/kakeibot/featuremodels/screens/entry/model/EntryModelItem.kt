@@ -5,10 +5,10 @@ import com.yossibank.kakeibot.featuremodels.shared.amount.AmountText
 
 const val RECENT_ITEM_NAME_LIMIT = 50
 
-val EntryModel.State.store: String
+val EntryModelState.store: String
     get() = fields.form.store
 
-fun EntryModel.State.setStore(store: String) {
+fun EntryModelState.setStore(store: String) {
     update { withStore(store) }
 }
 

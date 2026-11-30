@@ -8,7 +8,7 @@ import com.yossibank.kakeibot.featuremodels.shared.amount.FeeChoiceRow
 const val RECENT_ENTRY_LIMIT = 3
 const val RECENT_TRANSFER_LIMIT = 3
 
-val EntryModel.Output.recentEntries: List<Entry>
+val EntryModelOutput.recentEntries: List<Entry>
     get() {
         if (state.fields.form.type == Entry.Kind.transfer) {
             return emptyList()
@@ -39,7 +39,7 @@ val EntryModel.Output.recentEntries: List<Entry>
             }.take(RECENT_ENTRY_LIMIT)
     }
 
-val EntryModel.Output.recentTransfers: List<Entry>
+val EntryModelOutput.recentTransfers: List<Entry>
     get() {
         if (state.fields.form.type != Entry.Kind.transfer) {
             return emptyList()
@@ -64,7 +64,7 @@ val EntryModel.Output.recentTransfers: List<Entry>
             }.take(RECENT_TRANSFER_LIMIT)
     }
 
-val EntryModel.Output.feeChoices: List<Int>
+val EntryModelOutput.feeChoices: List<Int>
     get() {
         val used = (input.history?.entries ?: emptyList())
             .filter { it.transferId != null }
@@ -76,18 +76,18 @@ val EntryModel.Output.feeChoices: List<Int>
             .take(FeeChoiceRow.defaultChoices.size)
     }
 
-fun EntryModel.Output.fee(of: Entry): Int = (input.history?.entries ?: emptyList())
+fun EntryModelOutput.fee(of: Entry): Int = (input.history?.entries ?: emptyList())
     .firstOrNull { it.transferId == of.id }
     ?.amount ?: 0
 
-val EntryModel.Output.hasRecent: Boolean
+val EntryModelOutput.hasRecent: Boolean
     get() = if (state.fields.form.type == Entry.Kind.transfer) {
         recentTransfers.isNotEmpty()
     } else {
         templates.isNotEmpty() || recentEntries.isNotEmpty()
     }
 
-private val EntryModel.Output.feesByTransfer: Map<Identifier<Entry>, Int>
+private val EntryModelOutput.feesByTransfer: Map<Identifier<Entry>, Int>
     get() = (input.history?.entries ?: emptyList())
         .mapNotNull { entry -> entry.transferId?.let { it to entry.amount } }
         .reversed()

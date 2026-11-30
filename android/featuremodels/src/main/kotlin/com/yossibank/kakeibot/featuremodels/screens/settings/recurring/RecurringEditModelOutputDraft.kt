@@ -9,7 +9,7 @@ import com.yossibank.kakeibot.core.concepts.recurring.RecurringDraft
 import com.yossibank.kakeibot.core.shared.Identifier
 import java.time.Instant
 
-val RecurringEditModel.Output.draft: RecurringDraft
+val RecurringEditModelOutput.draft: RecurringDraft
     get() {
         val form = state.fields.form
 
@@ -34,7 +34,7 @@ val RecurringEditModel.Output.draft: RecurringDraft
         )
     }
 
-val RecurringEditModel.Output.suggestedHolidayShift: HolidayShift
+val RecurringEditModelOutput.suggestedHolidayShift: HolidayShift
     get() {
         if (state.fields.form.type == Entry.Kind.transfer) {
             return HolidayShift.next
@@ -49,7 +49,7 @@ val RecurringEditModel.Output.suggestedHolidayShift: HolidayShift
         }
     }
 
-fun RecurringEditModel.Output.recurring(
+fun RecurringEditModelOutput.recurring(
     endDate: LocalDate?,
     finalAmount: Int?,
 ): Recurring {
@@ -73,8 +73,8 @@ fun RecurringEditModel.Output.recurring(
     )
 }
 
-internal val RecurringEditModel.Output.problem: String?
+internal val RecurringEditModelOutput.problem: String?
     get() = draft.problems.firstOrNull()?.let { message(it) }
 
-internal val RecurringEditModel.Output.isChanged: Boolean
+internal val RecurringEditModelOutput.isChanged: Boolean
     get() = input.baseline?.let { it != draft } ?: false

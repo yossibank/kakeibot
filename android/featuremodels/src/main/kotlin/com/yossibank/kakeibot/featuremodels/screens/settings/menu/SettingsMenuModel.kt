@@ -1,16 +1,11 @@
 package com.yossibank.kakeibot.featuremodels.screens.settings.menu
 
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.yossibank.kakeibot.core.concepts.date.MonthStartDay
 import com.yossibank.kakeibot.core.concepts.date.Weekday
-import com.yossibank.kakeibot.core.concepts.setting.SettingsScreen
-import com.yossibank.kakeibot.featuremodels.shared.model.ErrorNotice
 import com.yossibank.kakeibot.featuremodels.shared.model.ModelTask
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
-import com.yossibank.kakeibot.featuremodels.shared.model.ScreenWait
 import com.yossibank.kakeibot.featuremodels.shared.settingsparts.hint.SettingsFoldInput
 import com.yossibank.kakeibot.featuremodels.shared.settingsparts.hint.SettingsFoldModel
 import com.yossibank.kakeibot.store.database.AppDatabase
@@ -28,8 +23,8 @@ class SettingsMenuModel(
     parts: ScreenParts,
     screen: Screen = Screen.Menu,
 ) : SettingsFoldModel {
-    val state = State(screen, parts.wait)
-    val input = Input()
+    val state = SettingsMenuModelState(screen, parts.wait)
+    val input = SettingsMenuModelInput()
 
     private val dependencies = Dependencies(parts.database)
 
@@ -41,40 +36,6 @@ class SettingsMenuModel(
         MonthStart("月の始まり"),
         WeekStart("週の始まり"),
         Recurrings("設定"),
-    }
-
-    class Notices(
-        wait: ScreenWait,
-    ) {
-        val error = ErrorNotice(wait)
-    }
-
-    class State(
-        screen: Screen,
-        wait: ScreenWait,
-    ) {
-        val notices = Notices(wait)
-        val task = ModelTask(notices.error)
-
-        var screen: Screen by mutableStateOf(screen)
-            private set
-
-        fun open(screen: Screen) {
-            this.screen = screen
-        }
-    }
-
-    class Input {
-        var monthStartDay: MonthStartDay by mutableStateOf(MonthStartDay.first)
-            internal set
-
-        var weekStart: Weekday by mutableStateOf(Weekday.monday)
-            internal set
-
-        var recurringCount: Int by mutableIntStateOf(0)
-            internal set
-
-        val monthStartHint = SettingsFoldInput.hint(SettingsScreen.monthStartDay)
     }
 
     private class Dependencies(

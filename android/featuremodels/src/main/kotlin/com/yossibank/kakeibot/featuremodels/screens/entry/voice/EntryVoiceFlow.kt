@@ -2,7 +2,6 @@ package com.yossibank.kakeibot.featuremodels.screens.entry.voice
 
 import android.content.Context
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
 import com.yossibank.kakeibot.core.concepts.voice.VoiceReading
@@ -13,7 +12,6 @@ import com.yossibank.kakeibot.featuremodels.screens.entry.model.voiceReading
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenClock
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenPerforming
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenWait
-import com.yossibank.kakeibot.featuremodels.shared.model.UndoNotice
 import com.yossibank.kakeibot.featuremodels.shared.model.perform
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -26,9 +24,9 @@ class EntryVoiceFlow internal constructor(
     sleep: suspend (Long) -> Unit,
     silenceMillis: Long,
 ) : ScreenPerforming {
-    val state = State(wait)
-    val input = Input(isAvailable, silenceMillis)
-    val output = Output(state)
+    val state = EntryVoiceFlowState(wait)
+    val input = EntryVoiceFlowInput(isAvailable, silenceMillis)
+    val output = EntryVoiceFlowOutput(state)
 
     private val runtime = Runtime()
 
@@ -84,57 +82,6 @@ class EntryVoiceFlow internal constructor(
         fun started(): Rounds = copy(starts = starts + 1)
 
         fun ended(): Rounds = copy(ends = ends + 1)
-    }
-
-    class Notices(
-        wait: ScreenWait,
-    ) {
-        val result = UndoNotice<EntryVoiceResult>(wait)
-    }
-
-    class State(
-        wait: ScreenWait,
-    ) {
-        val notices = Notices(wait)
-
-        var phase: Phase by mutableStateOf(Phase.Idle)
-            private set
-
-        var rounds: Rounds by mutableStateOf(Rounds())
-            private set
-
-        fun start() {
-            phase = Phase.Listening()
-            rounds = rounds.started()
-        }
-
-        fun finish(transcript: String) {
-            phase = Phase.Reading(transcript = transcript)
-            rounds = rounds.ended()
-        }
-
-        fun countEnd() {
-            rounds = rounds.ended()
-        }
-
-        fun move(to: Phase) {
-            phase = to
-        }
-    }
-
-    class Input(
-        val isAvailable: Boolean,
-        val silenceMillis: Long,
-    )
-
-    class Output(
-        private val state: State,
-    ) {
-        val isActive: Boolean
-            get() = state.phase != Phase.Idle
-
-        val listening: Phase.Listening?
-            get() = state.phase as? Phase.Listening
     }
 
     private class Dependencies(
