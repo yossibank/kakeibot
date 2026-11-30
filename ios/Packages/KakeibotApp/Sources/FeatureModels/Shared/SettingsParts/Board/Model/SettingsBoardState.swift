@@ -10,27 +10,3 @@ public protocol SettingsBoardState: NoticesHolding, Observable
     var fields: Fields { get set }
     var presented: SettingsBoardShown<ID, Destination> { get set }
 }
-
-extension SettingsBoardState {
-    func setMovingOrder(_ order: [ID]?) {
-        fields.movingOrder = order
-    }
-
-    func open(_ destination: Destination) {
-        if presented.destination != destination {
-            presented.destination = destination
-        }
-    }
-
-    func ask(_ prompt: SettingsBoardPrompt<ID>) {
-        if presented.prompt != prompt {
-            presented.prompt = prompt
-        }
-    }
-
-    func closePrompt(_ prompt: SettingsBoardPrompt<ID>) {
-        if presented.prompt == prompt {
-            presented.prompt = nil
-        }
-    }
-}

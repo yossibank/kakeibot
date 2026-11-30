@@ -1,5 +1,6 @@
 import Core
 import Foundation
+import Observation
 
 public extension EntryModel {
     struct RemovedItem: Hashable {
@@ -20,7 +21,16 @@ public extension EntryModel {
         amount: Int,
         taxRate: EntryItem.TaxRate? = nil
     ) {
-        state.addItem(name: name, quantity: quantity, amount: amount, taxRate: taxRate)
+        let draft = EntryItem.Draft(
+            name: name,
+            quantity: quantity,
+            amount: amount,
+            taxRate: taxRate
+        )
+
+        changeItems {
+            state.items.list.append(draft)
+        }
     }
 
     func updateItem(
@@ -30,29 +40,52 @@ public extension EntryModel {
         amount: Int,
         taxRate: EntryItem.TaxRate? = nil
     ) {
-        state.updateItem(
-            at: index,
-            name: name,
-            quantity: quantity,
-            amount: amount,
-            taxRate: taxRate
-        )
+        guard state.items.list.indices.contains(index) else {
+            return
+        }
+
+        changeItems {
+            state.items.list[index].name = name
+            state.items.list[index].quantity = quantity
+            state.items.list[index].amount = amount
+            state.items.list[index].taxRate = taxRate
+        }
     }
 
     func removeItem(at index: Int) -> EntryModel.RemovedItem? {
-        state.removeItem(at: index)
+        guard state.items.list.indices.contains(index) else {
+            return nil
+        }
+
+        let removed = EntryModel.RemovedItem(index: index, item: state.items.list[index])
+
+        changeItems {
+            state.items.list.remove(at: index)
+        }
+
+        return removed
     }
 
     func restoreItem(_ removed: EntryModel.RemovedItem) {
-        state.restoreItem(removed)
+        let index = min(removed.index, state.items.list.count)
+
+        changeItems {
+            state.items.list.insert(removed.item, at: index)
+        }
     }
 
     func setTaxIncluded(_ isIncluded: Bool) {
-        state.setTaxIncluded(isIncluded)
+        changeItems {
+            state.items.taxIncluded = isIncluded
+        }
     }
 
     func adjustToItems() {
-        state.adjustToItems()
+        guard state.items.canAdjust else {
+            return
+        }
+
+        state.keypad.setAmount(state.items.totals.total)
     }
 }
 
@@ -85,5 +118,83 @@ extension EntryModel {
 
     static func itemNames(of items: [EntryItem.Draft]) -> String {
         items.map(\.trimmedName).joined(separator: "・")
+    }
+}
+
+private extension EntryModel {
+    func changeItems(_ change: () -> Void) {
+        let amount = state.keypad.calculator.amount
+        let follows = amount == 0 || amount - state.items.totals.total == 0
+
+        change()
+
+        if follows {
+            adjustToItems()
+        }
+    }
+}
+
+public extension EntryModel.Output {
+    var showsItems: Bool {
+        state.fields.type != .transfer
+    }
+
+    var itemTotals: EntryItemTotal {
+        state.items.totals
+    }
+
+    var itemTotal: Int {
+        itemTotals.total
+    }
+
+    var itemAdjustment: Int {
+        amount - itemTotal
+    }
+
+    var itemCount: Int {
+        state.items.list.reduce(0) { $0 + $1.quantity }
+    }
+
+    var hasItemAdjustment: Bool {
+        !state.items.list.isEmpty && itemAdjustment != 0
+    }
+
+    var canAdjustToItems: Bool {
+        state.items.canAdjust
+    }
+
+    var showsReceipt: Bool {
+        showsItems && state.keypad.target == .amount
+    }
+
+    var showsReceiptGuide: Bool {
+        !input.receiptGuideHidden
+    }
+
+    var freeReceiptsLeft: Int {
+        max(EntryModel.freeReceiptLimit - input.receiptSavedCount, 0)
+    }
+
+    var suspectItemIndices: Set<Int> {
+        let items = state.items.list
+
+        guard items.contains(where: { $0.readName != nil }) else {
+            return []
+        }
+
+        return Set(ReceiptSuspect.indices(of: items, difference: itemAdjustment))
+    }
+
+    func canReadReceipt(isPro: Bool) -> Bool {
+        isPro || input.receiptSavedCount < EntryModel.freeReceiptLimit
+    }
+
+    func itemNameSuggestions(for text: String) -> [String] {
+        EntryModel.suggestions(
+            from: input.recentItemNames,
+            readings: input.readings,
+            for: text,
+            limit: EntryModel.itemSuggestionLimit
+        )
     }
 }

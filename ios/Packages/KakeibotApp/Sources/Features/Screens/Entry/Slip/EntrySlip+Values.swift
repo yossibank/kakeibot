@@ -136,6 +136,6 @@ extension EntrySlip {
     }
 
     func isSelected(_ target: EntryModel.Deck) -> Bool {
-        deck.field(for: model.state.type) == target
+        deck.field(for: model.state.fields.type) == target
     }
 }

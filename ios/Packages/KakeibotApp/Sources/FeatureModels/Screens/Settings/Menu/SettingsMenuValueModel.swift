@@ -25,59 +25,6 @@ public final class SettingsMenuValueModel<Value: Equatable & Sendable>: ScreenPe
     }
 }
 
-public extension SettingsMenuValueModel {
-    @MainActor
-    struct Notices: ScreenNotices {
-        public let error: ErrorNotice
-
-        init(wait: ScreenWait) {
-            self.error = ErrorNotice(wait: wait)
-        }
-    }
-
-    struct Choice: Equatable, Sendable {
-        public private(set) var pending: Value?
-
-        public init() {}
-    }
-
-    @MainActor
-    @Observable
-    final class State: NoticesHolding {
-        public let notices: Notices
-
-        public internal(set) var choice = Choice()
-
-        init(wait: ScreenWait) {
-            self.notices = Notices(wait: wait)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var value: Value
-
-        init(value: Value) {
-            self.value = value
-        }
-    }
-
-    @MainActor
-    final class Output {
-        let input: Input
-        let state: State
-
-        init(
-            input: Input,
-            state: State
-        ) {
-            self.input = input
-            self.state = state
-        }
-    }
-}
-
 extension SettingsMenuValueModel {
     struct Dependencies {
         let database: AppDatabase
@@ -103,31 +50,5 @@ public extension SettingsMenuValueModel {
         }
 
         state.choice.end(newValue)
-    }
-}
-
-public extension SettingsMenuValueModel.Output {
-    var value: Value {
-        state.choice.value(over: input.value)
-    }
-}
-
-public extension SettingsMenuValueModel.Choice {
-    func value(over saved: Value) -> Value {
-        pending ?? saved
-    }
-
-    mutating func begin(_ value: Value) {
-        pending = value
-    }
-
-    mutating func end(_ value: Value) {
-        if pending == value {
-            pending = nil
-        }
-    }
-
-    mutating func clear() {
-        pending = nil
     }
 }

@@ -4,6 +4,11 @@ import OSLog
 import Store
 
 public extension SyncModel {
+    func askToStop(_ item: WalletShare) {
+        closeOpened()
+        state.presented.dialog.show(.stop(item))
+    }
+
     func open(_ item: WalletShare) async {
         guard item.isShared else {
             state.presented.dialog.show(.invitation(item))

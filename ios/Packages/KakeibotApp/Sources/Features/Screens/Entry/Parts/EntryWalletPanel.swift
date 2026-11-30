@@ -79,7 +79,7 @@ private extension EntryWalletPanel {
 
 extension EntryWalletPanel {
     var shown: EntryModel.WalletDeck {
-        model.state.screen.wallets
+        model.state.presented.screen.wallets
     }
 }
 
@@ -203,7 +203,7 @@ private extension EntryWalletPanel {
     }
 
     var takenId: Wallet.ID? {
-        guard model.state.type == .transfer else {
+        guard model.state.fields.type == .transfer else {
             return nil
         }
 

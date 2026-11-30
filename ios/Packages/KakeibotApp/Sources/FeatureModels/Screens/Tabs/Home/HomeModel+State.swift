@@ -1,7 +1,19 @@
 import Core
+import Foundation
 import Observation
+import Store
 
 public extension HomeModel {
+    struct PendingDay: Equatable, Sendable {
+        public private(set) var date: LocalDate?
+
+        public init() {}
+    }
+
+    enum ShelfPage: Hashable, Sendable {
+        case editing
+    }
+
     struct Fields: ScreenEditable {
         public var templateType: Entry.Kind = .expense
         public var billPage = 0
@@ -40,5 +52,23 @@ public extension HomeModel {
         init(wait: ScreenWait) {
             self.notices = Notices(wait: wait)
         }
+    }
+
+    struct TemplateSection: Identifiable {
+        public let id: EntryCategory.ID
+        public let title: String
+        public let templates: [EntryTemplate]
+    }
+}
+
+public extension HomeModel.PendingDay {
+    mutating func pick(_ date: LocalDate) {
+        self.date = date
+    }
+
+    mutating func take() -> LocalDate? {
+        let date = date
+        self.date = nil
+        return date
     }
 }

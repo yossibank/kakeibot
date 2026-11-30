@@ -102,7 +102,7 @@ extension MainModelTests {
 
         #expect(model.state.presented.sheet.current == .new)
         #expect(model.state.submodels.draft.state.payment.date == date)
-        #expect(model.state.submodels.draft.state.type == .expense)
+        #expect(model.state.submodels.draft.state.fields.type == .expense)
     }
 
     @Test
@@ -113,7 +113,7 @@ extension MainModelTests {
         model.addTransfer()
 
         #expect(model.state.presented.sheet.current == .transfer)
-        #expect(model.state.submodels.draft.state.type == .transfer)
+        #expect(model.state.submodels.draft.state.fields.type == .transfer)
     }
 
     @Test
@@ -127,7 +127,7 @@ extension MainModelTests {
         await model.prepareDraft().value
 
         #expect(model.state.submodels.draft !== first)
-        #expect(model.state.submodels.draft.state.type == .expense)
+        #expect(model.state.submodels.draft.state.fields.type == .expense)
         #expect(model.state.submodels.draft.state.payment.date == setup.date)
         #expect(model.state.submodels.draft.output.isLoaded)
         #expect(!first.output.isLoaded)

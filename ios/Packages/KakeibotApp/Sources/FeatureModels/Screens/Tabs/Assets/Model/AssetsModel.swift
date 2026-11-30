@@ -11,82 +11,33 @@ public final class AssetsModel: ScreenModel {
     public let output: Output
 
     let dependencies: ScreenParts
-    let runtime = Runtime()
+    let runtime: Runtime
 
     public init(
         parts: ScreenParts,
         today: LocalDate
     ) {
+        let latest = AssetsSummary.Input(today: today)
         let state = State(wait: parts.wait)
-        let input = Input(today: today)
+        let input = Input(summary: AssetsSummary(latest))
 
         self.state = state
         self.input = input
         self.output = Output(input: input, state: state)
         self.dependencies = parts
+        self.runtime = Runtime(latest: latest)
     }
 }
 
-public extension AssetsModel {
-    struct Fields: ScreenEditable {
-        public var billPage = 0
-    }
-
-    struct Presented: ScreenEditable {
-        public var sheet = Shown<Sheet>()
-        public var rewardChild = Shown<RewardChild>()
-
-        public internal(set) var reward = RewardSheet()
-        public internal(set) var pending: Opening?
-    }
-
+extension AssetsModel {
     @MainActor
-    struct Notices: ScreenNotices {
-        public let error: ErrorNotice
-        public let bought: UndoNotice<RewardGoal.ID>
-
-        init(wait: ScreenWait) {
-            self.error = ErrorNotice(wait: wait)
-            self.bought = UndoNotice(wait: wait)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class State: NoticesHolding {
-        public var fields = Fields()
-        public var presented = Presented()
-
-        public let notices: Notices
-
-        public internal(set) var refresh = RefreshGate()
-
-        init(wait: ScreenWait) {
-            self.notices = Notices(wait: wait)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var list: Loadable<EntryList> = .loading
-        public internal(set) var rewardBank: RewardBank?
-
-        var summary: AssetsSummary
-
-        @ObservationIgnored var latest: AssetsSummary.Input
-
-        init(today: LocalDate) {
-            let latest = AssetsSummary.Input(today: today)
-
-            self.latest = latest
-            self.summary = AssetsSummary(latest)
-        }
-    }
-
-    @MainActor
-    internal final class Runtime {
+    final class Runtime {
         var refresh: Task<Void, Never>?
+        var latest: AssetsSummary.Input
+
+        init(latest: AssetsSummary.Input) {
+            self.latest = latest
+        }
     }
 }
 
@@ -95,11 +46,11 @@ public extension AssetsModel {
     static let loadFailedMessage = "残高を読めませんでした"
 
     func setToday(_ today: LocalDate) {
-        guard today != input.latest.today else {
+        guard today != runtime.latest.today else {
             return
         }
 
-        input.latest.today = today
+        runtime.latest.today = today
         refreshLater()
     }
 
@@ -148,13 +99,44 @@ public extension AssetsModel {
             let list = try await dependencies.database.entryList()
 
             input.list = .loaded(list)
-            input.latest.list = list
-            input.latest.recurrings = try await dependencies.database.recurrings()
+            runtime.latest.list = list
+            runtime.latest.recurrings = try await dependencies.database.recurrings()
         } catch {
             state.notices.error.show(Self.loadFailedMessage)
         }
 
         await refresh()
+    }
+
+    func present(_ sheet: AssetsModel.Sheet) {
+        if sheet == .reward {
+            state.presented.reward = AssetsModel.RewardSheet()
+            state.presented.rewardChild.closeAll()
+        }
+
+        state.presented.sheet.show(sheet)
+    }
+
+    func editGoal(_ goal: RewardGoal?) {
+        state.presented.rewardChild.show(.goal(AssetsModel.GoalTarget(goal: goal)))
+    }
+
+    func toggleGuide() {
+        state.presented.reward.isGuideOpen.toggle()
+    }
+
+    func open(afterSheet opening: AssetsModel.Opening) {
+        state.presented.pending = opening
+    }
+
+    func takePending() -> AssetsModel.Opening? {
+        guard let pending = state.presented.pending else {
+            return nil
+        }
+
+        state.presented.pending = nil
+
+        return pending
     }
 }
 
@@ -187,7 +169,7 @@ private extension AssetsModel {
 
     func drainRefresh() async {
         while !Task.isCancelled, state.refresh.next() {
-            let summary = await AssetsSummary.make(input.latest)
+            let summary = await AssetsSummary.make(runtime.latest)
 
             guard !Task.isCancelled else {
                 return
@@ -210,7 +192,7 @@ private extension AssetsModel {
 
     func observe() async {
         await observe(dependencies.database.entryListUpdates(), into: \.input.list) { list in
-            input.latest.list = list
+            runtime.latest.list = list
             refreshLater()
         }
     }
@@ -220,7 +202,7 @@ private extension AssetsModel {
             dependencies.database.recurringUpdates(),
             failure: Self.loadFailedMessage
         ) { recurrings in
-            input.latest.recurrings = recurrings
+            runtime.latest.recurrings = recurrings
             refreshLater()
         }
     }
@@ -230,7 +212,7 @@ private extension AssetsModel {
             dependencies.database.settingUpdates(.monthStartDay),
             failure: Self.loadFailedMessage
         ) { startDay in
-            input.latest.monthStartDay = startDay
+            runtime.latest.monthStartDay = startDay
             refreshLater()
         }
     }

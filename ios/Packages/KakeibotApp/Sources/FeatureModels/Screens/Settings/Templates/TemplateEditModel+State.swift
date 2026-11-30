@@ -1,5 +1,7 @@
 import Core
+import Foundation
 import Observation
+import Store
 
 public extension TemplateEditModel {
     enum Panel: Hashable, Sendable {
@@ -45,73 +47,10 @@ public extension TemplateEditModel {
 
         public internal(set) var submodels = Submodels()
 
-        public private(set) var type: Entry.Kind
-
         public let notices: Notices
 
-        init(
-            type: Entry.Kind,
-            wait: ScreenWait
-        ) {
+        init(wait: ScreenWait) {
             self.notices = Notices(wait: wait)
-            self.type = type
         }
-    }
-}
-
-public extension TemplateEditModel {
-    func setWallet(_ id: Wallet.ID?) {
-        state.setWallet(id)
-    }
-
-    func setCategory(_ id: EntryCategory.ID?) {
-        state.setCategory(id)
-    }
-
-    func toggleTag(_ id: EntryTag.ID) {
-        state.toggleTag(id)
-    }
-
-    func press(_ key: AmountCalculator.Key) {
-        state.press(key)
-    }
-}
-
-extension TemplateEditModel.State {
-    func setWallet(_ id: Wallet.ID?) {
-        guard id != fields.walletId else {
-            return
-        }
-
-        fields.walletId = id
-        fields.billShift = 0
-    }
-
-    func setCategory(_ id: EntryCategory.ID?) {
-        guard id != fields.categoryId else {
-            return
-        }
-
-        fields.categoryId = id
-        fields.tagId = nil
-    }
-
-    func toggleTag(_ id: EntryTag.ID) {
-        fields.tagId = fields.tagId == id ? nil : id
-    }
-
-    func press(_ key: AmountCalculator.Key) {
-        submodels.calculator.press(key)
-    }
-
-    func apply(_ draft: EntryTemplateDraft) {
-        fields.name = draft.name
-        type = draft.type
-        submodels.calculator = AmountCalculator(amount: draft.amount ?? 0)
-        fields.categoryId = draft.categoryId
-        fields.tagId = draft.tagId
-        fields.walletId = draft.walletId
-        fields.memo = draft.memo
-        fields.billShift = draft.billShift
     }
 }

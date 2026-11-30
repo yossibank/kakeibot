@@ -49,9 +49,7 @@ extension RecordsView {
         var calendarWidth: CGFloat = 0
         var stampPulse: Double = 0
     }
-}
 
-private extension RecordsView {
     struct DayCardID: Hashable {
         let date: LocalDate
         let isSelecting: Bool
@@ -59,6 +57,9 @@ private extension RecordsView {
 }
 
 extension RecordsView {
+    static let listWidth: CGFloat = 720
+    static let wideCalendarWidth: CGFloat = 560
+
     var selection: Set<Entry.ID>? {
         model.state.fields.selection
     }
@@ -66,72 +67,96 @@ extension RecordsView {
     var isCalendarWide: Bool {
         layout.calendarWidth >= Self.wideCalendarWidth
     }
-}
 
-private extension RecordsView {
-    var header: some View {
-        TabHeader("記録")
+    var recordAction: (() -> Void)? {
+        guard model.state.fields.filter.isEmpty else {
+            return nil
+        }
+
+        let date = model.output.isCurrentMonth ? model.input.today : model.output.period.lowerBound
+
+        return {
+            onAddEntry(date)
+        }
     }
 
-    @ViewBuilder
-    var filterLine: some View {
-        if let title = model.output.filterTitle {
-            RecordsFilterLine(title: title) {
-                model.present(.filter)
-            } onClear: {
+    var filteredEmpty: some View {
+        EmptyPlaceholder(
+            systemImage: "line.3.horizontal.decrease",
+            text: "絞り込みに合う記録はありません"
+        ) {
+            RecordsFilterClearButton {
                 clearFilter()
             }
         }
     }
 
     @ViewBuilder
-    var monthContent: some View {
-        summary
+    func sheetContent(_ sheet: RecordsModel.Panel) -> some View {
+        switch sheet {
+        case .markMenu:
+            EmptyView()
 
-        switch model.input.layout {
-        case .list:
-            if model.output.isMonthHiddenByFilter {
-                filteredEmpty
-            } else if model.output.showsNoRecords {
-                EmptyPlaceholder(
-                    systemImage: "calendar",
-                    text: "この月の記録はありません",
-                    onRecord: recordAction
-                )
-            }
+        case let .stamp(date):
+            RecordsStampSheet(
+                isAdding: Bindable(model.state).presented.adding[.mark],
+                date: date,
+                choices: model.output.stampChoices,
+                current: model.output.stampIcon(on: date),
+                editModel: model.stampEditModel
+            ) { icon in
+                layout.stampPulse += 1
 
-            let days = model.output.listDays
-            let captions = model.output.listCaptions(in: days)
-
-            ForEach(days) { item in
-                if selection == nil,
-                   let caption = captions[item.date] {
-                    listCaption(caption)
+                model.perform {
+                    await $0.stamp(icon, on: date)
                 }
-
-                if let day = item.day {
-                    dayCard(day)
-                        .id(DayCardID(date: item.date, isSelecting: selection != nil))
-                } else if selection == nil {
-                    upcomingCard(on: item.date)
+            } onRemove: {
+                model.perform {
+                    await $0.removeStamp(on: date)
                 }
             }
 
-        case .calendar:
-            TwoColumnStack(spacing: 12, minWidth: Self.wideCalendarWidth) {
-                calendar
+        case let .reward(date):
+            RecordsRewardSheet(model: model, date: date)
 
-                shownDayCard
-                    .layoutColumn(.trailing)
+        case let .batch(target):
+            RecordsBatchSheet(
+                model: model,
+                target: target,
+                count: selection?.count ?? 0
+            ) { change in
+                onChangeEntries(Array(selection ?? []), change)
+                finishSelecting()
             }
-            .onGeometryChange(for: CGFloat.self) { proxy in
-                proxy.size.width
-            } action: { width in
-                layout.calendarWidth = width
+
+        case .filter:
+            RecordsFilterSheet(model: model)
+
+        case let .adjustment(row):
+            RecordsAdjustmentSheet(row: row) {
+                model.perform {
+                    await $0.deleteAdjustment(row.id)
+                }
             }
         }
     }
 
+    func openSearch() {
+        withAnimation(.snappy) {
+            model.openSearch()
+        }
+
+        isSearchFocused = true
+    }
+
+    func clearFilter() {
+        withAnimation(.snappy) {
+            model.clearFilter()
+        }
+    }
+}
+
+private extension RecordsView {
     @ViewBuilder
     var markMenuOverlay: some View {
         if let date = model.state.markMenuDate {
@@ -147,66 +172,6 @@ private extension RecordsView {
                 closeMarkMenu()
             }
             .transition(.opacity)
-        }
-    }
-
-    func scrollContent(_ slide: PageSlideProxy) -> some View {
-        ScrollView {
-            LazyVStack(spacing: 12) {
-                if model.state.fields.isSearching {
-                    searchBar
-
-                    filterLine
-
-                    searchContent
-                } else {
-                    monthPage(slide)
-                }
-            }
-            .padding(.horizontal, 16)
-            .padding(.top, 8)
-            .padding(.bottom, 24)
-        }
-    }
-
-    @ViewBuilder
-    func monthPage(_ slide: PageSlideProxy) -> some View {
-        header
-
-        monthStepper(slide)
-
-        toolRow(slide)
-
-        filterLine
-
-        Group {
-            monthContent
-        }
-        .transaction(value: selection != nil) { transaction in
-            transaction.animation = nil
-        }
-        .frame(maxWidth: model.input.layout == .list ? Self.listWidth : nil)
-        .pageSlide(slide, page: model.state.cursor.month)
-    }
-
-    func toolRow(_ slide: PageSlideProxy) -> some View {
-        RecordsToolLayout(spacing: 8) {
-            CapsulePicker(
-                selection: layoutBinding(slide),
-                options: Self.layoutOptions
-            )
-
-            HStack(spacing: 8) {
-                if model.input.layout == .list {
-                    selectButton
-                }
-
-                filterButton(title: "絞り込み")
-
-                toolButton(systemImage: "magnifyingglass", title: "検索") {
-                    openSearch()
-                }
-            }
         }
     }
 
@@ -263,116 +228,11 @@ private extension RecordsView {
             .haptic(.success, trigger: layout.stampPulse)
             .backdrop()
     }
-
-    func monthStepper(_ slide: PageSlideProxy) -> some View {
-        PeriodStepper(
-            title: model.state.cursor.month.title,
-            subtitle: model.output.periodText,
-            currentTitle: model.output.isCurrentMonth ? nil : "今月",
-            transition: monthTextTransition,
-            canMoveForward: true,
-            onMove: { months in
-                move(months: months, with: slide)
-            },
-            onCurrent: {
-                moveToCurrentMonth(with: slide)
-            }
-        )
-    }
 }
 
 private extension RecordsView {
-    static let wideCalendarWidth: CGFloat = 560
-    static let listWidth: CGFloat = 720
-
-    static let layoutOptions: [CapsulePicker<RecordsLayout>.Option] = [
-        .init("カレンダー", value: .calendar),
-        .init("一覧", value: .list)
-    ]
-
     var deleteUndoMessage: String {
         let seconds = EntryNoticeModel.Notice.batchSeconds
         return "削除してから \(seconds) 秒間は「取り消す」で戻せます"
-    }
-
-    var monthTextTransition: ContentTransition {
-        .numericText(countsDown: !model.state.cursor.isMovingForward)
-    }
-
-    var canSwipeMonth: Bool {
-        !model.state.fields.isSearching && selection == nil
-    }
-
-    var recordAction: (() -> Void)? {
-        guard model.state.fields.filter.isEmpty else {
-            return nil
-        }
-
-        let date = model.output.isCurrentMonth ? model.input.today : model.output.period.lowerBound
-
-        return {
-            onAddEntry(date)
-        }
-    }
-
-    func layoutBinding(_ slide: PageSlideProxy) -> Binding<RecordsLayout> {
-        Binding {
-            model.input.layout
-        } set: { layout in
-            let layouts = RecordsLayout.allCases
-            let from = layouts.firstIndex(of: model.input.layout) ?? 0
-            let to = layouts.firstIndex(of: layout) ?? 0
-
-            slide.run(forward: to > from) {
-                model.chooseLayout(layout)
-
-                model.perform {
-                    await $0.saveLayout()
-                }
-            }
-        }
-    }
-
-    func openSearch() {
-        withAnimation(.snappy) {
-            model.openSearch()
-        }
-
-        isSearchFocused = true
-    }
-
-    func moveMonth(
-        _ direction: PageSwipeDirection,
-        with slide: PageSlideProxy
-    ) {
-        guard canSwipeMonth else {
-            return
-        }
-
-        switch direction {
-        case .forward: move(months: 1, with: slide)
-        case .backward: move(months: -1, with: slide)
-        }
-    }
-
-    func move(
-        months: Int,
-        with slide: PageSlideProxy
-    ) {
-        model.head(forward: months > 0)
-
-        slide.run(forward: months > 0) {
-            model.move(months: months)
-        }
-    }
-
-    func moveToCurrentMonth(with slide: PageSlideProxy) {
-        let isForward = model.state.cursor.month < model.output.currentMonth
-
-        model.head(forward: isForward)
-
-        slide.run(forward: isForward) {
-            model.openCurrentMonth()
-        }
     }
 }

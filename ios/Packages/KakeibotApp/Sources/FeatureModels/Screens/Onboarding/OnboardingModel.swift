@@ -32,85 +32,6 @@ public final class OnboardingModel: ScreenPerforming {
 }
 
 public extension OnboardingModel {
-    enum Page: Int, CaseIterable, Sendable {
-        case welcome
-        case monthStart
-        case budget
-        case setup
-    }
-
-    enum Route: CaseIterable, Sendable {
-        case quick
-        case minimal
-        case full
-    }
-
-    struct Fields: ScreenEditable {
-        public var path: [SetupItem] = []
-
-        public internal(set) var route: Route?
-    }
-
-    @MainActor
-    struct Notices: ScreenNotices {
-        public let error: ErrorNotice
-
-        init(wait: ScreenWait) {
-            self.error = ErrorNotice(wait: wait)
-        }
-    }
-
-    @MainActor
-    struct Submodels {
-        public let monthStart: MonthStartDayModel
-        public let budget: BudgetListModel
-        public let setup: SetupModel
-    }
-
-    @MainActor
-    @Observable
-    final class State: NoticesHolding {
-        public var fields = Fields()
-
-        public internal(set) var outcome = ScreenOutcome<Void>()
-        public internal(set) var page: Page = .welcome
-
-        public let notices: Notices
-        public let submodels: Submodels
-
-        init(
-            monthStart: MonthStartDayModel,
-            budget: BudgetListModel,
-            setup: SetupModel,
-            wait: ScreenWait
-        ) {
-            self.notices = Notices(wait: wait)
-
-            self.submodels = Submodels(
-                monthStart: monthStart,
-                budget: budget,
-                setup: setup
-            )
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var weekStart: Weekday = .sunday
-    }
-
-    @MainActor
-    final class Output {
-        let state: State
-
-        init(state: State) {
-            self.state = state
-        }
-    }
-}
-
-public extension OnboardingModel {
     func load() async {
         await state.submodels.monthStart.load()
         await state.submodels.budget.load()
@@ -146,11 +67,11 @@ public extension OnboardingModel {
             return
         }
 
-        state.page = next
+        state.presented.page = next
     }
 
     func refreshPage() async {
-        if state.page == .budget {
+        if state.presented.page == .budget {
             await state.submodels.budget.load()
         }
     }
@@ -160,7 +81,7 @@ public extension OnboardingModel {
             return
         }
 
-        state.page = previous
+        state.presented.page = previous
     }
 
     @discardableResult
@@ -185,7 +106,7 @@ public extension OnboardingModel {
     }
 
     func open(_ item: SetupItem) {
-        state.open(item)
+        state.fields.path.append(item)
     }
 }
 
@@ -196,7 +117,7 @@ private extension OnboardingModel {
     func neighbor(forward: Bool) -> Page? {
         let pages = output.pages
 
-        guard let index = pages.firstIndex(of: state.page) else {
+        guard let index = pages.firstIndex(of: state.presented.page) else {
             return nil
         }
 
@@ -204,43 +125,5 @@ private extension OnboardingModel {
         let target = index + offset
 
         return pages.indices.contains(target) ? pages[target] : nil
-    }
-}
-
-public extension OnboardingModel.Output {
-    var pages: [OnboardingModel.Page] {
-        state.fields.route?.pages ?? [.welcome]
-    }
-
-    var stepPages: [OnboardingModel.Page] {
-        pages.filter { $0 != .welcome }
-    }
-
-    var isFirstPage: Bool {
-        state.page == .welcome
-    }
-
-    var isLastPage: Bool {
-        state.page == pages.last
-    }
-
-    var nextTitle: String {
-        isLastPage ? "はじめる" : "次へ"
-    }
-}
-
-extension OnboardingModel.State {
-    func open(_ item: SetupItem) {
-        fields.path.append(item)
-    }
-}
-
-extension OnboardingModel.Route {
-    var pages: [OnboardingModel.Page] {
-        switch self {
-        case .quick: [.welcome]
-        case .minimal: [.welcome, .monthStart, .budget]
-        case .full: OnboardingModel.Page.allCases
-        }
     }
 }

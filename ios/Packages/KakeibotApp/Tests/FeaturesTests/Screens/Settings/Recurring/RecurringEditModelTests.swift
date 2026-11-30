@@ -62,7 +62,7 @@ struct RecurringEditModelTests {
 
         await model.load()
 
-        #expect(model.state.type == .transfer)
+        #expect(model.state.fields.type == .transfer)
         #expect(model.state.fields.categoryId == nil)
         #expect(model.state.fields.toWalletId != nil)
         #expect(model.state.fields.toWalletId != model.state.fields.walletId)
@@ -200,7 +200,7 @@ struct RecurringEditModelTests {
 
         await model.load()
 
-        #expect(model.state.type == .transfer)
+        #expect(model.state.fields.type == .transfer)
         #expect(model.state.fields.toWalletId == card.id)
         #expect(model.output.selectedWallet?.kind == .bank)
         #expect(model.output.isCardBill)
@@ -232,7 +232,7 @@ struct RecurringEditModelTests {
 
         await model.load()
 
-        #expect(model.state.type == .transfer)
+        #expect(model.state.fields.type == .transfer)
         #expect(model.state.fields.toWalletId == loan.id)
         #expect(!model.output.isCardBill)
         #expect(model.state.fields.schedule.closingDay == nil)

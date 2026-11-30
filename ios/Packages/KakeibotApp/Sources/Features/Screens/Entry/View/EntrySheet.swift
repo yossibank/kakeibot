@@ -8,18 +8,16 @@ public struct EntrySheet: View {
     @State var layout = Layout()
     @State var receipt: EntryReceiptFlow
     @State var voice: EntryVoiceFlow
+    @State var notice: EntryNoticeModel
 
     @Environment(\.themeStyle.corner) var corner
     @Environment(\.isPro) var isPro
     @Environment(\.canScanReceipt) var canScanReceipt
     @Environment(\.openURL) var openURL
     @Environment(\.colorScheme) var colorScheme
-
-    @State private var notice: EntryNoticeModel
+    @Environment(\.dismiss) var dismiss
 
     @FocusState private var isMemoFocused: Bool
-
-    @Environment(\.dismiss) private var dismiss
 
     private let onChange: (EntryChange) -> Void
     private let startsReceipt: Bool
@@ -69,11 +67,15 @@ extension EntrySheet {
     }
 
     var deck: EntryModel.Deck {
-        model.state.screen.deck
+        model.state.presented.screen.deck
     }
 
     var today: LocalDate {
         model.input.today
+    }
+
+    var bannerBottom: CGFloat {
+        layout.panelHeight + bottomGap - layout.bottomInset + 4
     }
 
     init(
@@ -145,7 +147,7 @@ extension EntrySheet {
 
     func start(isFirst: Bool) {
         if isFirst {
-            model.place(EntryModel.Deck.start(for: model.state.type))
+            model.place(EntryModel.Deck.start(for: model.state.fields.type))
         }
 
         model.showSelectedCategory()
@@ -164,7 +166,7 @@ extension EntrySheet {
 
     func showNext(after change: EntryChange) {
         notice.show(change)
-        show(EntryModel.Deck.start(for: model.state.type))
+        show(EntryModel.Deck.start(for: model.state.fields.type))
     }
 }
 
@@ -191,7 +193,7 @@ private extension EntrySheet {
     func layers(in height: CGFloat) -> some View {
         ZStack(alignment: .top) {
             fittedContent(in: height)
-                .floatingInput(isPresented: model.state.screen.isEditingMemo) {
+                .floatingInput(isPresented: model.state.presented.screen.isEditingMemo) {
                     editMemo(false)
                 } card: {
                     EntryMemoCard(model: model, isFocused: $isMemoFocused) {
@@ -218,98 +220,6 @@ private extension EntrySheet {
         } action: { inset in
             layout.bottomInset = inset
         }
-    }
-
-    func noticed(_ content: some View) -> some View {
-        content
-            .haptic(
-                .impact(weight: .medium),
-                trigger: model.state.menuCategory
-            ) { _, category in
-                category != nil
-            }
-            .onChange(of: voice.output.isActive) {
-                if voice.output.isActive {
-                    show(.amount)
-                }
-            }
-            .haptic(.impact(weight: .light), trigger: voice.state.rounds.starts)
-            .haptic(.impact(weight: .light), trigger: voice.state.rounds.ends)
-            .errorBanner(model.state.notices.error, bottom: bannerBottom)
-            .deletionNotice(
-                model.state.notices.deletion,
-                bottom: bannerBottom
-            ) { deletion in
-                model.perform {
-                    await $0.restore(deletion)
-                    await $0.reloadWallets()
-                }
-            }
-            .undoNotice(
-                model.state.notices.hiddenCategory,
-                bottom: bannerBottom
-            ) { hidden in
-                model.perform {
-                    await $0.showCategory(hidden)
-                }
-            }
-            .onOutcome(model.state.outcome) { outcome in
-                receive(outcome)
-            }
-            .onOutcome(receipt.state.outcome) { outcome in
-                receive(outcome)
-            }
-            .entryNotice(
-                notice,
-                above: bannerBottom - 12,
-                clearsOnTap: false
-            )
-            .onChange(of: notice.state.notice) {
-                if notice.state.notice == .undone {
-                    model.perform {
-                        await $0.reloadWallets()
-                    }
-                }
-            }
-    }
-
-    func presented(_ content: some View) -> some View {
-        content
-            .proOffer(receipt.state.presented.offer.current, presentsInSheet: true) {
-                receipt.closeOffer()
-            } onUnlock: {
-                receipt.closeOffer()
-            }
-            .fullScreenCover(isPresented: isScanningReceipt) {
-                receiptCamera
-            }
-            .backdrop()
-            .modifier(
-                EntryDiscardGuard(
-                    isPresented: Bindable(model.state).presented.overlay[.discard],
-                    model: model
-                ) {
-                    dismiss()
-                }
-            )
-            .sheet(item: sheetBinding, onDismiss: reloadAfterSheet) { sheet in
-                sheetContent(for: sheet)
-            }
-            .task {
-                await model.start()
-            }
-            .task {
-                await model.observeHistory()
-            }
-            .task {
-                await voice.checkAvailability()
-            }
-            .modifier(EntryTodayFollower(model: model))
-            .onDisappear {
-                voice.perform {
-                    await $0.cancel()
-                }
-            }
     }
 
     @ViewBuilder
@@ -365,10 +275,6 @@ private extension EntrySheet {
 
     var fitHeight: CGFloat {
         Self.fitBase + bottomGap - layout.bottomInset
-    }
-
-    var bannerBottom: CGFloat {
-        layout.panelHeight + bottomGap - layout.bottomInset + 4
     }
 
     var opensKeypadOnSave: Bool {

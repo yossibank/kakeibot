@@ -9,6 +9,114 @@ public struct SettingKey<Value: Sendable>: Sendable {
     let write: @Sendable (Value, Database) throws -> Void
 }
 
+public extension SettingKey where Value == ThemeChoice {
+    static var theme: Self {
+        Self(
+            .themeId,
+            default: .system,
+            decode: { ThemeChoice($0) },
+            encode: { $0.text }
+        )
+    }
+}
+
+public extension SettingKey where Value == ThemeCorner {
+    static var cornerStyle: Self {
+        Self(.cornerStyle, default: .standard)
+    }
+}
+
+public extension SettingKey where Value == ThemeFont {
+    static var fontStyle: Self {
+        Self(.fontStyle, default: .mincho)
+    }
+
+    static var textFontStyle: Self {
+        Self(.textFontStyle, default: .gothic)
+    }
+}
+
+public extension SettingKey where Value == ThemeTextSize {
+    static var textSize: Self {
+        Self(.textSize, default: .standard)
+    }
+}
+
+public extension SettingKey where Value == ThemeRowSpacing {
+    static var rowSpacing: Self {
+        Self(.rowSpacing, default: .standard)
+    }
+}
+
+public extension SettingKey where Value == ThemeStampShape {
+    static var stampShape: Self {
+        Self(.stampShape, default: .circle)
+    }
+}
+
+public extension SettingKey where Value == ThemeBackdrop {
+    static var backdrop: Self {
+        Self(
+            .backdrop,
+            default: .plain,
+            decode: { text in
+                ThemeBackdrop(rawValue: text) ?? (text == "washi" ? .ruled : nil)
+            },
+            encode: { $0.rawValue }
+        )
+    }
+}
+
+public extension SettingKey where Value == MonthStartDay {
+    static var monthStartDay: Self {
+        let day = Self(
+            .monthStartDay,
+            default: .first,
+            decode: { Int($0).flatMap { MonthStartDay($0) } },
+            encode: { String($0.day) }
+        )
+
+        let shift = SettingKey<HolidayShift>.monthStartShift
+
+        return Self(
+            defaultValue: day.defaultValue,
+            read: { db in
+                let startDay = try day.read(db)
+                let holidayShift = try shift.read(db)
+                return startDay.shifted(by: holidayShift)
+            },
+            write: { startDay, db in
+                try day.write(startDay, db)
+                try shift.write(startDay.shift, db)
+            }
+        )
+    }
+}
+
+public extension SettingKey where Value == YearMonth? {
+    static var budgetCarryoverFrom: Self {
+        Self(optional: .budgetCarryoverFrom)
+    }
+}
+
+public extension SettingKey where Value == Weekday {
+    static var weekStart: Self {
+        Self(.weekStart, default: .sunday)
+    }
+}
+
+public extension SettingKey where Value == ReminderTime? {
+    static var reminderTime: Self {
+        Self(optional: .reminderTime)
+    }
+}
+
+public extension SettingKey where Value == LaunchScreen {
+    static var launchScreen: Self {
+        Self(.launchScreen, default: .home)
+    }
+}
+
 extension SettingKey {
     init(
         _ key: Setting.Key,
@@ -96,5 +204,33 @@ extension SettingKey where Value == Bool {
             decode: { $0 != "false" },
             encode: { $0 ? nil : "false" }
         )
+    }
+}
+
+private extension SettingKey where Value == HolidayShift {
+    static var monthStartShift: Self {
+        Self(
+            .monthStartShift,
+            default: .none,
+            decode: { HolidayShift(rawValue: $0) },
+            encode: { $0 == .none ? nil : $0.rawValue }
+        )
+    }
+}
+
+extension Setting.Key {
+    static let deviceOnly = Set(allCases.filter(\.isDeviceOnly).map(\.rawValue))
+    static let exported = allCases.filter(\.isExported).map(\.rawValue)
+
+    var isDeviceOnly: Bool {
+        switch self {
+        case .onboardingCompleted, .setupCardClosed, .entryOpened, .settingsOpened: true
+        case .closedHints, .closedHiddenLists, .recentSearches, .widgetEntry: true
+        default: false
+        }
+    }
+
+    var isExported: Bool {
+        self != .backupExportedAt
     }
 }

@@ -1,3 +1,4 @@
+import Core
 import Foundation
 import GRDB
 import Synchronization
@@ -82,4 +83,48 @@ extension Date {
     static func stored(_ text: String) -> Date? {
         (try? Date(text, strategy: .iso8601)) ?? (try? Date(text, strategy: fractionalStyle))
     }
+}
+
+extension Adjustment: StoreRecord {
+    public static let databaseTableName = "adjustment"
+}
+
+extension Budget: StoreRecord {
+    public static let databaseTableName = "budget"
+}
+
+extension CalendarStamp: StoreRecord {
+    public static let databaseTableName = "calendar_stamp"
+}
+
+extension ItemName: StoreRecord {
+    public static let databaseTableName = "item_name"
+}
+
+extension NoSpendDay: StoreRecord {
+    public static let databaseTableName = "no_spend_day"
+}
+
+extension ReviewComment: StoreRecord {
+    public static let databaseTableName = "review_comment"
+}
+
+extension ReviewGoal: StoreRecord {
+    public static let databaseTableName = "review_goal"
+}
+
+extension RewardGoal: StoreRecord {
+    public static let databaseTableName = "reward_goal"
+}
+
+extension RewardLog: StoreRecord {
+    public static let databaseTableName = "reward_log"
+}
+
+extension Theme: StoreRecord {
+    public static let databaseTableName = "theme"
+}
+
+extension Valuation: StoreRecord {
+    public static let databaseTableName = "valuation"
 }

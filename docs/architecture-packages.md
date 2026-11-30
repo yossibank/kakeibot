@@ -30,7 +30,7 @@ Android も同じ分け方で、画面のモデルを `:featuremodels` に置く
 `Store` の外には、GRDB の型を見せない。
 
 - `AppDatabase` の `writer` と、DB を受け取る `init` は Store の中だけが使う。ほかのパッケージのテストは `@testable import Store` で読む。
-- 並べ替えと非表示は、`OrderedRow`・`HidableRow`・`ArchivableRow` で頼む。
+- 並べ替えと非表示は、`Sortable`・`Hidable`・`Archivable` で頼む。書く側の決まりは、同じ頭の `…Record` である。
 - アイコン付きの保存は、下書きの型ごとの `AppDatabase.save(_:editing:at:)` で頼む。
 - 行と下書きの決まり（`SortableRecord`・`IconBackedDraft` など）は、Store の中だけで使う。
 - `StoreRecord` と、列の値の `DatabaseValueConvertible` の適合は public に残る。GRDB への適合は外からも見えるので、満たす関数も public になる。
@@ -43,7 +43,7 @@ Core の行の型（`Entry`・`Wallet` など）は、GRDB を知らない。Sto
 
 同期は表の列をそのまま送るので、表と合えば同期も合う。
 
-`Features` と `AppFeature` には `MemberImportVisibility` を付ける。import していないモジュールの関数は呼べない。`import Store` が `AppModel` の 4 ファイルだけなのは、`make verify` が確かめる。
+`Features` と `AppFeature` には `MemberImportVisibility` を付ける。import していないモジュールの関数は呼べない。`import Store` が `AppModel` の 5 ファイルだけなのは、`make verify` が確かめる。
 
 テストのターゲットを除いた依存は、次の図のとおりである。
 
@@ -151,8 +151,10 @@ KakeibotKit/
 | 同じフォルダの `Deletion` | 取り消しに使う削除の値。中の行は、Kit の中だけが読む |
 | 同じフォルダの `NamedIconDraft` | 名前とアイコンを持つ下書き。カテゴリと口座の下書きが適合する |
 | `Store/Queries/`・`Store/Sync/`・`Store/Writes/` | `Methods/` に `AppDatabase+*.swift` の拡張、`Types/` にそれ以外の型を置く |
-| `Store/Queries/Methods/` | 返す型の名前で付ける。書き込みと同じ型なら `+<型>Query` |
+| `Store/Queries/Methods/`・`Store/Writes/Methods/` | 読み出しは `AppDatabase+<型>Query`、書き込みは `AppDatabase+<Core の型>` にする |
 | `Store/Records/` | 表の行・設定のキー・列の値の適合。`Protocols/` に並べ替え・非表示・アイコン付きの行の決まりを置く |
+| `Store/Records/Rows/` | ほかの決まりにも従う行の `<型>+Record`。表の名前だけの行は `StoreRecord.swift` にまとめる |
+| `Store/Writes/Types/` | アイコン付きの下書きの適合は、決まりの `IconBackedDraft.swift` にまとめる |
 | `Store/Migrations/` | `MigrationV<3 桁の通し番号>.swift`。欠番は 14。同期のトリガーを作る固定の SQL は `MigrationSyncTriggers.swift` |
 | `Store/Database/` | 最初の財布とカテゴリも作る。止める通知は AppFeature が送る |
 | `Store/Snapshot/` | 書き出し用の全データの読み出し、読み込み用の全置き換え |

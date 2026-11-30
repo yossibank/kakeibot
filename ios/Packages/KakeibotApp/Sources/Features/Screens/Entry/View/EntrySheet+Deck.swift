@@ -3,7 +3,7 @@ import DesignSystem
 import FeatureModels
 import SwiftUI
 
-private extension EntrySheet {
+extension EntrySheet {
     struct QuickDay {
         let title: String
         let offset: Int
@@ -53,7 +53,7 @@ extension EntrySheet {
         } action: { height in
             layout.panelHeight = height
 
-            if !model.state.screen.isEditingMemo {
+            if !model.state.presented.screen.isEditingMemo {
                 layout.slipGrowth = slipGrowth(forPanel: height)
             }
         }
@@ -93,34 +93,13 @@ extension EntrySheet {
     }
 
     func showTransferDeck() {
-        if model.state.type == .transfer {
+        if model.state.fields.type == .transfer {
             show(.transfer)
         }
     }
 }
 
 private extension EntrySheet {
-    var deckLegend: some View {
-        legendSlot(legendText)
-    }
-
-    var legendGap: some View {
-        legendSlot(legendText.background(.black))
-    }
-
-    @ViewBuilder
-    var legendText: some View {
-        if !voice.output.isActive || deck != .amount {
-            Text(model.output.deckTitle)
-                .textFont(.caption, weight: .bold)
-                .foregroundStyle(Palette.accent)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-                .padding(.horizontal, 2)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-    }
-
     @ViewBuilder
     var deckContent: some View {
         switch deck {
@@ -227,52 +206,13 @@ private extension EntrySheet {
         }
         .buttonStyle(.plain)
     }
-
-    var dateDeck: some View {
-        VStack(spacing: Self.dateSpacing) {
-            HStack(spacing: 8) {
-                ForEach(Self.quickDays, id: \.offset) { quickDay in
-                    let date = today.adding(days: quickDay.offset)
-
-                    ChipButton(quickDay.title, isSelected: model.state.payment.date == date) {
-                        dateBinding.wrappedValue = date
-                    }
-                }
-
-                Spacer(minLength: 0)
-            }
-
-            MonthCalendar(
-                selection: dateBinding,
-                today: today,
-                weekStart: model.input.weekStart,
-                isCompact: true
-            )
-        }
-    }
-
-    func legendSlot(_ content: some View) -> some View {
-        content
-            .frame(height: 0)
-            .padding(.leading, Self.legendInset)
-            .allowsHitTesting(false)
-    }
 }
 
 private extension EntrySheet {
     static let panelInset: CGFloat = 12
     static let amountTitleHeight: CGFloat = 28
-    static let legendInset: CGFloat = 24
-    static let legendSpace: CGFloat = 8
     static let transferGap: CGFloat = 8
-    static let dateSpacing: CGFloat = 8
     static let maxKeyHeight: CGFloat = 64
-
-    static let quickDays = [
-        QuickDay(title: "今日", offset: 0),
-        QuickDay(title: "昨日", offset: -1),
-        QuickDay(title: "おととい", offset: -2)
-    ]
 
     static var panelNeed: CGFloat {
         let chips = ChipButton<ChipLabel>.Size.regular.height
@@ -298,7 +238,7 @@ private extension EntrySheet {
     }
 
     var deckTransition: AnyTransition {
-        let isForward = model.state.screen.isForward
+        let isForward = model.state.presented.screen.isForward
         let entering: Edge = isForward ? .trailing : .leading
         let leaving: Edge = isForward ? .leading : .trailing
 
@@ -322,19 +262,6 @@ private extension EntrySheet {
 
     var panelShape: RoundedRectangle {
         RoundedRectangle(cornerRadius: corner.radius(20))
-    }
-
-    var dateBinding: Binding<LocalDate> {
-        Binding(
-            get: {
-                model.state.payment.date
-            },
-            set: { date in
-                withAnimation(.snappy) {
-                    model.setDate(date)
-                }
-            }
-        )
     }
 
     func slipGrowth(forPanel height: CGFloat) -> CGFloat {

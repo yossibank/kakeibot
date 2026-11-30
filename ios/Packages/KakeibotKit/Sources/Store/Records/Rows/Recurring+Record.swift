@@ -26,8 +26,8 @@ extension Recurring: SortableRecord {
     }
 }
 
-extension Recurring: OrderedRow {
-    public static let ordering = OrderedRowWrite<Recurring>.sortable
+extension Recurring: Sortable {
+    public static let ordering = SortableWrite<Recurring>.sortable
 }
 
 extension HolidayShift: DatabaseValueConvertible {}

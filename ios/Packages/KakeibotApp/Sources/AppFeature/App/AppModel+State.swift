@@ -6,6 +6,16 @@ import Store
 import Sync
 
 extension AppModel {
+    struct ObservationStop: Equatable {
+        private(set) var isStopped = false
+    }
+
+    struct Reveal: Equatable {
+        private(set) var curtain: Curtain = .covering
+        private(set) var hasSwept = false
+        private(set) var isHomeLoaded = false
+    }
+
     enum Launch {
         case opening
         case onboarding(Opened)
@@ -38,92 +48,51 @@ extension AppModel {
     final class State {
         let notices: Notices
 
-        private(set) var launch: Launch = .opening
-        private(set) var reveal = Reveal()
+        var launch: Launch = .opening
+        var reveal = Reveal()
 
         let observation = ObservationRound()
 
-        @ObservationIgnored private var foreground = ForegroundReturn()
-        @ObservationIgnored private var stop = ObservationStop()
+        @ObservationIgnored var foreground = ForegroundReturn()
+        @ObservationIgnored var stop = ObservationStop()
 
         init(wait: ScreenWait) {
             self.notices = Notices(wait: wait)
         }
     }
+}
 
-    @MainActor
-    @Observable
-    final class Input {
-        var today: LocalDate
-        var look: ThemeLook = .followsDevice
-        var style: ThemeStyle = .standard
-        var syncActivity = SyncActivity(isSyncEnabled: false, isSharing: false)
-        var isPro = false
-
-        init(today: LocalDate) {
-            self.today = today
-        }
+extension AppModel.ObservationStop {
+    mutating func stop() {
+        isStopped = true
     }
 
-    @MainActor
-    final class Runtime {
-        var syncEngine: SyncEngine?
-        var sharedSyncEngine: SyncEngine?
-        var widgetReload: Task<Void, Never>?
+    mutating func resume() -> Bool {
+        guard isStopped else {
+            return false
+        }
+
+        isStopped = false
+
+        return true
     }
 }
 
-extension AppModel.State {
-    func setLaunch(_ launch: AppModel.Launch) {
-        self.launch = launch
+extension AppModel.Reveal {
+    mutating func finishSweep() {
+        hasSwept = true
     }
 
-    func finishSweep() {
-        guard !reveal.hasSwept else {
-            return
-        }
-
-        reveal.finishSweep()
+    mutating func leaveCurtain() {
+        curtain = .leaving
     }
 
-    func leaveCurtain() {
-        guard reveal.curtain == .covering else {
-            return
-        }
-
-        reveal.leaveCurtain()
+    mutating func finishCurtain() {
+        curtain = .finished
     }
 
-    func finishCurtain() {
-        guard reveal.curtain != .finished else {
-            return
-        }
-
-        reveal.finishCurtain()
-    }
-
-    func markHomeLoaded() {
-        guard !reveal.isHomeLoaded else {
-            return
-        }
-
-        reveal.markHomeLoaded()
-    }
-
-    func receiveScene(_ phase: ForegroundReturn.Phase) -> Bool {
-        foreground.receive(phase)
-    }
-
-    func markObservationStopped() {
-        stop.stop()
-    }
-
-    func restartStoppedObservation() {
-        guard stop.resume() else {
-            return
-        }
-
-        observation.restart()
+    mutating func markHomeLoaded() {
+        isHomeLoaded = true
     }
 }
 

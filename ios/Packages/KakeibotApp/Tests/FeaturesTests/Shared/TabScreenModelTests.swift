@@ -22,7 +22,7 @@ struct TabScreenModelTests {
         #expect(home.input.today == next)
         #expect(records.input.today == next)
         #expect(review.input.today == next)
-        #expect(assets.input.latest.today == next)
+        #expect(assets.runtime.latest.today == next)
     }
 
     @Test

@@ -51,6 +51,38 @@ extension SyncView {
             SettingsNote("抜けると、この \(DeviceName.current) からその口座と記録が消えます。", kind: .caution)
         }
     }
+
+    func leave(_ item: JoinedShare?) {
+        guard let item else {
+            return
+        }
+
+        model.perform {
+            await $0.leave(item)
+        }
+    }
+
+    func stopSharing(_ item: WalletShare?) {
+        guard let item else {
+            return
+        }
+
+        model.perform {
+            await $0.stopSharing(item)
+        }
+    }
+
+    func confirmInvitation() {
+        model.perform {
+            await $0.confirmInvitation()
+        }
+    }
+
+    func inviteMore() {
+        model.perform {
+            await $0.inviteMore()
+        }
+    }
 }
 
 private extension SyncView {

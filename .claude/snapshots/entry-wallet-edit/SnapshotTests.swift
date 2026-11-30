@@ -15,7 +15,7 @@ struct SnapshotTests {
     func render() async throws {
         let model = try await Self.model()
 
-        model.state.toggleWalletEditing()
+        model.toggleWalletEditing()
 
         let view = EntrySheet(model: model, deck: .wallet(.source))
             .frame(width: Self.phone.width, height: Self.phone.height)

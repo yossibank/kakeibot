@@ -40,7 +40,7 @@ extension Wallet: IconBackedRecord {
     }
 }
 
-extension Wallet: ArchivableRow {
-    public static let ordering = OrderedRowWrite<Wallet>.sortable
-    public static let hiding = HidableRowWrite<Wallet>.hidable
+extension Wallet: Archivable {
+    public static let ordering = SortableWrite<Wallet>.sortable
+    public static let hiding = HidableWrite<Wallet>.hidable
 }

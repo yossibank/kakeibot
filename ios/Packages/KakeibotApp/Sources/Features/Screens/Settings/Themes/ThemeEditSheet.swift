@@ -125,7 +125,7 @@ private extension ThemeEditSheet {
         _ hex: String,
         in slot: ThemeEditModel.Slot
     ) -> some View {
-        let isSelected = model.state.draft[keyPath: slot.keyPath] == hex
+        let isSelected = model.state.fields.draft[keyPath: slot.keyPath] == hex
         let isAvailable = model.output.isAvailable(hex, for: slot)
         let ring = isSelected ? Palette.accent : Palette.line
         let ringWidth: CGFloat = isSelected ? 2 : 1
@@ -166,7 +166,7 @@ private extension ThemeEditSheet {
 
     var name: Binding<String> {
         Binding {
-            model.state.draft.name
+            model.state.fields.draft.name
         } set: { name in
             model.rename(name)
         }
@@ -174,7 +174,7 @@ private extension ThemeEditSheet {
 
     func colorBinding(_ slot: ThemeEditModel.Slot) -> Binding<Color> {
         Binding {
-            Color(hex: model.state.draft[keyPath: slot.keyPath]) ?? .clear
+            Color(hex: model.state.fields.draft[keyPath: slot.keyPath]) ?? .clear
         } set: { color in
             model.choose(color.hex, for: slot)
         }

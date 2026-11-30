@@ -11,7 +11,7 @@ extension EntryTag: ArchivableRecord {
     }
 }
 
-extension EntryTag: ArchivableRow {
-    public static let ordering = OrderedRowWrite<EntryTag>.sortable
-    public static let hiding = HidableRowWrite<EntryTag>.hidable
+extension EntryTag: Archivable {
+    public static let ordering = SortableWrite<EntryTag>.sortable
+    public static let hiding = HidableWrite<EntryTag>.hidable
 }

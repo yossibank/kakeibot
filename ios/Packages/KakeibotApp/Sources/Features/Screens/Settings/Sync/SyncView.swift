@@ -160,87 +160,11 @@ private extension SyncView {
             )
         }
     }
-
-    @ViewBuilder
-    func status(_ progress: SyncProgress) -> some View {
-        if progress.isProblem {
-            warning(progress.message)
-        } else {
-            HStack(spacing: 8) {
-                if progress.isBusy {
-                    ProgressView()
-                        .controlSize(.mini)
-                } else {
-                    Image(systemName: "checkmark.circle")
-                        .foregroundStyle(Palette.accent)
-                }
-
-                Text(progress.message)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .textFont(.footnote)
-            .foregroundStyle(Palette.subtext)
-            .padding(.vertical, 12)
-        }
-    }
-
-    func warning(_ text: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Image(systemName: "exclamationmark.triangle")
-
-            Text(text)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .textFont(.footnote)
-        .foregroundStyle(Palette.rose)
-        .padding(.vertical, 12)
-    }
 }
 
 private extension SyncView {
-    static let onOptions: [CapsulePicker<Bool>.Option] = [
-        .init("オフ", value: false),
-        .init("オン", value: true)
-    ]
-
-    var canChange: Bool {
-        model.input.isOn || model.output.isAvailable
-    }
-
-    var isSwitchLocked: Bool {
-        let isRunning = model.state.task.isRunning(.switching)
-        return isRunning || model.output.isSwitching || !canChange
-    }
-
-    var onBinding: Binding<Bool> {
-        Binding {
-            model.output.shownOn
-        } set: { isOn in
-            guard !isOn || isPro else {
-                model.state.presented.dialog.show(.offer(.sync))
-                return
-            }
-
-            turn(isOn)
-        }
-    }
-
     var hint: SettingsFold {
         SettingsFold(\.hint, in: model)
-    }
-
-    static func hasFinishedSyncing(
-        from old: SyncProgress?,
-        to new: SyncProgress?
-    ) -> Bool {
-        guard
-            old?.isBusy == true,
-            case .upToDate = new
-        else {
-            return false
-        }
-
-        return true
     }
 
     func isPresenting(_ presented: SyncModel.Dialog?) -> Binding<Bool> {
@@ -256,78 +180,6 @@ private extension SyncView {
     func close(_ presented: SyncModel.Dialog?) {
         if let presented {
             model.state.presented.dialog.close(presented)
-        }
-    }
-
-    func turn(_ isOn: Bool) {
-        guard model.request(isOn) else {
-            return
-        }
-
-        model.perform {
-            await $0.setOn(isOn)
-        }
-    }
-
-    func unlock() {
-        guard let offer = model.state.offer else {
-            return
-        }
-
-        model.state.presented.dialog.close(.offer(offer))
-
-        switch offer {
-        case .sync:
-            turn(true)
-
-        case let .share(item):
-            model.perform {
-                await $0.open(item)
-            }
-        }
-    }
-
-    func leave(_ item: JoinedShare?) {
-        guard let item else {
-            return
-        }
-
-        model.perform {
-            await $0.leave(item)
-        }
-    }
-
-    func stopSharing(_ item: WalletShare?) {
-        guard let item else {
-            return
-        }
-
-        model.perform {
-            await $0.stopSharing(item)
-        }
-    }
-
-    func confirmInvitation() {
-        model.perform {
-            await $0.confirmInvitation()
-        }
-    }
-
-    func inviteMore() {
-        model.perform {
-            await $0.inviteMore()
-        }
-    }
-
-    func useLocalData() {
-        model.perform {
-            await $0.useLocalData()
-        }
-    }
-
-    func useCloudData() {
-        model.perform {
-            await $0.useCloudData()
         }
     }
 }

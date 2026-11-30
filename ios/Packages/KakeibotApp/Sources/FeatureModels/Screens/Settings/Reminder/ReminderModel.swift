@@ -22,8 +22,10 @@ public final class ReminderModel {
         let isCustom = time.map { !Self.presets.contains($0) } ?? false
 
         let state = State(
-            previewDay: today.weekday,
-            presented: Presented(picker: Shown(isCustom ? .timePicker : nil)),
+            presented: Presented(
+                picker: Shown(isCustom ? .timePicker : nil),
+                previewDay: today.weekday
+            ),
             wait: parts.wait
         )
 
@@ -33,84 +35,6 @@ public final class ReminderModel {
         self.input = input
         self.output = Output(input: input, state: state)
         self.dependencies = Dependencies(database: parts.database, permission: permission)
-    }
-}
-
-public extension ReminderModel {
-    enum Picker: Hashable, Sendable {
-        case timePicker
-    }
-
-    struct Presented: ScreenEditable {
-        public var picker: Shown<Picker>
-    }
-
-    @MainActor
-    struct Notices: ScreenNotices {
-        public let error: ErrorNotice
-
-        init(wait: ScreenWait) {
-            self.error = ErrorNotice(wait: wait)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class State: NoticesHolding {
-        public var presented: Presented
-
-        public internal(set) var previewDay: Weekday
-
-        public let notices: Notices
-
-        init(
-            previewDay: Weekday,
-            presented: Presented,
-            wait: ScreenWait
-        ) {
-            self.notices = Notices(wait: wait)
-            self.previewDay = previewDay
-            self.presented = presented
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var time: ReminderTime?
-        public internal(set) var authorization: NotificationAuthorization
-
-        public let hint = SettingsFoldInput.hint(.reminder)
-
-        var lastTime: ReminderTime
-        var notifications: Loadable<NotificationInput> = .loading
-
-        let today: LocalDate
-
-        init(
-            today: LocalDate,
-            time: ReminderTime?,
-            authorization: NotificationAuthorization
-        ) {
-            self.today = today
-            self.time = time
-            self.lastTime = time ?? .evening
-            self.authorization = authorization
-        }
-    }
-
-    @MainActor
-    final class Output {
-        let input: Input
-        let state: State
-
-        init(
-            input: Input,
-            state: State
-        ) {
-            self.input = input
-            self.state = state
-        }
     }
 }
 
@@ -137,7 +61,7 @@ public extension ReminderModel {
     }
 
     func showPreview(on day: Weekday) {
-        state.previewDay = day
+        state.presented.previewDay = day
     }
 
     func load() async {
@@ -193,57 +117,13 @@ public extension ReminderModel {
     }
 }
 
-private extension ReminderModel {
+extension ReminderModel {
     static let noticeCount = 3
-    static let loadFailedMessage = "通知の設定を読めませんでした"
-    static let saveFailedMessage = "通知の設定を保存できませんでした"
 }
 
-public extension ReminderModel.Output {
-    var isSettled: Bool {
-        input.notifications.isSettled
-    }
-
-    var isOn: Bool {
-        input.time != nil
-    }
-
-    var isDenied: Bool {
-        isOn && input.authorization == .denied
-    }
-
-    var upcomingNotices: [PlannedNotification] {
-        guard let notifications = input.notifications.value else {
-            return []
-        }
-
-        let plan = NotificationPlan.notifications(
-            today: input.today,
-            reminderTime: input.time,
-            recordedDates: notifications.recordedDates,
-            recurrings: notifications.recurrings,
-            names: notifications.names,
-            shortages: notifications.shortages
-        )
-
-        let notices = plan.filter { notification in
-            if case .recurring = notification.route {
-                true
-            } else {
-                false
-            }
-        }
-
-        return Array(notices.prefix(ReminderModel.noticeCount))
-    }
-
-    var isCustom: Bool {
-        input.time.map { !ReminderModel.presets.contains($0) } ?? false
-    }
-
-    var previewMessage: ReminderMessage {
-        ReminderMessage(on: state.previewDay)
-    }
+private extension ReminderModel {
+    static let loadFailedMessage = "通知の設定を読めませんでした"
+    static let saveFailedMessage = "通知の設定を保存できませんでした"
 }
 
 extension ReminderModel: SettingsFoldModel {

@@ -16,16 +16,6 @@ public final class LaunchScreenModel: SettingSaving {
     }
 }
 
-public extension LaunchScreenModel {
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var screen: LaunchScreen = .home
-
-        public let hint = SettingsFoldInput.hint(.launchScreen)
-    }
-}
-
 extension LaunchScreenModel {
     struct Dependencies {
         let database: AppDatabase

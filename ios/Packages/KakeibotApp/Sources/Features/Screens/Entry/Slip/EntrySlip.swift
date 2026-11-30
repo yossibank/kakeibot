@@ -4,8 +4,9 @@ import FeatureModels
 import SwiftUI
 
 struct EntrySlip: View {
+    @Environment(\.themeStyle.corner) var corner
+
     @Environment(\.themeStyle.displayFont) private var themeFont
-    @Environment(\.themeStyle.corner) private var corner
 
     let model: EntryModel
     let deck: EntryModel.Deck
@@ -121,7 +122,7 @@ private extension EntrySlip {
 
     @ViewBuilder
     var fields: some View {
-        if model.state.type == .transfer {
+        if model.state.fields.type == .transfer {
             row(
                 "振替",
                 value: routeValue,
@@ -172,48 +173,6 @@ private extension EntrySlip {
             isFromVoice: model.output.isDateFromVoice
         ) {
             dateMark
-        }
-    }
-
-    @ViewBuilder
-    var categoryMark: some View {
-        if let category = shownCategory {
-            iconMark(model.output.icon(for: category))
-        } else {
-            symbolMark("square.grid.2x2")
-        }
-    }
-
-    @ViewBuilder
-    var walletMark: some View {
-        if let wallet = model.output.wallet(model.state.payment.walletId) {
-            iconMark(model.output.icon(for: wallet))
-        } else {
-            symbolMark("creditcard")
-        }
-    }
-
-    var dateMark: some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(8))
-
-        return VStack(spacing: 0) {
-            Self.gold
-                .frame(height: 5)
-
-            Text("\(model.state.payment.date.day)")
-                .displayFont(.caption, weight: .bold)
-                .monospacedDigit()
-                .foregroundStyle(Palette.accentStrong)
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-        .frame(width: Self.markSize, height: Self.markSize)
-        .background(Palette.backgroundBottom)
-        .clipShape(shape)
-        .overlay {
-            shape
-                .strokeBorder(Palette.accent.opacity(.medium), lineWidth: 1)
         }
     }
 
@@ -280,28 +239,6 @@ private extension EntrySlip {
             Palette.line
                 .frame(height: 1)
         }
-    }
-
-    func iconMark(_ icon: Icon?) -> some View {
-        let color = icon.flatMap { Color(hex: $0.color) } ?? Palette.accent
-
-        return IconImage(icon, size: 12)
-            .frame(width: Self.markSize, height: Self.markSize)
-            .overlay {
-                RoundedRectangle(cornerRadius: corner.radius(8))
-                    .strokeBorder(color, lineWidth: 1.5)
-            }
-    }
-
-    func symbolMark(_ systemImage: String) -> some View {
-        Image(systemName: systemImage)
-            .sansFont(.caption, weight: .bold)
-            .foregroundStyle(Palette.accent)
-            .frame(width: Self.markSize, height: Self.markSize)
-            .overlay {
-                RoundedRectangle(cornerRadius: corner.radius(8))
-                    .strokeBorder(Palette.accent.opacity(.strong), lineWidth: 1.5)
-            }
     }
 
     func amountText(color: Color) -> some View {

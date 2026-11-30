@@ -11,7 +11,7 @@ extension WalletEditModelTests {
         let setup = try await Setup()
         let model = WalletEditModel(parts: .system(setup.database))
 
-        #expect(model.state.kind == .cash)
+        #expect(model.state.fields.kind == .cash)
         #expect(!model.state.isNegative)
         #expect(model.state.submodels.icon.state.fields.glyph == .cash)
     }
@@ -25,11 +25,11 @@ extension WalletEditModelTests {
             kind: .investment
         )
 
-        #expect(card.state.kind == .card)
+        #expect(card.state.fields.kind == .card)
         #expect(card.state.isNegative)
         #expect(card.state.submodels.icon.state.fields.glyph == .card)
         #expect(!card.flow.output.isChanged)
-        #expect(investment.state.kind == .investment)
+        #expect(investment.state.fields.kind == .investment)
         #expect(!investment.state.isNegative)
         #expect(investment.state.submodels.icon.state.fields.glyph == .invest)
     }

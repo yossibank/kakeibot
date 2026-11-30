@@ -18,7 +18,7 @@ struct QuickRecordWidgetView: View {
     }
 }
 
-private extension QuickRecordWidgetView {
+extension QuickRecordWidgetView {
     struct Metrics {
         let top: CGFloat
         let bottom: CGFloat
@@ -32,9 +32,21 @@ private extension QuickRecordWidgetView {
 
 extension QuickRecordWidgetView {
     static let badgeSize = TemplateBadge.Size.small.diameter
+    static let ruleHeight: CGFloat = 17
+    static let recordRowHeight: CGFloat = 30
+    static let todaySpacing: CGFloat = 8
+    static let todayTitleHeight: CGFloat = 14
 
     var isLarge: Bool {
         family == .systemLarge
+    }
+
+    var rowCount: Int {
+        isLarge ? 3 : 2
+    }
+
+    var tileContentHeight: CGFloat {
+        isLarge ? 40 : 26
     }
 }
 
@@ -259,86 +271,13 @@ private extension QuickRecordWidgetView {
 
 private extension QuickRecordWidgetView {
     static let columns = 2
-    static let todayTitleHeight: CGFloat = 14
-    static let recordRowHeight: CGFloat = 30
-    static let todaySpacing: CGFloat = 8
-    static let ruleHeight: CGFloat = 17
-
-    static let regular = Metrics(
-        top: 12,
-        bottom: 16,
-        spacing: 4,
-        headerHeight: 32,
-        gridSpacing: 8,
-        tilePadding: 8,
-        todaySlots: 2
-    )
-
-    static let tight = Metrics(
-        top: 8,
-        bottom: 8,
-        spacing: 4,
-        headerHeight: 28,
-        gridSpacing: 8,
-        tilePadding: 8,
-        todaySlots: 2
-    )
-
-    static let compact = Metrics(
-        top: 8,
-        bottom: 8,
-        spacing: 4,
-        headerHeight: 24,
-        gridSpacing: 4,
-        tilePadding: 4,
-        todaySlots: 2
-    )
 
     var route: PlannedNotification.Route {
         entry.summary?.tiles.isEmpty == true ? .newTemplate : .home
     }
-
-    var rowCount: Int {
-        isLarge ? 3 : 2
-    }
-
-    var tileContentHeight: CGFloat {
-        isLarge ? 40 : 26
-    }
-
-    func metrics(fitting height: CGFloat) -> Metrics {
-        let candidates = [
-            Self.regular,
-            Self.tight,
-            Self.tight.limited(1),
-            Self.compact,
-            Self.compact.limited(1)
-        ]
-
-        let fitting = candidates.first { requiredHeight(of: $0) <= height }
-
-        return fitting ?? Self.compact.limited(1)
-    }
-
-    func requiredHeight(of metrics: Metrics) -> CGFloat {
-        let rows = CGFloat(rowCount)
-        let tiles = rows * (tileContentHeight + metrics.tilePadding * 2)
-        let grid = tiles + (rows - 1) * metrics.gridSpacing
-        let base = metrics.top + metrics.headerHeight + metrics.spacing + grid + metrics.bottom
-
-        guard isLarge else {
-            return base
-        }
-
-        let slots = CGFloat(metrics.todaySlots)
-        let rule = Self.ruleHeight + metrics.spacing * 2
-        let records = slots * Self.recordRowHeight + (slots - 1) * Self.todaySpacing
-
-        return base + rule + Self.todayTitleHeight + Self.todaySpacing + records
-    }
 }
 
-private extension QuickRecordWidgetView.Metrics {
+extension QuickRecordWidgetView.Metrics {
     func limited(_ count: Int) -> Self {
         Self(
             top: top,

@@ -27,7 +27,7 @@ struct OnboardingModelTests {
         await model.refreshPage()
         let budgetMonth = model.state.submodels.budget.input.month
         model.back()
-        let back = model.state.page
+        let back = model.state.presented.page
         model.next()
         model.next()
         let title = model.output.nextTitle
@@ -41,7 +41,7 @@ struct OnboardingModelTests {
         #expect(!locked)
         #expect(budgetMonth == YearMonth(year: 2026, month: 10))
         #expect(back == .monthStart)
-        #expect(model.state.page == .setup)
+        #expect(model.state.presented.page == .setup)
         #expect(model.output.isLastPage)
         #expect(title == "はじめる")
         #expect(finished)
@@ -76,7 +76,7 @@ struct OnboardingModelTests {
         model.next()
         model.next()
 
-        #expect(model.state.page == .budget)
+        #expect(model.state.presented.page == .budget)
         #expect(model.output.stepPages == [.monthStart, .budget])
         #expect(model.output.isLastPage)
         #expect(!model.canTurn(forward: true))

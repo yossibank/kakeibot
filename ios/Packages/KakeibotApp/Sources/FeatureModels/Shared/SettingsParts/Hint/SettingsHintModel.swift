@@ -18,18 +18,6 @@ public final class SettingsHintModel {
     }
 }
 
-public extension SettingsHintModel {
-    @MainActor
-    @Observable
-    final class Input {
-        public let hint: SettingsFoldInput
-
-        init(screen: SettingsScreen) {
-            self.hint = .hint(screen)
-        }
-    }
-}
-
 extension SettingsHintModel {
     struct Dependencies {
         let database: AppDatabase

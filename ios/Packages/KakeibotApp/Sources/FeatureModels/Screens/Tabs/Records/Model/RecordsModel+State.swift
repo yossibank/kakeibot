@@ -3,6 +3,44 @@ import Observation
 import Store
 
 public extension RecordsModel {
+    struct MonthCursor: Equatable, Sendable {
+        public private(set) var month: YearMonth
+        public private(set) var isMovingForward = true
+
+        public init(month: YearMonth) {
+            self.month = month
+        }
+    }
+
+    enum BatchTarget: Hashable, Identifiable, Sendable {
+        case category(Entry.Kind)
+        case wallet
+    }
+
+    enum FilterTab: Hashable, Sendable {
+        case expense
+        case income
+        case wallet
+        case tag
+    }
+
+    enum Prompt: Hashable, Sendable {
+        case delete
+    }
+
+    enum Adding: Hashable, Sendable {
+        case mark
+    }
+
+    enum Panel: Equatable, Identifiable, Sendable {
+        case markMenu(LocalDate)
+        case stamp(LocalDate)
+        case reward(LocalDate)
+        case batch(BatchTarget)
+        case filter
+        case adjustment(AdjustmentRow)
+    }
+
     struct Fields: ScreenEditable {
         public var selectedDate: LocalDate?
         public var searchText = ""
@@ -56,98 +94,82 @@ public extension RecordsModel {
     }
 }
 
-public extension RecordsModel {
-    func openSearch() {
-        state.openSearch()
+public extension RecordsModel.MonthCursor {
+    mutating func move(by months: Int) {
+        month = month.adding(months: months)
     }
 
-    func closeSearch() {
-        state.closeSearch()
+    mutating func show(_ month: YearMonth) {
+        self.month = month
     }
 
-    func clearFilter() {
-        state.clearFilter()
-    }
-
-    func move(months: Int) {
-        state.move(months: months)
-    }
-
-    func requestDelete(
-        _ ids: [Entry.ID],
-        delete: ([Entry.ID]) -> Void
-    ) {
-        state.requestDelete(ids, delete: delete)
-    }
-
-    func confirmDelete(delete: ([Entry.ID]) -> Void) {
-        state.confirmDelete(delete: delete)
-    }
-
-    func cancelDelete() {
-        state.cancelDelete()
+    mutating func head(forward isForward: Bool) {
+        isMovingForward = isForward
     }
 }
 
-extension RecordsModel.State {
-    func openSearch() {
-        fields.isSearching = true
+public extension RecordsModel.Panel {
+    enum Key: Hashable, Sendable {
+        case markMenu(LocalDate)
+        case stamp(LocalDate)
+        case reward(LocalDate)
+        case batch(RecordsModel.BatchTarget)
+        case filter
+        case adjustment(Adjustment.ID)
+    }
+}
+
+public extension RecordsModel.Panel {
+    var id: Key {
+        switch self {
+        case let .markMenu(date): .markMenu(date)
+        case let .stamp(date): .stamp(date)
+        case let .reward(date): .reward(date)
+        case let .batch(target): .batch(target)
+        case .filter: .filter
+        case let .adjustment(row): .adjustment(row.id)
+        }
     }
 
-    func closeSearch() {
-        fields.isSearching = false
-        fields.searchText = ""
+    var isSheet: Bool {
+        switch self {
+        case .markMenu: false
+        case .stamp, .reward, .batch, .filter, .adjustment: true
+        }
     }
+}
 
-    func clearFilter() {
-        fields.filter = EntryFilter()
+public extension RecordsModel.BatchTarget {
+    var id: Self {
+        self
     }
+}
 
-    func move(months: Int) {
-        cursor.move(by: months)
-        fields.selectedDate = nil
-    }
-
-    func requestDelete(
-        _ ids: [Entry.ID],
-        delete: ([Entry.ID]) -> Void
-    ) {
-        guard ids.count >= RecordsModel.confirmDeleteThreshold else {
-            delete(ids)
-            return
+public extension RecordsModel.State {
+    var markMenuDate: LocalDate? {
+        guard case let .markMenu(date) = presented.panel.current else {
+            return nil
         }
 
-        presented.pendingDeleteIDs = ids
-        presented.prompt.show(.delete)
+        return date
     }
 
-    func confirmDelete(delete: ([Entry.ID]) -> Void) {
-        let ids = presented.pendingDeleteIDs
-        cancelDelete()
-        delete(ids)
+    var sheet: RecordsModel.Panel? {
+        presented.panel.sheet
     }
+}
 
-    func cancelDelete() {
-        presented.pendingDeleteIDs = []
-        presented.prompt.close(.delete)
-    }
-
-    func open(
-        _ date: LocalDate,
-        in month: YearMonth
-    ) {
-        closeSearch()
-        cursor.show(month)
-        fields.selectedDate = date
-    }
-
-    func openMonth(_ month: YearMonth) {
-        closeSearch()
-        cursor.show(month)
-        fields.selectedDate = nil
-    }
-
-    func setMonth(_ month: YearMonth) {
-        cursor.show(month)
+public extension Shown<RecordsModel.Panel> {
+    var sheet: Value? {
+        get {
+            current?.isSheet == true ? current : nil
+        }
+        set {
+            if let newValue {
+                show(newValue)
+            } else if current?.isSheet == true {
+                closeAll()
+            }
+        }
     }
 }

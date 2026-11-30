@@ -17,7 +17,7 @@ extension ShelfIcon: IconBackedRecord {
     }
 }
 
-extension ShelfIcon: ArchivableRow {
-    public static let ordering = OrderedRowWrite<ShelfIcon>.sortable
-    public static let hiding = HidableRowWrite<ShelfIcon>.hidable
+extension ShelfIcon: Archivable {
+    public static let ordering = SortableWrite<ShelfIcon>.sortable
+    public static let hiding = HidableWrite<ShelfIcon>.hidable
 }

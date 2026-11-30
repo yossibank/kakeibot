@@ -1,4 +1,4 @@
-.PHONY: setup open format licenses build test-build test test-model snapshot android-build android-test scenarios verify verify-docs
+.PHONY: setup open format licenses build test-build test test-model snapshot android-build android-test scenarios verify verify-docs layout-report
 
 SIMULATOR ?= $(shell scripts/find-simulator.sh)
 XCBEAUTIFY = $(shell command -v xcbeautify)
@@ -80,7 +80,9 @@ verify: verify-docs
 	scripts/verify.sh spacing-check python3 -I scripts/spacing-check.py
 	scripts/verify.sh state-check-test python3 -I scripts/state-check-test.py
 	scripts/verify.sh saver-check-test python3 -I scripts/saver-check-test.py
+	scripts/verify.sh state-check-tool-test swift test --package-path ios/Tools/StateCheck
 	scripts/verify.sh boundary-check-test python3 -I scripts/boundary-check-test.py
+	scripts/verify.sh file-split-check-test python3 -I scripts/file-split-check-test.py
 	@test -f $(CLAUDE_CONFIG)/dotclaude/hooks/swift-style-check.py || { echo "NG claude-config に swift-style-check が無い: $(CLAUDE_CONFIG)"; exit 1; }
 	@ktlint --version | grep -qx 'ktlint version $(KTLINT_VERSION)' || { echo "NG ktlint は $(KTLINT_VERSION) を使う"; exit 1; }
 	scripts/verify.sh ktlint sh -c "$(KTLINT)"
@@ -96,15 +98,19 @@ verify: verify-docs
 	@test -f $(CLAUDE_CONFIG)/dotclaude/hooks/kotlin-layout-check.py || { echo "NG claude-config に kotlin-layout-check が無い: $(CLAUDE_CONFIG)"; exit 1; }
 	scripts/verify.sh kotlin-layout python3 -I $(CLAUDE_CONFIG)/dotclaude/hooks/kotlin-layout-check.py $$(git ls-files --cached --others --exclude-standard '*.kt')
 	scripts/verify.sh features-no-store sh -c '! grep -rnE "^(@testable )?import Store$$" ios/Packages/KakeibotApp/Sources/Features'
-	scripts/verify.sh app-feature-no-store sh -c '! grep -rlE "^(@testable )?import Store$$" ios/Packages/KakeibotApp/Sources/AppFeature | grep -vxE "ios/Packages/KakeibotApp/Sources/AppFeature/App/AppModel(\+(Pro|State|Sync))?\.swift"'
+	scripts/verify.sh app-feature-no-store sh -c '! grep -rlE "^(@testable )?import Store$$" ios/Packages/KakeibotApp/Sources/AppFeature | grep -vxE "ios/Packages/KakeibotApp/Sources/AppFeature/App/AppModel(\+(Input|Observation|State|Sync))?\.swift"'
 	scripts/verify.sh kit-test swift test --package-path ios/Packages/KakeibotKit
 	scripts/verify.sh --xcode $(XCODE_VERSION) app-build scripts/no-warnings.sh $(XCODEBUILD) $(ANY_SIMULATOR) build
 	scripts/verify.sh android-test $(GRADLE) :core:test :store:jvmTest :featuremodels:testDebugUnitTest
 	scripts/verify.sh android-build $(GRADLE) :app:assembleDebug
-	scripts/verify.sh state-check python3 -I scripts/state-check.py
+	scripts/verify.sh state-check sh -c "python3 -I scripts/state-check.py && swift run --package-path ios/Tools/StateCheck state-check ."
 	scripts/verify.sh saver-check python3 -I scripts/saver-check.py
 	scripts/verify.sh boundary-check python3 -I scripts/boundary-check.py
+	scripts/verify.sh file-split-check python3 -I scripts/file-split-check.py
 	@scripts/verify.sh --summary
+
+layout-report:
+	@python3 -I scripts/file-split-check.py --report
 
 verify-docs:
 	scripts/verify.sh docs-check-test scripts/docs-check-test.py

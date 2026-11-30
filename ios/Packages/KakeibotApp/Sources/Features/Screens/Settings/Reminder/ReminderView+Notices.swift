@@ -89,7 +89,7 @@ private extension ReminderView {
     }
 
     func dayButton(_ day: Weekday) -> some View {
-        let isSelected = model.state.previewDay == day
+        let isSelected = model.state.presented.previewDay == day
         let color = isSelected ? Palette.accentStrong : Palette.subtext
         let weight: Font.Weight = isSelected ? .semibold : .regular
 
@@ -178,7 +178,7 @@ private extension ReminderView {
     }
 
     func showPreview(by step: Int) {
-        let index = Self.days.firstIndex(of: model.state.previewDay) ?? 0
+        let index = Self.days.firstIndex(of: model.state.presented.previewDay) ?? 0
         let next = (index + step + Self.days.count) % Self.days.count
         model.showPreview(on: Self.days[next])
     }

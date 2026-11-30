@@ -211,11 +211,11 @@ private extension WidgetGuideView {
     }
 
     var widget: WidgetGuideWidget {
-        model.state.sample.widget
+        model.state.fields.sample.widget
     }
 
     var size: WidgetGuideSize {
-        model.state.sample.size
+        model.state.fields.sample.size
     }
 
     var shownSample: Binding<WidgetGuideSample?> {
@@ -231,7 +231,7 @@ private extension WidgetGuideView {
     }
 
     func isCurrent(_ item: WidgetGuideSample) -> Bool {
-        item == model.state.sample
+        item == model.state.fields.sample
     }
 }
 

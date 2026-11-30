@@ -96,7 +96,7 @@ struct TemplateEditModelTests {
         model.state.fields.memo = "通勤"
 
         #expect(model.state.fields.name == "定期")
-        #expect(model.state.type == .income)
+        #expect(model.input.type == .income)
         #expect(model.output.selectedCategory?.id == saved.categoryId)
         #expect(model.output.selectedWallet?.id == saved.walletId)
         #expect(model.output.amount == nil)

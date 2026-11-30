@@ -1,4 +1,5 @@
 import Core
+import Foundation
 import Store
 
 public extension HomeModel {
@@ -75,6 +76,133 @@ public extension HomeModel.Output {
 
     var homeLayout: HomeLayout {
         HomeLayout(order: input.homeSections, hidden: input.homeHiddenSections)
+    }
+
+    var month: YearMonth {
+        overview.month
+    }
+
+    var period: ClosedRange<LocalDate> {
+        overview.period
+    }
+
+    var monthRangeText: String {
+        PeriodText.range(period)
+    }
+
+    var monthExpense: Int {
+        overview.monthExpense
+    }
+
+    var periodRecurrings: [PeriodRecurring] {
+        overview.periodRecurrings
+    }
+
+    var recurringExpense: Int {
+        overview.recurringExpense
+    }
+
+    var recurringIncome: Int {
+        overview.recurringIncome
+    }
+
+    var paidRecurringExpense: Int {
+        overview.paidRecurringExpense
+    }
+
+    var upcomingRecurringExpense: Int {
+        overview.upcomingRecurringExpense
+    }
+
+    var paidRecurringRatio: Double {
+        overview.paidRecurringRatio
+    }
+
+    var monthIncome: Int {
+        overview.monthIncome
+    }
+
+    var todayExpense: Int {
+        overview.todayExpense
+    }
+
+    var yesterdayExpense: Int {
+        overview.yesterdayExpense
+    }
+
+    var middleTitle: String {
+        budgetUsage == nil ? "昨日の支出" : "今月の支出"
+    }
+
+    var middleAmount: Int {
+        budgetUsage == nil ? yesterdayExpense : monthExpense
+    }
+
+    var budgetUsage: BudgetUsage? {
+        overview.budgetUsage
+    }
+
+    var stampTallies: [StampBook.Tally] {
+        input.stampBook?.tallies(in: period) ?? []
+    }
+
+    func title(of recurring: Recurring) -> String {
+        input.list.value?.title(of: recurring) ?? HomeModel.recurringTitle
+    }
+
+    func place(of recurring: Recurring) -> String? {
+        input.list.value?.place(of: recurring)
+    }
+
+    func walletName(of recurring: Recurring) -> String? {
+        input.list.value?.wallets[recurring.walletId]?.name
+    }
+
+    func icon(of recurring: Recurring) -> Icon? {
+        input.list.value?.icon(of: recurring)
+    }
+
+    func icon(for template: EntryTemplate) -> Icon? {
+        input.list.value?.icon(for: template)
+    }
+
+    func stampDays(of tally: StampBook.Tally) -> [LocalDate] {
+        input.stampBook?.days(of: tally, in: period) ?? []
+    }
+
+    func day(on date: LocalDate) -> EntryDay? {
+        input.list.value?.days.first { $0.date == date }
+    }
+
+    func templateSections(matching query: String) -> [HomeModel.TemplateSection] {
+        let trimmed = query.trimmingCharacters(in: .whitespaces)
+
+        let matched = templates.filter { template in
+            trimmed.isEmpty
+                || template.name.localizedStandardContains(trimmed)
+                || detail(for: template).localizedStandardContains(trimmed)
+        }
+
+        let categories = (input.list.value.map { Array($0.categories.values) } ?? [])
+            .sorted { $0.sortOrder < $1.sortOrder }
+
+        return categories.compactMap { category in
+            let templates = matched.filter { $0.categoryId == category.id }
+
+            guard !templates.isEmpty else {
+                return nil
+            }
+
+            return HomeModel.TemplateSection(
+                id: category.id,
+                title: category.name,
+                templates: templates
+            )
+        }
+    }
+
+    func detail(for template: EntryTemplate) -> String {
+        input.list.value?.detail(for: template) ?? ""
     }
 }
 

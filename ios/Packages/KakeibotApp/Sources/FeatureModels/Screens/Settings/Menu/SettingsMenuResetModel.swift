@@ -23,54 +23,6 @@ public final class SettingsMenuResetModel: ScreenPerforming {
 }
 
 public extension SettingsMenuResetModel {
-    enum Prompt: Hashable, Sendable {
-        case deleteAll
-    }
-
-    struct Presented: ScreenEditable {
-        public var prompt = Shown<Prompt>()
-    }
-
-    @MainActor
-    struct Notices: ScreenNotices {
-        public let error: ErrorNotice
-
-        init(wait: ScreenWait) {
-            self.error = ErrorNotice(wait: wait)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class State: NoticesHolding {
-        public var presented = Presented()
-
-        public let notices: Notices
-        public let task = ModelTask()
-
-        init(wait: ScreenWait) {
-            self.notices = Notices(wait: wait)
-        }
-    }
-
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var count = 0
-        public internal(set) var hasSharedWallets = false
-    }
-
-    @MainActor
-    final class Output {
-        let input: Input
-
-        init(input: Input) {
-            self.input = input
-        }
-    }
-}
-
-public extension SettingsMenuResetModel {
     @discardableResult
     func prepare() async -> Bool {
         guard !state.task.isRunning else {
@@ -136,22 +88,5 @@ private extension SettingsMenuResetModel {
         }
 
         return false
-    }
-}
-
-public extension SettingsMenuResetModel.Output {
-    func message(isSyncing: Bool) -> String {
-        let amount = input.count.formatted(.number)
-        var text = "記録・評価額・スタンプなど\(amount)件を削除します。口座・カテゴリ・設定は残ります。元に戻せません。"
-
-        if isSyncing {
-            text += "ほかの端末からも消えます。"
-        }
-
-        if input.hasSharedWallets {
-            text += "共有中の口座の記録は残ります。"
-        }
-
-        return text
     }
 }

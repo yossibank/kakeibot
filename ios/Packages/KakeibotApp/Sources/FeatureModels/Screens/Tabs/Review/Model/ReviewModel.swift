@@ -26,69 +26,32 @@ public final class ReviewModel: ScreenModel {
     }
 }
 
-public extension ReviewModel {
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var today: LocalDate
-        public internal(set) var checkTime: Date
-        public internal(set) var scale: ReviewPeriod.Scale = .month
-        public internal(set) var kind: ReviewKind = .expense
-        public internal(set) var monthStartDay: MonthStartDay = .first
-        public internal(set) var weekStart: Weekday = .sunday
-        public internal(set) var budgets: [Budget] = []
-        public internal(set) var carryoverFrom: YearMonth?
-        public internal(set) var stampBook: StampBook?
-        public internal(set) var list: Loadable<EntryList> = .loading
-        public internal(set) var goals: [ReviewGoal] = []
-        public internal(set) var isStoreReviewClosed = true
-        public internal(set) var historyCount = 0
-        public internal(set) var seenReports: Set<String>?
-
-        var reasons: [String: String] = [:]
-        var notes: [String: String] = [:]
-        var noSpendDays: Set<LocalDate> = []
-        var recurrings: [Recurring] = []
-
-        init(
-            today: LocalDate,
-            checkTime: Date
-        ) {
-            self.today = today
-            self.checkTime = checkTime
-        }
-    }
-
-    @MainActor
-    final class Output {
-        let input: Input
-        let state: State
-        let summaries = DerivedTable<ClosedRange<LocalDate>, ReviewSummary>()
-        let moveLists = DerivedTable<ClosedRange<LocalDate>, [Move]>()
-        let upcomingTotals = DerivedTable<ClosedRange<LocalDate>, Int>()
-        let closingContents = DerivedTable<ClosingKey, ReviewClosing.Content>()
-
-        init(
-            input: Input,
-            state: State
-        ) {
-            self.input = input
-            self.state = state
-        }
-    }
-
-    struct Share: Equatable, Identifiable, Sendable {
-        public let id: Key
-        public let name: String
-        public let icon: Icon?
-        public let amount: Int
-        public let ratio: Double
-        public let usage: BudgetUsage?
+extension ReviewModel {
+    struct ClosingKey: Hashable {
+        let period: ReviewPeriod
+        let budgets: [Budget]
+        let carryoverFrom: YearMonth?
     }
 }
 
 public extension ReviewModel {
     static let loadFailedMessage = "記録を読めませんでした"
+
+    internal static let storeReviewEntries = 10
+
+    func choose(
+        _ id: Entry.ID,
+        in share: Share
+    ) {
+        let isRecurring = share.id == .recurring
+
+        if isRecurring,
+           let recurringId = output.recurringId(of: id) {
+            open(afterSheet: .recurring(recurringId))
+        } else {
+            open(afterSheet: .entry(id))
+        }
+    }
 
     func run() async {
         await loadSelection()
@@ -146,7 +109,7 @@ public extension ReviewModel {
         let from = scales.firstIndex(of: input.scale) ?? 0
         let to = scales.firstIndex(of: scale) ?? 0
 
-        state.restart(movingForward: to > from)
+        restart(movingForward: to > from)
         input.scale = scale
     }
 
@@ -163,12 +126,63 @@ public extension ReviewModel {
         }
     }
 
+    func refreshStoreReviewCard() async {
+        let isClosed = await (try? dependencies.database.setting(.storeReviewCardClosed)) ?? true
+        let count = await (try? dependencies.database.entryHistory().count) ?? 0
+
+        input.isStoreReviewClosed = isClosed
+        input.historyCount = count
+    }
+
+    func closeStoreReviewCard() async {
+        input.isStoreReviewClosed = true
+        try? await dependencies.database.setSetting(.storeReviewCardClosed, to: true)
+    }
+
+    func openStoreReview() async {
+        await closeStoreReviewCard()
+        try? await dependencies.database.setSetting(.storeReviewOpened, to: true)
+    }
+
+    func open(afterSheet opening: ReviewModel.Opening) {
+        state.presented.pending = opening
+        state.presented.analysisShare.closeAll()
+        state.presented.sheet.closeAll()
+    }
+
+    func takePending() -> ReviewModel.Opening? {
+        guard let pending = state.presented.pending else {
+            return nil
+        }
+
+        state.presented.pending = nil
+
+        return pending
+    }
+
     func move(by count: Int) {
-        state.move(by: count)
+        guard state.cursor.canMove(by: count) else {
+            return
+        }
+
+        state.cursor.move(by: count)
     }
 
     func moveToCurrent() {
-        state.moveToCurrent()
+        guard state.cursor.offset < 0 else {
+            return
+        }
+
+        state.cursor.moveToCurrent()
+    }
+}
+
+extension ReviewModel {
+    static let closingRows = 3
+    static let streakLimit = 120
+
+    func restart(movingForward isMovingForward: Bool) {
+        state.cursor.restart(movingForward: isMovingForward)
     }
 }
 
@@ -176,159 +190,86 @@ private extension ReviewModel {
     static let saveFailedMessage = "保存できませんでした"
 }
 
-public extension ReviewModel.Share {
-    enum Key: Hashable, Sendable {
-        case category(EntryCategory.ID)
-        case wallet(Wallet.ID)
-        case recurring
-        case move(ReviewModel.MoveKey)
-        case factor(ReviewModel.FactorKey)
-        case month(ReviewModel.MonthKey)
-    }
-}
-
 public extension ReviewModel.Output {
-    var period: ReviewPeriod {
-        let current = ReviewPeriod(
-            scale: input.scale,
-            containing: input.today,
-            monthStartDay: input.monthStartDay,
-            weekStart: input.weekStart
+    var showsStoreReviewCard: Bool {
+        !input.isStoreReviewClosed && input.historyCount >= ReviewModel.storeReviewEntries
+    }
+
+    var closingContent: ReviewClosing.Content {
+        let key = ReviewModel.ClosingKey(
+            period: period,
+            budgets: input.budgets,
+            carryoverFrom: input.carryoverFrom
         )
 
-        return current.adding(state.cursor.offset)
-    }
-
-    var canMoveForward: Bool {
-        state.cursor.offset < 0
-    }
-
-    var isCurrentPeriod: Bool {
-        state.cursor.isCurrent
-    }
-
-    var summary: ReviewSummary {
-        summary(in: period.range)
-    }
-
-    var previousSummary: ReviewSummary {
-        summary(in: period.comparisonRange(today: input.today))
-    }
-
-    var isComparingPartially: Bool {
-        period.range.contains(input.today)
-    }
-
-    var hasPreviousEntries: Bool {
-        let range = period.comparisonRange(today: input.today)
-        return entries.contains { range.contains($0.date) }
-    }
-
-    var total: Int {
-        total(of: input.kind)
-    }
-
-    var change: Int {
-        change(of: input.kind)
-    }
-
-    var stampTallies: [StampBook.Tally] {
-        input.stampBook?.tallies(in: period.range) ?? []
-    }
-
-    var entryType: Entry.Kind? {
-        input.kind.entryType
-    }
-
-    func total(of kind: ReviewKind) -> Int {
-        total(of: kind, in: summary)
-    }
-
-    func recurringId(of id: Entry.ID) -> Recurring.ID? {
-        entries.first { $0.id == id }?.recurringId
-    }
-
-    func change(of kind: ReviewKind) -> Int {
-        total(of: kind) - total(of: kind, in: previousSummary)
-    }
-
-    func rows(for share: ReviewModel.Share) -> [EntryRowItem] {
-        switch share.id {
-        case let .move(key):
-            return moveRows(to: key.walletId)
-        case let .factor(key):
-            return factorRows(of: key)
-        case let .month(key):
-            return monthRows(of: key)
-        case .category, .wallet, .recurring:
-            break
+        return closingContents.value(for: key) {
+            makeClosingContent()
         }
-
-        guard
-            let list = input.list.value,
-            let type = entryType
-        else {
-            return []
-        }
-
-        return entries
-            .filter { entry in
-                entry.type == type
-                    && period.range.contains(entry.date)
-                    && share.id.contains(entry)
-            }
-            .sorted { $0.date > $1.date }
-            .map { entry in
-                EntryRowItem.dated(entry, in: list)
-            }
-    }
-
-    func stampDays(of tally: StampBook.Tally) -> [LocalDate] {
-        input.stampBook?.days(of: tally, in: period.range) ?? []
-    }
-
-    func day(on date: LocalDate) -> EntryDay? {
-        input.list.value?.days.first { $0.date == date }
-    }
-
-    func canMove(by count: Int) -> Bool {
-        state.cursor.canMove(by: count)
-    }
-}
-
-extension ReviewModel.Output {
-    var entries: [Entry] {
-        input.list.value?.entries ?? []
     }
 }
 
 private extension ReviewModel.Output {
-    func summary(in range: ClosedRange<LocalDate>) -> ReviewSummary {
-        summaries.value(for: range) {
-            ReviewSummary(entries: entries, in: range)
+    var budgetStreak: Int {
+        var count = 0
+        var current = period
+
+        while count < ReviewModel.streakLimit,
+              let limit = budgetLimit(of: current),
+              ReviewSummary(entries: entries, in: current.range).expense.total <= limit {
+            count += 1
+            current = current.previous
         }
+
+        return count
     }
 
-    func total(
-        of kind: ReviewKind,
-        in summary: ReviewSummary
-    ) -> Int {
-        switch kind {
-        case .expense: summary.expense.total
-        case .income: summary.income.total
-        case .balance: summary.balance
-        }
-    }
-}
+    func makeClosingContent() -> ReviewClosing.Content {
+        let history = (1...ReviewModel.averagePeriods).map { period.adding(-$0).range }
+        let compare = ReviewCompare(entries: entries, in: period.range, history: history)
+        let spent = ReviewSummary(entries: entries, in: period.range).expense.total
+        let previous = period.previous.range
+        let hasPrevious = entries.contains { previous.contains($0.date) }
+        let previousTotal = ReviewSummary(entries: entries, in: previous).expense.total
+        let periods = (0..<ReviewModel.streakLimit).map { period.adding(-$0).range }
 
-extension ReviewModel.Share.Key {
-    func contains(_ entry: Entry) -> Bool {
-        switch self {
-        case let .category(id): entry.categoryId == id
-        case let .wallet(id): entry.walletId == id
-        case .recurring: entry.recurringId != nil
-        case .move, .factor, .month: false
-        }
+        let streak = ReviewStreak(
+            entries: entries,
+            noSpendDays: input.noSpendDays,
+            in: period.range
+        )
+
+        let continuing = ReviewStreak.continuing(
+            entries: entries,
+            noSpendDays: input.noSpendDays,
+            periods: periods
+        )
+
+        return ReviewClosing.Content(
+            scale: input.scale,
+            range: period.range,
+            weekStart: input.weekStart,
+            pace: pace,
+            spent: spent,
+            previousTotal: hasPrevious ? previousTotal : nil,
+            rows: compare.rows.prefix(ReviewModel.closingRows).map { row in
+                ReviewClosing.CompareRow(name: categoryName(of: row.categoryId), row: row)
+            },
+            averagePeriods: compare.periods,
+            special: compare.special.map { entry in
+                ReviewClosing.Special(
+                    date: entry.date,
+                    name: entry.memo ?? categoryName(of: entry.categoryId),
+                    amount: entry.amount
+                )
+            },
+            streak: streak,
+            continuing: continuing,
+            budgetStreak: budgetStreak
+        )
+    }
+
+    func categoryName(of id: EntryCategory.ID?) -> String {
+        id.flatMap { input.list.value?.categories[$0]?.name } ?? "未分類"
     }
 }
 

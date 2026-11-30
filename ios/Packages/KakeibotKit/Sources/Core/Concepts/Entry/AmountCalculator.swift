@@ -190,6 +190,17 @@ private extension AmountCalculator {
     }
 }
 
+public extension AmountCalculator.Operation {
+    var symbol: String {
+        switch self {
+        case .add: "＋"
+        case .subtract: "−"
+        case .multiply: "×"
+        case .divide: "÷"
+        }
+    }
+}
+
 private extension AmountCalculator.Operation {
     static let ceiling = Int128.max / 2
 

@@ -19,7 +19,7 @@ extension EntryCategory: IconBackedRecord {
     }
 }
 
-extension EntryCategory: ArchivableRow {
-    public static let ordering = OrderedRowWrite<EntryCategory>.sortable
-    public static let hiding = HidableRowWrite<EntryCategory>.hidable
+extension EntryCategory: Archivable {
+    public static let ordering = SortableWrite<EntryCategory>.sortable
+    public static let hiding = HidableWrite<EntryCategory>.hidable
 }

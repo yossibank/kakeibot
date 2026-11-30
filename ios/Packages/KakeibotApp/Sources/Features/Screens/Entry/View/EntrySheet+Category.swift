@@ -125,12 +125,12 @@ private extension EntrySheet {
             .scrollIndicators(.hidden)
             .frame(height: Self.pagerHeight + Self.liftInset * 2)
             .padding(-Self.liftInset)
-            .id(model.state.type)
+            .id(model.state.fields.type)
 
             if model.output.categoryPages.count > 1 {
                 PageDots(
                     count: model.output.categoryPages.count,
-                    current: model.state.screen.categoryPage ?? 0
+                    current: model.state.presented.screen.categoryPage ?? 0
                 )
             }
         }
@@ -224,7 +224,7 @@ private extension EntrySheet {
 
     var categoryPageBinding: Binding<Int?> {
         Binding {
-            model.state.screen.categoryPage
+            model.state.presented.screen.categoryPage
         } set: { page in
             model.showCategoryPage(page)
         }

@@ -94,6 +94,11 @@ extension ThemeListView {
 extension ThemeListView {
     static let space = "themes"
 
+    static let columns = Array(
+        repeating: GridItem(.flexible(), spacing: 12),
+        count: 3
+    )
+
     var offer: ThemeListModel.Offer? {
         model.state.offer
     }
@@ -162,46 +167,6 @@ private extension ThemeListView {
         .padding(.bottom, 8)
     }
 
-    var systemSection: some View {
-        let isCurrent = model.input.current == .system
-        let titleColor = isCurrent ? Palette.accentStrong : Palette.subtext
-
-        return VStack(alignment: .leading, spacing: 12) {
-            SettingsSectionTitle("自動")
-
-            LazyVGrid(columns: Self.columns, spacing: 20) {
-                Button {
-                    select(.system)
-                } label: {
-                    VStack(spacing: 8) {
-                        framed(systemPreview, isCurrent: isCurrent)
-
-                        Text(ThemeChoice.systemTitle)
-                            .textFont(.footnote)
-                            .foregroundStyle(titleColor)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-                    }
-                    .contentShape(.rect)
-                }
-                .buttonStyle(.plain)
-            }
-        }
-    }
-
-    var systemPreview: some View {
-        ThemePreview(palette: ThemePreset.white.palette)
-            .overlay {
-                ThemePreview(palette: ThemePreset.black.palette)
-                    .mask {
-                        HStack(spacing: 0) {
-                            Color.clear
-                            Color.black
-                        }
-                    }
-            }
-    }
-
     var customSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             SettingsSectionTitle("つくったテーマ")
@@ -261,11 +226,6 @@ private extension ThemeListView {
 }
 
 private extension ThemeListView {
-    static let columns = Array(
-        repeating: GridItem(.flexible(), spacing: 12),
-        count: 3
-    )
-
     var notes: [SettingsIntroCard.Note] {
         let select = SettingsIntroCard.Note("hand.tap", "押すと、そのテーマに切り替わります")
         let edit = SettingsIntroCard.Note("square.and.pencil", "つくったテーマは、もう一度押すと編集できます")

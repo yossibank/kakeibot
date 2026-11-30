@@ -32,47 +32,8 @@ public final class EntryReceiptFlow: ScreenPerforming {
     }
 }
 
-public extension EntryReceiptFlow {
-    enum Step: Hashable, Sendable {
-        case guide
-        case camera
-        case reading
-    }
-
-    enum Outcome: Equatable {
-        case unread
-        case read(itemCount: Int, hasAmount: Bool)
-    }
-
-    struct Fields: ScreenEditable {
-        public var hidesGuide = false
-    }
-
-    struct Presented: ScreenEditable {
-        public var offer = Shown<String>()
-
-        public internal(set) var step: Step?
-    }
-
-    @MainActor
-    @Observable
-    final class State {
-        public var fields = Fields()
-        public var presented = Presented()
-
-        public internal(set) var outcome = ScreenOutcome<Outcome>()
-    }
-
-    @MainActor
-    final class Output {
-        let state: State
-
-        init(state: State) {
-            self.state = state
-        }
-    }
-
-    internal struct Dependencies {
+extension EntryReceiptFlow {
+    struct Dependencies {
         let read: ([CGImage]) async -> ReceiptReading
         let prepare: @MainActor () -> Void
         let itemsDelay: Duration
@@ -90,21 +51,21 @@ public extension EntryReceiptFlow {
         isPro: Bool
     ) {
         guard model.output.canReadReceipt(isPro: isPro) else {
-            state.showOffer(Self.offerFeature)
+            showOffer(Self.offerFeature)
             return
         }
 
         dependencies.prepare()
-        state.open(showsGuide: model.output.showsReceiptGuide)
+        open(showsGuide: model.output.showsReceiptGuide)
     }
 
     func confirmGuide() {
         dependencies.prepare()
-        state.openCamera()
+        openCamera()
     }
 
     func cancel() {
-        state.close()
+        close()
     }
 
     func saveGuideChoice(for model: EntryModel) async {
@@ -115,20 +76,16 @@ public extension EntryReceiptFlow {
         await model.hideReceiptGuide()
     }
 
-    func closeOffer() {
-        state.closeOffer()
-    }
-
     @discardableResult
     func scan(
         _ pages: [CGImage],
         into model: EntryModel
     ) async -> Outcome {
-        state.startReading()
+        startReading()
 
         let reading = await dependencies.read(pages)
 
-        state.close()
+        close()
 
         guard !reading.isEmpty else {
             model.state.notices.error.show(Self.unreadMessage)
@@ -151,38 +108,32 @@ public extension EntryReceiptFlow {
 
         return outcome
     }
-}
-
-extension EntryReceiptFlow.State {
-    func showOffer(_ feature: String) {
-        presented.offer.show(feature)
-    }
 
     func closeOffer() {
-        presented.offer.closeAll()
+        state.presented.offer.closeAll()
+    }
+}
+
+extension EntryReceiptFlow {
+    func showOffer(_ feature: String) {
+        state.presented.offer.show(feature)
     }
 
     func open(showsGuide: Bool) {
-        presented.offer.closeAll()
-        fields.hidesGuide = false
-        presented.step = showsGuide ? .guide : .camera
+        state.presented.offer.closeAll()
+        state.fields.hidesGuide = false
+        state.presented.step = showsGuide ? .guide : .camera
     }
 
     func openCamera() {
-        presented.step = .camera
+        state.presented.step = .camera
     }
 
     func startReading() {
-        presented.step = .reading
+        state.presented.step = .reading
     }
 
     func close() {
-        presented.step = nil
-    }
-}
-
-public extension EntryReceiptFlow.Output {
-    var isScanning: Bool {
-        state.presented.step == .camera
+        state.presented.step = nil
     }
 }

@@ -40,7 +40,7 @@ public extension EntryModel.Output {
     }
 
     var fee: Int {
-        state.type == .transfer ? state.keypad.feeCalculator.amount : 0
+        state.fields.type == .transfer ? state.keypad.feeCalculator.amount : 0
     }
 
     var canSave: Bool {
@@ -77,12 +77,28 @@ public extension EntryModel.Output {
 
         return parts.joined(separator: " ")
     }
+
+    func balance(of wallet: Wallet) -> Int? {
+        balances[wallet.id]
+    }
+
+    func balanceText(of wallet: Wallet) -> String? {
+        guard let balance = balance(of: wallet) else {
+            return nil
+        }
+
+        switch wallet.kind.role {
+        case .loan: return "残り \(Yen.text(max(-balance, 0)))"
+        case .investment: return "評価額 \(Yen.text(balance))"
+        case .onHand, .card: return "残高 \(Yen.text(balance))"
+        }
+    }
 }
 
 extension EntryModel.Output {
     var snapshot: EntryModel.Snapshot {
         EntryModel.Snapshot(
-            type: state.type,
+            type: state.fields.type,
             calculator: state.keypad.calculator,
             feeCalculator: state.keypad.feeCalculator,
             payment: state.payment,
@@ -100,13 +116,13 @@ extension EntryModel.Output {
         }
 
         let templateId = input.allTemplates
-            .first { $0.id == state.filled.templateId && $0.type == state.type }?
+            .first { $0.id == state.fields.filled.templateId && $0.type == state.fields.type }?
             .id
 
         let billMonth = billChoices.isEmpty ? nil : state.payment.billMonth
 
         return EntryDraft(
-            type: state.type,
+            type: state.fields.type,
             amount: amount,
             date: state.payment.date,
             categoryId: state.category.id,
@@ -133,6 +149,41 @@ extension EntryModel.Output {
         let ordered = (used + Entry.feeChoices).filter { seen.insert($0).inserted }
 
         return Array(ordered.prefix(Entry.feeChoices.count))
+    }
+
+    var balances: [Wallet.ID: Int] {
+        balancesCache.value {
+            latestBalances
+        }
+    }
+
+    var latestBalances: [Wallet.ID: Int] {
+        guard let list = input.history else {
+            return [:]
+        }
+
+        let editingId = input.editingId
+
+        let entries = list.entries
+            .filter { $0.id != editingId && !Self.isFee($0, of: editingId) }
+
+        let related = Wallet.entriesByWallet(entries)
+        let valuations = list.valuations
+        let adjustments = list.adjustments
+        let today = input.today
+
+        let pairs = wallets.map { wallet in
+            let balance = wallet.balance(
+                with: related[wallet.id] ?? [],
+                valuations: valuations,
+                adjustments: adjustments,
+                through: today
+            )
+
+            return (wallet.id, balance)
+        }
+
+        return Dictionary(uniqueKeysWithValues: pairs)
     }
 
     func label(for entry: Entry) -> String {

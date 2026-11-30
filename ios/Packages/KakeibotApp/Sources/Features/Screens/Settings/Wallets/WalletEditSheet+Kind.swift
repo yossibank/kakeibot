@@ -29,7 +29,7 @@ extension WalletEditSheet {
     )
 
     var kindChooser: some View {
-        SettingsFormSection("種類", value: model.state.kind.title) {
+        SettingsFormSection("種類", value: model.state.fields.kind.title) {
             VStack(alignment: .leading, spacing: 12) {
                 ForEach(KindGroup.allCases, id: \.self) { group in
                     kindGroup(group)
@@ -62,7 +62,7 @@ extension WalletEditSheet {
     }
 
     func kindButton(_ kind: Wallet.Kind) -> some View {
-        let isSelected = model.state.kind == kind
+        let isSelected = model.state.fields.kind == kind
         let textColor = isSelected ? Palette.accentStrong : Palette.subtext
         let fill = isSelected ? Palette.lit.opacity(.subtle) : Color.clear
         let stroke = isSelected ? Palette.accent : Palette.accent.opacity(.soft)

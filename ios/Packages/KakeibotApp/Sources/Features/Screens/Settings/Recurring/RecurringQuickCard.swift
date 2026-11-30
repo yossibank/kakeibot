@@ -20,7 +20,7 @@ struct RecurringQuickCard: View {
                 }
             }
 
-            if model.state.type != .transfer {
+            if model.state.fields.type != .transfer {
                 SettingsFormSection("カテゴリ") {
                     categoryGrid
                 }
@@ -34,7 +34,7 @@ struct RecurringQuickCard: View {
                 walletGrid
             }
 
-            if model.state.type == .transfer {
+            if model.state.fields.type == .transfer {
                 SettingsFormSection(
                     RecurringEditModel.destinationTitle,
                     value: model.output.selectedDestination?.name,

@@ -69,6 +69,24 @@ public extension Entry {
     }
 }
 
+public extension Entry {
+    static let feeChoices = [110, 220, 330, 440]
+}
+
+public extension Entry.Kind {
+    var categoryKind: EntryCategory.Kind? {
+        EntryCategory.Kind(rawValue: rawValue)
+    }
+
+    var name: String {
+        switch self {
+        case .expense: "支出"
+        case .income: "収入"
+        case .transfer: "振替"
+        }
+    }
+}
+
 extension Entry: Codable {
     enum CodingKeys: String, CodingKey {
         case id

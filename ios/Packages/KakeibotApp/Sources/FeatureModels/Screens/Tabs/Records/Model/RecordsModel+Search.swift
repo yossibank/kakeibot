@@ -1,4 +1,6 @@
 import Core
+import Foundation
+import Observation
 import Store
 
 public extension RecordsModel {
@@ -39,6 +41,15 @@ public extension RecordsModel {
             state.notices.error.show(Self.saveFailedMessage, for: error)
         }
     }
+
+    func openSearch() {
+        state.fields.isSearching = true
+    }
+
+    func closeSearch() {
+        state.fields.isSearching = false
+        state.fields.searchText = ""
+    }
 }
 
 private extension RecordsModel {
@@ -48,5 +59,25 @@ private extension RecordsModel {
         } catch {
             state.notices.error.show(Self.saveFailedMessage, for: error)
         }
+    }
+}
+
+public extension RecordsModel.Output {
+    var searchSummary: RecordsModel.SearchSummary? {
+        let days = searchDays
+
+        guard
+            let first = days.last?.date,
+            let last = days.first?.date
+        else {
+            return nil
+        }
+
+        return RecordsModel.SearchSummary(
+            count: days.reduce(0) { $0 + $1.entries.count },
+            expenseTotal: days.expenseTotal,
+            incomeTotal: days.incomeTotal,
+            range: first...last
+        )
     }
 }

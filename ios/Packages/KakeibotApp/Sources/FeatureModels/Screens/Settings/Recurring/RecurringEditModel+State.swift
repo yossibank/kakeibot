@@ -44,6 +44,7 @@ public extension RecurringEditModel {
         public internal(set) var walletId: Wallet.ID?
         public internal(set) var categoryId: EntryCategory.ID?
         public internal(set) var toWalletId: Wallet.ID?
+        public internal(set) var type: Entry.Kind
     }
 
     struct Presented: ScreenEditable {
@@ -72,7 +73,6 @@ public extension RecurringEditModel {
 
         public internal(set) var repayment = Repayment()
         public internal(set) var submodels = Submodels()
-        public internal(set) var type: Entry.Kind
 
         public let notices: Notices
 
@@ -83,7 +83,6 @@ public extension RecurringEditModel {
             wait: ScreenWait
         ) {
             self.notices = Notices(wait: wait)
-            self.type = type
 
             self.fields = Fields(
                 schedule: Schedule(
@@ -91,43 +90,10 @@ public extension RecurringEditModel {
                     day: today.day,
                     startDate: today,
                     isOpen: isScheduleOpen
-                )
+                ),
+                type: type
             )
         }
-    }
-}
-
-public extension RecurringEditModel {
-    func useAutoCount() {
-        state.useAutoCount()
-    }
-
-    func setWallet(_ id: Wallet.ID?) {
-        state.setWallet(id)
-    }
-
-    func selectDestination(_ id: Wallet.ID) {
-        state.selectDestination(id)
-    }
-
-    func press(_ key: AmountCalculator.Key) {
-        state.press(key)
-    }
-
-    func pressFee(_ key: AmountCalculator.Key) {
-        state.pressFee(key)
-    }
-
-    func setFee(_ amount: Int) {
-        state.setFee(amount)
-    }
-
-    func choose(_ shift: HolidayShift) {
-        state.choose(shift)
-    }
-
-    func toggleSchedule() {
-        state.toggleSchedule()
     }
 }
 
@@ -167,63 +133,5 @@ extension RecurringEditModel.Schedule {
 
     mutating func load(_ shift: HolidayShift) {
         holidayShift = shift
-    }
-}
-
-extension RecurringEditModel.State {
-    func useAutoCount() {
-        repayment.useAutoCount()
-    }
-
-    func setWallet(_ id: Wallet.ID?) {
-        guard id != fields.walletId else {
-            return
-        }
-
-        fields.walletId = id
-        fields.billShift = 0
-    }
-
-    func selectDestination(_ id: Wallet.ID) {
-        fields.toWalletId = id
-    }
-
-    func press(_ key: AmountCalculator.Key) {
-        submodels.amount.press(key)
-    }
-
-    func pressFee(_ key: AmountCalculator.Key) {
-        submodels.fee.press(key)
-    }
-
-    func setFee(_ amount: Int) {
-        submodels.fee = AmountCalculator(amount: amount)
-    }
-
-    func choose(_ shift: HolidayShift) {
-        fields.schedule.choose(shift)
-    }
-
-    func toggleSchedule() {
-        fields.schedule.isOpen.toggle()
-    }
-
-    func apply(_ draft: RecurringDraft) {
-        type = draft.type
-        submodels.amount = AmountCalculator(amount: draft.amount)
-        fields.categoryId = draft.categoryId
-        fields.walletId = draft.walletId
-        fields.toWalletId = draft.toWalletId
-        fields.memo = draft.memo
-        fields.schedule.frequency = draft.frequency
-        fields.schedule.month = draft.month
-        fields.schedule.day = draft.day
-        fields.schedule.load(draft.holidayShift)
-        fields.schedule.closingDay = draft.closingDay
-        submodels.fee = AmountCalculator(amount: draft.fee)
-        fields.billShift = draft.billShift
-        fields.schedule.startDate = draft.startDate
-        fields.schedule.endDate = draft.endDate
-        fields.schedule.remindDaysBefore = draft.remindDaysBefore
     }
 }

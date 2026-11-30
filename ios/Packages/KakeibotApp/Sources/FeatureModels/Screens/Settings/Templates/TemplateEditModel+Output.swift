@@ -23,17 +23,17 @@ public extension TemplateEditModel.Output {
     }
 
     var typeName: String {
-        state.type == .income ? "収入" : "支出"
+        input.type == .income ? "収入" : "支出"
     }
 
     var walletTitle: String {
-        state.type == .income ? "入金先" : "支払い元"
+        input.type == .income ? "入金先" : "支払い元"
     }
 
     var draft: EntryTemplateDraft {
         EntryTemplateDraft(
             name: state.fields.name,
-            type: state.type,
+            type: input.type,
             amount: amount,
             categoryId: state.fields.categoryId,
             tagId: state.fields.tagId,
@@ -48,7 +48,7 @@ public extension TemplateEditModel.Output {
     }
 
     var categories: [EntryCategory] {
-        input.options?.categories(of: state.type) ?? []
+        input.options?.categories(of: input.type) ?? []
     }
 
     var wallets: [Wallet] {

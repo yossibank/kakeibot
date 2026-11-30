@@ -33,52 +33,6 @@ public final class CategoryEditModel: ScreenPerforming {
     }
 }
 
-public extension CategoryEditModel {
-    struct EditingTag: Identifiable, Hashable, Sendable {
-        public let id: UUID
-
-        public var draft: EntryTagDraft
-    }
-
-    @MainActor
-    @Observable
-    final class Input {
-        public internal(set) var hasEntries = false
-        public internal(set) var baseline: Snapshot?
-        public internal(set) var isHidden = false
-
-        public let kind: EntryCategory.Kind
-        public let editingId: EntryCategory.ID?
-
-        init(
-            kind: EntryCategory.Kind,
-            editingId: EntryCategory.ID?
-        ) {
-            self.kind = kind
-            self.editingId = editingId
-        }
-    }
-
-    @MainActor
-    final class Output {
-        let input: Input
-        let state: State
-
-        init(
-            input: Input,
-            state: State
-        ) {
-            self.input = input
-            self.state = state
-        }
-    }
-
-    struct Snapshot: Equatable {
-        let draft: EntryCategoryDraft
-        let tags: [EntryTagDraft]
-    }
-}
-
 extension CategoryEditModel {
     @MainActor
     struct Source {
@@ -128,7 +82,7 @@ public extension CategoryEditModel {
             let loaded = EntryCategoryDraft(category, icon: icon)
             let tags = list.tags.filter { $0.categoryId == editingId }
 
-            state.apply(loaded, tags: tags.map(EditingTag.init))
+            apply(loaded, tags: tags.map(EditingTag.init))
             input.hasEntries = entries.contains { $0.categoryId == editingId }
             input.isHidden = category.archivedAt != nil
             input.baseline = output.snapshot
@@ -141,47 +95,48 @@ public extension CategoryEditModel {
     func save() async -> EntryCategory? {
         await source.store()
     }
+
+    func setIgnoresKeyboard(_ ignores: Bool) {
+        if state.presented.ignoresKeyboard != ignores {
+            state.presented.ignoresKeyboard = ignores
+        }
+    }
 }
 
 extension CategoryEditModel {
     var source: Source {
         Source(state: state, input: input, output: output, parts: dependencies)
     }
+
+    static func message(for problem: EntryTagDraft.Problem) -> String {
+        switch problem {
+        case .emptyName: "タグの名前を入れてください"
+        case .nameTooLong: "タグは \(EntryTagDraft.maxNameLength) 文字までです"
+        case .duplicateName: "同じ名前のタグがあります"
+        }
+    }
+
+    func apply(
+        _ draft: EntryCategoryDraft,
+        tags: [CategoryEditModel.EditingTag]
+    ) {
+        state.fields.name = draft.name
+        state.submodels.icon.apply(draft.icon)
+        state.fields.tags = tags
+    }
+
+    func check(
+        _ tag: EntryTagDraft,
+        among others: [EntryTagDraft]
+    ) -> Bool {
+        state.presented.tagRejection = tag.problems(among: others).first
+        return state.presented.tagRejection == nil
+    }
 }
 
 private extension CategoryEditModel {
     static let loadFailedMessage = "カテゴリを読めませんでした"
     static let inUseMessage = "記録があるので削除できません。非表示にできます"
-}
-
-public extension CategoryEditModel.Output {
-    var iconColor: String {
-        state.submodels.icon.state.fields.color
-    }
-
-    var draft: EntryCategoryDraft {
-        EntryCategoryDraft(
-            kind: input.kind,
-            name: state.fields.name,
-            mark: state.submodels.icon.mark,
-            color: state.submodels.icon.state.fields.color
-        )
-    }
-}
-
-extension CategoryEditModel.Output {
-    var snapshot: CategoryEditModel.Snapshot {
-        CategoryEditModel.Snapshot(
-            draft: draft,
-            tags: state.fields.tags.map(\.draft)
-        )
-    }
-}
-
-extension CategoryEditModel.EditingTag {
-    init(_ tag: EntryTag) {
-        self.init(id: UUID(), draft: EntryTagDraft(tag))
-    }
 }
 
 extension CategoryEditModel.Source: EditFlowSource {

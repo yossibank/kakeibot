@@ -12,15 +12,15 @@ extension EntryModelTests {
         model.resetDeck()
 
         model.show(.fee)
-        let fee = model.state.screen
+        let fee = model.state.presented.screen
         let feeTarget = model.state.keypad.target
         model.show(.transfer)
 
         #expect(fee.deck == .fee)
         #expect(fee.isForward)
         #expect(feeTarget == .fee)
-        #expect(model.state.screen.deck == .transfer)
-        #expect(!model.state.screen.isForward)
+        #expect(model.state.presented.screen.deck == .transfer)
+        #expect(!model.state.presented.screen.isForward)
         #expect(model.state.keypad.target == .amount)
     }
 
@@ -33,7 +33,7 @@ extension EntryModelTests {
 
         model.resetDeck()
 
-        #expect(model.state.screen.deck == .transfer)
+        #expect(model.state.presented.screen.deck == .transfer)
         #expect(model.state.keypad.target == .amount)
     }
 
@@ -43,12 +43,12 @@ extension EntryModelTests {
         model.show(.date)
 
         model.select(.transfer)
-        let transfer = model.state.screen.deck
+        let transfer = model.state.presented.screen.deck
         model.show(.amount)
         model.select(.income)
 
         #expect(transfer == .transfer)
-        #expect(model.state.screen.deck == .category)
+        #expect(model.state.presented.screen.deck == .category)
     }
 
     @Test
@@ -58,7 +58,7 @@ extension EntryModelTests {
 
         model.place(.fee)
 
-        #expect(model.state.screen.deck == .fee)
+        #expect(model.state.presented.screen.deck == .fee)
         #expect(model.state.keypad.target == .amount)
     }
 
@@ -66,17 +66,17 @@ extension EntryModelTests {
     func endsWalletEditingWhenWalletDeckOpensAgain() async throws {
         let model = try await Self.newModel()
         model.show(.wallet(.source))
-        model.state.screen.wallets.isEditing = true
+        model.state.presented.screen.wallets.isEditing = true
 
         model.show(.wallet(.source))
-        let kept = model.state.screen.wallets.isEditing
+        let kept = model.state.presented.screen.wallets.isEditing
         model.show(.amount)
-        let left = model.state.screen.wallets.isEditing
+        let left = model.state.presented.screen.wallets.isEditing
         model.show(.wallet(.source))
 
         #expect(kept)
         #expect(left)
-        #expect(!model.state.screen.wallets.isEditing)
+        #expect(!model.state.presented.screen.wallets.isEditing)
     }
 
     @Test
@@ -92,13 +92,13 @@ extension EntryModelTests {
 
         try await model.addCategory(#require(added))
         model.showSelectedCategory()
-        let page = model.state.screen.categoryPage
+        let page = model.state.presented.screen.categoryPage
         model.setCategory(model.output.categories.first?.id)
         model.showSelectedCategory()
 
         #expect(model.output.categoryPages.count > 1)
         #expect(page == model.output.categoryPages.count - 1)
-        #expect(model.state.screen.categoryPage == 0)
+        #expect(model.state.presented.screen.categoryPage == 0)
     }
 
     @Test
@@ -143,7 +143,7 @@ extension EntryModelTests {
         model.openMenu(for: category)
         model.editMemo(true)
         let menu = model.state.presented.overlay.current
-        let isEditingMemo = model.state.screen.isEditingMemo
+        let isEditingMemo = model.state.presented.screen.isEditingMemo
         model.confirmDiscard()
         let discard = model.state.presented.overlay.current
         model.closeMenu()
@@ -154,7 +154,7 @@ extension EntryModelTests {
         #expect(discard == .discard)
         #expect(discard?.menuCategory == nil)
         #expect(model.state.presented.overlay[.discard])
-        #expect(!model.state.screen.isEditingMemo)
+        #expect(!model.state.presented.screen.isEditingMemo)
     }
 
     @Test
@@ -181,12 +181,12 @@ extension EntryModelTests {
 
         model.openBills(true)
         model.showBills(true)
-        let shown = model.state.screen.wallets
+        let shown = model.state.presented.screen.wallets
         model.openBills(false)
 
         #expect(shown.isBillOpen)
         #expect(shown.isBillShown)
-        #expect(!model.state.screen.wallets.isBillOpen)
-        #expect(model.state.screen.wallets.isBillShown)
+        #expect(!model.state.presented.screen.wallets.isBillOpen)
+        #expect(model.state.presented.screen.wallets.isBillShown)
     }
 }
