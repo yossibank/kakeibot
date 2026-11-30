@@ -48,7 +48,7 @@ public struct RecordsRewardSheet: View {
             RewardRuleEditSheet(model: model.rewardRuleEditModel())
         }
         .onAppear {
-            model.state.finishAddingMark()
+            model.finishAddingMark()
         }
         .haptic(.success, trigger: model.output.rewardTotal(on: date))
     }

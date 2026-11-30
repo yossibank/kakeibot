@@ -122,7 +122,7 @@ extension EntryVoiceFlowTests {
 
         model.apply(VoiceReading(amount: 300, date: setup.date.adding(days: -1), memo: "本屋"))
         let fromVoice = model.output.isDateFromVoice
-        model.state.setDate(setup.date)
+        model.setDate(setup.date)
 
         #expect(fromVoice)
         #expect(!model.output.isDateFromVoice)

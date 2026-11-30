@@ -9,9 +9,9 @@ extension EntrySheet {
             model.state.presented.overlay.current?.sheet
         } set: { sheet in
             if let sheet {
-                model.state.open(sheet)
+                model.open(sheet)
             } else {
-                model.state.closeSheet()
+                model.closeSheet()
             }
         }
     }
@@ -73,7 +73,7 @@ extension EntrySheet {
     }
 
     func open(_ sheet: EntryModel.Sheet) {
-        model.state.open(sheet)
+        model.open(sheet)
     }
 
     func reloadAfterSheet() {

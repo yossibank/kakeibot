@@ -225,9 +225,15 @@ public extension OnboardingModel.Output {
     }
 }
 
-public extension OnboardingModel.State {
+extension OnboardingModel.State {
     func open(_ item: SetupItem) {
         fields.path.append(item)
+    }
+}
+
+public extension OnboardingModel {
+    func open(_ item: SetupItem) {
+        state.open(item)
     }
 }
 

@@ -61,7 +61,7 @@ struct AssetsRewardGoalEditModelTests {
 
         let changedBeforeEdit = model.flow.output.isChanged
 
-        model.state.press(.digit(5))
+        model.press(.digit(5))
         let changedAfterEdit = model.flow.output.isChanged
 
         #expect(!changedBeforeEdit)
@@ -73,8 +73,8 @@ struct AssetsRewardGoalEditModelTests {
         let database = try AppDatabase.inMemory()
         let model = AssetsRewardGoalEditModel(parts: .system(database))
         model.state.fields.name = "新しい靴"
-        model.state.press(.digit(5))
-        model.state.press(.doubleZero)
+        model.press(.digit(5))
+        model.press(.doubleZero)
 
         let isSaved = await model.save() != nil
         let goals = try await database.rewardBank().waitingGoals
@@ -89,7 +89,7 @@ struct AssetsRewardGoalEditModelTests {
         let database = try AppDatabase.inMemory()
         let model = AssetsRewardGoalEditModel(parts: .system(database))
         model.state.fields.name = "新しい靴"
-        model.state.press(.digit(5))
+        model.press(.digit(5))
         try await database.failWrites(to: "reward_goal")
 
         let isSaved = await model.save() != nil

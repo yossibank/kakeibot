@@ -51,11 +51,19 @@ public extension BackupModel.State {
     var doneMessage: String? {
         notices.done?.message
     }
+}
 
+extension BackupModel.State {
     func press(_ row: BackupModel.Row) {
         if presented.pressed != row {
             presented.pressed = row
         }
+    }
+}
+
+public extension BackupModel {
+    func press(_ row: BackupModel.Row) {
+        state.press(row)
     }
 }
 

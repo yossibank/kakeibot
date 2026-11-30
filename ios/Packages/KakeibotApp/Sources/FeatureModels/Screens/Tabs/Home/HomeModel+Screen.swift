@@ -6,7 +6,7 @@ public extension HomeModel {
     }
 }
 
-public extension HomeModel.State {
+extension HomeModel.State {
     func pickStampDay(_ date: LocalDate) {
         pendingDay.pick(date)
         presented.stamp.closeAll()
@@ -41,5 +41,27 @@ public extension HomeModel.State {
 
         presented.customized = nil
         presented.glow.show(customized)
+    }
+}
+
+public extension HomeModel {
+    func pickStampDay(_ date: LocalDate) {
+        state.pickStampDay(date)
+    }
+
+    func takePendingDay() -> LocalDate? {
+        state.takePendingDay()
+    }
+
+    func closeShelf() {
+        state.closeShelf()
+    }
+
+    func customize(_ item: SetupItem) {
+        state.customize(item)
+    }
+
+    func finishCustomizing() {
+        state.finishCustomizing()
     }
 }

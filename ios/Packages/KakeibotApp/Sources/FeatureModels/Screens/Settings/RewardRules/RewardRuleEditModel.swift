@@ -181,9 +181,15 @@ public extension RewardRuleEditModel.Output {
     }
 }
 
-public extension RewardRuleEditModel.State {
+extension RewardRuleEditModel.State {
     func press(_ key: AmountCalculator.Key) {
         submodels.calculator.press(key)
+    }
+}
+
+public extension RewardRuleEditModel {
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
     }
 }
 

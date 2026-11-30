@@ -8,7 +8,7 @@ struct WhatsNewModelTests {
         let oldest = try #require(WhatsNewRelease.all.last)
         let model = WhatsNewModel(seenVersion: nil, version: WhatsNewRelease.latestVersion)
 
-        model.state.choose(oldest.version)
+        model.choose(oldest.version)
 
         #expect(model.state.fields.version == oldest.version)
         #expect(model.output.release?.version == oldest.version)

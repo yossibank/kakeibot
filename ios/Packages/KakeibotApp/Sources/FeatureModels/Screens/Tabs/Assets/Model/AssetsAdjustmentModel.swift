@@ -154,9 +154,15 @@ public extension AssetsAdjustmentModel.Output {
     }
 }
 
-public extension AssetsAdjustmentModel.State {
+extension AssetsAdjustmentModel.State {
     func press(_ key: AmountCalculator.Key) {
         submodels.calculator.press(key)
+    }
+}
+
+public extension AssetsAdjustmentModel {
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
     }
 }
 

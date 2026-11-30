@@ -206,7 +206,7 @@ private extension AssetsView {
         let shape = RoundedRectangle(cornerRadius: corner.radius(12))
 
         return Button {
-            model.state.present(.adjustment(row))
+            model.present(.adjustment(row))
         } label: {
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 8) {
@@ -279,7 +279,7 @@ private extension AssetsView {
 
         if count > 0 {
             Button {
-                model.state.present(.entries(.unpaid(rows)))
+                model.present(.entries(.unpaid(rows)))
             } label: {
                 HStack(spacing: 4) {
                     Label(

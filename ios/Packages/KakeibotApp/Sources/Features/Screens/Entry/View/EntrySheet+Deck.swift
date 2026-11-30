@@ -66,7 +66,7 @@ extension EntrySheet {
         }
 
         withAnimation(.snappy) {
-            model.state.show(next)
+            model.show(next)
         }
     }
 
@@ -169,7 +169,7 @@ private extension EntrySheet {
                     choices: model.output.feeChoices,
                     selection: model.output.fee
                 ) { amount in
-                    model.state.setFee(amount)
+                    model.setFee(amount)
                 }
                 .padding(.top, Self.legendSpace)
             } else if !voice.output.isActive {
@@ -192,7 +192,7 @@ private extension EntrySheet {
                         calculator: model.output.activeCalculator,
                         maxKeyHeight: Self.maxKeyHeight
                     ) { key in
-                        model.state.press(key)
+                        model.press(key)
                     }
                 }
             }
@@ -331,7 +331,7 @@ private extension EntrySheet {
             },
             set: { date in
                 withAnimation(.snappy) {
-                    model.state.setDate(date)
+                    model.setDate(date)
                 }
             }
         )

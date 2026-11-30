@@ -16,7 +16,7 @@ extension MainView {
                 onShowRecords: {
                     records.openCurrentMonth()
 
-                    model.state.select(.records)
+                    model.select(.records)
                 },
                 onAddEntry: model.addEntry(on:),
                 onRetry: retry,

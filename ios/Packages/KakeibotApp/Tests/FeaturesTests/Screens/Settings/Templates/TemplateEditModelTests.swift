@@ -12,11 +12,11 @@ struct TemplateEditModelTests {
         let database = try Self.database()
         let model = TemplateEditModel(parts: .system(database), type: .income)
 
-        model.state.press(.digit(1))
-        model.state.press(.doubleZero)
+        model.press(.digit(1))
+        model.press(.doubleZero)
         let typed = model.output.amount
 
-        model.state.press(.clear)
+        model.press(.clear)
 
         #expect(typed == 100)
         #expect(model.output.amount == nil)
@@ -62,9 +62,9 @@ struct TemplateEditModelTests {
         let refused = await model.save()
         let refusal = model.state.notices.error.message
         model.state.fields.name = "ランチ"
-        model.state.press(.digit(9))
-        model.state.press(.digit(8))
-        model.state.press(.digit(0))
+        model.press(.digit(9))
+        model.press(.digit(8))
+        model.press(.digit(0))
 
         let saved = await model.save()
         let templates = try await database.templates()
@@ -132,7 +132,7 @@ struct TemplateEditModelTests {
         await model.load()
         await model.save()
 
-        model.state.press(.digit(9))
+        model.press(.digit(9))
 
         #expect(model.state.notices.error.message == "名前を入れてください")
     }

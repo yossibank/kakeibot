@@ -21,14 +21,14 @@ extension MainModelTests {
         let setup = try await TemplateSetup()
         let model = Self.model(setup)
 
-        model.state.changeScene(to: .inactive)
-        model.state.changeScene(to: .active)
+        model.changeScene(to: .inactive)
+        model.changeScene(to: .active)
         let afterInactive = model.state.round.count
-        model.state.changeScene(to: .background)
-        model.state.changeScene(to: .inactive)
-        model.state.changeScene(to: .active)
+        model.changeScene(to: .background)
+        model.changeScene(to: .inactive)
+        model.changeScene(to: .active)
         let afterBackground = model.state.round.count
-        model.state.changeScene(to: .active)
+        model.changeScene(to: .active)
 
         #expect(afterInactive == 0)
         #expect(afterBackground == 1)
@@ -50,7 +50,7 @@ extension MainModelTests {
         let setup = try await TemplateSetup()
         let model = Self.model(setup)
 
-        model.state.hideTabNotices()
+        model.hideTabNotices()
 
         #expect(model.state.notices.round == 1)
         #expect(model.state.round.count == 0)

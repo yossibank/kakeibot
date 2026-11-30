@@ -12,9 +12,10 @@ public extension TemplateEditModel {
         public var name = ""
         public var memo = ""
         public var billShift = 0
-        public var walletId: Wallet.ID?
-        public var categoryId: EntryCategory.ID?
-        public var tagId: EntryTag.ID?
+
+        public internal(set) var walletId: Wallet.ID?
+        public internal(set) var categoryId: EntryCategory.ID?
+        public internal(set) var tagId: EntryTag.ID?
     }
 
     struct Presented: ScreenEditable {
@@ -58,7 +59,7 @@ public extension TemplateEditModel {
     }
 }
 
-public extension TemplateEditModel.State {
+extension TemplateEditModel.State {
     func setWallet(_ id: Wallet.ID?) {
         guard id != fields.walletId else {
             return
@@ -83,6 +84,24 @@ public extension TemplateEditModel.State {
 
     func press(_ key: AmountCalculator.Key) {
         submodels.calculator.press(key)
+    }
+}
+
+public extension TemplateEditModel {
+    func setWallet(_ id: Wallet.ID?) {
+        state.setWallet(id)
+    }
+
+    func setCategory(_ id: EntryCategory.ID?) {
+        state.setCategory(id)
+    }
+
+    func toggleTag(_ id: EntryTag.ID) {
+        state.toggleTag(id)
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
     }
 }
 

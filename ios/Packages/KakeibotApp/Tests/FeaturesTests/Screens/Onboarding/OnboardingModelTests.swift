@@ -58,7 +58,7 @@ struct OnboardingModelTests {
             newsVersion: WhatsNewRelease.latestVersion
         )
 
-        model.state.open(.wallets)
+        model.open(.wallets)
 
         #expect(model.state.fields.path == [.wallets])
     }

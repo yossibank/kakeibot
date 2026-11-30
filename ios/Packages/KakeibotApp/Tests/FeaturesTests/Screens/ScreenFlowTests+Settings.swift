@@ -43,7 +43,7 @@ extension ScreenFlowTests {
         #expect(tabs.review.output.total == 1200)
         #expect(tabs.assets.output.currentMonth == tabs.home.output.month)
 
-        tabs.records.state.move(months: -1)
+        tabs.records.move(months: -1)
         tabs.review.move(by: -1)
         tabs.close()
 
@@ -85,7 +85,7 @@ extension ScreenFlowTests {
         settings.startEditing(.total)
 
         for key in AmountCalculator.Key.digits(of: 30000) {
-            settings.state.press(key)
+            settings.press(key)
         }
 
         await settings.save()

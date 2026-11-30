@@ -60,7 +60,9 @@ public extension AssetsModel.State {
     var isEditingRules: Bool {
         presented.rewardChild.isShowing(.rules)
     }
+}
 
+extension AssetsModel.State {
     func present(_ sheet: AssetsModel.Sheet) {
         if sheet == .reward {
             presented.reward = AssetsModel.RewardSheet()
@@ -90,6 +92,28 @@ public extension AssetsModel.State {
         presented.pending = nil
 
         return pending
+    }
+}
+
+public extension AssetsModel {
+    func present(_ sheet: AssetsModel.Sheet) {
+        state.present(sheet)
+    }
+
+    func editGoal(_ goal: RewardGoal?) {
+        state.editGoal(goal)
+    }
+
+    func toggleGuide() {
+        state.toggleGuide()
+    }
+
+    func open(afterSheet opening: AssetsModel.Opening) {
+        state.open(afterSheet: opening)
+    }
+
+    func takePending() -> AssetsModel.Opening? {
+        state.takePending()
     }
 }
 

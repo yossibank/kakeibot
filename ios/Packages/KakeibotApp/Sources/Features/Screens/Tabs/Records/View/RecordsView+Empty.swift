@@ -16,7 +16,7 @@ extension RecordsView {
 
     func clearFilter() {
         withAnimation(.snappy) {
-            model.state.clearFilter()
+            model.clearFilter()
         }
     }
 }

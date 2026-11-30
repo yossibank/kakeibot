@@ -21,13 +21,13 @@ extension ReviewModelTests {
 
         model.state.presented.sheet.show(.share(share))
 
-        let empty = model.state.takePending()
+        let empty = model.takePending()
 
         model.choose(id, in: share)
 
         let sheetAfterChoice = model.state.presented.sheet.current?.id
-        let first = model.state.takePending()
-        let second = model.state.takePending()
+        let first = model.takePending()
+        let second = model.takePending()
 
         #expect(empty == nil)
         #expect(sheetAfterChoice == nil)
@@ -58,7 +58,7 @@ extension ReviewModelTests {
         #expect(sheetBefore == .analysis)
         #expect(model.state.presented.sheet.current?.id == nil)
         #expect(model.state.presented.analysisShare.current?.id == nil)
-        #expect(model.state.takePending() == .entry(id))
+        #expect(model.takePending() == .entry(id))
     }
 
     @Test
@@ -81,10 +81,10 @@ extension ReviewModelTests {
 
         let sheetBefore = model.state.presented.sheet.current?.id
 
-        model.state.open(afterSheet: .day(date))
+        model.open(afterSheet: .day(date))
 
         #expect(sheetBefore == .stamp(tally.id))
         #expect(model.state.presented.sheet.current?.id == nil)
-        #expect(model.state.takePending() == .day(date))
+        #expect(model.takePending() == .day(date))
     }
 }

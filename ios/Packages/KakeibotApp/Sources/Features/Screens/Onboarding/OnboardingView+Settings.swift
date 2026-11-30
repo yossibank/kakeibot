@@ -13,13 +13,13 @@ extension OnboardingView {
                 )
 
                 PeriodCard(
-                    periodText: model.state.submodels.monthStart.output.periodText,
-                    month: model.state.submodels.monthStart.output.month
+                    periodText: monthStart.output.periodText,
+                    month: monthStart.output.month
                 )
 
-                MonthStartDayGrid(selection: model.state.submodels.monthStart.input
+                MonthStartDayGrid(selection: monthStart.input
                     .startDay) { day in
-                        model.state.submodels.monthStart.perform {
+                        monthStart.perform {
                             await $0.choose(day)
                         }
                     }
@@ -54,11 +54,11 @@ extension OnboardingView {
 
             Button {
                 withAnimation(.snappy) {
-                    model.state.submodels.budget.startEditing(.total)
+                    budget.startEditing(.total)
                 }
             } label: {
                 VStack(spacing: 8) {
-                    Text("\(model.state.submodels.budget.input.month.month)月の予算")
+                    Text("\(budget.input.month.month)月の予算")
                         .textFont(.caption2)
                         .tracking(3)
                         .foregroundStyle(Palette.accent)
@@ -111,7 +111,7 @@ private extension OnboardingView {
                 .padding(.leading, 8)
 
             SetupList(items, model: model.state.submodels.setup) { item in
-                model.state.open(item)
+                model.open(item)
             }
             .padding(.horizontal, 16)
             .card()
@@ -138,12 +138,20 @@ private extension OnboardingView {
 }
 
 private extension OnboardingView {
+    var monthStart: MonthStartDayModel {
+        model.state.submodels.monthStart
+    }
+
+    var budget: BudgetListModel {
+        model.state.submodels.budget
+    }
+
     var budgetText: String {
-        model.state.submodels.budget.output.totalAmount.map { Yen.text($0) } ?? "なし"
+        budget.output.totalAmount.map { Yen.text($0) } ?? "なし"
     }
 
     var budgetColor: Color {
-        model.state.submodels.budget.output.totalAmount == nil ? Palette.hint : Palette.accentStrong
+        budget.output.totalAmount == nil ? Palette.hint : Palette.accentStrong
     }
 
     var weekStartBinding: Binding<Weekday> {

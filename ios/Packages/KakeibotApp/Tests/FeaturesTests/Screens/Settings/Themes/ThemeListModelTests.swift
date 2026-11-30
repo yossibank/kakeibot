@@ -118,17 +118,17 @@ extension ThemeListModelTests {
         let model = Self.model(database: setup.database)
         let choice = ThemeChoice.preset(.forest)
 
-        model.state.press(choice)
+        model.press(choice)
         let pressed = model.state.presented.pressing
-        model.state.press(nil)
-        model.state.present(.menu(choice))
+        model.press(nil)
+        model.present(.menu(choice))
         let menu = model.state.presented.overlay.current?.menu
 
-        model.state.present(.editing(.new(base: nil)))
-        model.state.close(.menu(choice))
+        model.present(.editing(.new(base: nil)))
+        model.close(.menu(choice))
         let kept = model.state.presented.overlay.current
 
-        model.state.close(kept)
+        model.close(kept)
 
         #expect(pressed == choice)
         #expect(model.state.presented.pressing == nil)

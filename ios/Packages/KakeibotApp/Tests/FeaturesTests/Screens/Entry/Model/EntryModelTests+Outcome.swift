@@ -38,7 +38,7 @@ extension EntryModelTests {
     @Test
     func placesSavedChangeAndBeginsClosing() async throws {
         let model = try await Self.newModel()
-        model.state.press(.digit(5))
+        model.press(.digit(5))
 
         let change = try #require(await model.save())
 
@@ -51,7 +51,7 @@ extension EntryModelTests {
         let setup = try await Setup()
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
-        model.state.press(.digit(5))
+        model.press(.digit(5))
         try await setup.database.failWrites(to: "entry")
 
         let change = await model.save()
@@ -64,11 +64,11 @@ extension EntryModelTests {
     @Test
     func continuesWithNextEntryAfterSaving() async throws {
         let model = try await Self.newModel()
-        model.state.press(.digit(5))
+        model.press(.digit(5))
 
         let change = try #require(await model.saveAndContinue())
         let amount = model.output.amount
-        model.state.press(.digit(7))
+        model.press(.digit(7))
         let next = await model.saveAndContinue()
 
         #expect(amount == 0)
@@ -99,7 +99,7 @@ extension EntryModelTests {
     @Test
     func ignoresSavingWhileRunning() async throws {
         let model = try await Self.newModel()
-        model.state.press(.digit(5))
+        model.press(.digit(5))
 
         let change = await model.state.task.attempt {
             await model.save()

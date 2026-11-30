@@ -129,7 +129,7 @@ public extension MainModel {
     static let entryWarmupDuration: Duration = .milliseconds(500)
 }
 
-public extension MainModel.State {
+extension MainModel.State {
     func select(_ tab: MainModel.Tab) {
         tabs.select(tab)
     }
@@ -142,6 +142,20 @@ public extension MainModel.State {
 
     func hideTabNotices() {
         notices.nextRound()
+    }
+}
+
+public extension MainModel {
+    func select(_ tab: MainModel.Tab) {
+        state.select(tab)
+    }
+
+    func changeScene(to phase: ForegroundReturn.Phase) {
+        state.changeScene(to: phase)
+    }
+
+    func hideTabNotices() {
+        state.hideTabNotices()
     }
 }
 

@@ -183,9 +183,15 @@ public extension AssetsRewardGoalEditModel.Output {
     }
 }
 
-public extension AssetsRewardGoalEditModel.State {
+extension AssetsRewardGoalEditModel.State {
     func press(_ key: AmountCalculator.Key) {
         submodels.calculator.press(key)
+    }
+}
+
+public extension AssetsRewardGoalEditModel {
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
     }
 }
 

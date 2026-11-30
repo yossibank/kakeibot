@@ -82,3 +82,9 @@ extension WhatsNewModel.State {
         fields.version = version
     }
 }
+
+extension WhatsNewModel {
+    func choose(_ version: String) {
+        state.choose(version)
+    }
+}

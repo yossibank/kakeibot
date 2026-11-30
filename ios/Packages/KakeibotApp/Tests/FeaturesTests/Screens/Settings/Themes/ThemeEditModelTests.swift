@@ -16,7 +16,7 @@ struct ThemeEditModelTests {
             base: ThemePreset.forest.palette
         )
 
-        model.state.rename("森の夜")
+        model.rename("森の夜")
 
         let isSaved = await model.save() != nil
         let themes = try await setup.database.customThemes()
@@ -37,7 +37,7 @@ struct ThemeEditModelTests {
             base: ThemePreset.forest.palette
         )
 
-        creating.state.rename("森の夜")
+        creating.rename("森の夜")
         _ = await creating.save()
         let theme = try #require(try await setup.database.customThemes().first)
 
@@ -70,7 +70,7 @@ struct ThemeEditModelTests {
             base: .night
         )
 
-        model.state.choose("#FFFFFF", for: .background)
+        model.choose("#FFFFFF", for: .background)
 
         #expect(model.state.draft.background == "#FFFFFF")
         #expect(model.output.palette.unreadableRoles.isEmpty)

@@ -56,9 +56,9 @@ struct EntryModelTransferTests {
         )
 
         await model.load()
-        model.state.press(.digit(3))
-        model.state.press(.doubleZero)
-        model.state.press(.doubleZero)
+        model.press(.digit(3))
+        model.press(.doubleZero)
+        model.press(.doubleZero)
         model.swapWallets()
 
         let title = model.output.saveTitle
@@ -111,10 +111,10 @@ struct EntryModelTransferTests {
         )
 
         await model.load()
-        model.state.press(.digit(5))
+        model.press(.digit(5))
         let bank = try #require(model.output.wallet(setup.bank))
         let balance = model.output.balance(of: bank)
-        model.state.setDestination(nil)
+        model.setDestination(nil)
 
         #expect(balance == 5000)
         #expect(model.output.saveTitle == "振替先を選んでください")
@@ -141,11 +141,11 @@ struct EntryModelTransferTests {
         )
 
         await model.load()
-        model.state.press(.digit(3))
-        model.state.press(.doubleZero)
-        model.state.press(.digit(0))
+        model.press(.digit(3))
+        model.press(.doubleZero)
+        model.press(.digit(0))
         let atBalance = model.output.isOverSourceBalance
-        model.state.press(.digit(1))
+        model.press(.digit(1))
 
         #expect(!atBalance)
         #expect(model.output.isOverSourceBalance)
@@ -174,7 +174,7 @@ struct EntryModelTransferTests {
         await model.load()
         model.setWallet(card.id)
         let empty = model.output.isOverSourceBalance
-        model.state.press(.digit(1))
+        model.press(.digit(1))
 
         #expect(!empty)
         #expect(model.output.isOverSourceBalance)
@@ -201,11 +201,11 @@ struct EntryModelTransferTests {
 
         await model.load()
         model.setWallet(setup.bank)
-        model.state.setDestination(loan.id)
+        model.setDestination(loan.id)
         let remaining = model.output.loanRemaining
-        model.state.press(.digit(3))
-        model.state.press(.doubleZero)
-        model.state.press(.doubleZero)
+        model.press(.digit(3))
+        model.press(.doubleZero)
+        model.press(.doubleZero)
         let current = model.output.currentLine(of: loan)
         let partial = model.output.afterLine(of: loan, isSource: false)
         model.payOffLoan()
@@ -229,8 +229,8 @@ struct EntryModelTransferTests {
         )
 
         await model.load()
-        model.state.press(.digit(5))
-        model.state.setDestination(model.state.payment.walletId)
+        model.press(.digit(5))
+        model.setDestination(model.state.payment.walletId)
 
         #expect(!model.output.canSave)
     }

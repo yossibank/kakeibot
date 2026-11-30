@@ -40,9 +40,10 @@ public extension RecurringEditModel {
         public var memo = ""
         public var billShift = 0
         public var schedule: Schedule
-        public var walletId: Wallet.ID?
-        public var categoryId: EntryCategory.ID?
-        public var toWalletId: Wallet.ID?
+
+        public internal(set) var walletId: Wallet.ID?
+        public internal(set) var categoryId: EntryCategory.ID?
+        public internal(set) var toWalletId: Wallet.ID?
     }
 
     struct Presented: ScreenEditable {
@@ -116,7 +117,7 @@ extension RecurringEditModel.Repayment {
     }
 }
 
-public extension RecurringEditModel.Schedule {
+extension RecurringEditModel.Schedule {
     mutating func choose(_ shift: HolidayShift) {
         holidayShift = shift
         isHolidayShiftChosen = true
@@ -137,7 +138,7 @@ extension RecurringEditModel.Schedule {
     }
 }
 
-public extension RecurringEditModel.State {
+extension RecurringEditModel.State {
     func useAutoCount() {
         repayment.useAutoCount()
     }
@@ -165,6 +166,48 @@ public extension RecurringEditModel.State {
 
     func setFee(_ amount: Int) {
         submodels.fee = AmountCalculator(amount: amount)
+    }
+
+    func choose(_ shift: HolidayShift) {
+        fields.schedule.choose(shift)
+    }
+
+    func toggleSchedule() {
+        fields.schedule.isOpen.toggle()
+    }
+}
+
+public extension RecurringEditModel {
+    func useAutoCount() {
+        state.useAutoCount()
+    }
+
+    func setWallet(_ id: Wallet.ID?) {
+        state.setWallet(id)
+    }
+
+    func selectDestination(_ id: Wallet.ID) {
+        state.selectDestination(id)
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
+    }
+
+    func pressFee(_ key: AmountCalculator.Key) {
+        state.pressFee(key)
+    }
+
+    func setFee(_ amount: Int) {
+        state.setFee(amount)
+    }
+
+    func choose(_ shift: HolidayShift) {
+        state.choose(shift)
+    }
+
+    func toggleSchedule() {
+        state.toggleSchedule()
     }
 }
 

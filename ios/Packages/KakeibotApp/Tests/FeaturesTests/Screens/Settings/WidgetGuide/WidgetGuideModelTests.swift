@@ -17,10 +17,10 @@ struct WidgetGuideModelTests {
         let model = WidgetGuideModel()
         let budget = WidgetGuideSample(widget: .budget, size: .small)
 
-        model.state.showChosenSample()
+        model.showChosenSample()
         let aligned = model.state.presented.shownSample
 
-        model.state.show(budget)
+        model.show(budget)
 
         #expect(aligned == WidgetGuideSample(widget: .quickRecord, size: .medium))
         #expect(model.state.presented.shownSample == budget)
@@ -32,9 +32,9 @@ struct WidgetGuideModelTests {
         let budget = WidgetGuideSample(widget: .budget, size: .medium)
         let model = WidgetGuideModel(place: .lockScreen, sample: budget)
 
-        model.state.show(nil)
+        model.show(nil)
         model.state.presented.place = .home
-        model.state.showChosenSample()
+        model.showChosenSample()
 
         #expect(model.state.sample == budget)
         #expect(model.state.presented.shownSample == budget)

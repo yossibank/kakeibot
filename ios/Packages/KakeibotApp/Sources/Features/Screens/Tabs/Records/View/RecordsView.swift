@@ -77,7 +77,7 @@ private extension RecordsView {
     var filterLine: some View {
         if let title = model.output.filterTitle {
             RecordsFilterLine(title: title) {
-                model.state.present(.filter)
+                model.present(.filter)
             } onClear: {
                 clearFilter()
             }
@@ -137,11 +137,11 @@ private extension RecordsView {
         if let date = model.state.markMenuDate {
             RecordsMarkMenu(anchor: layout.markAnchor) {
                 withAnimation(.snappy(duration: 0.2)) {
-                    model.state.present(.stamp(date))
+                    model.present(.stamp(date))
                 }
             } onReward: {
                 withAnimation(.snappy(duration: 0.2)) {
-                    model.state.present(.reward(date))
+                    model.present(.reward(date))
                 }
             } onClose: {
                 closeMarkMenu()
@@ -232,7 +232,7 @@ private extension RecordsView {
                 keepTitle: "やめる",
                 confirmTitle: "削除する"
             ) {
-                model.state.confirmDelete { ids in
+                model.confirmDelete { ids in
                     onDeleteEntries(ids)
                     finishSelecting()
                 }
@@ -258,7 +258,7 @@ private extension RecordsView {
                 markMenuOverlay
             }
             .onDisappear {
-                model.state.closeMarkMenu()
+                model.closeMarkMenu()
             }
             .haptic(.success, trigger: layout.stampPulse)
             .backdrop()
@@ -335,7 +335,7 @@ private extension RecordsView {
 
     func openSearch() {
         withAnimation(.snappy) {
-            model.state.fields.isSearching = true
+            model.openSearch()
         }
 
         isSearchFocused = true
@@ -359,17 +359,17 @@ private extension RecordsView {
         months: Int,
         with slide: PageSlideProxy
     ) {
-        model.state.head(forward: months > 0)
+        model.head(forward: months > 0)
 
         slide.run(forward: months > 0) {
-            model.state.move(months: months)
+            model.move(months: months)
         }
     }
 
     func moveToCurrentMonth(with slide: PageSlideProxy) {
         let isForward = model.state.cursor.month < model.output.currentMonth
 
-        model.state.head(forward: isForward)
+        model.head(forward: isForward)
 
         slide.run(forward: isForward) {
             model.openCurrentMonth()

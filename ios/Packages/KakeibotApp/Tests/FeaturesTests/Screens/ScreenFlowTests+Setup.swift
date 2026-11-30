@@ -117,7 +117,7 @@ extension ScreenFlowTests.Setup {
             model.setWallet(wallet)
         }
 
-        model.state.setDate(date ?? today)
+        model.setDate(date ?? today)
         model.state.fields.memo = memo
 
         return try #require(await model.save())
@@ -229,7 +229,7 @@ extension ScreenFlowTests.Tabs {
 extension EntryModel {
     func type(_ amount: Int) {
         for key in AmountCalculator.Key.digits(of: amount) {
-            state.press(key)
+            press(key)
         }
     }
 }

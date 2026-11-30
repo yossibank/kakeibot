@@ -140,7 +140,7 @@ public extension EntryModel.Deck {
     }
 }
 
-public extension EntryModel.State {
+extension EntryModel.State {
     func show(_ next: EntryModel.Deck) {
         let isNew = next != screen.deck
 
@@ -216,5 +216,59 @@ public extension EntryModel.State {
 
     func confirmDiscard() {
         presented.overlay.show(.discard)
+    }
+}
+
+public extension EntryModel {
+    func show(_ next: EntryModel.Deck) {
+        state.show(next)
+    }
+
+    func place(_ deck: EntryModel.Deck) {
+        state.place(deck)
+    }
+
+    func resetDeck() {
+        state.resetDeck()
+    }
+
+    func showCategoryPage(_ page: Int?) {
+        state.showCategoryPage(page)
+    }
+
+    func closeSheet() {
+        state.closeSheet()
+    }
+
+    func editMemo(_ isEditing: Bool) {
+        state.editMemo(isEditing)
+    }
+
+    func openMenu(for category: EntryCategory) {
+        state.openMenu(for: category)
+    }
+
+    func closeMenu() {
+        state.closeMenu()
+    }
+
+    func toggleWalletEditing() {
+        state.toggleWalletEditing()
+    }
+
+    func openBills(_ isOpen: Bool) {
+        state.openBills(isOpen)
+    }
+
+    func showBills(_ isShown: Bool) {
+        state.showBills(isShown)
+    }
+
+    func open(_ sheet: EntryModel.Sheet) {
+        state.open(sheet)
+    }
+
+    func confirmDiscard() {
+        state.confirmDiscard()
     }
 }

@@ -156,11 +156,11 @@ extension RecordsModelTests {
         model.state.fields.searchText = "コーヒー"
         let isMissingWordHidden = model.output.isSearchHiddenByFilter
 
-        model.state.move(months: -1)
+        model.move(months: -1)
         let isEmptyMonthHidden = model.output.isMonthHiddenByFilter
 
-        model.state.move(months: 1)
-        model.state.clearFilter()
+        model.move(months: 1)
+        model.clearFilter()
 
         #expect(isMonthHidden)
         #expect(isSearchHidden)
@@ -243,7 +243,7 @@ extension RecordsModelTests {
         model.state.fields.filter = EntryFilter(categoryIds: [food.id])
         let filteredMonth = model.output.shownEntryCount
 
-        model.state.fields.isSearching = true
+        model.openSearch()
         let blankSearch = model.output.shownEntryCount
 
         model.state.fields.searchText = "ランチ"

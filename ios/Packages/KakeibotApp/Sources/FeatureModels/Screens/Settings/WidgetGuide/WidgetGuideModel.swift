@@ -37,7 +37,7 @@ public extension WidgetGuideModel {
     }
 }
 
-public extension WidgetGuideModel.State {
+extension WidgetGuideModel.State {
     func show(_ sample: WidgetGuideSample?) {
         if presented.shownSample != sample {
             presented.shownSample = sample
@@ -51,5 +51,15 @@ public extension WidgetGuideModel.State {
 
     func showChosenSample() {
         show(sample)
+    }
+}
+
+public extension WidgetGuideModel {
+    func show(_ sample: WidgetGuideSample?) {
+        state.show(sample)
+    }
+
+    func showChosenSample() {
+        state.showChosenSample()
     }
 }

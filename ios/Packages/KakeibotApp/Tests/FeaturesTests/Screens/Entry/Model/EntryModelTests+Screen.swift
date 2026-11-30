@@ -9,12 +9,12 @@ extension EntryModelTests {
     func showsDeckWithItsDirectionAndKeypadTarget() async throws {
         let model = try await Self.newModel()
         model.select(.transfer)
-        model.state.resetDeck()
+        model.resetDeck()
 
-        model.state.show(.fee)
+        model.show(.fee)
         let fee = model.state.screen
         let feeTarget = model.state.keypad.target
-        model.state.show(.transfer)
+        model.show(.transfer)
 
         #expect(fee.deck == .fee)
         #expect(fee.isForward)
@@ -27,11 +27,11 @@ extension EntryModelTests {
     @Test
     func resetsDeckToFirstFieldOfType() async throws {
         let model = try await Self.newModel()
-        model.state.show(.date)
+        model.show(.date)
         model.select(.transfer)
-        model.state.enter(.fee)
+        model.enter(.fee)
 
-        model.state.resetDeck()
+        model.resetDeck()
 
         #expect(model.state.screen.deck == .transfer)
         #expect(model.state.keypad.target == .amount)
@@ -40,11 +40,11 @@ extension EntryModelTests {
     @Test
     func startsFromFirstFieldWhenTypeChanges() async throws {
         let model = try await Self.newModel()
-        model.state.show(.date)
+        model.show(.date)
 
         model.select(.transfer)
         let transfer = model.state.screen.deck
-        model.state.show(.amount)
+        model.show(.amount)
         model.select(.income)
 
         #expect(transfer == .transfer)
@@ -56,7 +56,7 @@ extension EntryModelTests {
         let model = try await Self.newModel()
         model.select(.transfer)
 
-        model.state.place(.fee)
+        model.place(.fee)
 
         #expect(model.state.screen.deck == .fee)
         #expect(model.state.keypad.target == .amount)
@@ -65,14 +65,14 @@ extension EntryModelTests {
     @Test
     func endsWalletEditingWhenWalletDeckOpensAgain() async throws {
         let model = try await Self.newModel()
-        model.state.show(.wallet(.source))
+        model.show(.wallet(.source))
         model.state.screen.wallets.isEditing = true
 
-        model.state.show(.wallet(.source))
+        model.show(.wallet(.source))
         let kept = model.state.screen.wallets.isEditing
-        model.state.show(.amount)
+        model.show(.amount)
         let left = model.state.screen.wallets.isEditing
-        model.state.show(.wallet(.source))
+        model.show(.wallet(.source))
 
         #expect(kept)
         #expect(left)
@@ -93,7 +93,7 @@ extension EntryModelTests {
         try await model.addCategory(#require(added))
         model.showSelectedCategory()
         let page = model.state.screen.categoryPage
-        model.state.setCategory(model.output.categories.first?.id)
+        model.setCategory(model.output.categories.first?.id)
         model.showSelectedCategory()
 
         #expect(model.output.categoryPages.count > 1)
@@ -108,10 +108,10 @@ extension EntryModelTests {
         editor.state.fields.name = "へそくり"
         let wallet = try #require(await editor.save())
 
-        model.state.open(.newWallet(.source))
+        model.open(.newWallet(.source))
         let opened = model.state.presented.overlay.current?.sheet
         model.receive(wallet, as: .source)
-        model.state.closeSheet()
+        model.closeSheet()
         await model.reloadAfterSheet()
         let chosen = model.state.outcome
         await model.reloadAfterSheet()
@@ -127,8 +127,8 @@ extension EntryModelTests {
         let model = try await Self.newModel()
         let before = model.state.payment.walletId
 
-        model.state.open(.newCategory)
-        model.state.closeSheet()
+        model.open(.newCategory)
+        model.closeSheet()
         await model.reloadAfterSheet()
 
         #expect(model.state.payment.walletId == before)
@@ -140,14 +140,14 @@ extension EntryModelTests {
         let model = try await Self.newModel()
         let category = try #require(model.output.categories.first)
 
-        model.state.openMenu(for: category)
-        model.state.editMemo(true)
+        model.openMenu(for: category)
+        model.editMemo(true)
         let menu = model.state.presented.overlay.current
         let isEditingMemo = model.state.screen.isEditingMemo
-        model.state.confirmDiscard()
+        model.confirmDiscard()
         let discard = model.state.presented.overlay.current
-        model.state.closeMenu()
-        model.state.editMemo(false)
+        model.closeMenu()
+        model.editMemo(false)
 
         #expect(menu?.menuCategory == category)
         #expect(isEditingMemo)
@@ -162,12 +162,12 @@ extension EntryModelTests {
         let model = try await Self.newModel()
         let category = try #require(model.output.categories.first)
 
-        model.state.openMenu(for: category)
-        model.state.open(.editCategory(category))
+        model.openMenu(for: category)
+        model.open(.editCategory(category))
         let sheet = model.state.presented.overlay.current
         model.state.presented.overlay[.discard] = false
         let kept = model.state.presented.overlay.current
-        model.state.closeSheet()
+        model.closeSheet()
 
         #expect(sheet == .sheet(.editCategory(category)))
         #expect(sheet?.menuCategory == nil)
@@ -179,10 +179,10 @@ extension EntryModelTests {
     func opensAndShowsBillsOfWalletDeck() async throws {
         let model = try await Self.newModel()
 
-        model.state.openBills(true)
-        model.state.showBills(true)
+        model.openBills(true)
+        model.showBills(true)
         let shown = model.state.screen.wallets
-        model.state.openBills(false)
+        model.openBills(false)
 
         #expect(shown.isBillOpen)
         #expect(shown.isBillShown)

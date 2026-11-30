@@ -106,8 +106,9 @@ extension EntrySlip {
     }
 
     var dateValue: String {
-        let day = EntryModel.shortDateText(for: model.state.payment.date, today: today)
-        return "\(day)（\(model.state.payment.date.weekday.shortName)）"
+        let date = model.state.payment.date
+        let day = EntryModel.shortDateText(for: date, today: today)
+        return "\(day)（\(date.weekday.shortName)）"
     }
 
     var shownCategory: EntryCategory? {

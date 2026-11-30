@@ -175,7 +175,7 @@ public extension ThemeEditModel.Output {
     }
 }
 
-public extension ThemeEditModel.State {
+extension ThemeEditModel.State {
     func rename(_ name: String) {
         draft.name = name
     }
@@ -206,6 +206,19 @@ public extension ThemeEditModel.State {
         }
 
         draft = next
+    }
+}
+
+public extension ThemeEditModel {
+    func rename(_ name: String) {
+        state.rename(name)
+    }
+
+    func choose(
+        _ hex: String,
+        for slot: ThemeEditModel.Slot
+    ) {
+        state.choose(hex, for: slot)
     }
 }
 

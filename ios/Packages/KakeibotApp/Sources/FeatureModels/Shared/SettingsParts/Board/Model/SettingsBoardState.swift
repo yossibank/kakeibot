@@ -11,7 +11,7 @@ public protocol SettingsBoardState: NoticesHolding, Observable
     var presented: SettingsBoardShown<ID, Destination> { get set }
 }
 
-public extension SettingsBoardState {
+extension SettingsBoardState {
     func setMovingOrder(_ order: [ID]?) {
         fields.movingOrder = order
     }

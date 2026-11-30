@@ -274,13 +274,23 @@ private extension BudgetListModel {
     }
 }
 
-public extension BudgetListModel.State {
+extension BudgetListModel.State {
     func choose(_ suggestion: BudgetListModel.Suggestion) {
         submodels.calculator = AmountCalculator(amount: suggestion.amount)
     }
 
     func press(_ key: AmountCalculator.Key) {
         submodels.calculator.press(key)
+    }
+}
+
+public extension BudgetListModel {
+    func choose(_ suggestion: BudgetListModel.Suggestion) {
+        state.choose(suggestion)
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
     }
 }
 

@@ -45,7 +45,7 @@ private extension RecurringEditSheet {
             Keypad(calculator: model.state.submodels.amount) {
                 closePanel()
             } onKey: { key in
-                model.state.press(key)
+                model.press(key)
             }
         }
     }
@@ -58,13 +58,13 @@ private extension RecurringEditSheet {
                 choices: Entry.feeChoices,
                 selection: model.output.fee
             ) { amount in
-                model.state.setFee(amount)
+                model.setFee(amount)
             }
 
             Keypad(calculator: model.state.submodels.fee) {
                 closePanel()
             } onKey: { key in
-                model.state.pressFee(key)
+                model.pressFee(key)
             }
         }
     }
@@ -106,7 +106,7 @@ private extension RecurringEditSheet {
             VStack(spacing: 8) {
                 HStack(spacing: 8) {
                     SettingsChoice("残高から自動", isSelected: model.output.usesAutoCount) {
-                        model.state.useAutoCount()
+                        model.useAutoCount()
                         model.prepareCount()
                     }
 
@@ -157,7 +157,7 @@ private extension RecurringEditSheet {
                         shift.title,
                         isSelected: model.state.fields.schedule.holidayShift == shift
                     ) {
-                        model.state.fields.schedule.choose(shift)
+                        model.choose(shift)
                         closePanel()
                     }
                 }
@@ -215,7 +215,8 @@ private extension RecurringEditSheet {
     )
 
     var closingDaySelection: MonthStartDay? {
-        model.state.fields.schedule.closingDay.flatMap { MonthStartDay($0) }
+        let day = model.state.fields.schedule.closingDay
+        return day.flatMap { MonthStartDay($0) }
     }
 
     var isEndingToday: Bool {

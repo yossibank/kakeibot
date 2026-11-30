@@ -63,6 +63,10 @@ private extension RecurringEditSheet {
         return model.output.usesAutoCount ? "自動 · \(count) 回" : "\(count) 回"
     }
 
+    var holidayShift: HolidayShift {
+        model.state.fields.schedule.holidayShift
+    }
+
     var scheduleItems: [SettingsRowList<Panel>.Item] {
         [
             .init(
@@ -83,8 +87,8 @@ private extension RecurringEditSheet {
                 panel: .holiday,
                 systemImage: "calendar.badge.exclamationmark",
                 title: "休日なら",
-                value: model.state.fields.schedule.holidayShift.title,
-                isEmpty: model.state.fields.schedule.holidayShift == .none
+                value: holidayShift.title,
+                isEmpty: holidayShift == .none
             ),
             .init(
                 panel: .remind,

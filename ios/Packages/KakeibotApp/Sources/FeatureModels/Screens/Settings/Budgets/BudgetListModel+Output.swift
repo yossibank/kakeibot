@@ -18,6 +18,10 @@ public extension BudgetListModel {
 }
 
 public extension BudgetListModel.Output {
+    var clearedMessage: String {
+        state.notices.cleared.current.map { "\($0.target.title)をなくしました" } ?? ""
+    }
+
     var recurringExpense: Int {
         let period = input.month.period(startingOn: input.monthStartDay)
 

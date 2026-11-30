@@ -14,9 +14,9 @@ extension RecordsView {
         ) {
             withAnimation(.snappy) {
                 if isSelecting {
-                    model.state.finishSelecting()
+                    model.finishSelecting()
                 } else {
-                    model.state.select([])
+                    model.select([])
                 }
             }
         }
@@ -28,7 +28,7 @@ extension RecordsView {
             title: title,
             isOn: !model.state.fields.filter.isEmpty
         ) {
-            model.state.present(.filter)
+            model.present(.filter)
         }
     }
 
@@ -70,7 +70,7 @@ extension RecordsView {
 
     func finishSelecting() {
         withAnimation(.snappy) {
-            model.state.finishSelecting()
+            model.finishSelecting()
         }
     }
 }

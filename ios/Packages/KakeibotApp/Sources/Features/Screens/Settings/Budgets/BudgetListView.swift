@@ -61,7 +61,7 @@ private extension BudgetListView {
             .scrollIndicators(.hidden)
             .undoNotice(
                 model.state.notices.cleared,
-                message: clearedMessage,
+                message: model.output.clearedMessage,
                 systemImage: "chart.bar"
             ) { cleared in
                 model.perform {
@@ -343,10 +343,6 @@ private extension BudgetListView {
 
     var recurringText: String {
         "この月の固定費は \(Yen.text(model.output.recurringExpense))。予算の目安にできます"
-    }
-
-    var clearedMessage: String {
-        model.state.notices.cleared.current.map { "\($0.target.title)をなくしました" } ?? ""
     }
 
     var hint: SettingsFold {

@@ -58,7 +58,7 @@ struct MainModelTests {
     func opensHomeRouteWithoutWaiting() async throws {
         let setup = try await TemplateSetup()
         let model = Self.model(setup)
-        model.state.select(.records)
+        model.select(.records)
         var tabAfterRoute: MainModel.Tab?
 
         let route = model.perform {
@@ -81,7 +81,7 @@ struct MainModelTests {
         let setup = try await TemplateSetup()
         let model = Self.model(setup)
         let date = setup.date.adding(days: -2)
-        model.state.select(.assets)
+        model.select(.assets)
 
         await model.open(.entry(date))
 
@@ -96,7 +96,7 @@ struct MainModelTests {
         let setup = try await TemplateSetup()
         let model = Self.model(setup)
         let id = Recurring.ID()
-        model.state.select(.review)
+        model.select(.review)
 
         await model.open(.recurring(id))
 
@@ -110,7 +110,7 @@ struct MainModelTests {
         try await setup.saveTemplate(name: "ランチ", amount: nil)
         let lunch = try #require(await setup.database.templates().first)
         let model = Self.model(setup)
-        model.state.select(.records)
+        model.select(.records)
 
         await model.open(.template(lunch.id))
         let found = model.state.presented.sheet.current
@@ -125,7 +125,7 @@ struct MainModelTests {
     func opensNewTemplateRouteOnHome() async throws {
         let setup = try await TemplateSetup()
         let model = Self.model(setup)
-        model.state.select(.records)
+        model.select(.records)
 
         await model.open(.newTemplate)
 

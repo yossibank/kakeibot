@@ -28,7 +28,7 @@ extension AssetsAdjustmentSheet {
 
             Keypad(
                 calculator: model.state.submodels.calculator,
-                onKey: model.state.press
+                onKey: model.press
             )
 
             PrimaryButton(model.output.saveTitle) {

@@ -17,6 +17,10 @@ public extension WalletEditModel {
 }
 
 public extension WalletEditModel.Output {
+    var iconColor: String {
+        state.submodels.icon.state.fields.color
+    }
+
     var initialBalance: Int {
         state.isNegative ? -state.submodels.calculator.amount : state.submodels.calculator.amount
     }

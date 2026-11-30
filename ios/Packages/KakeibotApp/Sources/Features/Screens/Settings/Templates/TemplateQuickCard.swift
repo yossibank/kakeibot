@@ -37,7 +37,7 @@ struct TemplateQuickCard: View {
                         icon: model.output.icon(for: category),
                         isSelected: model.state.fields.categoryId == category.id
                     ) {
-                        model.state.setCategory(category.id)
+                        model.setCategory(category.id)
                     }
                 }
             }
@@ -67,7 +67,7 @@ private extension TemplateQuickCard {
                         icon: model.output.icon(for: wallet),
                         isSelected: model.state.fields.walletId == wallet.id
                     ) {
-                        model.state.setWallet(wallet.id)
+                        model.setWallet(wallet.id)
                     }
                 }
 

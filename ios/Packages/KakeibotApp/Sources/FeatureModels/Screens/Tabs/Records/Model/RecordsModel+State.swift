@@ -5,11 +5,12 @@ import Store
 public extension RecordsModel {
     struct Fields: ScreenEditable {
         public var selectedDate: LocalDate?
-        public var isSearching = false
         public var searchText = ""
         public var filter = EntryFilter()
         public var filterTab: FilterTab = .expense
-        public var selection: Set<Entry.ID>?
+
+        public internal(set) var isSearching = false
+        public internal(set) var selection: Set<Entry.ID>?
     }
 
     struct Presented: ScreenEditable {
@@ -55,7 +56,11 @@ public extension RecordsModel {
     }
 }
 
-public extension RecordsModel.State {
+extension RecordsModel.State {
+    func openSearch() {
+        fields.isSearching = true
+    }
+
     func closeSearch() {
         fields.isSearching = false
         fields.searchText = ""
@@ -92,6 +97,39 @@ public extension RecordsModel.State {
     func cancelDelete() {
         presented.pendingDeleteIDs = []
         presented.prompt.close(.delete)
+    }
+}
+
+public extension RecordsModel {
+    func openSearch() {
+        state.openSearch()
+    }
+
+    func closeSearch() {
+        state.closeSearch()
+    }
+
+    func clearFilter() {
+        state.clearFilter()
+    }
+
+    func move(months: Int) {
+        state.move(months: months)
+    }
+
+    func requestDelete(
+        _ ids: [Entry.ID],
+        delete: ([Entry.ID]) -> Void
+    ) {
+        state.requestDelete(ids, delete: delete)
+    }
+
+    func confirmDelete(delete: ([Entry.ID]) -> Void) {
+        state.confirmDelete(delete: delete)
+    }
+
+    func cancelDelete() {
+        state.cancelDelete()
     }
 }
 

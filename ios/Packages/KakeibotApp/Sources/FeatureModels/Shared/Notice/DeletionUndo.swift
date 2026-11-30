@@ -45,6 +45,14 @@ extension DeletionUndo {
 }
 
 public extension DeletionUndo {
+    func dismissDeletion() {
+        state.notices.deletion.dismiss()
+    }
+
+    func clearError() {
+        state.notices.error.clear()
+    }
+
     func restore(_ deletion: Deletion) async {
         do {
             try await dependencies.database.restore(deletion)

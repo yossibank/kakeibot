@@ -56,7 +56,7 @@ extension WalletEditSheet {
     }
 
     var noteColor: Color {
-        Color(hex: model.state.submodels.icon.state.fields.color) ?? Palette.subtext
+        Color(hex: model.output.iconColor) ?? Palette.subtext
     }
 
     var valuationItems: [SettingsRowList<Panel>.Item] {

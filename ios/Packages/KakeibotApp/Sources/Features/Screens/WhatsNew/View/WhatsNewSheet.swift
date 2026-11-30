@@ -90,7 +90,7 @@ private extension WhatsNewSheet {
         let isSelected = release.version == model.state.fields.version
 
         return Button {
-            model.state.choose(release.version)
+            model.choose(release.version)
         } label: {
             HStack(spacing: 8) {
                 Text(release.version)

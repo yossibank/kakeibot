@@ -205,7 +205,7 @@ struct EntryReceiptFlowTests {
         let setup = try await EntryModelTests.Setup()
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
-        model.state.press(.digit(5))
+        model.press(.digit(5))
         let flow = EntryReceiptFlow { _ in
             ReceiptReading(store: "スーパー青葉")
         }

@@ -58,7 +58,7 @@ public struct ThemeListView: View {
         .backdrop()
         .toolbar(.hidden, for: .navigationBar)
         .proOffer(offer?.feature) {
-            model.state.close(offer.map { .offer($0) })
+            model.close(offer.map { .offer($0) })
         } onUnlock: {
             unlock()
         }
@@ -109,7 +109,7 @@ extension ThemeListView {
     }
 
     func edit(_ theme: Theme) {
-        model.state.present(.editing(.edit(theme)))
+        model.present(.editing(.edit(theme)))
     }
 
     func unlock() {
@@ -279,7 +279,7 @@ private extension ThemeListView {
         } set: { target in
             if target == nil {
                 let editing = model.state.presented.overlay.current?.editing
-                model.state.close(editing.map { .editing($0) })
+                model.close(editing.map { .editing($0) })
             }
         }
     }

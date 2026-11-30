@@ -107,7 +107,7 @@ private extension RecordsView {
         }
 
         withAnimation(.snappy) {
-            model.state.closeSearch()
+            model.closeSearch()
         }
     }
 }

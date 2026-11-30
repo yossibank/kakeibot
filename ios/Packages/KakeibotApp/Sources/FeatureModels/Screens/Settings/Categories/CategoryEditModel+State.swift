@@ -10,9 +10,8 @@ public extension CategoryEditModel {
     }
 
     struct Presented: ScreenEditable {
-        public var isMovingTag = false
-        public var ignoresKeyboard = false
-
+        public internal(set) var isMovingTag = false
+        public internal(set) var ignoresKeyboard = false
         public internal(set) var tagEdit: TagEdit?
         public internal(set) var tagRejection: EntryTagDraft.Problem?
     }
@@ -75,7 +74,9 @@ public extension CategoryEditModel.State {
     var tagProblem: String? {
         presented.tagRejection.map(CategoryEditModel.message(for:))
     }
+}
 
+extension CategoryEditModel.State {
     func setMovingTag(_ isMoving: Bool) {
         if presented.isMovingTag != isMoving {
             presented.isMovingTag = isMoving
@@ -183,6 +184,54 @@ public extension CategoryEditModel.State {
         if presented.tagEdit != nil {
             presented.tagEdit = nil
         }
+    }
+}
+
+public extension CategoryEditModel {
+    func setMovingTag(_ isMoving: Bool) {
+        state.setMovingTag(isMoving)
+    }
+
+    func setIgnoresKeyboard(_ ignores: Bool) {
+        state.setIgnoresKeyboard(ignores)
+    }
+
+    func addTag(_ name: String) -> Bool {
+        state.addTag(name)
+    }
+
+    func renameTag(
+        _ id: UUID,
+        to name: String
+    ) -> Bool {
+        state.renameTag(id, to: name)
+    }
+
+    func moveTag(
+        _ id: UUID,
+        to index: Int
+    ) {
+        state.moveTag(id, to: index)
+    }
+
+    func removeTag(_ id: UUID) {
+        state.removeTag(id)
+    }
+
+    func showTag(_ target: CategoryEditModel.TagEdit.Target) {
+        state.showTag(target)
+    }
+
+    func inputTag(_ name: String) {
+        state.inputTag(name)
+    }
+
+    func commitTag() -> Bool {
+        state.commitTag()
+    }
+
+    func closeTag() {
+        state.closeTag()
     }
 }
 

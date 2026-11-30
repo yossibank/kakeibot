@@ -47,9 +47,9 @@ extension EntryModelTests {
         let pass = try await setup.saveTemplate(name: "定期", amount: nil, memo: "")
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
-        model.state.press(.digit(4))
-        model.state.press(.digit(5))
-        model.state.press(.digit(0))
+        model.press(.digit(4))
+        model.press(.digit(5))
+        model.press(.digit(0))
         model.state.fields.memo = "カフェ"
 
         model.apply(pass)
@@ -116,7 +116,7 @@ extension EntryModelTests {
         let saved = await model.save()
         let entry = try await setup.database.entryList().days.first?.entries
 
-        model.state.setCategory(model.output.categories.first?.id)
+        model.setCategory(model.output.categories.first?.id)
 
         #expect(applied == tag.id)
         #expect(tags == ["買い置き"])
@@ -164,9 +164,9 @@ extension EntryModelTests {
         let setup = try await TemplateSetup()
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
-        model.state.press(.digit(4))
-        model.state.press(.digit(5))
-        model.state.press(.digit(0))
+        model.press(.digit(4))
+        model.press(.digit(5))
+        model.press(.digit(0))
         model.state.fields.memo = "カフェ"
 
         let editor = model.newTemplateModel()

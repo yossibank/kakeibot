@@ -119,6 +119,10 @@ public extension EntryModel.Items {
     var totals: EntryItemTotal {
         EntryItemTotal(list, taxIncluded: taxIncluded)
     }
+
+    func hasItem(at index: Int) -> Bool {
+        list.indices.contains(index)
+    }
 }
 
 extension EntryModel.Items {
@@ -235,7 +239,7 @@ private extension EntryModel.Fields {
     }
 }
 
-public extension EntryModel.State {
+extension EntryModel.State {
     func setDate(_ date: LocalDate) {
         payment.setDate(date)
     }
@@ -335,6 +339,77 @@ public extension EntryModel.State {
         }
 
         keypad.setAmount(items.totals.total)
+    }
+}
+
+public extension EntryModel {
+    func setDate(_ date: LocalDate) {
+        state.setDate(date)
+    }
+
+    func setDestination(_ id: Wallet.ID?) {
+        state.setDestination(id)
+    }
+
+    func setCategory(_ id: EntryCategory.ID?) {
+        state.setCategory(id)
+    }
+
+    func toggleTag(_ id: EntryTag.ID) {
+        state.toggleTag(id)
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.press(key)
+    }
+
+    func enter(_ target: EntryModel.KeypadTarget) {
+        state.enter(target)
+    }
+
+    func setFee(_ amount: Int) {
+        state.setFee(amount)
+    }
+
+    func addItem(
+        name: String,
+        quantity: Int = 1,
+        amount: Int,
+        taxRate: EntryItem.TaxRate? = nil
+    ) {
+        state.addItem(name: name, quantity: quantity, amount: amount, taxRate: taxRate)
+    }
+
+    func updateItem(
+        at index: Int,
+        name: String,
+        quantity: Int = 1,
+        amount: Int,
+        taxRate: EntryItem.TaxRate? = nil
+    ) {
+        state.updateItem(
+            at: index,
+            name: name,
+            quantity: quantity,
+            amount: amount,
+            taxRate: taxRate
+        )
+    }
+
+    func removeItem(at index: Int) -> EntryModel.RemovedItem? {
+        state.removeItem(at: index)
+    }
+
+    func restoreItem(_ removed: EntryModel.RemovedItem) {
+        state.restoreItem(removed)
+    }
+
+    func setTaxIncluded(_ isIncluded: Bool) {
+        state.setTaxIncluded(isIncluded)
+    }
+
+    func adjustToItems() {
+        state.adjustToItems()
     }
 }
 

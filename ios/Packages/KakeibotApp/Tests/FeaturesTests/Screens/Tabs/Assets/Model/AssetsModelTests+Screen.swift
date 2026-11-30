@@ -11,15 +11,15 @@ extension AssetsModelTests {
         let setup = try await Setup()
         let model = AssetsModel(parts: .system(setup.database), today: setup.today)
 
-        model.state.present(.reward)
-        model.state.toggleGuide()
+        model.present(.reward)
+        model.toggleGuide()
         model.state.presented.rewardChild.show(.rules)
 
         let guideBefore = model.state.presented.reward.isGuideOpen
         let rulesBefore = model.state.isEditingRules
 
         model.state.presented.sheet.closeAll()
-        model.state.present(.reward)
+        model.present(.reward)
 
         #expect(guideBefore)
         #expect(rulesBefore)
@@ -33,7 +33,7 @@ extension AssetsModelTests {
         let setup = try await Setup()
         let model = AssetsModel(parts: .system(setup.database), today: setup.today)
 
-        model.state.editGoal(nil)
+        model.editGoal(nil)
 
         let target = model.state.goalTarget
         let rulesWhileEditing = model.state.isEditingRules
@@ -59,12 +59,12 @@ extension AssetsModelTests {
         let model = AssetsModel(parts: .system(setup.database), today: setup.today)
         let id = Entry.ID()
 
-        let empty = model.state.takePending()
+        let empty = model.takePending()
 
-        model.state.open(afterSheet: .entry(id))
+        model.open(afterSheet: .entry(id))
 
-        let first = model.state.takePending()
-        let second = model.state.takePending()
+        let first = model.takePending()
+        let second = model.takePending()
 
         #expect(empty == nil)
         #expect(first == .entry(id))

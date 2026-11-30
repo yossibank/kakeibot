@@ -12,7 +12,7 @@ extension EntryModelTests {
         let card = try await setup.cardWithBill()
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
-        model.state.press(.digit(5))
+        model.press(.digit(5))
         model.setWallet(card.id)
 
         let dates = model.output.billChoices.map(\.date.description)
@@ -27,7 +27,7 @@ extension EntryModelTests {
         #expect(bill == "1/27払い")
         #expect(change?.entry.billMonth == later.yearMonth)
 
-        try model.state.setDate(#require(LocalDate("2026-10-13")))
+        try model.setDate(#require(LocalDate("2026-10-13")))
 
         #expect(model.state.payment.billMonth == nil)
     }
@@ -89,7 +89,7 @@ extension EntryModelTests {
 
         await model.load()
         let first = model.state.payment.walletId
-        model.state.setCategory(categories[1].id)
+        model.setCategory(categories[1].id)
         let second = model.state.payment.walletId
 
         #expect(first == wallets[1].id)
@@ -126,9 +126,9 @@ extension EntryModelTests {
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
 
-        model.state.setCategory(categories[1].id)
+        model.setCategory(categories[1].id)
         model.setWallet(wallets[1].id)
-        model.state.setCategory(categories[2].id)
+        model.setCategory(categories[2].id)
 
         #expect(model.state.payment.walletId == wallets[1].id)
     }
