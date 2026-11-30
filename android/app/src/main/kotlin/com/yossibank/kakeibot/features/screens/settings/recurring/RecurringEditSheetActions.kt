@@ -29,6 +29,27 @@ import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
+import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringEditModel
+import com.yossibank.kakeibot.featuremodels.shared.model.EditFlow
+import com.yossibank.kakeibot.featuremodels.shared.model.perform
+import com.yossibank.kakeibot.features.shared.settingsparts.input.RoundIconButton
+
+@Composable
+internal fun EditActions(model: RecurringEditModel) {
+    if (model.flow.output.isEditing) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            HideButton(
+                isHidden = model.flow.output.isHidden,
+                onSelect = { model.flow.perform { it.toggleHidden() } },
+            )
+
+            RoundIconButton(
+                icon = R.drawable.ic_trash,
+                onSelect = { model.flow.state.presented.prompt.show(EditFlow.Prompt.delete) },
+            )
+        }
+    }
+}
 
 @Composable
 internal fun HideButton(

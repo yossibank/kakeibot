@@ -3,7 +3,6 @@ package com.yossibank.kakeibot.features.screens.settings.recurring
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -17,7 +16,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
-import com.yossibank.kakeibot.R
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
 import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.core.concepts.entry.title
@@ -37,13 +35,11 @@ import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.Recurring
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.autoPlan
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.open
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.plannedTotal
-import com.yossibank.kakeibot.featuremodels.shared.model.EditFlow
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
 import com.yossibank.kakeibot.featuremodels.shared.model.perform
 import com.yossibank.kakeibot.featuremodels.shared.notice.Deletion
 import com.yossibank.kakeibot.features.shared.model.EditSheet
 import com.yossibank.kakeibot.features.shared.notification.rememberNotificationPermission
-import com.yossibank.kakeibot.features.shared.settingsparts.input.RoundIconButton
 import com.yossibank.kakeibot.features.shared.settingsparts.layout.SettingsFrame
 import com.yossibank.kakeibot.features.shared.settingsparts.layout.SettingsNote
 
@@ -126,23 +122,6 @@ private fun RecurringEditFrame(
         )
 
         SaveButton(model = model)
-    }
-}
-
-@Composable
-private fun EditActions(model: RecurringEditModel) {
-    if (model.flow.output.isEditing) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            HideButton(
-                isHidden = model.flow.output.isHidden,
-                onSelect = { model.flow.perform { it.toggleHidden() } },
-            )
-
-            RoundIconButton(
-                icon = R.drawable.ic_trash,
-                onSelect = { model.flow.state.presented.prompt.show(EditFlow.Prompt.delete) },
-            )
-        }
     }
 }
 

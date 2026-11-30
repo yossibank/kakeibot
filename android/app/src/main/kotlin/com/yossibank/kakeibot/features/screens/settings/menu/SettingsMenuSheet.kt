@@ -1,20 +1,31 @@
 package com.yossibank.kakeibot.features.screens.settings.menu
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.R
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
+import com.yossibank.kakeibot.core.concepts.date.Weekday
 import com.yossibank.kakeibot.core.concepts.recurring.Recurring
 import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.designsystem.components.notice.NoticeBanner
 import com.yossibank.kakeibot.designsystem.components.surface.card
+import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
+import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.menu.SettingsMenuModel
 import com.yossibank.kakeibot.featuremodels.screens.settings.menu.SettingsMenuModel.Screen
+import com.yossibank.kakeibot.featuremodels.shared.datechoice.shortName
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
 import com.yossibank.kakeibot.featuremodels.shared.model.perform
 import com.yossibank.kakeibot.features.screens.settings.budgets.BudgetListView
@@ -24,6 +35,7 @@ import com.yossibank.kakeibot.features.screens.settings.recurring.RecurringListV
 import com.yossibank.kakeibot.features.shared.settingsparts.hint.SettingsHintButton
 import com.yossibank.kakeibot.features.shared.settingsparts.hint.SettingsIntroCard
 import com.yossibank.kakeibot.features.shared.settingsparts.hint.SettingsIntroNote
+import com.yossibank.kakeibot.features.shared.settingsparts.input.ChoiceChip
 import com.yossibank.kakeibot.features.shared.settingsparts.input.SettingsRow
 import com.yossibank.kakeibot.features.shared.settingsparts.layout.SettingsDivider
 import com.yossibank.kakeibot.features.shared.settingsparts.layout.SettingsFrame
@@ -80,6 +92,44 @@ fun SettingsMenuSheet(
             onBack = ::back,
             opening = openRecurring,
         )
+    }
+}
+
+val Weekday.title: String
+    get() = "${shortName}曜日"
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun SettingsMenuWeekStart(
+    selection: Weekday,
+    onSelect: (Weekday) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .card()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            text = "カレンダーの左端の曜日と、振り返りの 1 週間の区切りに使います。",
+            color = Palette.subtext,
+            style = textFont(style = FontTextStyle.footnote),
+        )
+
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Weekday.week(startingOn = Weekday.sunday).forEach { weekday ->
+                ChoiceChip(
+                    title = weekday.title,
+                    isSelected = weekday == selection,
+                    onSelect = { onSelect(weekday) },
+                )
+            }
+        }
     }
 }
 
