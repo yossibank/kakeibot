@@ -3,12 +3,6 @@ import Foundation
 import GRDB
 
 public extension AppDatabase {
-    func isSyncEnabled() async throws -> Bool {
-        try await writer.read { db in
-            try Bool.fetchOne(db, sql: "SELECT enabled FROM sync_state") ?? false
-        }
-    }
-
     func syncActivityUpdates() -> some AsyncSequence<SyncActivity, any Error> {
         let regions = Self.syncChangeRegions + [Table("sync_state"), Table("sync_share")]
 
@@ -34,69 +28,9 @@ public extension AppDatabase {
             .values(in: writer)
     }
 
-    func hasEntries() async throws -> Bool {
-        try await writer.read { db in
-            try Bool.fetchOne(db, sql: "SELECT EXISTS (SELECT 1 FROM entry)") ?? false
-        }
-    }
-
     func queueAllForSync() async throws {
         try await writer.write { db in
             try Self.queueAll(in: db)
-        }
-    }
-
-    func turnOnSync() async throws {
-        try await writer.write { db in
-            try Self.clearOwnSync(in: db)
-            try db.execute(sql: Self.turnOnSQL)
-            try Self.queueAll(in: db)
-        }
-    }
-
-    func turnOnSyncReplacingLocal() async throws {
-        try await writer.write { db in
-            try Self.withApplying(true, in: db) {
-                for table in SyncTable.allCases.reversed() {
-                    let ids = try Self.localIDs(in: table, db: db)
-
-                    for id in ids {
-                        let key = SyncKey(table: table, id: id)
-                        try Self.deleteLocalRow(for: key, in: db)
-                    }
-                }
-
-                try Self.clearSync(in: db)
-                try db.execute(sql: Self.turnOnSQL)
-            }
-        }
-    }
-
-    func turnOffSync() async throws {
-        try await writer.write { db in
-            try Self.turnOff(because: nil, in: db)
-        }
-    }
-
-    func turnOffSync(because reason: SyncStopReason) async throws {
-        try await writer.write { db in
-            try Self.turnOff(because: reason, in: db)
-        }
-    }
-
-    func turnOffSyncForAccountChange(_ reason: SyncStopReason) async throws {
-        try await writer.write { db in
-            try db.execute(
-                sql: """
-                DELETE FROM sync_record WHERE zone_name IN (
-                    SELECT \(SyncZone.walletZoneSQL) FROM sync_share WHERE owner_name IS NULL
-                )
-                """
-            )
-
-            try db.execute(sql: "DELETE FROM sync_share WHERE owner_name IS NULL")
-            try Self.notifyShareChanges(in: db)
-            try Self.turnOff(because: reason, in: db)
         }
     }
 
@@ -190,23 +124,28 @@ public extension AppDatabase {
             return Dictionary(uniqueKeysWithValues: pairs)
         }
     }
-
-    func resetSync(isShared: Bool) async throws {
-        try await writer.write { db in
-            try db.execute(sql: "UPDATE sync_state SET \(Self.engineStateColumn(isShared)) = NULL")
-
-            try db.execute(
-                sql: """
-                DELETE FROM sync_record
-                WHERE (zone_name IN (\(Self.foreignZones))) = ?
-                """,
-                arguments: [isShared]
-            )
-        }
-    }
 }
 
 extension AppDatabase {
+    static let removeOwnWaitingSQL = """
+    DELETE FROM sync_waiting
+    WHERE NOT EXISTS (
+        SELECT 1 FROM sync_share WHERE sync_waiting.fields LIKE '%' || sync_share.wallet_id || '%'
+    ) AND NOT EXISTS (
+        SELECT 1 FROM category JOIN sync_share ON sync_share.wallet_id = category.wallet_id
+        WHERE sync_waiting.fields LIKE '%' || category.id || '%'
+    ) AND NOT EXISTS (
+        SELECT 1 FROM sync_record
+        WHERE sync_record.table_name = sync_waiting.table_name
+            AND sync_record.record_id = sync_waiting.record_id
+            AND sync_record.zone_name <> '\(SyncZone.own)'
+    )
+    """
+
+    static let foreignZones = """
+    SELECT \(SyncZone.walletZoneSQL) FROM sync_share WHERE owner_name IS NOT NULL
+    """
+
     static func setApplying(
         _ applying: Bool,
         in db: Database
@@ -256,44 +195,15 @@ extension AppDatabase {
         )
     }
 
-    func setSyncEnabled(_ enabled: Bool) async throws {
-        try await writer.write { db in
-            try db.execute(sql: "UPDATE sync_state SET enabled = ?", arguments: [enabled])
+    static func queueAll(in db: Database) throws {
+        for table in SyncTable.allCases {
+            let ids = try localIDs(in: table, db: db)
+
+            for id in ids {
+                let key = SyncKey(table: table, id: id)
+                try queue(key, in: db)
+            }
         }
-    }
-}
-
-private extension AppDatabase {
-    static let turnOnSQL = """
-    UPDATE sync_state SET enabled = 1, stop_reason = NULL, send_problem = NULL, fetching = 1
-    """
-
-    static let foreignZones = """
-    SELECT \(SyncZone.walletZoneSQL) FROM sync_share WHERE owner_name IS NOT NULL
-    """
-
-    static let removeOwnWaitingSQL = """
-    DELETE FROM sync_waiting
-    WHERE NOT EXISTS (
-        SELECT 1 FROM sync_share WHERE sync_waiting.fields LIKE '%' || sync_share.wallet_id || '%'
-    ) AND NOT EXISTS (
-        SELECT 1 FROM category JOIN sync_share ON sync_share.wallet_id = category.wallet_id
-        WHERE sync_waiting.fields LIKE '%' || category.id || '%'
-    ) AND NOT EXISTS (
-        SELECT 1 FROM sync_record
-        WHERE sync_record.table_name = sync_waiting.table_name
-            AND sync_record.record_id = sync_waiting.record_id
-            AND sync_record.zone_name <> '\(SyncZone.own)'
-    )
-    """
-
-    static var syncChangeRegions: [Table<Row>] {
-        let names = SyncTable.allCases.map(\.rawValue) + ["sync_change"]
-        return names.map { Table($0) }
-    }
-
-    static func engineStateColumn(_ isShared: Bool) -> String {
-        isShared ? "shared_engine_state" : "engine_state"
     }
 
     static func localIDs(
@@ -309,65 +219,14 @@ private extension AppDatabase {
         return ids.filter { !SyncTable.localSettingKeys.contains($0) }
     }
 
-    static func queueAll(in db: Database) throws {
-        for table in SyncTable.allCases {
-            let ids = try localIDs(in: table, db: db)
-
-            for id in ids {
-                let key = SyncKey(table: table, id: id)
-                try queue(key, in: db)
-            }
-        }
+    static func engineStateColumn(_ isShared: Bool) -> String {
+        isShared ? "shared_engine_state" : "engine_state"
     }
+}
 
-    static func turnOff(
-        because reason: SyncStopReason?,
-        in db: Database
-    ) throws {
-        try db.execute(
-            sql: """
-            UPDATE sync_state SET
-                enabled = 0,
-                stop_reason = CASE WHEN enabled = 1 OR ?1 IS NULL THEN ?1 ELSE stop_reason END,
-                send_problem = NULL,
-                fetching = 0,
-                synced_at = NULL
-            """,
-            arguments: [reason?.rawValue]
-        )
-
-        try clearOwnSync(in: db)
-    }
-
-    static func clearSync(in db: Database) throws {
-        try db.execute(sql: "UPDATE sync_state SET engine_state = NULL, shared_engine_state = NULL")
-        try db.execute(sql: "DELETE FROM sync_record")
-        try db.execute(sql: "DELETE FROM sync_change")
-        try db.execute(sql: "DELETE FROM sync_waiting")
-        try db.notifyChanges(in: Table("sync_change"))
-    }
-
-    static func clearOwnSync(in db: Database) throws {
-        let ownOnly = try pendingChanges(in: db).filter { change in
-            (change.saveZone ?? SyncZone.own) == SyncZone.own
-                && change.deleteZones.allSatisfy { $0 == SyncZone.own }
-        }
-
-        for change in ownOnly {
-            try db.execute(
-                sql: "DELETE FROM sync_change WHERE table_name = ? AND record_id = ?",
-                arguments: [change.key.table.rawValue, change.key.id]
-            )
-        }
-
-        try db.execute(sql: "UPDATE sync_state SET engine_state = NULL")
-
-        try db.execute(
-            sql: "DELETE FROM sync_record WHERE zone_name = ?",
-            arguments: [SyncZone.own]
-        )
-
-        try db.execute(sql: removeOwnWaitingSQL)
-        try db.notifyChanges(in: Table("sync_change"))
+private extension AppDatabase {
+    static var syncChangeRegions: [Table<Row>] {
+        let names = SyncTable.allCases.map(\.rawValue) + ["sync_change"]
+        return names.map { Table($0) }
     }
 }
