@@ -1,5 +1,5 @@
 import Foundation
 
-public protocol ArchivableRow: HidableRow {
+public protocol Archivable: Hidable {
     var archivedAt: Date? { get }
 }

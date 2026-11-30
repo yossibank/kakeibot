@@ -33,7 +33,7 @@ public extension SettingsBoardOutput {
     }
 }
 
-public extension SettingsBoardOutput where Item: ArchivableRow {
+public extension SettingsBoardOutput where Item: Archivable {
     func isHidden(_ item: Item) -> Bool {
         item.archivedAt != nil
     }

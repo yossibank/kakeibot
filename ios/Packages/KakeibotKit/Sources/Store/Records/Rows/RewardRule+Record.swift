@@ -33,7 +33,7 @@ extension RewardRule: IconBackedRecord {
     }
 }
 
-extension RewardRule: HidableRow {
-    public static let ordering = OrderedRowWrite<RewardRule>.sortable
-    public static let hiding = HidableRowWrite<RewardRule>.hidable
+extension RewardRule: Hidable {
+    public static let ordering = SortableWrite<RewardRule>.sortable
+    public static let hiding = HidableWrite<RewardRule>.hidable
 }

@@ -11,7 +11,7 @@ extension EntryTemplate: ArchivableRecord {
     }
 }
 
-extension EntryTemplate: ArchivableRow {
-    public static let ordering = OrderedRowWrite<EntryTemplate>.sortable
-    public static let hiding = HidableRowWrite<EntryTemplate>.hidable
+extension EntryTemplate: Archivable {
+    public static let ordering = SortableWrite<EntryTemplate>.sortable
+    public static let hiding = HidableWrite<EntryTemplate>.hidable
 }

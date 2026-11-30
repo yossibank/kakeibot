@@ -30,7 +30,7 @@ Android も同じ分け方で、画面のモデルを `:featuremodels` に置く
 `Store` の外には、GRDB の型を見せない。
 
 - `AppDatabase` の `writer` と、DB を受け取る `init` は Store の中だけが使う。ほかのパッケージのテストは `@testable import Store` で読む。
-- 並べ替えと非表示は、`OrderedRow`・`HidableRow`・`ArchivableRow` で頼む。
+- 並べ替えと非表示は、`Sortable`・`Hidable`・`Archivable` で頼む。書く側の決まりは、同じ頭の `…Record` である。
 - アイコン付きの保存は、下書きの型ごとの `AppDatabase.save(_:editing:at:)` で頼む。
 - 行と下書きの決まり（`SortableRecord`・`IconBackedDraft` など）は、Store の中だけで使う。
 - `StoreRecord` と、列の値の `DatabaseValueConvertible` の適合は public に残る。GRDB への適合は外からも見えるので、満たす関数も public になる。

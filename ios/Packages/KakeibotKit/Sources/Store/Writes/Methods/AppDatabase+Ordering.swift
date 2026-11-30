@@ -2,7 +2,7 @@ import Core
 import Foundation
 
 public extension AppDatabase {
-    func reorder<Row: OrderedRow>(
+    func reorder<Row: Sortable>(
         _ ids: [Identifier<Row>],
         at now: Date
     ) async throws {
@@ -11,7 +11,7 @@ public extension AppDatabase {
         }
     }
 
-    func setHidden<Row: HidableRow>(
+    func setHidden<Row: Hidable>(
         _ id: Identifier<Row>,
         isHidden: Bool,
         at now: Date
