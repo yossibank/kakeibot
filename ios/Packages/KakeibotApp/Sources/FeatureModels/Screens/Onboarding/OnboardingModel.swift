@@ -106,7 +106,7 @@ public extension OnboardingModel {
     }
 
     func open(_ item: SetupItem) {
-        state.open(item)
+        state.fields.path.append(item)
     }
 }
 

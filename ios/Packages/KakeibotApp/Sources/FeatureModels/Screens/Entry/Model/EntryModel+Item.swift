@@ -21,7 +21,16 @@ public extension EntryModel {
         amount: Int,
         taxRate: EntryItem.TaxRate? = nil
     ) {
-        state.addItem(name: name, quantity: quantity, amount: amount, taxRate: taxRate)
+        let draft = EntryItem.Draft(
+            name: name,
+            quantity: quantity,
+            amount: amount,
+            taxRate: taxRate
+        )
+
+        changeItems {
+            state.items.list.append(draft)
+        }
     }
 
     func updateItem(
@@ -31,29 +40,52 @@ public extension EntryModel {
         amount: Int,
         taxRate: EntryItem.TaxRate? = nil
     ) {
-        state.updateItem(
-            at: index,
-            name: name,
-            quantity: quantity,
-            amount: amount,
-            taxRate: taxRate
-        )
+        guard state.items.list.indices.contains(index) else {
+            return
+        }
+
+        changeItems {
+            state.items.list[index].name = name
+            state.items.list[index].quantity = quantity
+            state.items.list[index].amount = amount
+            state.items.list[index].taxRate = taxRate
+        }
     }
 
     func removeItem(at index: Int) -> EntryModel.RemovedItem? {
-        state.removeItem(at: index)
+        guard state.items.list.indices.contains(index) else {
+            return nil
+        }
+
+        let removed = EntryModel.RemovedItem(index: index, item: state.items.list[index])
+
+        changeItems {
+            state.items.list.remove(at: index)
+        }
+
+        return removed
     }
 
     func restoreItem(_ removed: EntryModel.RemovedItem) {
-        state.restoreItem(removed)
+        let index = min(removed.index, state.items.list.count)
+
+        changeItems {
+            state.items.list.insert(removed.item, at: index)
+        }
     }
 
     func setTaxIncluded(_ isIncluded: Bool) {
-        state.setTaxIncluded(isIncluded)
+        changeItems {
+            state.items.taxIncluded = isIncluded
+        }
     }
 
     func adjustToItems() {
-        state.adjustToItems()
+        guard state.items.canAdjust else {
+            return
+        }
+
+        state.keypad.setAmount(state.items.totals.total)
     }
 }
 
@@ -89,85 +121,10 @@ extension EntryModel {
     }
 }
 
-extension EntryModel.State {
-    func addItem(
-        name: String,
-        quantity: Int = 1,
-        amount: Int,
-        taxRate: EntryItem.TaxRate? = nil
-    ) {
-        let draft = EntryItem.Draft(
-            name: name,
-            quantity: quantity,
-            amount: amount,
-            taxRate: taxRate
-        )
-
-        changeItems {
-            items.list.append(draft)
-        }
-    }
-
-    func updateItem(
-        at index: Int,
-        name: String,
-        quantity: Int = 1,
-        amount: Int,
-        taxRate: EntryItem.TaxRate? = nil
-    ) {
-        guard items.list.indices.contains(index) else {
-            return
-        }
-
-        changeItems {
-            items.list[index].name = name
-            items.list[index].quantity = quantity
-            items.list[index].amount = amount
-            items.list[index].taxRate = taxRate
-        }
-    }
-
-    func removeItem(at index: Int) -> EntryModel.RemovedItem? {
-        guard items.list.indices.contains(index) else {
-            return nil
-        }
-
-        let removed = EntryModel.RemovedItem(index: index, item: items.list[index])
-
-        changeItems {
-            items.list.remove(at: index)
-        }
-
-        return removed
-    }
-
-    func restoreItem(_ removed: EntryModel.RemovedItem) {
-        let index = min(removed.index, items.list.count)
-
-        changeItems {
-            items.list.insert(removed.item, at: index)
-        }
-    }
-
-    func setTaxIncluded(_ isIncluded: Bool) {
-        changeItems {
-            items.taxIncluded = isIncluded
-        }
-    }
-
-    func adjustToItems() {
-        guard items.canAdjust else {
-            return
-        }
-
-        keypad.setAmount(items.totals.total)
-    }
-}
-
-private extension EntryModel.State {
+private extension EntryModel {
     func changeItems(_ change: () -> Void) {
-        let amount = keypad.calculator.amount
-        let follows = amount == 0 || amount - items.totals.total == 0
+        let amount = state.keypad.calculator.amount
+        let follows = amount == 0 || amount - state.items.totals.total == 0
 
         change()
 

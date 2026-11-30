@@ -29,9 +29,9 @@ public extension EntryModel {
             input.history = try await dependencies.database.entryList()
 
             if let id {
-                state.setCategory(id)
+                setCategory(id)
             } else if !output.categories.contains(where: { $0.id == state.category.id }) {
-                state.setCategory(output.categories.first?.id)
+                setCategory(output.categories.first?.id)
             }
         } catch {
             report(error)

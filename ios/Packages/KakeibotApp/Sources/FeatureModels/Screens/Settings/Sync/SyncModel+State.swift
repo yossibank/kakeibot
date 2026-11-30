@@ -123,14 +123,6 @@ public extension SyncModel.State {
     }
 }
 
-extension SyncModel.State {
-    func closeChoice() {
-        if let choice = presented.dialog.current?.choice {
-            presented.dialog.close(.choice(choice))
-        }
-    }
-}
-
 public extension SyncModel.SwitchRequest {
     var isPending: Bool {
         isOn != nil

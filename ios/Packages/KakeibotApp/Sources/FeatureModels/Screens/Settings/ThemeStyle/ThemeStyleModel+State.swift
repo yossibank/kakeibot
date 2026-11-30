@@ -35,22 +35,6 @@ public extension ThemeStyleModel {
     }
 }
 
-extension ThemeStyleModel.State {
-    func show<Value>(
-        _ value: Value,
-        at keyPath: WritableKeyPath<ThemeStyle, Value>,
-        over saved: ThemeStyle
-    ) {
-        var style = presented.preview ?? saved
-        style[keyPath: keyPath] = value
-        presented.preview = style
-    }
-
-    func clearPreview() {
-        presented.preview = nil
-    }
-}
-
 public extension ThemeStyleModel.FontOffer {
     var feature: String {
         "\(font.title)の字体"

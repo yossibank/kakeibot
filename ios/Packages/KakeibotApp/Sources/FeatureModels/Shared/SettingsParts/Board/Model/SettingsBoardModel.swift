@@ -27,19 +27,25 @@ public protocol SettingsBoardModel: ScreenPerforming {
 
 public extension SettingsBoardModel {
     func setMovingOrder(_ order: [Item.ID]?) {
-        state.setMovingOrder(order)
+        state.fields.movingOrder = order
     }
 
     func open(_ destination: State.Destination) {
-        state.open(destination)
+        if state.presented.destination != destination {
+            state.presented.destination = destination
+        }
     }
 
     func ask(_ prompt: SettingsBoardPrompt<Item.ID>) {
-        state.ask(prompt)
+        if state.presented.prompt != prompt {
+            state.presented.prompt = prompt
+        }
     }
 
     func closePrompt(_ prompt: SettingsBoardPrompt<Item.ID>) {
-        state.closePrompt(prompt)
+        if state.presented.prompt == prompt {
+            state.presented.prompt = nil
+        }
     }
 
     func reload() async {
@@ -76,11 +82,11 @@ public extension SettingsBoardModel {
 
         order.remove(at: from)
         order.insert(id, at: to)
-        state.setMovingOrder(order)
+        setMovingOrder(order)
     }
 
     func cancelMoving() {
-        state.setMovingOrder(nil)
+        setMovingOrder(nil)
     }
 
     func finishMoving() async {
@@ -95,12 +101,12 @@ public extension SettingsBoardModel {
             state.notices.error.show(Self.saveFailedText, for: error)
         }
 
-        state.setMovingOrder(nil)
+        setMovingOrder(nil)
     }
 
     @discardableResult
     func hide(_ id: Item.ID) async -> Bool {
-        state.setMovingOrder(nil)
+        setMovingOrder(nil)
 
         do {
             try await saveHidden(id, isHidden: true)
@@ -126,7 +132,7 @@ public extension SettingsBoardModel {
 
     @discardableResult
     func delete(_ id: Item.ID) async -> Deletion? {
-        state.setMovingOrder(nil)
+        setMovingOrder(nil)
 
         do {
             let deletion = try await remove(id)
@@ -147,7 +153,7 @@ public extension SettingsBoardModel {
 
     @discardableResult
     func deleteHidden() async -> SettingsBulkDelete {
-        state.setMovingOrder(nil)
+        setMovingOrder(nil)
 
         let ids = output.hidden.map(\.id)
 

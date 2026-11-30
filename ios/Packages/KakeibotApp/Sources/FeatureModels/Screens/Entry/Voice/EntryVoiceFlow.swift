@@ -79,7 +79,9 @@ public extension EntryVoiceFlow {
 
         runtime.silenceTask?.cancel()
         input.levels = Self.quietLevels
-        state.finish()
+        state.silence.clear()
+        state.presented.step = .reading
+        state.rounds.end()
         await source.finish()
         await read(input.transcript, in: session)
         reset()
@@ -87,18 +89,14 @@ public extension EntryVoiceFlow {
 
     func cancel() async {
         guard let source = runtime.source else {
-            state.reset()
+            reset()
             return
         }
 
         runtime.silenceTask?.cancel()
-        state.countEnd()
+        countEnd()
         await source.cancel()
         reset()
-    }
-
-    func closeDenied() {
-        state.closeDenied()
     }
 
     func undoLast(in model: EntryModel) {
@@ -111,6 +109,12 @@ public extension EntryVoiceFlow {
         state.notices.result.dismiss()
     }
 
+    func closeDenied() {
+        if state.presented.step == .denied {
+            state.presented.step = nil
+        }
+    }
+
     private func begin(
         for model: EntryModel,
         today: LocalDate,
@@ -119,7 +123,7 @@ public extension EntryVoiceFlow {
         clearNotice()
 
         guard await dependencies.requestPermission() else {
-            state.setDenied(dependencies.isDenied())
+            setDenied(dependencies.isDenied())
             return
         }
 
@@ -131,7 +135,7 @@ public extension EntryVoiceFlow {
         runtime.session = Session(model: model, today: today, onApplied: onApplied)
         input.transcript = EntryVoiceTranscript()
         input.preview = nil
-        state.startListening()
+        startListening()
 
         do {
             try await source.start(hints: model.output.voiceHints) { [weak self] event in
@@ -145,7 +149,7 @@ public extension EntryVoiceFlow {
             }
 
             reset()
-            state.countEnd()
+            countEnd()
             model.state.errorNotice.show(Self.failedMessage)
 
             return
@@ -157,6 +161,29 @@ public extension EntryVoiceFlow {
         }
 
         dependencies.prepare()
+    }
+}
+
+extension EntryVoiceFlow {
+    func setDenied(_ isDenied: Bool) {
+        state.presented.step = isDenied ? .denied : nil
+    }
+
+    func startListening() {
+        state.presented.step = .listening
+        state.rounds.start()
+    }
+
+    func startSilence(at date: Date) {
+        state.silence.start(at: date)
+    }
+
+    func clearSilence() {
+        state.silence.clear()
+    }
+
+    func countEnd() {
+        state.rounds.end()
     }
 }
 
@@ -200,7 +227,7 @@ private extension EntryVoiceFlow {
             runtime.lastVoice = dependencies.clock.now
             runtime.silenceTask?.cancel()
             runtime.silenceTask = nil
-            state.clearSilence()
+            clearSilence()
 
             return
         }
@@ -218,7 +245,7 @@ private extension EntryVoiceFlow {
         let silence = dependencies.silence
         let sleep = dependencies.sleep
 
-        state.startSilence(at: dependencies.clock.now)
+        startSilence(at: dependencies.clock.now)
 
         runtime.silenceTask = Task { [weak self] in
             try? await sleep(silence)
@@ -238,7 +265,8 @@ private extension EntryVoiceFlow {
         input.levels = Self.quietLevels
         runtime.source = nil
         runtime.session = nil
-        state.reset()
+        state.silence.clear()
+        state.presented.step = nil
         input.preview = nil
     }
 }

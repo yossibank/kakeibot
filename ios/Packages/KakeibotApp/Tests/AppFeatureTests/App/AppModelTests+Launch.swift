@@ -8,12 +8,12 @@ extension AppModelTests {
         let model = AppModel(openDatabase: AppDatabase.inMemory)
 
         let results = [
-            model.state.receiveScene(.inactive),
-            model.state.receiveScene(.active),
-            model.state.receiveScene(.background),
-            model.state.receiveScene(.inactive),
-            model.state.receiveScene(.active),
-            model.state.receiveScene(.active)
+            model.receiveScene(.inactive),
+            model.receiveScene(.active),
+            model.receiveScene(.background),
+            model.receiveScene(.inactive),
+            model.receiveScene(.active),
+            model.receiveScene(.active)
         ]
 
         #expect(results == [false, false, false, false, true, false])
@@ -24,10 +24,10 @@ extension AppModelTests {
         let model = AppModel(openDatabase: AppDatabase.inMemory)
         let covering = model.state.reveal.curtain
 
-        model.state.leaveCurtain()
+        model.leaveCurtain()
         let leaving = model.state.reveal.curtain
-        model.state.finishCurtain()
-        model.state.leaveCurtain()
+        model.finishCurtain()
+        model.leaveCurtain()
 
         #expect(covering.isShown && !covering.isRevealed)
         #expect(leaving.isShown && leaving.isRevealed)
@@ -40,8 +40,8 @@ extension AppModelTests {
         let model = AppModel(openDatabase: AppDatabase.inMemory)
         let before = [model.state.reveal.hasSwept, model.state.reveal.isHomeLoaded]
 
-        model.state.finishSweep()
-        model.state.markHomeLoaded()
+        model.finishSweep()
+        model.markHomeLoaded()
 
         #expect(before == [false, false])
         #expect(model.state.reveal.hasSwept)

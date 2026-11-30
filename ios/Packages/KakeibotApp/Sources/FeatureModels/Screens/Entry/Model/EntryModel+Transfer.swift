@@ -29,12 +29,12 @@ public extension EntryModel {
 
     func applyRoute(_ route: TransferRoute) {
         setWallet(route.walletId)
-        state.setDestination(route.toWalletId)
+        setDestination(route.toWalletId)
     }
 
     func applyTransfer(_ entry: Entry) {
         setWallet(entry.walletId)
-        state.setDestination(entry.toWalletId)
+        setDestination(entry.toWalletId)
         state.keypad.setAmount(entry.amount)
         state.keypad.setFee(output.fee(of: entry))
     }
@@ -42,7 +42,7 @@ public extension EntryModel {
     func swapWallets() {
         let source = state.payment.walletId
         setWallet(state.payment.toWalletId)
-        state.setDestination(source)
+        setDestination(source)
     }
 }
 
@@ -55,7 +55,7 @@ extension EntryModel {
             return
         }
 
-        state.setDestination(output.wallets.first { $0.id != walletId }?.id)
+        setDestination(output.wallets.first { $0.id != walletId }?.id)
     }
 }
 

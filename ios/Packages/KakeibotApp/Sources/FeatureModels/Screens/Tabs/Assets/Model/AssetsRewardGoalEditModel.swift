@@ -70,7 +70,7 @@ public extension AssetsRewardGoalEditModel {
     }
 
     func press(_ key: AmountCalculator.Key) {
-        state.press(key)
+        state.submodels.calculator.press(key)
     }
 }
 

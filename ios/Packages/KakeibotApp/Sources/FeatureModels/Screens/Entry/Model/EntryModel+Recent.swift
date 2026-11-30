@@ -11,7 +11,7 @@ public extension EntryModel {
         }
 
         if output.categories.contains(where: { $0.id == entry.categoryId }) {
-            state.setCategory(entry.categoryId)
+            setCategory(entry.categoryId)
         }
 
         state.category.tagId = output.tags.first { tag in

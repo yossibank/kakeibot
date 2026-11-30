@@ -43,7 +43,7 @@ Core の行の型（`Entry`・`Wallet` など）は、GRDB を知らない。Sto
 
 同期は表の列をそのまま送るので、表と合えば同期も合う。
 
-`Features` と `AppFeature` には `MemberImportVisibility` を付ける。import していないモジュールの関数は呼べない。`import Store` が `AppModel` の 6 ファイルだけなのは、`make verify` が確かめる。
+`Features` と `AppFeature` には `MemberImportVisibility` を付ける。import していないモジュールの関数は呼べない。`import Store` が `AppModel` の 5 ファイルだけなのは、`make verify` が確かめる。
 
 テストのターゲットを除いた依存は、次の図のとおりである。
 

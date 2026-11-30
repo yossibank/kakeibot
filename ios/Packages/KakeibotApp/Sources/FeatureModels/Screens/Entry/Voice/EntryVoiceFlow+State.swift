@@ -46,8 +46,8 @@ public extension EntryVoiceFlow {
         public let notices: Notices
         public let task = ModelTask()
 
-        public private(set) var silence = Silence()
-        public private(set) var rounds = Rounds()
+        public internal(set) var silence = Silence()
+        public internal(set) var rounds = Rounds()
 
         init(wait: ScreenWait) {
             self.notices = Notices(wait: wait)
@@ -90,46 +90,6 @@ public extension EntryVoiceFlow.Silence {
 
     mutating func clear() {
         startedAt = nil
-    }
-}
-
-extension EntryVoiceFlow.State {
-    func setDenied(_ isDenied: Bool) {
-        presented.step = isDenied ? .denied : nil
-    }
-
-    func closeDenied() {
-        if presented.step == .denied {
-            presented.step = nil
-        }
-    }
-
-    func startListening() {
-        presented.step = .listening
-        rounds.start()
-    }
-
-    func startSilence(at date: Date) {
-        silence.start(at: date)
-    }
-
-    func clearSilence() {
-        silence.clear()
-    }
-
-    func finish() {
-        silence.clear()
-        presented.step = .reading
-        rounds.end()
-    }
-
-    func countEnd() {
-        rounds.end()
-    }
-
-    func reset() {
-        silence.clear()
-        presented.step = nil
     }
 }
 

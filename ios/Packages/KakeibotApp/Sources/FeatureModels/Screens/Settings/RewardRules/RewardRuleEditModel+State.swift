@@ -47,18 +47,3 @@ public extension RewardRuleEditModel {
         }
     }
 }
-
-extension RewardRuleEditModel.State {
-    func press(_ key: AmountCalculator.Key) {
-        submodels.calculator.press(key)
-    }
-
-    func apply(
-        _ rule: RewardRule,
-        icon saved: Icon
-    ) {
-        fields.name = rule.name
-        submodels.calculator = AmountCalculator(amount: rule.amount)
-        submodels.icon.apply(saved)
-    }
-}

@@ -41,16 +41,6 @@ public extension EntryNoticeModel.State {
     }
 }
 
-extension EntryNoticeModel.State {
-    func show(_ notice: EntryNoticeModel.Notice) {
-        notices.entry.show(notice, duration: .seconds(notice.seconds))
-    }
-
-    func clear() {
-        notices.entry.dismiss()
-    }
-}
-
 public extension EntryNoticeModel.Notice {
     static let batchSeconds = 8
 

@@ -56,14 +56,35 @@ public extension ThemeEditModel {
     }
 
     func rename(_ name: String) {
-        state.rename(name)
+        state.fields.draft.name = name
     }
 
     func choose(
         _ hex: String,
         for slot: ThemeEditModel.Slot
     ) {
-        state.choose(hex, for: slot)
+        var next = state.fields.draft
+
+        next[keyPath: slot.keyPath] = hex
+
+        if slot == .background,
+           ThemeEditModel.isLight(next.surface) != ThemeEditModel.isLight(hex) {
+            next.surface = ThemeEditModel.pairedSurface(for: hex)
+        }
+
+        for other in ThemeEditModel.Slot.allCases where !ThemeEditModel.isReadable(next, other) {
+            let readable = other.swatches.first { swatch in
+                var candidate = next
+                candidate[keyPath: other.keyPath] = swatch
+                return ThemeEditModel.isReadable(candidate, other)
+            }
+
+            if let readable {
+                next[keyPath: other.keyPath] = readable
+            }
+        }
+
+        state.fields.draft = next
     }
 }
 

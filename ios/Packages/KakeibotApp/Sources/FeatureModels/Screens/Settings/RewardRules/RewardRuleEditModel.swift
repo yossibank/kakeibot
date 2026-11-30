@@ -70,7 +70,7 @@ public extension RewardRuleEditModel {
                 return
             }
 
-            state.apply(rule, icon: saved)
+            apply(rule, icon: saved)
             input.hasLogs = list.total(of: rule) != nil
             input.isHidden = !rule.isActive
             input.baseline = output.draft
@@ -85,13 +85,22 @@ public extension RewardRuleEditModel {
     }
 
     func press(_ key: AmountCalculator.Key) {
-        state.press(key)
+        state.submodels.calculator.press(key)
     }
 }
 
 extension RewardRuleEditModel {
     var source: Source {
         Source(state: state, input: input, output: output, parts: dependencies)
+    }
+
+    func apply(
+        _ rule: RewardRule,
+        icon saved: Icon
+    ) {
+        state.fields.name = rule.name
+        state.submodels.calculator = AmountCalculator(amount: rule.amount)
+        state.submodels.icon.apply(saved)
     }
 }
 

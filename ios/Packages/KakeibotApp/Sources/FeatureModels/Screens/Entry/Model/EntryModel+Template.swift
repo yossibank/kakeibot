@@ -5,7 +5,7 @@ import Store
 public extension EntryModel {
     func apply(_ template: EntryTemplate) {
         select(template.type)
-        state.setCategory(template.categoryId)
+        setCategory(template.categoryId)
         state.category.tagId = output.recordableTagId(of: template)
         setWallet(template.walletId)
         state.fields.filled.templateId = template.id

@@ -134,23 +134,39 @@ public extension HomeModel {
     }
 
     func pickStampDay(_ date: LocalDate) {
-        state.pickStampDay(date)
+        state.pendingDay.pick(date)
+        state.presented.stamp.closeAll()
     }
 
     func takePendingDay() -> LocalDate? {
-        state.takePendingDay()
+        guard state.pendingDay.date != nil else {
+            return nil
+        }
+
+        return state.pendingDay.take()
     }
 
     func closeShelf() {
-        state.closeShelf()
+        if !state.fields.shelfQuery.isEmpty {
+            state.fields.shelfQuery = ""
+        }
+
+        if state.presented.shelf.current != nil {
+            state.presented.shelf.closeAll()
+        }
     }
 
     func customize(_ item: SetupItem) {
-        state.customize(item)
+        state.presented.customized = item
     }
 
     func finishCustomizing() {
-        state.finishCustomizing()
+        guard let customized = state.presented.customized else {
+            return
+        }
+
+        state.presented.customized = nil
+        state.presented.glow.show(customized)
     }
 }
 

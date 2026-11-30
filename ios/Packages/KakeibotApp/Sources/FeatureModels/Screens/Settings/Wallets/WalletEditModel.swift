@@ -47,57 +47,6 @@ public extension WalletEditModel {
         }
     }
 
-    func startValuation() {
-        state.submodels.valuation = AmountCalculator(amount: max(input.balance, 0))
-    }
-
-    @discardableResult
-    func saveValuation() async -> Bool {
-        guard let editingId = input.editingId else {
-            return false
-        }
-
-        let amount = state.submodels.valuation.amount
-
-        do {
-            try await dependencies.database.saveValuation(
-                amount,
-                of: editingId,
-                on: dependencies.clock.today,
-                at: dependencies.clock.now
-            )
-
-            await loadBalance()
-            state.presented.panel.close(.valuation)
-
-            return true
-        } catch {
-            state.notices.error.show(SettingsEditMessage.saveFailed, for: error)
-            return false
-        }
-    }
-
-    @discardableResult
-    func deleteValuation(_ id: Valuation.ID) async -> Deletion? {
-        do {
-            let deletion = try await dependencies.database.deleteValuation(id)
-
-            await loadBalance()
-
-            if let deletion {
-                state.notices.valuationDeletion.show(deletion)
-            } else {
-                state.notices.valuationDeletion.dismiss()
-            }
-
-            return deletion
-        } catch {
-            state.notices.error.show(SettingsEditMessage.deleteFailed, for: error)
-            state.notices.valuationDeletion.dismiss()
-            return nil
-        }
-    }
-
     func restore(_ deletion: Deletion) async {
         do {
             try await dependencies.database.restore(deletion)
@@ -146,7 +95,7 @@ public extension WalletEditModel {
 
             let stored = WalletDraft(wallet, icon: icon)
 
-            state.apply(stored)
+            apply(stored)
             apply(list, to: wallet)
             try await refreshLock(of: wallet, in: list)
             input.isHidden = wallet.archivedAt != nil
@@ -194,23 +143,40 @@ public extension WalletEditModel {
     }
 
     func setNegative(_ isNegative: Bool) {
-        state.setNegative(isNegative)
+        state.sign.set(isNegative)
     }
 
     func setKind(_ kind: Wallet.Kind) {
-        state.setKind(kind)
+        let oldKind = state.fields.kind
+
+        state.fields.kind = kind
+        state.sign.follow(from: oldKind, to: kind)
+
+        let icon = state.submodels.icon
+
+        guard icon.state.fields.markKind == .glyph,
+              icon.state.fields.glyph == WalletEditModel.glyph(for: oldKind) else {
+            return
+        }
+
+        icon.state.fields.glyph = WalletEditModel.glyph(for: kind)
     }
 
     func press(_ key: AmountCalculator.Key) {
-        state.press(key)
-    }
+        guard
+            state.submodels.calculator.tokens.isEmpty,
+            case let .operation(operation) = key,
+            operation == .add || operation == .subtract
+        else {
+            state.submodels.calculator.press(key)
+            return
+        }
 
-    func pressValuation(_ key: AmountCalculator.Key) {
-        state.pressValuation(key)
+        state.sign.set(operation == .subtract)
     }
 
     func pressLoanAmount(_ key: AmountCalculator.Key) {
-        state.pressLoanAmount(key)
+        state.submodels.loanAmount.press(key)
     }
 }
 
@@ -228,6 +194,15 @@ extension WalletEditModel {
         list.entries.contains { entry in
             entry.walletId == wallet.id || entry.toWalletId == wallet.id
         }
+    }
+
+    func apply(_ draft: WalletDraft) {
+        state.fields.name = draft.name
+        state.fields.kind = draft.kind
+        state.submodels.icon.apply(draft.icon)
+        state.sign.set(draft.initialBalance < 0)
+        state.submodels.calculator = AmountCalculator(amount: abs(draft.initialBalance))
+        state.submodels.loanAmount = AmountCalculator(amount: draft.loanAmount ?? 0)
     }
 }
 

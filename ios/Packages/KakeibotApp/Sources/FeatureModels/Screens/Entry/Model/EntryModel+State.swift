@@ -72,6 +72,45 @@ public extension EntryModel {
             self.payment = Payment(date: date)
         }
     }
+
+    enum Sheet: Hashable, Identifiable, Sendable {
+        case newWallet(WalletRole)
+        case editWallet(Wallet.ID)
+        case items
+        case newItem
+        case newCategory
+        case editCategory(EntryCategory)
+        case addTag(EntryCategory)
+        case newTemplate
+        case categories
+    }
+
+    enum Overlay: Hashable, Sendable {
+        case sheet(Sheet)
+        case discard
+        case menu(EntryCategory)
+    }
+
+    struct Presented: ScreenEditable {
+        public var overlay = Shown<Overlay>()
+
+        public internal(set) var screen: Screen
+    }
+
+    struct Screen: Equatable, Sendable {
+        public internal(set) var categoryPage: Int? = 0
+        public internal(set) var wallets = WalletDeck()
+        public internal(set) var deck: Deck
+        public internal(set) var isForward = true
+        public internal(set) var isEditingMemo = false
+
+        var addedWallet: AddedWallet?
+        var reloadsWallets = false
+
+        init(deck: Deck) {
+            self.deck = deck
+        }
+    }
 }
 
 public extension EntryModel.Deck {
@@ -109,144 +148,6 @@ public extension EntryModel.State {
     }
 }
 
-extension EntryModel.State {
-    func show(_ next: EntryModel.Deck) {
-        let isNew = next != presented.screen.deck
-        let type = fields.type
-
-        presented.screen.isForward = next.order(for: type) >= presented.screen.deck.order(for: type)
-        presented.screen.deck = next
-
-        if isNew, case .wallet = next {
-            presented.screen.wallets = EntryModel.WalletDeck()
-        }
-
-        enter(next == .fee ? .fee : .amount)
-    }
-
-    func place(_ deck: EntryModel.Deck) {
-        if presented.screen.deck != deck {
-            presented.screen.deck = deck
-        }
-    }
-
-    func resetDeck() {
-        presented.screen.deck = EntryModel.Deck.start(for: fields.type)
-        enter(.amount)
-    }
-
-    func showCategoryPage(_ page: Int?) {
-        if presented.screen.categoryPage != page {
-            presented.screen.categoryPage = page
-        }
-    }
-
-    func closeSheet() {
-        if let sheet = presented.overlay.current?.sheet {
-            presented.overlay.close(.sheet(sheet))
-        }
-    }
-
-    func editMemo(_ isEditing: Bool) {
-        if presented.screen.isEditingMemo != isEditing {
-            presented.screen.isEditingMemo = isEditing
-        }
-    }
-
-    func openMenu(for category: EntryCategory) {
-        presented.overlay.show(.menu(category))
-    }
-
-    func closeMenu() {
-        if let category = presented.overlay.current?.menuCategory {
-            presented.overlay.close(.menu(category))
-        }
-    }
-
-    func toggleWalletEditing() {
-        presented.screen.wallets.isEditing.toggle()
-    }
-
-    func openBills(_ isOpen: Bool) {
-        if presented.screen.wallets.isBillOpen != isOpen {
-            presented.screen.wallets.isBillOpen = isOpen
-        }
-    }
-
-    func showBills(_ isShown: Bool) {
-        if presented.screen.wallets.isBillShown != isShown {
-            presented.screen.wallets.isBillShown = isShown
-        }
-    }
-
-    func open(_ sheet: EntryModel.Sheet) {
-        presented.overlay.show(.sheet(sheet))
-        presented.screen.reloadsWallets = sheet.isWallet
-    }
-
-    func confirmDiscard() {
-        presented.overlay.show(.discard)
-    }
-
-    func setDate(_ date: LocalDate) {
-        payment.setDate(date)
-    }
-
-    func setDestination(_ id: Wallet.ID?) {
-        payment.toWalletId = id
-    }
-
-    func setCategory(_ id: EntryCategory.ID?) {
-        category.select(id)
-    }
-
-    func toggleTag(_ id: EntryTag.ID) {
-        category.toggleTag(id)
-    }
-
-    func press(_ key: AmountCalculator.Key) {
-        keypad.press(key)
-    }
-
-    func enter(_ target: EntryModel.KeypadTarget) {
-        keypad.target = fields.type == .transfer ? target : .amount
-    }
-
-    func setFee(_ amount: Int) {
-        keypad.setFee(amount)
-    }
-
-    func setWallet(
-        _ id: Wallet.ID?,
-        offering categories: [EntryCategory],
-        allCategories: [EntryCategory],
-        allTags: [EntryTag]
-    ) {
-        guard payment.setWallet(id),
-              let categoryId = category.id,
-              let current = allCategories.first(where: { $0.id == categoryId }),
-              !categories.contains(where: { $0.id == categoryId })
-        else {
-            return
-        }
-
-        let tagName = allTags.first { $0.id == category.tagId }?.name
-        let fitted = categories.first { $0.name == current.name } ?? categories.first
-
-        category.select(fitted?.id)
-        category.tagId = category.tags(in: allTags).first { $0.name == tagName }?.id
-    }
-
-    func clearForNext() {
-        keypad = EntryModel.Keypad()
-        fields.memo = ""
-        items = EntryModel.Items()
-        category.tagId = nil
-        payment.billMonth = nil
-        fields.filled = EntryModel.Filled()
-    }
-}
-
 public extension EntryModel.Closing {
     mutating func begin() {
         hasBegun = true
@@ -254,5 +155,38 @@ public extension EntryModel.Closing {
 
     mutating func cancel() {
         hasBegun = false
+    }
+}
+
+public extension EntryModel.Overlay {
+    var sheet: EntryModel.Sheet? {
+        if case let .sheet(sheet) = self {
+            sheet
+        } else {
+            nil
+        }
+    }
+
+    var menuCategory: EntryCategory? {
+        if case let .menu(category) = self {
+            category
+        } else {
+            nil
+        }
+    }
+}
+
+public extension EntryModel.Sheet {
+    var id: Self {
+        self
+    }
+}
+
+extension EntryModel.Sheet {
+    var isWallet: Bool {
+        switch self {
+        case .newWallet, .editWallet: true
+        default: false
+        }
     }
 }

@@ -45,26 +45,6 @@ public extension AssetsModel {
     static let monthCount = AssetsSummary.Input.monthCount
     static let loadFailedMessage = "残高を読めませんでした"
 
-    func present(_ sheet: AssetsModel.Sheet) {
-        state.present(sheet)
-    }
-
-    func editGoal(_ goal: RewardGoal?) {
-        state.editGoal(goal)
-    }
-
-    func toggleGuide() {
-        state.toggleGuide()
-    }
-
-    func open(afterSheet opening: AssetsModel.Opening) {
-        state.open(afterSheet: opening)
-    }
-
-    func takePending() -> AssetsModel.Opening? {
-        state.takePending()
-    }
-
     func setToday(_ today: LocalDate) {
         guard today != runtime.latest.today else {
             return
@@ -126,6 +106,37 @@ public extension AssetsModel {
         }
 
         await refresh()
+    }
+
+    func present(_ sheet: AssetsModel.Sheet) {
+        if sheet == .reward {
+            state.presented.reward = AssetsModel.RewardSheet()
+            state.presented.rewardChild.closeAll()
+        }
+
+        state.presented.sheet.show(sheet)
+    }
+
+    func editGoal(_ goal: RewardGoal?) {
+        state.presented.rewardChild.show(.goal(AssetsModel.GoalTarget(goal: goal)))
+    }
+
+    func toggleGuide() {
+        state.presented.reward.isGuideOpen.toggle()
+    }
+
+    func open(afterSheet opening: AssetsModel.Opening) {
+        state.presented.pending = opening
+    }
+
+    func takePending() -> AssetsModel.Opening? {
+        guard let pending = state.presented.pending else {
+            return nil
+        }
+
+        state.presented.pending = nil
+
+        return pending
     }
 }
 

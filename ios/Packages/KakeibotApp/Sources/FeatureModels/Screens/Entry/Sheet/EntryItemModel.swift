@@ -33,7 +33,7 @@ public extension EntryItemModel {
     func add(to entry: EntryModel) {
         let draft = state.fields.draft
 
-        entry.state.addItem(
+        entry.addItem(
             name: draft.trimmedName,
             quantity: draft.quantityValue,
             amount: draft.lineAmount,
@@ -48,7 +48,7 @@ public extension EntryItemModel {
             return
         }
 
-        entry.state.updateItem(
+        entry.updateItem(
             at: editing.index,
             name: draft.trimmedName,
             quantity: draft.lineQuantity,
@@ -61,7 +61,7 @@ public extension EntryItemModel {
         _ index: Int,
         from entry: EntryModel
     ) {
-        if let removed = entry.state.removeItem(at: index) {
+        if let removed = entry.removeItem(at: index) {
             state.notices.removed.show(removed)
         }
     }
@@ -71,7 +71,7 @@ public extension EntryItemModel {
         in entry: EntryModel
     ) {
         state.fields.draft.shiftEditing(afterRestoring: removed.index)
-        entry.state.restoreItem(removed)
+        entry.restoreItem(removed)
     }
 
     func scroll(

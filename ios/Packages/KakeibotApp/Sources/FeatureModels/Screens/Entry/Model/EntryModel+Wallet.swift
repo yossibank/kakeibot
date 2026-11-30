@@ -28,22 +28,13 @@ public extension EntryModel {
 }
 
 public extension EntryModel {
-    func setWallet(_ id: Wallet.ID?) {
-        state.setWallet(
-            id,
-            offering: output.categories(for: state.fields.type, walletId: id),
-            allCategories: output.allCategories,
-            allTags: output.allTags
-        )
-    }
-
     func choose(
         _ id: Wallet.ID,
         as role: WalletRole
     ) {
         switch role {
         case .source: setWallet(id)
-        case .destination: state.setDestination(id)
+        case .destination: setDestination(id)
         }
     }
 
@@ -88,7 +79,7 @@ public extension EntryModel {
 
             if state.fields.type == .transfer {
                 if !output.wallets.contains(where: { $0.id == state.payment.toWalletId }) {
-                    state.setDestination(nil)
+                    setDestination(nil)
                 }
 
                 chooseDestination()
@@ -131,6 +122,26 @@ public extension EntryModel {
         } catch {
             report(error)
         }
+    }
+
+    func setWallet(_ id: Wallet.ID?) {
+        let categories = output.categories(for: state.fields.type, walletId: id)
+        let allCategories = output.allCategories
+        let allTags = output.allTags
+
+        guard state.payment.setWallet(id),
+              let categoryId = state.category.id,
+              let current = allCategories.first(where: { $0.id == categoryId }),
+              !categories.contains(where: { $0.id == categoryId })
+        else {
+            return
+        }
+
+        let tagName = allTags.first { $0.id == state.category.tagId }?.name
+        let fitted = categories.first { $0.name == current.name } ?? categories.first
+
+        state.category.select(fitted?.id)
+        state.category.tagId = state.category.tags(in: allTags).first { $0.name == tagName }?.id
     }
 }
 

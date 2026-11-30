@@ -15,10 +15,17 @@ public final class WidgetGuideModel {
 
 public extension WidgetGuideModel {
     func show(_ sample: WidgetGuideSample?) {
-        state.show(sample)
+        if state.presented.shownSample != sample {
+            state.presented.shownSample = sample
+        }
+
+        if let sample,
+           state.fields.sample != sample {
+            state.fields.sample = sample
+        }
     }
 
     func showChosenSample() {
-        state.showChosenSample()
+        show(state.fields.sample)
     }
 }

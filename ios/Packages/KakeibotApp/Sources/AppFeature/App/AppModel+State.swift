@@ -48,13 +48,13 @@ extension AppModel {
     final class State {
         let notices: Notices
 
-        private(set) var launch: Launch = .opening
-        private(set) var reveal = Reveal()
+        internal(set) var launch: Launch = .opening
+        internal(set) var reveal = Reveal()
 
         let observation = ObservationRound()
 
-        @ObservationIgnored private var foreground = ForegroundReturn()
-        @ObservationIgnored private var stop = ObservationStop()
+        @ObservationIgnored internal(set) var foreground = ForegroundReturn()
+        @ObservationIgnored internal(set) var stop = ObservationStop()
 
         init(wait: ScreenWait) {
             self.notices = Notices(wait: wait)
@@ -93,60 +93,6 @@ extension AppModel.Reveal {
 
     mutating func markHomeLoaded() {
         isHomeLoaded = true
-    }
-}
-
-extension AppModel.State {
-    func setLaunch(_ launch: AppModel.Launch) {
-        self.launch = launch
-    }
-
-    func finishSweep() {
-        guard !reveal.hasSwept else {
-            return
-        }
-
-        reveal.finishSweep()
-    }
-
-    func leaveCurtain() {
-        guard reveal.curtain == .covering else {
-            return
-        }
-
-        reveal.leaveCurtain()
-    }
-
-    func finishCurtain() {
-        guard reveal.curtain != .finished else {
-            return
-        }
-
-        reveal.finishCurtain()
-    }
-
-    func markHomeLoaded() {
-        guard !reveal.isHomeLoaded else {
-            return
-        }
-
-        reveal.markHomeLoaded()
-    }
-
-    func receiveScene(_ phase: ForegroundReturn.Phase) -> Bool {
-        foreground.receive(phase)
-    }
-
-    func markObservationStopped() {
-        stop.stop()
-    }
-
-    func restartStoppedObservation() {
-        guard stop.resume() else {
-            return
-        }
-
-        observation.restart()
     }
 }
 

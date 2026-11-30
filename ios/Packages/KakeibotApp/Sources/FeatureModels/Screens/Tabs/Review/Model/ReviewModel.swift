@@ -47,18 +47,10 @@ public extension ReviewModel {
 
         if isRecurring,
            let recurringId = output.recurringId(of: id) {
-            state.open(afterSheet: .recurring(recurringId))
+            open(afterSheet: .recurring(recurringId))
         } else {
-            state.open(afterSheet: .entry(id))
+            open(afterSheet: .entry(id))
         }
-    }
-
-    func open(afterSheet opening: ReviewModel.Opening) {
-        state.open(afterSheet: opening)
-    }
-
-    func takePending() -> ReviewModel.Opening? {
-        state.takePending()
     }
 
     func run() async {
@@ -117,7 +109,7 @@ public extension ReviewModel {
         let from = scales.firstIndex(of: input.scale) ?? 0
         let to = scales.firstIndex(of: scale) ?? 0
 
-        state.restart(movingForward: to > from)
+        restart(movingForward: to > from)
         input.scale = scale
     }
 
@@ -132,14 +124,6 @@ public extension ReviewModel {
         } catch {
             state.notices.error.show(Self.saveFailedMessage, for: error)
         }
-    }
-
-    func move(by count: Int) {
-        state.move(by: count)
-    }
-
-    func moveToCurrent() {
-        state.moveToCurrent()
     }
 
     func refreshStoreReviewCard() async {
@@ -159,11 +143,47 @@ public extension ReviewModel {
         await closeStoreReviewCard()
         try? await dependencies.database.setSetting(.storeReviewOpened, to: true)
     }
+
+    func open(afterSheet opening: ReviewModel.Opening) {
+        state.presented.pending = opening
+        state.presented.analysisShare.closeAll()
+        state.presented.sheet.closeAll()
+    }
+
+    func takePending() -> ReviewModel.Opening? {
+        guard let pending = state.presented.pending else {
+            return nil
+        }
+
+        state.presented.pending = nil
+
+        return pending
+    }
+
+    func move(by count: Int) {
+        guard state.cursor.canMove(by: count) else {
+            return
+        }
+
+        state.cursor.move(by: count)
+    }
+
+    func moveToCurrent() {
+        guard state.cursor.offset < 0 else {
+            return
+        }
+
+        state.cursor.moveToCurrent()
+    }
 }
 
 extension ReviewModel {
     static let closingRows = 3
     static let streakLimit = 120
+
+    func restart(movingForward isMovingForward: Bool) {
+        state.cursor.restart(movingForward: isMovingForward)
+    }
 }
 
 private extension ReviewModel {

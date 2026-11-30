@@ -62,16 +62,6 @@ public extension BudgetListModel {
     }
 }
 
-extension BudgetListModel.State {
-    func choose(_ suggestion: BudgetListModel.Suggestion) {
-        submodels.calculator = AmountCalculator(amount: suggestion.amount)
-    }
-
-    func press(_ key: AmountCalculator.Key) {
-        submodels.calculator.press(key)
-    }
-}
-
 public extension BudgetListModel.Target {
     var id: EntryCategory.ID? {
         categoryId

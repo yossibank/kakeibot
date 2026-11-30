@@ -69,10 +69,6 @@ public extension BackupModel {
         return months < 12 ? "\(months) か月前" : "\(months / 12) 年前"
     }
 
-    func press(_ row: BackupModel.Row) {
-        state.press(row)
-    }
-
     func observeSync() async {
         do {
             for try await activity in dependencies.database.syncActivityUpdates() {
@@ -94,7 +90,7 @@ public extension BackupModel {
         state.notices.done = nil
 
         defer {
-            state.finishWorking()
+            finishWorking()
         }
 
         do {
@@ -133,6 +129,12 @@ public extension BackupModel {
 
         case .failure:
             state.notices.error.show(Self.exportFailedMessage)
+        }
+    }
+
+    func press(_ row: BackupModel.Row) {
+        if state.presented.pressed != row {
+            state.presented.pressed = row
         }
     }
 }
@@ -193,6 +195,12 @@ extension BackupModel {
             (try? ExportV1(json: item.data)).map {
                 Previous(url: item.url, date: $0.exportedAt)
             }
+        }
+    }
+
+    func finishWorking() {
+        if state.presented.pressed != nil {
+            state.presented.pressed = nil
         }
     }
 }

@@ -30,9 +30,3 @@ public extension AssetsAdjustmentModel {
         }
     }
 }
-
-extension AssetsAdjustmentModel.State {
-    func press(_ key: AmountCalculator.Key) {
-        submodels.calculator.press(key)
-    }
-}

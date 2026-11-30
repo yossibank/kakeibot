@@ -56,52 +56,6 @@ extension CategoryEditModel {
 }
 
 public extension CategoryEditModel {
-    func setMovingTag(_ isMoving: Bool) {
-        state.setMovingTag(isMoving)
-    }
-
-    func setIgnoresKeyboard(_ ignores: Bool) {
-        state.setIgnoresKeyboard(ignores)
-    }
-
-    func addTag(_ name: String) -> Bool {
-        state.addTag(name)
-    }
-
-    func renameTag(
-        _ id: UUID,
-        to name: String
-    ) -> Bool {
-        state.renameTag(id, to: name)
-    }
-
-    func moveTag(
-        _ id: UUID,
-        to index: Int
-    ) {
-        state.moveTag(id, to: index)
-    }
-
-    func removeTag(_ id: UUID) {
-        state.removeTag(id)
-    }
-
-    func showTag(_ target: CategoryEditModel.TagEdit.Target) {
-        state.showTag(target)
-    }
-
-    func inputTag(_ name: String) {
-        state.inputTag(name)
-    }
-
-    func commitTag() -> Bool {
-        state.commitTag()
-    }
-
-    func closeTag() {
-        state.closeTag()
-    }
-
     func start() async {
         await load()
         state.outcome.send(())
@@ -128,7 +82,7 @@ public extension CategoryEditModel {
             let loaded = EntryCategoryDraft(category, icon: icon)
             let tags = list.tags.filter { $0.categoryId == editingId }
 
-            state.apply(loaded, tags: tags.map(EditingTag.init))
+            apply(loaded, tags: tags.map(EditingTag.init))
             input.hasEntries = entries.contains { $0.categoryId == editingId }
             input.isHidden = category.archivedAt != nil
             input.baseline = output.snapshot
@@ -140,6 +94,12 @@ public extension CategoryEditModel {
     @discardableResult
     func save() async -> EntryCategory? {
         await source.store()
+    }
+
+    func setIgnoresKeyboard(_ ignores: Bool) {
+        if state.presented.ignoresKeyboard != ignores {
+            state.presented.ignoresKeyboard = ignores
+        }
     }
 }
 
@@ -154,6 +114,23 @@ extension CategoryEditModel {
         case .nameTooLong: "タグは \(EntryTagDraft.maxNameLength) 文字までです"
         case .duplicateName: "同じ名前のタグがあります"
         }
+    }
+
+    func apply(
+        _ draft: EntryCategoryDraft,
+        tags: [CategoryEditModel.EditingTag]
+    ) {
+        state.fields.name = draft.name
+        state.submodels.icon.apply(draft.icon)
+        state.fields.tags = tags
+    }
+
+    func check(
+        _ tag: EntryTagDraft,
+        among others: [EntryTagDraft]
+    ) -> Bool {
+        state.presented.tagRejection = tag.problems(among: others).first
+        return state.presented.tagRejection == nil
     }
 }
 

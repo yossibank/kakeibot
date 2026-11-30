@@ -71,12 +71,6 @@ public extension OnboardingModel {
     }
 }
 
-extension OnboardingModel.State {
-    func open(_ item: SetupItem) {
-        fields.path.append(item)
-    }
-}
-
 extension OnboardingModel.Route {
     var pages: [OnboardingModel.Page] {
         switch self {

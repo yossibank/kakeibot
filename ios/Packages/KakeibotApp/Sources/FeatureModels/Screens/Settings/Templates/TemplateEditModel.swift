@@ -25,11 +25,8 @@ public final class TemplateEditModel: ScreenPerforming {
         parts: ScreenParts,
         draft: EntryTemplateDraft
     ) {
-        let state = State(wait: parts.wait)
-
-        state.apply(draft)
-
-        self.init(parts: parts, state: state, type: draft.type, editing: nil)
+        self.init(parts: parts, state: State(wait: parts.wait), type: draft.type, editing: nil)
+        apply(draft)
     }
 
     private init(
@@ -73,22 +70,6 @@ extension TemplateEditModel {
 }
 
 public extension TemplateEditModel {
-    func setWallet(_ id: Wallet.ID?) {
-        state.setWallet(id)
-    }
-
-    func setCategory(_ id: EntryCategory.ID?) {
-        state.setCategory(id)
-    }
-
-    func toggleTag(_ id: EntryTag.ID) {
-        state.toggleTag(id)
-    }
-
-    func press(_ key: AmountCalculator.Key) {
-        state.press(key)
-    }
-
     func editCategoryModel(_ category: EntryCategory) -> CategoryEditModel {
         CategoryEditModel(
             parts: dependencies,
@@ -120,11 +101,11 @@ public extension TemplateEditModel {
             try await loadTemplate()
 
             if state.fields.categoryId == nil {
-                state.setCategory(output.categories.first?.id)
+                setCategory(output.categories.first?.id)
             }
 
             if state.fields.walletId == nil {
-                state.setWallet(output.wallets.first?.id)
+                setWallet(output.wallets.first?.id)
             }
 
             input.baseline = output.draft
@@ -139,11 +120,47 @@ public extension TemplateEditModel {
     func save() async -> EntryTemplate? {
         await source.store()
     }
+
+    func setWallet(_ id: Wallet.ID?) {
+        guard id != state.fields.walletId else {
+            return
+        }
+
+        state.fields.walletId = id
+        state.fields.billShift = 0
+    }
+
+    func setCategory(_ id: EntryCategory.ID?) {
+        guard id != state.fields.categoryId else {
+            return
+        }
+
+        state.fields.categoryId = id
+        state.fields.tagId = nil
+    }
+
+    func toggleTag(_ id: EntryTag.ID) {
+        state.fields.tagId = state.fields.tagId == id ? nil : id
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.submodels.calculator.press(key)
+    }
 }
 
 extension TemplateEditModel {
     var source: Source {
         Source(state: state, input: input, output: output, parts: dependencies)
+    }
+
+    func apply(_ draft: EntryTemplateDraft) {
+        state.fields.name = draft.name
+        state.submodels.calculator = AmountCalculator(amount: draft.amount ?? 0)
+        state.fields.categoryId = draft.categoryId
+        state.fields.tagId = draft.tagId
+        state.fields.walletId = draft.walletId
+        state.fields.memo = draft.memo
+        state.fields.billShift = draft.billShift
     }
 }
 
@@ -164,7 +181,7 @@ private extension TemplateEditModel {
 
         input.isHidden = template.archivedAt != nil
         input.type = template.type
-        state.apply(EntryTemplateDraft(template))
+        apply(EntryTemplateDraft(template))
     }
 }
 

@@ -116,9 +116,9 @@ extension AppModel {
             let parts = ScreenParts(database: database, clock: dependencies.clock)
             let opened = Opened(database: database, parts: parts)
 
-            state.setLaunch(completed ? .ready(opened) : .onboarding(opened))
+            setLaunch(completed ? .ready(opened) : .onboarding(opened))
         } catch {
-            state.setLaunch(.failed)
+            setLaunch(.failed)
         }
     }
 
@@ -127,7 +127,7 @@ extension AppModel {
             return
         }
 
-        state.setLaunch(.opening)
+        setLaunch(.opening)
         await open()
     }
 
@@ -144,7 +144,7 @@ extension AppModel {
             return
         }
 
-        state.setLaunch(.ready(opened))
+        setLaunch(.ready(opened))
     }
 
     func changeScene(to phase: ScenePhase) {
@@ -153,7 +153,7 @@ extension AppModel {
         default: AppDatabase.resume()
         }
 
-        if state.receiveScene(ForegroundReturn.Phase(phase)) {
+        if receiveScene(ForegroundReturn.Phase(phase)) {
             returnToForeground()
         }
     }
@@ -185,7 +185,7 @@ extension AppModel {
     }
 
     func returnToForeground() {
-        state.restartStoppedObservation()
+        restartStoppedObservation()
     }
 
     @discardableResult
@@ -200,7 +200,7 @@ extension AppModel {
         )
 
         if isFailed {
-            state.markObservationStopped()
+            markObservationStopped()
         }
 
         return isFailed
@@ -226,6 +226,26 @@ extension AppModel {
         for await status in dependencies.proStore.updates() {
             await apply(status, in: database)
         }
+    }
+
+    func setLaunch(_ launch: AppModel.Launch) {
+        state.launch = launch
+    }
+
+    func receiveScene(_ phase: ForegroundReturn.Phase) -> Bool {
+        state.foreground.receive(phase)
+    }
+
+    func markObservationStopped() {
+        state.stop.stop()
+    }
+
+    func restartStoppedObservation() {
+        guard state.stop.resume() else {
+            return
+        }
+
+        state.observation.restart()
     }
 }
 

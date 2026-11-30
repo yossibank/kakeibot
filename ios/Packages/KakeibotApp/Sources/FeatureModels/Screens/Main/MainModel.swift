@@ -58,7 +58,7 @@ public extension MainModel {
         let screen = await (try? dependencies.parts.database.setting(.launchScreen)) ?? .home
 
         if choosesTab {
-            state.select(Self.tab(for: screen))
+            select(Self.tab(for: screen))
         }
 
         input.launchScreen = screen
@@ -66,7 +66,7 @@ public extension MainModel {
 
     func warmUpEntry() async {
         try? await Task.sleep(for: dependencies.warmupDuration)
-        state.finishWarmingEntry()
+        finishWarmingEntry()
     }
 
     func openLaunchSheet(preferring sheet: Sheet?) {
@@ -84,28 +84,28 @@ public extension MainModel {
 
         switch route {
         case .home:
-            state.select(.home)
+            select(.home)
 
         case let .entry(date):
-            state.select(.home)
-            state.submodels.draft.state.setDate(date)
+            select(.home)
+            state.submodels.draft.setDate(date)
             state.presented.sheet.show(.new)
 
         case let .recurring(id):
             state.presented.sheet.show(.recurring(id))
 
         case let .template(id):
-            state.select(.home)
+            select(.home)
             state.presented.sheet.item = await templateSheet(id)
 
         case .newTemplate:
-            state.select(.home)
+            select(.home)
             state.presented.sheet.show(.newTemplate)
 
         case .receipt:
-            state.select(.home)
-            state.submodels.draft.state.setDate(input.today)
-            state.startReceipt()
+            select(.home)
+            state.submodels.draft.setDate(input.today)
+            startReceipt()
             state.presented.sheet.show(.new)
         }
     }
@@ -117,7 +117,7 @@ public extension MainModel {
         await closeSheet()
 
         if let tab {
-            state.select(tab)
+            select(tab)
         }
 
         if let sheet {
@@ -130,7 +130,7 @@ public extension MainModel {
     }
 
     func addEntry(on date: LocalDate) {
-        state.submodels.draft.state.setDate(date)
+        state.submodels.draft.setDate(date)
         state.presented.sheet.show(.new)
     }
 
@@ -143,7 +143,7 @@ public extension MainModel {
     func prepareDraft() -> Task<Void, Never> {
         let draft = EntryModel(parts: dependencies.parts, date: input.today)
 
-        state.replaceDraft(with: draft)
+        replaceDraft(with: draft)
 
         return draft.perform {
             await $0.load()
@@ -158,15 +158,36 @@ public extension MainModel {
     }
 
     func select(_ tab: MainModel.Tab) {
-        state.select(tab)
+        state.tabs.select(tab)
     }
 
     func changeScene(to phase: ForegroundReturn.Phase) {
-        state.changeScene(to: phase)
+        if state.foreground.receive(phase) {
+            state.round.restart()
+        }
     }
 
     func hideTabNotices() {
-        state.hideTabNotices()
+        state.notices.nextRound()
+    }
+}
+
+extension MainModel {
+    func finishWarmingEntry() {
+        guard state.entry.isWarming else {
+            return
+        }
+
+        state.entry.finishWarming()
+    }
+
+    func startReceipt() {
+        state.entry.startReceipt()
+    }
+
+    func replaceDraft(with draft: EntryModel) {
+        state.entry.clearReceipt()
+        state.submodels.draft = draft
     }
 }
 

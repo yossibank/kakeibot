@@ -33,31 +33,3 @@ public extension EntryReceiptFlow {
         public internal(set) var outcome = ScreenOutcome<Outcome>()
     }
 }
-
-extension EntryReceiptFlow.State {
-    func showOffer(_ feature: String) {
-        presented.offer.show(feature)
-    }
-
-    func closeOffer() {
-        presented.offer.closeAll()
-    }
-
-    func open(showsGuide: Bool) {
-        presented.offer.closeAll()
-        fields.hidesGuide = false
-        presented.step = showsGuide ? .guide : .camera
-    }
-
-    func openCamera() {
-        presented.step = .camera
-    }
-
-    func startReading() {
-        presented.step = .reading
-    }
-
-    func close() {
-        presented.step = nil
-    }
-}

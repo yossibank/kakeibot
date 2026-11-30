@@ -39,7 +39,7 @@ public extension ThemeListModel {
         if case .custom = choice,
            choice != input.current,
            !isPro {
-            state.present(.offer(.select(choice)))
+            present(.offer(.select(choice)))
             return
         }
 
@@ -50,7 +50,7 @@ public extension ThemeListModel {
         base: ThemePalette?,
         isPro: Bool
     ) {
-        state.present(isPro ? .editing(.new(base: base)) : .offer(.create(base: base)))
+        present(isPro ? .editing(.new(base: base)) : .offer(.create(base: base)))
     }
 
     func unlock() async {
@@ -60,24 +60,12 @@ public extension ThemeListModel {
 
         switch offer {
         case let .create(base):
-            state.present(.editing(.new(base: base)))
+            present(.editing(.new(base: base)))
 
         case let .select(choice):
-            state.close(.offer(offer))
+            close(.offer(offer))
             await select(choice)
         }
-    }
-
-    func press(_ choice: ThemeChoice?) {
-        state.press(choice)
-    }
-
-    func present(_ overlay: ThemeListModel.Overlay) {
-        state.present(overlay)
-    }
-
-    func close(_ overlay: ThemeListModel.Overlay?) {
-        state.close(overlay)
     }
 
     func load() async {
@@ -140,6 +128,25 @@ public extension ThemeListModel {
         }
 
         await load()
+    }
+
+    func press(_ choice: ThemeChoice?) {
+        if state.presented.pressing != choice {
+            state.presented.pressing = choice
+        }
+    }
+
+    func present(_ overlay: ThemeListModel.Overlay) {
+        if state.presented.overlay.current != overlay {
+            state.presented.overlay.show(overlay)
+        }
+    }
+
+    func close(_ overlay: ThemeListModel.Overlay?) {
+        if let overlay,
+           state.presented.overlay.current == overlay {
+            state.presented.overlay.closeAll()
+        }
     }
 }
 

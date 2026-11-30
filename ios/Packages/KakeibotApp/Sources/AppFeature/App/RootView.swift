@@ -29,7 +29,7 @@ public struct RootView: View {
 
             if model.state.reveal.curtain.isShown {
                 AppLaunchView(
-                    state: model.state,
+                    model: model,
                     palette: themePalette,
                     isReady: isLaunchReady
                 )
@@ -102,7 +102,7 @@ private extension RootView {
             ) {
                 model.finishRoute()
             } onLoad: {
-                model.state.markHomeLoaded()
+                model.markHomeLoaded()
             }
             .task(id: model.observationID(model.input.today)) {
                 await model.observeNotifications()

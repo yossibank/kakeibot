@@ -67,7 +67,7 @@ public extension MainModel {
 
         public let round = ObservationRound()
 
-        @ObservationIgnored private var foreground = ForegroundReturn()
+        @ObservationIgnored internal(set) var foreground = ForegroundReturn()
 
         init(
             draft: EntryModel,
@@ -97,39 +97,6 @@ public extension MainModel.TabSelection {
     mutating func select(_ tab: MainModel.Tab) {
         current = tab
         visited.insert(tab)
-    }
-}
-
-extension MainModel.State {
-    func select(_ tab: MainModel.Tab) {
-        tabs.select(tab)
-    }
-
-    func changeScene(to phase: ForegroundReturn.Phase) {
-        if foreground.receive(phase) {
-            round.restart()
-        }
-    }
-
-    func hideTabNotices() {
-        notices.nextRound()
-    }
-
-    func finishWarmingEntry() {
-        guard entry.isWarming else {
-            return
-        }
-
-        entry.finishWarming()
-    }
-
-    func startReceipt() {
-        entry.startReceipt()
-    }
-
-    func replaceDraft(with draft: EntryModel) {
-        entry.clearReceipt()
-        submodels.draft = draft
     }
 }
 

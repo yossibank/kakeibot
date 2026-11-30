@@ -5,19 +5,27 @@ import Store
 
 public extension RecordsModel {
     func select(_ ids: Set<Entry.ID>) {
-        state.select(ids)
+        if state.fields.selection != ids {
+            state.fields.selection = ids
+        }
     }
 
     func finishSelecting() {
-        state.finishSelecting()
+        if state.fields.selection != nil {
+            state.fields.selection = nil
+        }
     }
 
     func toggleItems(of id: Entry.ID) {
-        state.toggleItems(of: id)
+        if state.presented.openItemIds.contains(id) {
+            state.presented.openItemIds.remove(id)
+        } else {
+            state.presented.openItemIds.insert(id)
+        }
     }
 
     func clearFilter() {
-        state.clearFilter()
+        state.fields.filter = EntryFilter()
     }
 }
 

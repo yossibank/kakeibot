@@ -8,7 +8,7 @@ struct AppLaunchView: View {
 
     @Environment(\.colorScheme) private var colorScheme
 
-    let state: AppModel.State
+    let model: AppModel
     let palette: ThemePalette
     let isReady: Bool
 
@@ -99,7 +99,7 @@ private extension AppLaunchView {
     }
 
     var canReveal: Bool {
-        state.reveal.hasSwept && isReady
+        model.state.reveal.hasSwept && isReady
     }
 
     func sweepRing() async {
@@ -112,7 +112,7 @@ private extension AppLaunchView {
         }
 
         try? await Task.sleep(for: .milliseconds(450))
-        state.finishSweep()
+        model.finishSweep()
     }
 
     func revealTheme() {
@@ -124,12 +124,12 @@ private extension AppLaunchView {
     }
 
     func leave() {
-        state.leaveCurtain()
+        model.leaveCurtain()
 
         withAnimation(.easeOut(duration: 0.15)) {
             layout.opacity = 0
         } completion: {
-            state.finishCurtain()
+            model.finishCurtain()
         }
     }
 }
@@ -176,5 +176,5 @@ extension RingSweep {
 }
 
 #Preview {
-    AppLaunchView(state: AppModel.State(wait: .system), palette: .night, isReady: true)
+    AppLaunchView(model: .live(), palette: .night, isReady: true)
 }

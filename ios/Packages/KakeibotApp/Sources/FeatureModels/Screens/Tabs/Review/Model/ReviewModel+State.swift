@@ -51,8 +51,7 @@ public extension ReviewModel {
 
         public let notices: Notices
 
-        public private(set) var cursor = PeriodCursor()
-
+        public internal(set) var cursor = PeriodCursor()
         public internal(set) var reasonRequests = CommentRequests()
         public internal(set) var noteRequests = CommentRequests()
 
@@ -106,44 +105,6 @@ public extension ReviewModel.Sheet {
         case share(ReviewModel.Share.Key)
         case analysis
         case stamp(Icon.ID)
-    }
-}
-
-extension ReviewModel.State {
-    func open(afterSheet opening: ReviewModel.Opening) {
-        presented.pending = opening
-        presented.analysisShare.closeAll()
-        presented.sheet.closeAll()
-    }
-
-    func takePending() -> ReviewModel.Opening? {
-        guard let pending = presented.pending else {
-            return nil
-        }
-
-        presented.pending = nil
-
-        return pending
-    }
-
-    func restart(movingForward isMovingForward: Bool) {
-        cursor.restart(movingForward: isMovingForward)
-    }
-
-    func move(by count: Int) {
-        guard cursor.canMove(by: count) else {
-            return
-        }
-
-        cursor.move(by: count)
-    }
-
-    func moveToCurrent() {
-        guard cursor.offset < 0 else {
-            return
-        }
-
-        cursor.moveToCurrent()
     }
 }
 

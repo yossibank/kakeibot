@@ -27,56 +27,13 @@ public final class RecordsModel: ScreenModel {
 }
 
 public extension RecordsModel {
-    func present(_ panel: RecordsModel.Panel) {
-        state.present(panel)
-    }
-
-    func finishAddingMark() {
-        state.finishAddingMark()
-    }
-
-    func closeMarkMenu() {
-        state.closeMarkMenu()
-    }
-
-    func head(forward isForward: Bool) {
-        state.head(forward: isForward)
-    }
-
-    func openSearch() {
-        state.openSearch()
-    }
-
-    func closeSearch() {
-        state.closeSearch()
-    }
-
-    func move(months: Int) {
-        state.move(months: months)
-    }
-
-    func requestDelete(
-        _ ids: [Entry.ID],
-        delete: ([Entry.ID]) -> Void
-    ) {
-        state.requestDelete(ids, delete: delete)
-    }
-
-    func confirmDelete(delete: ([Entry.ID]) -> Void) {
-        state.confirmDelete(delete: delete)
-    }
-
-    func cancelDelete() {
-        state.cancelDelete()
-    }
-
     func open(_ date: LocalDate) {
-        state.open(date, in: date.periodMonth(startingOn: input.monthStartDay))
+        open(date, in: date.periodMonth(startingOn: input.monthStartDay))
         input.layout = .calendar
     }
 
     func openCurrentMonth() {
-        state.openMonth(output.currentMonth)
+        openMonth(output.currentMonth)
     }
 
     func loadLayout() async {
@@ -200,6 +157,63 @@ public extension RecordsModel {
             state.notices.error.show(Self.saveFailedMessage, for: error)
         }
     }
+
+    func present(_ panel: RecordsModel.Panel) {
+        state.presented.adding.closeAll()
+
+        if panel == .filter {
+            state.fields.filterTab = .expense
+        }
+
+        state.presented.panel.show(panel)
+    }
+
+    func finishAddingMark() {
+        if state.presented.adding.isShowing(.mark) {
+            state.presented.adding.close(.mark)
+        }
+    }
+
+    func closeMarkMenu() {
+        if state.markMenuDate != nil {
+            state.presented.panel.closeAll()
+        }
+    }
+
+    func head(forward isForward: Bool) {
+        if state.cursor.isMovingForward != isForward {
+            state.cursor.head(forward: isForward)
+        }
+    }
+
+    func move(months: Int) {
+        state.cursor.move(by: months)
+        state.fields.selectedDate = nil
+    }
+
+    func requestDelete(
+        _ ids: [Entry.ID],
+        delete: ([Entry.ID]) -> Void
+    ) {
+        guard ids.count >= RecordsModel.confirmDeleteThreshold else {
+            delete(ids)
+            return
+        }
+
+        state.presented.pendingDeleteIDs = ids
+        state.presented.prompt.show(.delete)
+    }
+
+    func confirmDelete(delete: ([Entry.ID]) -> Void) {
+        let ids = state.presented.pendingDeleteIDs
+        cancelDelete()
+        delete(ids)
+    }
+
+    func cancelDelete() {
+        state.presented.pendingDeleteIDs = []
+        state.presented.prompt.close(.delete)
+    }
 }
 
 extension RecordsModel {
@@ -208,6 +222,25 @@ extension RecordsModel {
     static let saveFailedMessage = "保存できませんでした"
     static let confirmDeleteThreshold = 10
     static let clearedSearchesDuration: Duration = .seconds(5)
+
+    func open(
+        _ date: LocalDate,
+        in month: YearMonth
+    ) {
+        closeSearch()
+        state.cursor.show(month)
+        state.fields.selectedDate = date
+    }
+
+    func openMonth(_ month: YearMonth) {
+        closeSearch()
+        state.cursor.show(month)
+        state.fields.selectedDate = nil
+    }
+
+    func setMonth(_ month: YearMonth) {
+        state.cursor.show(month)
+    }
 }
 
 private extension RecordsModel {
@@ -221,7 +254,7 @@ private extension RecordsModel {
             }
 
             input.monthStartDay = startDay
-            state.setMonth(input.today.periodMonth(startingOn: startDay))
+            setMonth(input.today.periodMonth(startingOn: startDay))
         }
     }
 }

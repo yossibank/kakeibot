@@ -71,7 +71,7 @@ public extension ThemeStyleModel {
     }
 
     func cancelPreview() {
-        state.clearPreview()
+        clearPreview()
     }
 
     func choose(
@@ -144,6 +144,22 @@ public extension ThemeStyleModel {
     }
 }
 
+extension ThemeStyleModel {
+    func show<Value>(
+        _ value: Value,
+        at keyPath: WritableKeyPath<ThemeStyle, Value>,
+        over saved: ThemeStyle
+    ) {
+        var style = state.presented.preview ?? saved
+        style[keyPath: keyPath] = value
+        state.presented.preview = style
+    }
+
+    func clearPreview() {
+        state.presented.preview = nil
+    }
+}
+
 private extension ThemeStyleModel {
     static let freeFonts: Set<ThemeFont> = [.mincho, .gothic]
 
@@ -170,7 +186,7 @@ private extension ThemeStyleModel {
         var chosen = output.style
 
         chosen[keyPath: keyPath] = value
-        state.clearPreview()
+        clearPreview()
         input.style = chosen
 
         await saveSetting(value, for: key, in: dependencies.database) {
@@ -182,7 +198,7 @@ private extension ThemeStyleModel {
         _ value: Value,
         at keyPath: WritableKeyPath<ThemeStyle, Value>
     ) {
-        state.show(value, at: keyPath, over: input.style)
+        show(value, at: keyPath, over: input.style)
     }
 }
 

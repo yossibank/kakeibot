@@ -22,13 +22,13 @@ public final class EntryNoticeModel: ScreenPerforming {
 
 public extension EntryNoticeModel {
     func show(_ change: EntryChange) {
-        state.show(.changed(change))
+        show(.changed(change))
     }
 
     func undo() async {
         let undone = state.notice
 
-        state.clear()
+        clear()
 
         do {
             switch undone {
@@ -48,9 +48,9 @@ public extension EntryNoticeModel {
                 return
             }
 
-            state.show(.undone)
+            show(.undone)
         } catch {
-            state.show(.failed(Self.undoFailedMessage))
+            show(.failed(Self.undoFailedMessage))
         }
     }
 
@@ -72,9 +72,9 @@ public extension EntryNoticeModel {
 
             let batch = EntryBatch(kind: kind, previous: previous)
 
-            state.show(.batch(batch))
+            show(.batch(batch))
         } catch {
-            state.show(.failed(Self.changeFailedMessage(of: kind)))
+            show(.failed(Self.changeFailedMessage(of: kind)))
         }
     }
 
@@ -89,9 +89,9 @@ public extension EntryNoticeModel {
 
             let batch = EntryBatch(kind: .deleted, previous: previous, items: items)
 
-            state.show(.batch(batch))
+            show(.batch(batch))
         } catch {
-            state.show(.failed(Self.deleteFailedMessage))
+            show(.failed(Self.deleteFailedMessage))
         }
     }
 
@@ -134,12 +134,8 @@ public extension EntryNoticeModel {
 
             show(change)
         } catch {
-            state.show(.failed(Self.deleteFailedMessage))
+            show(.failed(Self.deleteFailedMessage))
         }
-    }
-
-    func clear() {
-        state.clear()
     }
 
     func clearOnTap() {
@@ -147,7 +143,15 @@ public extension EntryNoticeModel {
             return
         }
 
-        state.clear()
+        clear()
+    }
+
+    func show(_ notice: EntryNoticeModel.Notice) {
+        state.notices.entry.show(notice, duration: .seconds(notice.seconds))
+    }
+
+    func clear() {
+        state.notices.entry.dismiss()
     }
 }
 

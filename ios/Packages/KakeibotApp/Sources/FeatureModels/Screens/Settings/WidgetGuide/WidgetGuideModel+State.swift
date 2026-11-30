@@ -26,20 +26,3 @@ public extension WidgetGuideModel {
         }
     }
 }
-
-extension WidgetGuideModel.State {
-    func show(_ sample: WidgetGuideSample?) {
-        if presented.shownSample != sample {
-            presented.shownSample = sample
-        }
-
-        if let sample,
-           fields.sample != sample {
-            fields.sample = sample
-        }
-    }
-
-    func showChosenSample() {
-        show(fields.sample)
-    }
-}

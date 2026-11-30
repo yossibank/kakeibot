@@ -27,12 +27,12 @@ public extension EntryModel {
             state.keypad.setAmount(total)
             setsAmount = true
         } else if adjusts {
-            state.adjustToItems()
+            adjustToItems()
             setsAmount = output.itemTotal > 0
         }
 
         if let date = renamed.date {
-            state.setDate(date)
+            setDate(date)
         }
 
         if !store.isEmpty {

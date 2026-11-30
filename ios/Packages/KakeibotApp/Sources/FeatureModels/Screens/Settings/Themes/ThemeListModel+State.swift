@@ -121,24 +121,3 @@ public extension ThemeListModel.State {
         presented.overlay.current?.offer
     }
 }
-
-extension ThemeListModel.State {
-    func press(_ choice: ThemeChoice?) {
-        if presented.pressing != choice {
-            presented.pressing = choice
-        }
-    }
-
-    func present(_ overlay: ThemeListModel.Overlay) {
-        if presented.overlay.current != overlay {
-            presented.overlay.show(overlay)
-        }
-    }
-
-    func close(_ overlay: ThemeListModel.Overlay?) {
-        if let overlay,
-           presented.overlay.current == overlay {
-            presented.overlay.closeAll()
-        }
-    }
-}

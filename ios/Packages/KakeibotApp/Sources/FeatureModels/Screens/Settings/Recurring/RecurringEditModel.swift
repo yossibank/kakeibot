@@ -59,7 +59,7 @@ public extension RecurringEditModel {
             suggestHolidayShift()
 
             if state.fields.walletId == nil {
-                state.setWallet(output.wallets.first?.id)
+                setWallet(output.wallets.first?.id)
             }
 
             presetDestination()
@@ -70,34 +70,6 @@ public extension RecurringEditModel {
         } catch {
             state.notices.error.show(Self.loadFailedMessage)
         }
-    }
-
-    func setWallet(_ id: Wallet.ID?) {
-        state.setWallet(id)
-    }
-
-    func selectDestination(_ id: Wallet.ID) {
-        state.selectDestination(id)
-    }
-
-    func press(_ key: AmountCalculator.Key) {
-        state.press(key)
-    }
-
-    func pressFee(_ key: AmountCalculator.Key) {
-        state.pressFee(key)
-    }
-
-    func setFee(_ amount: Int) {
-        state.setFee(amount)
-    }
-
-    func choose(_ shift: HolidayShift) {
-        state.choose(shift)
-    }
-
-    func toggleSchedule() {
-        state.toggleSchedule()
     }
 
     func select(_ type: Entry.Kind) {
@@ -130,6 +102,39 @@ public extension RecurringEditModel {
     func save(permission: NotificationPermission) async -> Void? {
         await source.save(permission: permission)
     }
+
+    func setWallet(_ id: Wallet.ID?) {
+        guard id != state.fields.walletId else {
+            return
+        }
+
+        state.fields.walletId = id
+        state.fields.billShift = 0
+    }
+
+    func selectDestination(_ id: Wallet.ID) {
+        state.fields.toWalletId = id
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.submodels.amount.press(key)
+    }
+
+    func pressFee(_ key: AmountCalculator.Key) {
+        state.submodels.fee.press(key)
+    }
+
+    func setFee(_ amount: Int) {
+        state.submodels.fee = AmountCalculator(amount: amount)
+    }
+
+    func choose(_ shift: HolidayShift) {
+        state.fields.schedule.choose(shift)
+    }
+
+    func toggleSchedule() {
+        state.fields.schedule.isOpen.toggle()
+    }
 }
 
 extension RecurringEditModel {
@@ -156,7 +161,7 @@ extension RecurringEditModel {
         state.fields.type = .transfer
         state.fields.categoryId = nil
         state.fields.toWalletId = target
-        state.setWallet((bank ?? other)?.id)
+        setWallet((bank ?? other)?.id)
         state.fields.schedule.day = Self.billPaymentDay
 
         let destination = output.selectedDestination
@@ -203,7 +208,26 @@ extension RecurringEditModel {
 
         input.isHidden = recurring.archivedAt != nil
         input.generatedUntil = recurring.generatedUntil
-        state.apply(RecurringDraft(recurring))
+        apply(RecurringDraft(recurring))
         state.repayment.load(final: recurring.finalAmount)
+    }
+
+    func apply(_ draft: RecurringDraft) {
+        state.fields.type = draft.type
+        state.submodels.amount = AmountCalculator(amount: draft.amount)
+        state.fields.categoryId = draft.categoryId
+        state.fields.walletId = draft.walletId
+        state.fields.toWalletId = draft.toWalletId
+        state.fields.memo = draft.memo
+        state.fields.schedule.frequency = draft.frequency
+        state.fields.schedule.month = draft.month
+        state.fields.schedule.day = draft.day
+        state.fields.schedule.load(draft.holidayShift)
+        state.fields.schedule.closingDay = draft.closingDay
+        state.submodels.fee = AmountCalculator(amount: draft.fee)
+        state.fields.billShift = draft.billShift
+        state.fields.schedule.startDate = draft.startDate
+        state.fields.schedule.endDate = draft.endDate
+        state.fields.schedule.remindDaysBefore = draft.remindDaysBefore
     }
 }

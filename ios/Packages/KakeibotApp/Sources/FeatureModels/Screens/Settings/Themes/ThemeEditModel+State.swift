@@ -42,40 +42,6 @@ public extension ThemeEditModel {
     }
 }
 
-extension ThemeEditModel.State {
-    func rename(_ name: String) {
-        fields.draft.name = name
-    }
-
-    func choose(
-        _ hex: String,
-        for slot: ThemeEditModel.Slot
-    ) {
-        var next = fields.draft
-
-        next[keyPath: slot.keyPath] = hex
-
-        if slot == .background,
-           ThemeEditModel.isLight(next.surface) != ThemeEditModel.isLight(hex) {
-            next.surface = ThemeEditModel.pairedSurface(for: hex)
-        }
-
-        for other in ThemeEditModel.Slot.allCases where !ThemeEditModel.isReadable(next, other) {
-            let readable = other.swatches.first { swatch in
-                var candidate = next
-                candidate[keyPath: other.keyPath] = swatch
-                return ThemeEditModel.isReadable(candidate, other)
-            }
-
-            if let readable {
-                next[keyPath: other.keyPath] = readable
-            }
-        }
-
-        fields.draft = next
-    }
-}
-
 public extension ThemeEditModel.Slot {
     var title: String {
         switch self {

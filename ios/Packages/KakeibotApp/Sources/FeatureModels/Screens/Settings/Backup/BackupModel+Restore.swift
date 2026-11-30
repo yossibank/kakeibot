@@ -83,7 +83,7 @@ public extension BackupModel {
         }
 
         defer {
-            state.finishWorking()
+            finishWorking()
         }
 
         do {

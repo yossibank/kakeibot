@@ -44,11 +44,11 @@ public extension EntryModel {
 
         if let categoryId = reading.categoryId,
            output.categories.contains(where: { $0.id == categoryId }) {
-            state.setCategory(categoryId)
+            setCategory(categoryId)
         }
 
         if let date = reading.date {
-            state.setDate(date)
+            setDate(date)
         }
 
         if let memo = reading.memo {
@@ -66,10 +66,10 @@ public extension EntryModel {
 
     func undo(_ undo: VoiceUndo) {
         setWallet(undo.walletId)
-        state.setCategory(undo.categoryId)
+        setCategory(undo.categoryId)
         state.category.tagId = undo.tagId
         state.keypad.calculator = undo.calculator
-        state.setDate(undo.date)
+        setDate(undo.date)
         state.payment.billMonth = undo.billMonth
         state.fields.memo = undo.memo
         state.fields.filled.voice = nil

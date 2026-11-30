@@ -139,39 +139,6 @@ public extension AssetsModel.State {
     }
 }
 
-extension AssetsModel.State {
-    func present(_ sheet: AssetsModel.Sheet) {
-        if sheet == .reward {
-            presented.reward = AssetsModel.RewardSheet()
-            presented.rewardChild.closeAll()
-        }
-
-        presented.sheet.show(sheet)
-    }
-
-    func editGoal(_ goal: RewardGoal?) {
-        presented.rewardChild.show(.goal(AssetsModel.GoalTarget(goal: goal)))
-    }
-
-    func toggleGuide() {
-        presented.reward.isGuideOpen.toggle()
-    }
-
-    func open(afterSheet opening: AssetsModel.Opening) {
-        presented.pending = opening
-    }
-
-    func takePending() -> AssetsModel.Opening? {
-        guard let pending = presented.pending else {
-            return nil
-        }
-
-        presented.pending = nil
-
-        return pending
-    }
-}
-
 extension AssetsModel.Sheet: Identifiable {
     public var id: Key {
         switch self {

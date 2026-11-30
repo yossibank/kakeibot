@@ -65,86 +65,6 @@ public extension EntryModel {
         await reloadAfterSheet(wallets: needsWallets, adding: added)
     }
 
-    func show(_ next: EntryModel.Deck) {
-        state.show(next)
-    }
-
-    func place(_ deck: EntryModel.Deck) {
-        state.place(deck)
-    }
-
-    func resetDeck() {
-        state.resetDeck()
-    }
-
-    func showCategoryPage(_ page: Int?) {
-        state.showCategoryPage(page)
-    }
-
-    func closeSheet() {
-        state.closeSheet()
-    }
-
-    func editMemo(_ isEditing: Bool) {
-        state.editMemo(isEditing)
-    }
-
-    func openMenu(for category: EntryCategory) {
-        state.openMenu(for: category)
-    }
-
-    func closeMenu() {
-        state.closeMenu()
-    }
-
-    func toggleWalletEditing() {
-        state.toggleWalletEditing()
-    }
-
-    func openBills(_ isOpen: Bool) {
-        state.openBills(isOpen)
-    }
-
-    func showBills(_ isShown: Bool) {
-        state.showBills(isShown)
-    }
-
-    func open(_ sheet: EntryModel.Sheet) {
-        state.open(sheet)
-    }
-
-    func confirmDiscard() {
-        state.confirmDiscard()
-    }
-
-    func setDate(_ date: LocalDate) {
-        state.setDate(date)
-    }
-
-    func setDestination(_ id: Wallet.ID?) {
-        state.setDestination(id)
-    }
-
-    func setCategory(_ id: EntryCategory.ID?) {
-        state.setCategory(id)
-    }
-
-    func toggleTag(_ id: EntryTag.ID) {
-        state.toggleTag(id)
-    }
-
-    func press(_ key: AmountCalculator.Key) {
-        state.press(key)
-    }
-
-    func enter(_ target: EntryModel.KeypadTarget) {
-        state.enter(target)
-    }
-
-    func setFee(_ amount: Int) {
-        state.setFee(amount)
-    }
-
     func start() async {
         let isFirst = !output.isLoaded
 
@@ -206,7 +126,7 @@ public extension EntryModel {
         state.category.remember(for: state.fields.type)
         state.fields.type = type
         state.keypad.target = .amount
-        state.place(Deck.start(for: type))
+        place(Deck.start(for: type))
 
         if isUntouched,
            type != .transfer {
@@ -217,9 +137,9 @@ public extension EntryModel {
         let categories = output.categories
 
         if categories.contains(where: { $0.id == remembered }) {
-            state.setCategory(remembered)
+            setCategory(remembered)
         } else if !categories.contains(where: { $0.id == state.category.id }) {
-            state.setCategory(categories.first?.id)
+            setCategory(categories.first?.id)
         }
 
         if type == .transfer {
@@ -246,6 +166,34 @@ public extension EntryModel {
     func newReceiptFlow() -> EntryReceiptFlow {
         EntryReceiptFlow()
     }
+
+    func setDate(_ date: LocalDate) {
+        state.payment.setDate(date)
+    }
+
+    func setDestination(_ id: Wallet.ID?) {
+        state.payment.toWalletId = id
+    }
+
+    func setCategory(_ id: EntryCategory.ID?) {
+        state.category.select(id)
+    }
+
+    func toggleTag(_ id: EntryTag.ID) {
+        state.category.toggleTag(id)
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.keypad.press(key)
+    }
+
+    func enter(_ target: EntryModel.KeypadTarget) {
+        state.keypad.target = state.fields.type == .transfer ? target : .amount
+    }
+
+    func setFee(_ amount: Int) {
+        state.keypad.setFee(amount)
+    }
 }
 
 extension EntryModel {
@@ -257,6 +205,15 @@ extension EntryModel {
         }
 
         state.notices.error.show(Self.message(for: error))
+    }
+
+    func clearForNext() {
+        state.keypad = EntryModel.Keypad()
+        state.fields.memo = ""
+        state.items = EntryModel.Items()
+        state.category.tagId = nil
+        state.payment.billMonth = nil
+        state.fields.filled = EntryModel.Filled()
     }
 }
 
@@ -281,13 +238,13 @@ private extension EntryModel {
         input.originalFee = try await database.fee(of: entry.id)
         input.original = entry
         state.fields.type = entry.type
-        state.place(Deck.start(for: entry.type))
+        place(Deck.start(for: entry.type))
         state.keypad.setAmount(entry.amount)
-        state.setDate(entry.date)
-        state.setCategory(entry.categoryId)
+        setDate(entry.date)
+        setCategory(entry.categoryId)
         state.category.tagId = entry.tagId
         setWallet(entry.walletId)
-        state.setDestination(entry.toWalletId)
+        setDestination(entry.toWalletId)
         state.fields.memo = entry.memo ?? ""
         state.fields.filled.templateId = entry.templateId
         state.payment.billMonth = entry.billMonth

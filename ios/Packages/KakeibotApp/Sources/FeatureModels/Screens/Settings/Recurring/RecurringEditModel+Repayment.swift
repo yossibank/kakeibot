@@ -31,7 +31,7 @@ public extension RecurringEditModel {
     }
 
     func useAutoCount() {
-        state.useAutoCount()
+        state.repayment.useAutoCount()
     }
 }
 

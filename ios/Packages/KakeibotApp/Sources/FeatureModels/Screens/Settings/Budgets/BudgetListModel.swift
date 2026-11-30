@@ -150,11 +150,11 @@ public extension BudgetListModel {
     }
 
     func choose(_ suggestion: BudgetListModel.Suggestion) {
-        state.choose(suggestion)
+        state.submodels.calculator = AmountCalculator(amount: suggestion.amount)
     }
 
     func press(_ key: AmountCalculator.Key) {
-        state.press(key)
+        state.submodels.calculator.press(key)
     }
 }
 

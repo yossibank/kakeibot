@@ -108,7 +108,7 @@ public extension SyncModel {
             return
         }
 
-        state.closeChoice()
+        closeChoice()
 
         await work {
             try await dependencies.database.turnOnSyncReplacingLocal()
@@ -122,7 +122,7 @@ public extension SyncModel {
             return
         }
 
-        state.closeChoice()
+        closeChoice()
 
         await work {
             try await dependencies.cloud.deleteData()
@@ -133,8 +133,16 @@ public extension SyncModel {
     }
 
     func cancelChoice() {
-        state.closeChoice()
+        closeChoice()
         state.request.clear()
+    }
+}
+
+extension SyncModel {
+    func closeChoice() {
+        if let choice = state.presented.dialog.current?.choice {
+            state.presented.dialog.close(.choice(choice))
+        }
     }
 }
 

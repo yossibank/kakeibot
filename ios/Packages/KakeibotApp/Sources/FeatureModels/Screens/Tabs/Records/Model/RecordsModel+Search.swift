@@ -1,4 +1,6 @@
 import Core
+import Foundation
+import Observation
 import Store
 
 public extension RecordsModel {
@@ -38,6 +40,15 @@ public extension RecordsModel {
         } catch {
             state.notices.error.show(Self.saveFailedMessage, for: error)
         }
+    }
+
+    func openSearch() {
+        state.fields.isSearching = true
+    }
+
+    func closeSearch() {
+        state.fields.isSearching = false
+        state.fields.searchText = ""
     }
 }
 

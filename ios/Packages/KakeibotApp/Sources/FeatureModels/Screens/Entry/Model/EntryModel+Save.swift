@@ -29,7 +29,7 @@ public extension EntryModel {
     }
 
     func startNext() async {
-        state.clearForNext()
+        clearForNext()
 
         do {
             try await loadHistory()
@@ -49,7 +49,7 @@ public extension EntryModel {
         state.keypad.feeCalculator = AmountCalculator()
         state.fields.filled.templateId = nil
         updateToday()
-        state.setDate(input.today)
+        setDate(input.today)
         state.payment.billMonth = nil
         state.items = Items()
         state.keypad.target = .amount
@@ -59,13 +59,13 @@ public extension EntryModel {
         }
 
         if !output.wallets.contains(where: { $0.id == state.payment.toWalletId }) {
-            state.setDestination(nil)
+            setDestination(nil)
         }
 
         if state.fields.type == .transfer {
             chooseDestination()
         } else if !output.categories.contains(where: { $0.id == state.category.id }) {
-            state.setCategory(output.categories.first?.id)
+            setCategory(output.categories.first?.id)
         }
 
         let tagId = state.category.tagId
@@ -133,7 +133,7 @@ public extension EntryModel {
 
 extension EntryModel {
     func startNew() {
-        state.setCategory(output.categories.first?.id)
+        setCategory(output.categories.first?.id)
         setWallet(output.usualWalletId)
 
         if state.fields.type == .transfer {
