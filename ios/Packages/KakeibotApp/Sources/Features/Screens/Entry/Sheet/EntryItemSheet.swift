@@ -16,19 +16,29 @@ struct EntryItemSheet: View {
     @Environment(\.themeStyle.corner) var corner
 
     var body: some View {
-        FloatingInputReader { _ in
-            content
-        }
-        .overlay {
-            if items.state.presented.overlay.isShowing(.help) {
-                EntryGuideCard(guide: .items) {
-                    withAnimation(.snappy) {
-                        items.state.presented.overlay.close(.help)
+        content
+            .overlay {
+                if items.state.presented.overlay.isShowing(.help) {
+                    EntryGuideCard(guide: .items) {
+                        withAnimation(.snappy) {
+                            items.state.presented.overlay.close(.help)
+                        }
                     }
                 }
             }
-        }
-        .presentationDragIndicator(.visible)
+            .presentationDragIndicator(.visible)
+            .task {
+                await items.showSwipeHint(in: model)
+            }
+            .onAppear {
+                followStep()
+            }
+            .onChange(of: items.state.presented.step) {
+                followStep()
+            }
+            .onChange(of: items.state.presented.isSlipOpen) {
+                followStep()
+            }
     }
 }
 
@@ -39,10 +49,14 @@ extension EntryItemSheet {
         var slipHeight: CGFloat = 0
         var barHeight: CGFloat = 0
     }
+
+    enum Field: Hashable {
+        case store
+        case name
+    }
 }
 
 extension EntryItemSheet {
-    static let noticeBottom: CGFloat = 76
     static let discountIndent: CGFloat = 12
     static let taxModeWidth: CGFloat = 136
 
@@ -55,8 +69,8 @@ extension EntryItemSheet {
         items.state.fields.draft
     }
 
-    var showsRates: Bool {
-        Set(model.state.items.list.map(\.taxRate)).count > 1
+    var isInputting: Bool {
+        items.output.isInputting
     }
 
     var receiptShape: EntryReceiptShape {
@@ -72,13 +86,16 @@ extension EntryItemSheet {
         model: EntryModel,
         isSlipOpen: Bool = false
     ) {
-        _items = State(initialValue: model.newItemModel(isSlipOpen: isSlipOpen))
-
-        self.model = model
+        self.init(model: model, items: model.newItemModel(isSlipOpen: isSlipOpen))
     }
 
-    func restore(_ removed: EntryModel.RemovedItem) {
-        items.restore(removed, in: model)
+    init(
+        model: EntryModel,
+        items: EntryItemModel
+    ) {
+        _items = State(initialValue: items)
+
+        self.model = model
     }
 }
 
@@ -89,7 +106,7 @@ private extension EntryItemSheet {
 
             receiptScroll
 
-            if items.state.presented.isSlipOpen {
+            if isInputting {
                 slip
                     .onGeometryChange(for: CGFloat.self) { proxy in
                         proxy.size.height
@@ -105,14 +122,6 @@ private extension EntryItemSheet {
                         layout.barHeight = height
                     }
             }
-        }
-        .undoNotice(
-            items.state.notices.removed,
-            message: "品目を消しました",
-            systemImage: "trash",
-            bottom: Self.noticeBottom
-        ) { removed in
-            restore(removed)
         }
         .background {
             Backdrop()
@@ -151,6 +160,7 @@ private extension EntryItemSheet {
                     .padding(.horizontal, 20)
                     .padding(.vertical, 16)
             }
+            .defaultScrollAnchor(isInputting ? .bottom : .top)
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(.interactively)
@@ -160,11 +170,26 @@ private extension EntryItemSheet {
             } action: { _, geometry in
                 layout.scrollGeometry = geometry
             }
-            .onOutcome(items.state.outcome) { index in
+            .onOutcome(items.state.outcome) { target in
                 withAnimation(.snappy) {
-                    proxy.scrollTo(index, anchor: .top)
+                    proxy.scrollTo(
+                        EntryItemModel.Line.id(of: target),
+                        anchor: target == .live
+                            ? .bottom
+                            : .top
+                    )
                 }
             }
+        }
+    }
+}
+
+private extension EntryItemSheet {
+    func followStep() {
+        if isInputting, items.state.presented.step == .name {
+            focus = .name
+        } else if focus == .name {
+            focus = nil
         }
     }
 }

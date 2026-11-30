@@ -5,18 +5,45 @@ import Observation
 @Observable
 public final class EntryItemModel {
     public let state: State
+    public let output: Output
+
+    let wait: ScreenWait
 
     init(
+        entry: EntryModel.Output,
         isSlipOpen: Bool,
         wait: ScreenWait
     ) {
-        self.state = State(isSlipOpen: isSlipOpen, wait: wait)
+        let state = State(isSlipOpen: isSlipOpen, wait: wait)
+
+        self.state = state
+        self.output = Output(state: state, entry: entry)
+        self.wait = wait
     }
 }
 
 public extension EntryItemModel {
+    nonisolated static var addedDuration: Duration {
+        .seconds(3)
+    }
+
+    nonisolated static var swipeHintDelay: Duration {
+        .milliseconds(600)
+    }
+
+    nonisolated static var swipeHintDuration: Duration {
+        .milliseconds(900)
+    }
+
     func reset(for entry: EntryModel) {
         state.fields.draft = Draft(taxRate: entry.state.items.list.last?.taxRate)
+        state.presented.step = .name
+    }
+
+    func startAdding(in entry: EntryModel) {
+        state.presented.row.closeAll()
+        reset(for: entry)
+        state.presented.isSlipOpen = true
     }
 
     func edit(
@@ -27,7 +54,44 @@ public extension EntryItemModel {
             return
         }
 
+        state.presented.row.closeAll()
         state.fields.draft = Draft(editing: entry.state.items.list[index], at: index)
+        state.presented.step = .amount
+        state.presented.isSlipOpen = true
+    }
+
+    func showAmount() {
+        guard !state.fields.draft.trimmedName.isEmpty else {
+            return
+        }
+
+        state.presented.step = .amount
+    }
+
+    func showName() {
+        state.presented.step = .name
+    }
+
+    func close() {
+        state.presented.isSlipOpen = false
+        state.presented.step = .name
+    }
+
+    func submit(in entry: EntryModel) {
+        guard state.fields.draft.canSubmit else {
+            return
+        }
+
+        if state.fields.draft.editing != nil {
+            update(in: entry)
+            close()
+        } else {
+            add(to: entry)
+            state.presented.cancelled = nil
+            state.notices.added.show(entry.state.items.list.count - 1, duration: Self.addedDuration)
+            reset(for: entry)
+            state.outcome.send(.live)
+        }
     }
 
     func add(to entry: EntryModel) {
@@ -61,15 +125,30 @@ public extension EntryItemModel {
         _ index: Int,
         from entry: EntryModel
     ) {
-        if let removed = entry.removeItem(at: index) {
-            state.notices.removed.show(removed)
+        guard let removed = entry.removeItem(at: index) else {
+            return
         }
+
+        state.presented.row.closeAll()
+        state.notices.added.dismiss()
+
+        if state.fields.draft.isEditing(index) {
+            reset(for: entry)
+            close()
+        } else {
+            state.fields.draft.shiftEditing(afterRemoving: index)
+        }
+
+        state.presented.cancelled = removed
     }
 
-    func restore(
-        _ removed: EntryModel.RemovedItem,
-        in entry: EntryModel
-    ) {
+    func restore(in entry: EntryModel) {
+        guard let removed = state.presented.cancelled else {
+            return
+        }
+
+        state.presented.cancelled = nil
+        state.notices.added.dismiss()
         state.fields.draft.shiftEditing(afterRestoring: removed.index)
         entry.restoreItem(removed)
     }
@@ -82,6 +161,52 @@ public extension EntryItemModel {
             return
         }
 
-        state.outcome.send(index)
+        state.outcome.send(.row(index))
+    }
+
+    func scrollToLive() {
+        guard state.presented.isSlipOpen else {
+            return
+        }
+
+        state.outcome.send(.live)
+    }
+
+    func showSwipeHint(in entry: EntryModel) async {
+        guard entry.output.showsItemSwipeHint, !state.presented.isSlipOpen else {
+            return
+        }
+
+        await entry.markItemSwipeShown()
+
+        await wait.after(Self.swipeHintDelay) { [weak self] in
+            self?.state.notices.swipeHint.show(0, duration: Self.swipeHintDuration)
+        }
+        .value
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        state.fields.draft.press(key)
+    }
+
+    func select(_ target: Target) {
+        state.fields.draft.target = target
+    }
+
+    func toggleDiscount() {
+        state.fields.draft.toggleDiscount()
+    }
+
+    func cycleTaxRate() {
+        state.fields.draft.cycleTaxRate()
+    }
+
+    func changeQuantity(by step: Int) {
+        state.fields.draft.setQuantity(state.fields.draft.quantityValue + step)
+    }
+
+    func choose(_ suggestion: String) {
+        state.fields.draft.name = suggestion
+        showAmount()
     }
 }

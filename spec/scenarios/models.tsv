@@ -211,13 +211,21 @@ entry-item.starts-next-draft-with-last-tax-rate	EntryItemModelTests/startsNextDr
 entry-item.fills-draft-from-edited-item	EntryItemModelTests/fillsDraftFromEditedItem	EntryItemModelTest/fillsDraftFromEditedItem	対応	
 entry-item.keeps-read-amount-until-price-changes	EntryItemModelTests/keepsReadAmountUntilPriceChanges	EntryItemModelTest/keepsReadAmountUntilPriceChanges	対応	
 entry-item.adds-item-from-draft	EntryItemModelTests/addsItemFromDraft	EntryItemModelTest/addsItemFromDraft	対応	
-entry-item.turns-discount-negative-and-halves-unit	EntryItemModelTests/turnsDiscountNegativeAndHalvesUnit	EntryItemModelTest/turnsDiscountNegativeAndHalvesUnit	対応	
+entry-item.turns-discount-negative-and-halves-unit	EntryItemModelTests/turnsDiscountNegative	EntryItemModelTest/turnsDiscountNegativeAndHalvesUnit	違い	Android は品目のテンキーに半額を残し、単価を半分にできる
 entry-item.refuses-draft-without-name-or-price	EntryItemModelTests/refusesDraftWithoutNameOrPrice	EntryItemModelTest/refusesDraftWithoutNameOrPrice	対応	
 entry-item.updates-edited-item	EntryItemModelTests/updatesEditedItem	EntryItemModelTest/updatesEditedItem	対応	
 entry-item.follows-edited-row-when-rows-are-removed-and-restored	EntryItemModelTests/followsEditedRowWhenRowsAreRemovedAndRestored	EntryItemModelTest/followsEditedRowWhenRowsAreRemovedAndRestored	対応	
-entry-item.clears-removed-item-notice-after-duration	EntryItemModelTests/clearsRemovedItemNoticeAfterDuration	EntryItemModelTest/clearsRemovedItemNoticeAfterDuration	対応	
-entry-item.restores-removed-item-before-duration-ends	EntryItemModelTests/restoresRemovedItemBeforeDurationEnds	EntryItemModelTest/restoresRemovedItemBeforeDurationEnds	対応	
+entry-item.keeps-cancelled-row-in-place-until-next-add	EntryItemModelTests/keepsCancelledRowInPlaceUntilNextAdd		未移植	Android は消した品目を下の知らせで出し、時間で消す
+entry-item.closes-slip-when-edited-row-is-removed	EntryItemModelTests/closesSlipWhenEditedRowIsRemoved		未移植	Android の伝票に、変更中の品目を消すごみ箱が無い
+entry-item.moves-between-name-and-amount-steps	EntryItemModelTests/movesBetweenNameAndAmountSteps		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
+entry-item.starts-next-name-step-after-adding	EntryItemModelTests/startsNextNameStepAfterAdding		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
+entry-item.counts-draft-in-live-subtotal	EntryItemModelTests/countsDraftInLiveSubtotal		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
+entry-item.cycles-tax-rate-and-keeps-quantity-above-zero	EntryItemModelTests/cyclesTaxRateAndKeepsQuantityAboveZero		未移植	Android は税率を 3 つの切り替えで選び、数量の − ＋ が無い
+entry-item.marks-reduced-items-only-when-rates-are-mixed	EntryItemModelTests/marksReducedItemsOnlyWhenRatesAreMixed		未移植	Android は軽減税率の品目に、率の印を付ける
+entry-item.shows-swipe-hint-only-once	EntryItemModelTests/showsSwipeHintOnlyOnce		未移植	Android に、行を払う見本を一度だけ見せる動きが無い
 entry-item.asks-to-scroll-only-to-existing-rows	EntryItemModelTests/asksToScrollOnlyToExistingRows		未移植	品目のシートに、編集する行へ送る動きが無い
+entry-item.clears-removed-item-notice-after-duration		EntryItemModelTest/clearsRemovedItemNoticeAfterDuration	Androidのみ	iOS は消した品目を取消の印で残し、時間で消さない
+entry-item.restores-removed-item-before-duration-ends		EntryItemModelTest/restoresRemovedItemBeforeDurationEnds	Androidのみ	iOS は消した品目を、行の「戻す」で戻す
 entry-item.keeps-draft-when-slip-closes		EntryItemModelTest/keepsDraftWhenSlipCloses	Androidのみ	入力の枠を閉じても書きかけの品名を残す。iOS にこのテストが無い
 entry-item.starts-fresh-each-time-items-open		EntryItemModelTest/startsFreshEachTimeItemsOpen	Androidのみ	品目のシートを開くたびに新しいモデルにする。iOS は画面がモデルを作る
 closing.begins-and-cancels-closing	ClosingTests/beginsAndCancelsClosing		未移植	Android の入力に、閉じ始めた後の保存と見張りを止める印が無い
