@@ -1,0 +1,238 @@
+import Core
+import SwiftUI
+
+public struct CompactKeypad: View {
+    @State private var pressCount = 0
+    @State private var clearCount = 0
+    @State private var submitCount = 0
+
+    @Environment(\.themeStyle.corner) private var corner
+
+    let accessories: [Keypad.Accessory]
+    let submit: Submit
+    let onKey: (AmountCalculator.Key) -> Void
+
+    public init(
+        accessories: [Keypad.Accessory],
+        submit: Submit,
+        onKey: @escaping (AmountCalculator.Key) -> Void
+    ) {
+        self.accessories = accessories
+        self.submit = submit
+        self.onKey = onKey
+    }
+
+    public var body: some View {
+        Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+            ForEach(Array(Self.rows.enumerated()), id: \.offset) { row, keys in
+                GridRow {
+                    ForEach(keys, id: \.self) { key in
+                        digitButton(key)
+                    }
+
+                    trailingKey(at: row)
+                }
+            }
+        }
+        .haptic(.impact(weight: .light), trigger: pressCount)
+        .haptic(.impact(weight: .medium), trigger: clearCount)
+        .haptic(.success, trigger: submitCount)
+        .background {
+            KeyCatcher { characters in
+                guard let key = Keypad.key(typed: characters), Self.accepts(key) else {
+                    return false
+                }
+
+                press(key)
+
+                return true
+            }
+        }
+    }
+}
+
+public extension CompactKeypad {
+    struct Submit {
+        let title: String
+        let isEnabled: Bool
+        let action: () -> Void
+
+        public init(
+            _ title: String,
+            isEnabled: Bool,
+            action: @escaping () -> Void
+        ) {
+            self.title = title
+            self.isEnabled = isEnabled
+            self.action = action
+        }
+    }
+}
+
+private extension CompactKeypad {
+    var deleteButton: some View {
+        Button {
+            press(.delete)
+        } label: {
+            Image(systemName: "delete.left")
+                .sansFont(.headline, weight: .light)
+                .foregroundStyle(Palette.text)
+                .frame(maxWidth: .infinity, minHeight: Self.keyHeight)
+                .overlay {
+                    shape
+                        .stroke(Palette.outline, lineWidth: 0.75)
+                }
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .simultaneousGesture(
+            LongPressGesture(minimumDuration: Self.clearPressDuration)
+                .onEnded { _ in
+                    clearCount += 1
+                    onKey(.clear)
+                }
+        )
+    }
+
+    var submitButton: some View {
+        Button {
+            submitCount += 1
+            submit.action()
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: "arrow.up")
+                    .sansFont(.small, weight: .bold)
+
+                Text(submit.title)
+                    .textFont(.body, weight: .bold)
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .foregroundStyle(submit.isEnabled ? Palette.backgroundBottom : Palette.hint)
+            .frame(maxWidth: .infinity, minHeight: Self.keyHeight)
+            .background {
+                submitFace
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .disabled(!submit.isEnabled)
+    }
+
+    @ViewBuilder
+    var submitFace: some View {
+        if submit.isEnabled {
+            shape
+                .fill(Palette.gold)
+                .glow(Palette.glow, radius: 10, y: 2)
+        } else {
+            shape
+                .strokeBorder(Palette.line, style: .dashed)
+        }
+    }
+
+    @ViewBuilder
+    func trailingKey(at row: Int) -> some View {
+        switch row {
+        case 0:
+            deleteButton
+        case Self.rows.count - 1:
+            submitButton
+        default:
+            if accessories.indices.contains(row - 1) {
+                accessoryButton(accessories[row - 1])
+            } else {
+                Color.clear
+            }
+        }
+    }
+
+    func digitButton(_ key: AmountCalculator.Key) -> some View {
+        Button {
+            press(key)
+        } label: {
+            Text(Self.title(of: key))
+                .displayFont(style: .title2)
+                .foregroundStyle(Palette.text)
+                .frame(maxWidth: .infinity, minHeight: Self.keyHeight)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+
+    func accessoryButton(_ accessory: Keypad.Accessory) -> some View {
+        Button {
+            pressCount += 1
+            accessory.action()
+        } label: {
+            Text(accessory.title)
+                .textFont(.subheadline, weight: .semibold)
+                .foregroundStyle(accessory.isActive ? Palette.accentStrong : Palette.text)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .frame(maxWidth: .infinity, minHeight: Self.keyHeight)
+                .background(
+                    accessory.isActive ? Palette.lit.opacity(.subtle) : Color.clear,
+                    in: shape
+                )
+                .overlay {
+                    shape
+                        .stroke(
+                            accessory.isActive ? Palette.accent : Palette.outline,
+                            lineWidth: 0.75
+                        )
+                }
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+private extension CompactKeypad {
+    static let keyHeight: CGFloat = 48
+    static let clearPressDuration = 0.5
+
+    static let rows: [[AmountCalculator.Key]] = [
+        [.digit(7), .digit(8), .digit(9)],
+        [.digit(4), .digit(5), .digit(6)],
+        [.digit(1), .digit(2), .digit(3)],
+        [.doubleZero, .digit(0), .tripleZero]
+    ]
+
+    var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: corner.radius(12))
+    }
+
+    static func accepts(_ key: AmountCalculator.Key) -> Bool {
+        switch key {
+        case .digit, .delete: true
+        default: false
+        }
+    }
+
+    static func title(of key: AmountCalculator.Key) -> String {
+        switch key {
+        case let .digit(value): String(value)
+        case .doubleZero: "00"
+        case .tripleZero: "000"
+        default: ""
+        }
+    }
+
+    func press(_ key: AmountCalculator.Key) {
+        pressCount += 1
+        onKey(key)
+    }
+}
+
+#Preview {
+    CompactKeypad(
+        accessories: [
+            Keypad.Accessory("値引") {},
+            Keypad.Accessory("税込") {}
+        ],
+        submit: CompactKeypad.Submit("追加", isEnabled: true) {}
+    ) { _ in }
+        .padding()
+        .background(Palette.background)
+}

@@ -56,6 +56,26 @@ public enum Palette {
         dark: \.accentDeep
     )
 
+    public static let readout = Color(
+        light: \.text,
+        dark: \.backgroundBottom
+    )
+
+    public static let readoutInk = Color(
+        light: \.paper,
+        dark: \.text
+    )
+
+    public static let sticker = Color(
+        light: { _ in 0xFFD84A },
+        dark: { _ in 0xE6C04A }
+    )
+
+    public static let stickerInk = Color(
+        light: { _ in 0x3A2E05 },
+        dark: { _ in 0x2A2104 }
+    )
+
     public static var background: LinearGradient {
         LinearGradient(
             colors: [backgroundTop, backgroundBottom],
