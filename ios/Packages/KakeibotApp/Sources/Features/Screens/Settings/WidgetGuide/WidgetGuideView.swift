@@ -100,7 +100,7 @@ private extension WidgetGuideView {
                     }
                     .scrollPosition(id: shownSample)
                     .onAppear {
-                        model.state.showChosenSample()
+                        model.showChosenSample()
                     }
                     .scrollTargetBehavior(.viewAligned)
                     .contentMargins(.horizontal, Self.carouselMargin)
@@ -222,7 +222,7 @@ private extension WidgetGuideView {
         Binding {
             model.state.presented.shownSample
         } set: { sample in
-            model.state.show(sample)
+            model.show(sample)
         }
     }
 

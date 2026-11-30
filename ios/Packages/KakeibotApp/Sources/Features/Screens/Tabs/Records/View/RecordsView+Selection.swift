@@ -78,7 +78,7 @@ private extension RecordsView {
                 .fixedSize()
 
             ChipButton(isSelected: selectsAll) {
-                model.state.select(selectsAll ? [] : model.output.selectingAllShown(in: selection))
+                model.select(selectsAll ? [] : model.output.selectingAllShown(in: selection))
             } content: {
                 HStack(spacing: 4) {
                     Image(systemName: systemImage)
@@ -109,7 +109,7 @@ private extension RecordsView {
                 isStacked: isStacked
             ) {
                 if let type {
-                    model.state.present(.batch(.category(type)))
+                    model.present(.batch(.category(type)))
                 }
             }
 
@@ -119,7 +119,7 @@ private extension RecordsView {
                 block: model.output.batchWalletBlock(of: selection),
                 isStacked: isStacked
             ) {
-                model.state.present(.batch(.wallet))
+                model.present(.batch(.wallet))
             }
 
             barButton(
@@ -129,7 +129,7 @@ private extension RecordsView {
                 isStacked: isStacked,
                 tint: Palette.rose
             ) {
-                model.state.requestDelete(Array(selection)) { ids in
+                model.requestDelete(Array(selection)) { ids in
                     onDeleteEntries(ids)
                     finishSelecting()
                 }

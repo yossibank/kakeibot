@@ -12,11 +12,11 @@ struct WalletEditModelTests {
         let setup = try await Setup()
         let model = WalletEditModel(parts: .system(setup.database))
         model.state.fields.name = "楽天カード"
-        model.state.setKind(.card)
-        model.state.press(.digit(3))
-        model.state.press(.digit(8))
-        model.state.press(.doubleZero)
-        model.state.press(.digit(0))
+        model.setKind(.card)
+        model.press(.digit(3))
+        model.press(.digit(8))
+        model.press(.doubleZero)
+        model.press(.digit(0))
 
         let saved = try #require(await model.save())
         let list = try await setup.database.entryList()
@@ -60,7 +60,7 @@ struct WalletEditModelTests {
         model.state.fields.name = ""
         let cleared = model.flow.output.isChanged
 
-        model.state.setKind(.bank)
+        model.setKind(.bank)
         let kindChanged = model.flow.output.isChanged
 
         #expect(!start)
@@ -74,10 +74,10 @@ struct WalletEditModelTests {
         let setup = try await Setup()
         let model = WalletEditModel(parts: .system(setup.database))
 
-        model.state.setKind(.bank)
+        model.setKind(.bank)
         let followed = model.state.submodels.icon.state.fields.glyph
         model.state.submodels.icon.state.fields.glyph = .coin
-        model.state.setKind(.card)
+        model.setKind(.card)
 
         #expect(followed == .bank)
         #expect(model.state.submodels.icon.state.fields.glyph == .coin)
@@ -88,12 +88,12 @@ struct WalletEditModelTests {
         let setup = try await Setup()
         let model = WalletEditModel(parts: .system(setup.database))
 
-        model.state.setKind(.card)
+        model.setKind(.card)
         let card = model.state.isNegative
-        model.state.setKind(.bank)
+        model.setKind(.bank)
         let bank = model.state.isNegative
-        model.state.setNegative(true)
-        model.state.setKind(.cash)
+        model.setNegative(true)
+        model.setKind(.cash)
 
         #expect(card)
         #expect(!bank)
@@ -105,19 +105,19 @@ struct WalletEditModelTests {
         let setup = try await Setup()
         let model = WalletEditModel(parts: .system(setup.database))
 
-        model.state.press(.operation(.subtract))
+        model.press(.operation(.subtract))
         let minus = model.state.isNegative
-        model.state.press(.operation(.add))
+        model.press(.operation(.add))
         let plus = model.state.isNegative
-        model.state.press(.operation(.subtract))
-        model.state.press(.digit(5))
-        model.state.press(.doubleZero)
-        model.state.press(.operation(.add))
-        model.state.press(.digit(3))
-        model.state.press(.doubleZero)
-        model.state.press(.operation(.subtract))
-        model.state.press(.digit(1))
-        model.state.press(.doubleZero)
+        model.press(.operation(.subtract))
+        model.press(.digit(5))
+        model.press(.doubleZero)
+        model.press(.operation(.add))
+        model.press(.digit(3))
+        model.press(.doubleZero)
+        model.press(.operation(.subtract))
+        model.press(.digit(1))
+        model.press(.doubleZero)
 
         #expect(minus)
         #expect(!plus)
@@ -131,10 +131,10 @@ struct WalletEditModelTests {
         let setup = try await Setup()
         let model = WalletEditModel(parts: .system(setup.database))
 
-        model.state.setKind(.loan)
+        model.setKind(.loan)
         let loan = model.state.isNegative
-        model.state.setNegative(false)
-        model.state.setKind(.card)
+        model.setNegative(false)
+        model.setKind(.card)
         let overpaid = model.state.isNegative
 
         #expect(loan)
@@ -162,8 +162,8 @@ struct WalletEditModelTests {
         await used.load()
         await unused.load()
 
-        used.state.setKind(.card)
-        unused.state.setKind(.card)
+        used.setKind(.card)
+        unused.setKind(.card)
 
         #expect(used.output.draft.problems == [.kindLocked])
         #expect(unused.output.draft.problems.isEmpty)
@@ -261,7 +261,7 @@ struct WalletEditModelTests {
         let model = WalletEditModel(parts: .system(setup.database), editing: cash.id)
         await model.load()
 
-        model.state.setKind(.card)
+        model.setKind(.card)
 
         #expect(model.output.draft.problems == [.kindLocked])
         #expect(!model.input.hasEntries)

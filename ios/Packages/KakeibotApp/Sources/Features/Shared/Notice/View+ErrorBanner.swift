@@ -21,7 +21,7 @@ private struct ErrorBanner: ViewModifier {
         content
             .overlay(alignment: .bottom) {
                 if let message = notice.message {
-                    NoticeBanner(message, systemImage: systemImage, tone: notice.tone)
+                    NoticeBanner(message, systemImage: systemImage, tone: tone)
                         .padding(.horizontal, NoticeBanner.sideMargin)
                         .padding(.bottom, bottom)
                         .onTapGesture {
@@ -43,6 +43,13 @@ private struct ErrorBanner: ViewModifier {
 }
 
 private extension ErrorBanner {
+    var tone: NoticeBanner.Tone {
+        switch notice.tone {
+        case .info: .info
+        case .error: .error
+        }
+    }
+
     var systemImage: String {
         switch notice.tone {
         case .info: "info"

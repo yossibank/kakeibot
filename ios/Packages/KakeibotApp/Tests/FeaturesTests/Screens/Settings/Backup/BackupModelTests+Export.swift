@@ -150,7 +150,7 @@ extension BackupModelTests {
         let setup = try Setup()
         let model = setup.exporter()
 
-        model.state.press(.export(.csv))
+        model.press(.export(.csv))
         let pressed = model.state.presented.pressed
 
         await model.makeFile(.csv)

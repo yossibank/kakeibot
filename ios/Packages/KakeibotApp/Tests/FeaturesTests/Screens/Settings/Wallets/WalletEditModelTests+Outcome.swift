@@ -27,7 +27,7 @@ extension WalletEditModelTests {
         let setup = try await Setup()
         let model = WalletEditModel(parts: .system(setup.database))
         model.state.fields.name = "楽天カード"
-        model.state.setKind(.card)
+        model.setKind(.card)
 
         await model.flow.save().value
         let saved = try #require(model.state.presented.addedWallet)
@@ -48,7 +48,7 @@ extension WalletEditModelTests {
         let setup = try await Setup()
         let model = WalletEditModel(parts: .system(setup.database))
         model.state.fields.name = "楽天カード"
-        model.state.setKind(.card)
+        model.setKind(.card)
         try await setup.database.failWrites(to: "wallet")
 
         await model.flow.save().value
@@ -120,7 +120,7 @@ extension WalletEditModelTests {
         let model = try await Self.investment(in: setup)
         model.startValuation()
         model.state.presented.panel.show(.valuation)
-        model.state.pressValuation(.digit(5))
+        model.pressValuation(.digit(5))
 
         let isSaved = await model.saveValuation()
 
@@ -134,7 +134,7 @@ extension WalletEditModelTests {
         let model = try await Self.investment(in: setup)
         model.startValuation()
         model.state.presented.panel.show(.valuation)
-        model.state.pressValuation(.digit(5))
+        model.pressValuation(.digit(5))
         try await setup.database.failWrites(to: "valuation")
 
         let isSaved = await model.saveValuation()
@@ -147,7 +147,7 @@ extension WalletEditModelTests {
     func placesDeletedValuationInState() async throws {
         let setup = try await Setup()
         let model = try await Self.investment(in: setup)
-        model.state.pressValuation(.digit(5))
+        model.pressValuation(.digit(5))
         _ = await model.saveValuation()
         let valuation = try #require(model.input.valuations.first)
 
@@ -163,7 +163,7 @@ private extension WalletEditModelTests {
         let adding = WalletEditModel(parts: .system(setup.database))
 
         adding.state.fields.name = "積立"
-        adding.state.setKind(.investment)
+        adding.setKind(.investment)
 
         let saved = try #require(await adding.save())
         let model = WalletEditModel(parts: .system(setup.database), editing: saved.id)

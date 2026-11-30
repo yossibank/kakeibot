@@ -171,7 +171,7 @@ private extension BackupView {
         let isWorking = model.state.task.isRunning && model.state.presented.pressed == row
 
         return Button {
-            model.state.press(row)
+            model.press(row)
             action()
         } label: {
             HStack(spacing: 12) {

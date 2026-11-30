@@ -145,7 +145,7 @@ private extension RecurringEditSheet {
                model.output.plannedTotal != nil || model.output.autoPlan != nil {
                 RecurringLoanPlanCard(model: model) {
                     withAnimation(.snappy) {
-                        model.state.useAutoCount()
+                        model.useAutoCount()
                     }
                 }
                 .transition(.opacity)

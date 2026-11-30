@@ -42,7 +42,7 @@ private extension EntrySheet {
 
                 withTransaction(transaction) {
                     model.select(type)
-                    model.state.resetDeck()
+                    model.resetDeck()
                     model.showSelectedCategory()
                 }
             }

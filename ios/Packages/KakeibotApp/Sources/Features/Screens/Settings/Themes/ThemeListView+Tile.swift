@@ -30,7 +30,7 @@ extension ThemeListView {
 
                                 openMenu(choice, frame: proxy.frame(in: space))
                             } onPressingChanged: { isPressing in
-                                model.state.press(isPressing ? choice : nil)
+                                model.press(isPressing ? choice : nil)
                             }
                     }
                 }

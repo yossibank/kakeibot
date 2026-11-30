@@ -16,11 +16,11 @@ extension WalletEditModelTests {
         let isChanged = model.flow.output.isChanged
 
         model.state.fields.name = "ゆうちょ"
-        model.state.press(.clear)
-        model.state.press(.digit(1))
-        model.state.press(.digit(2))
-        model.state.press(.doubleZero)
-        model.state.press(.doubleZero)
+        model.press(.clear)
+        model.press(.digit(1))
+        model.press(.digit(2))
+        model.press(.doubleZero)
+        model.press(.doubleZero)
         let saved = try #require(await model.save())
 
         #expect(loaded == "銀行")
@@ -36,11 +36,11 @@ extension WalletEditModelTests {
         let setup = try await Setup()
         let adding = WalletEditModel(parts: .system(setup.database))
         adding.state.fields.name = "奨学金"
-        adding.state.setKind(.loan)
-        adding.state.pressLoanAmount(.digit(3))
-        adding.state.pressLoanAmount(.doubleZero)
-        adding.state.pressLoanAmount(.doubleZero)
-        adding.state.pressLoanAmount(.digit(0))
+        adding.setKind(.loan)
+        adding.pressLoanAmount(.digit(3))
+        adding.pressLoanAmount(.doubleZero)
+        adding.pressLoanAmount(.doubleZero)
+        adding.pressLoanAmount(.digit(0))
         let saved = try #require(await adding.save())
 
         let model = WalletEditModel(parts: .system(setup.database), editing: saved.id)
@@ -48,7 +48,7 @@ extension WalletEditModelTests {
         let loaded = model.state.submodels.loanAmount.amount
         let isChanged = model.flow.output.isChanged
         let repaid = model.output.repaidText
-        model.state.setKind(.bank)
+        model.setKind(.bank)
         let changed = try #require(await model.save())
 
         #expect(adding.output.showsLoanAmount)
@@ -65,17 +65,17 @@ extension WalletEditModelTests {
         let setup = try await Setup()
         let model = WalletEditModel(parts: .system(setup.database))
         model.state.fields.name = "奨学金"
-        model.state.setKind(.loan)
-        model.state.pressLoanAmount(.digit(3))
-        model.state.pressLoanAmount(.doubleZero)
-        model.state.pressLoanAmount(.doubleZero)
-        model.state.pressLoanAmount(.digit(0))
+        model.setKind(.loan)
+        model.pressLoanAmount(.digit(3))
+        model.pressLoanAmount(.doubleZero)
+        model.pressLoanAmount(.doubleZero)
+        model.pressLoanAmount(.digit(0))
 
         let beforeBalance = model.output.repaidText
-        model.state.press(.digit(1))
-        model.state.press(.doubleZero)
-        model.state.press(.doubleZero)
-        model.state.press(.digit(0))
+        model.press(.digit(1))
+        model.press(.doubleZero)
+        model.press(.doubleZero)
+        model.press(.digit(0))
 
         #expect(beforeBalance == nil)
         #expect(model.output.repaidText == "¥200,000 返済済み（66%）")
@@ -116,7 +116,7 @@ extension WalletEditModelTests {
 
         let editor = entry.newWalletModel()
         editor.state.fields.name = "楽天カード"
-        editor.state.setKind(.card)
+        editor.setKind(.card)
         let saved = try #require(await editor.save())
         await entry.reloadWallets()
         let wallet = try #require(entry.output.wallet(saved.id))

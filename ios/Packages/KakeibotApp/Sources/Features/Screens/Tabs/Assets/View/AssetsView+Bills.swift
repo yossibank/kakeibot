@@ -61,7 +61,7 @@ private extension AssetsView {
         ) {
             if let moves = Self.movesText(of: row) {
                 Button {
-                    model.state.present(.entries(.moved(row)))
+                    model.present(.entries(.moved(row)))
                 } label: {
                     HStack(spacing: 4) {
                         Label(

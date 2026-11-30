@@ -138,7 +138,7 @@ extension EntryModelTransferTests {
         )
 
         await model.load()
-        model.state.setCategory(other)
+        model.setCategory(other)
         _ = try await setup.database.deleteCategory(other, at: Date())
         await model.reloadCategories()
 

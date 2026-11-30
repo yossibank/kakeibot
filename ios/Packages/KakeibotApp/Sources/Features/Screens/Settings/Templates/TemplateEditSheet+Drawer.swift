@@ -12,7 +12,7 @@ extension TemplateEditSheet {
                 Keypad(calculator: model.state.submodels.calculator) {
                     closePanel()
                 } onKey: { key in
-                    model.state.press(key)
+                    model.press(key)
                 }
             }
 
@@ -32,7 +32,7 @@ private extension TemplateEditSheet {
             tagItems,
             selection: model.state.fields.tagId,
             onSelect: { id in
-                model.state.toggleTag(id)
+                model.toggleTag(id)
             },
             onAdd: {
                 model.openTags()

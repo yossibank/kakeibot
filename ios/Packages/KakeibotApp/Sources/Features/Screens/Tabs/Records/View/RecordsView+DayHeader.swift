@@ -159,7 +159,7 @@ private extension RecordsView {
         } else {
             if canReward {
                 Button {
-                    model.state.present(.reward(date))
+                    model.present(.reward(date))
                 } label: {
                     rewardButtonLabel(on: date)
                         .tapArea(Self.dayButtonTapOutsets)
@@ -168,7 +168,7 @@ private extension RecordsView {
             }
 
             Button {
-                model.state.present(.stamp(date))
+                model.present(.stamp(date))
             } label: {
                 stampButtonLabel(on: date)
                     .tapArea(Self.dayButtonTapOutsets)
@@ -184,7 +184,7 @@ private extension RecordsView {
         let isSelected = model.output.isSelected(day, in: selection)
 
         return Button {
-            model.state.select(model.output.toggling(day, in: selection))
+            model.select(model.output.toggling(day, in: selection))
         } label: {
             SelectionMark(isSelected: isSelected)
                 .frame(minHeight: 26)

@@ -27,7 +27,7 @@ struct EntryWalletPanel: View {
                     isSelected: shown.isEditing
                 ) {
                     withAnimation(.snappy) {
-                        model.state.toggleWalletEditing()
+                        model.toggleWalletEditing()
                     }
                 }
             }
@@ -54,7 +54,7 @@ struct EntryWalletPanel: View {
         }
         .haptic(.selection, trigger: model.state.payment.billMonth)
         .onChange(of: model.state.payment.walletId, initial: true) {
-            model.state.openBills(model.state.payment.billMonth != nil)
+            model.openBills(model.state.payment.billMonth != nil)
         }
         .onChange(of: billTrigger, initial: true) { old, new in
             showBills(from: old, to: new)
@@ -218,7 +218,7 @@ private extension EntryWalletPanel {
         to new: BillTrigger
     ) {
         guard old != new else {
-            model.state.showBills(new.showsBills)
+            model.showBills(new.showsBills)
             return
         }
 
@@ -233,7 +233,7 @@ private extension EntryWalletPanel {
         }
 
         withAnimation(.snappy) {
-            model.state.showBills(new.showsBills)
+            model.showBills(new.showsBills)
         } completion: {
             guard isChosen, shown.isBillShown else {
                 return

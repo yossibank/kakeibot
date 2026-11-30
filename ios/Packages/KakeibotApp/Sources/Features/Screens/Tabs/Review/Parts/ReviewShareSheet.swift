@@ -34,7 +34,7 @@ struct ReviewShareSheet: View {
                                 title: row.title,
                                 tag: row.tag,
                                 detail: row.detail,
-                                route: row.route,
+                                route: row.route.map(EntryRow.Route.init),
                                 memo: row.memo,
                                 amount: row.amount,
                                 type: row.type,

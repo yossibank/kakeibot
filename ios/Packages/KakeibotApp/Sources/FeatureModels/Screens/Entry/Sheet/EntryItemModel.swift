@@ -107,7 +107,7 @@ public extension EntryItemModel {
         _ index: Int,
         in entry: EntryModel
     ) {
-        guard entry.state.items.list.indices.contains(index) else {
+        guard entry.state.items.hasItem(at: index) else {
             return
         }
 
@@ -162,7 +162,7 @@ public extension EntryItemModel {
         to index: Int,
         in entry: EntryModel
     ) {
-        guard entry.state.items.list.indices.contains(index) else {
+        guard entry.state.items.hasItem(at: index) else {
             return
         }
 

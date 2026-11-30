@@ -1,5 +1,4 @@
 import Core
-import DesignSystem
 import Foundation
 import Observation
 import Store
@@ -114,6 +113,17 @@ public extension ThemeEditModel {
     func save() async -> Void? {
         await source.store()
     }
+
+    func rename(_ name: String) {
+        state.rename(name)
+    }
+
+    func choose(
+        _ hex: String,
+        for slot: ThemeEditModel.Slot
+    ) {
+        state.choose(hex, for: slot)
+    }
 }
 
 extension ThemeEditModel {
@@ -176,7 +186,7 @@ public extension ThemeEditModel.Output {
     }
 }
 
-public extension ThemeEditModel.State {
+extension ThemeEditModel.State {
     func rename(_ name: String) {
         draft.name = name
     }

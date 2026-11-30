@@ -48,7 +48,6 @@ let package = Package(
         .target(
             name: "FeatureModels",
             dependencies: [
-                "DesignSystem",
                 .product(name: "Core", package: "KakeibotKit"),
                 .product(name: "Store", package: "KakeibotKit")
             ]

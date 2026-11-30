@@ -9,7 +9,7 @@ struct EntryItemModelTests {
     func startsNextDraftWithLastTaxRate() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel(isSlipOpen: true)
-        entry.state.addItem(name: "牛乳", amount: 200, taxRate: .reduced)
+        entry.addItem(name: "牛乳", amount: 200, taxRate: .reduced)
         items.state.fields.draft.name = "パン"
 
         items.reset(for: entry)
@@ -24,7 +24,7 @@ struct EntryItemModelTests {
     func fillsDraftFromEditedItem() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
-        entry.state.addItem(name: "卵", quantity: 3, amount: 600, taxRate: .reduced)
+        entry.addItem(name: "卵", quantity: 3, amount: 600, taxRate: .reduced)
 
         items.edit(0, in: entry)
         let draft = items.state.fields.draft
@@ -43,7 +43,7 @@ struct EntryItemModelTests {
     func keepsReadAmountUntilPriceChanges() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
-        entry.state.addItem(name: "割引セット", quantity: 3, amount: 100)
+        entry.addItem(name: "割引セット", quantity: 3, amount: 100)
 
         items.edit(0, in: entry)
         let kept = items.state.fields.draft
@@ -111,8 +111,8 @@ struct EntryItemModelTests {
     func updatesEditedItem() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
-        entry.state.addItem(name: "牛乳", amount: 200)
-        entry.state.addItem(name: "パン", amount: 300)
+        entry.addItem(name: "牛乳", amount: 200)
+        entry.addItem(name: "パン", amount: 300)
         items.edit(1, in: entry)
         items.state.fields.draft.name = "食パン"
         items.state.fields.draft.halveUnit()
@@ -127,8 +127,8 @@ struct EntryItemModelTests {
     func followsEditedRowWhenRowsAreRemovedAndRestored() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
-        entry.state.addItem(name: "牛乳", amount: 200)
-        entry.state.addItem(name: "パン", amount: 300)
+        entry.addItem(name: "牛乳", amount: 200)
+        entry.addItem(name: "パン", amount: 300)
         items.edit(1, in: entry)
 
         items.state.fields.draft.shiftEditing(afterRemoving: 0)
@@ -148,7 +148,7 @@ struct EntryItemModelTests {
         let entry = try await EntryModelTests.newModel()
         let clock = ManualWait()
         let items = EntryItemModel(isSlipOpen: false, wait: clock.wait)
-        entry.state.addItem(name: "牛乳", amount: 200)
+        entry.addItem(name: "牛乳", amount: 200)
 
         items.remove(0, from: entry)
         await ObservationWait.until { clock.isSleeping }
@@ -166,8 +166,8 @@ struct EntryItemModelTests {
         let entry = try await EntryModelTests.newModel()
         let clock = ManualWait()
         let items = EntryItemModel(isSlipOpen: false, wait: clock.wait)
-        entry.state.addItem(name: "牛乳", amount: 200)
-        entry.state.addItem(name: "パン", amount: 300)
+        entry.addItem(name: "牛乳", amount: 200)
+        entry.addItem(name: "パン", amount: 300)
 
         items.remove(0, from: entry)
         await ObservationWait.until { clock.isSleeping }
@@ -184,7 +184,7 @@ struct EntryItemModelTests {
     func asksToScrollOnlyToExistingRows() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
-        entry.state.addItem(name: "牛乳", amount: 200)
+        entry.addItem(name: "牛乳", amount: 200)
 
         items.scroll(to: 3, in: entry)
         let missing = items.state.outcome

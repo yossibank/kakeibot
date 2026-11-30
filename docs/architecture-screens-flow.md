@@ -31,6 +31,8 @@
 
 画面が書く入口は、モデルの `state` の `fields` と `presented` の枠だけにする。枠の一覧は [architecture-parts-state の「State の枠」](architecture-parts-state.md#️-state-の枠)にある。ほかの枠と値は画面から書けない型にし、変える時はモデルの関数を呼ぶ。
 
+`State` の関数は、画面から呼ばない。決まりは [architecture-parts-state の「画面はモデルの関数を呼ぶ」](architecture-parts-state.md#画面はモデルの関数を呼ぶ)にある。
+
 | 項目 | 決まり |
 | --- | --- |
 | `fields` | 入力と選んでいる物を、`ScreenEditable` の `Fields` に入れる。モデルが読む物に限る |
@@ -41,7 +43,9 @@
 | 画面が見た変化 | ホームの `customize` のように、モデルの関数で渡す。光らせる項目は、モデルが `presented.glow` に出す |
 | 条件のある閉じ方 | 種類で閉じ方が違う時は、`Shown<値>` の制約付きの extension に `get`・`set` を書く。記録の `sheet`、資産の `goal` が当たる |
 | Kotlin | どの枠も `private set` か `val` にし、画面が書く値は State の関数か `Shown` の関数を通す |
-| 守らせ方 | `Features` と `AppFeature` は別のモジュールである。`internal(set)` の値への書き込みは、ビルドで止まる |
+| 読む深さ | `model.state` の先は 3 段まで読む。深い値は `output.iconColor`・`state.sheet` のような読み口に置く |
+| 子のモデル | 画面の中で名前を付けて読む（`budget.output.totalAmount`） |
+| 守らせ方 | `Features` と `AppFeature` は別のモジュールなので、`internal` の物に触るとビルドで止まる。読む深さは、`make verify` の boundary-check が止める |
 
 ## 🖥️ モデルから画面へ結果を返す
 

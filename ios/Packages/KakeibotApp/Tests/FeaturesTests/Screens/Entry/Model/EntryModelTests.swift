@@ -11,13 +11,13 @@ struct EntryModelTests {
     func buildsAmountFromKeys() async throws {
         let model = try await Self.newModel()
 
-        model.state.press(.digit(1))
-        model.state.press(.digit(2))
-        model.state.press(.doubleZero)
+        model.press(.digit(1))
+        model.press(.digit(2))
+        model.press(.doubleZero)
 
         #expect(model.output.amount == 1200)
 
-        model.state.press(.delete)
+        model.press(.delete)
 
         #expect(model.output.amount == 120)
     }
@@ -27,7 +27,7 @@ struct EntryModelTests {
         let model = try await Self.newModel()
 
         for _ in 0..<10 {
-            model.state.press(.digit(9))
+            model.press(.digit(9))
         }
 
         #expect(model.output.amount == 999_999_999)
@@ -47,8 +47,8 @@ struct EntryModelTests {
         let setup = try await Setup()
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
-        model.state.press(.digit(5))
-        model.state.press(.doubleZero)
+        model.press(.digit(5))
+        model.press(.doubleZero)
         model.state.fields.memo = "ランチ"
 
         let saved = await model.save()
@@ -64,7 +64,7 @@ struct EntryModelTests {
         let setup = try await Setup()
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
-        model.state.press(.digit(5))
+        model.press(.digit(5))
 
         async let first = model.save()
         async let second = model.save()
@@ -97,7 +97,7 @@ struct EntryModelTests {
         )
         await model.load()
 
-        model.state.press(.delete)
+        model.press(.delete)
         let saved = await model.save()
         let stored = try await setup.database.entry(entry.id)
 
@@ -145,13 +145,13 @@ struct EntryModelTests {
             .operation(.add),
             .digit(8)
         ] {
-            model.state.press(key)
+            model.press(key)
         }
 
         let expression = model.output.expressionText
-        model.state.press(.equals)
+        model.press(.equals)
         let settled = model.output.expressionText
-        model.state.press(.tax(.standard))
+        model.press(.tax(.standard))
 
         #expect(expression == "1,200 ＋ 8")
         #expect(settled == nil)
@@ -188,13 +188,13 @@ struct EntryModelTests {
         let model = try await Self.newModel()
         let expense = model.output.categories
         let transit = try #require(expense.first { $0.name == "交通" })
-        model.state.setCategory(transit.id)
+        model.setCategory(transit.id)
 
         model.select(.income)
         let incomeFirst = model.output.selectedCategory?.name
         let income = model.output.categories
         let bonus = try #require(income.first { $0.name == "臨時収入" })
-        model.state.setCategory(bonus.id)
+        model.setCategory(bonus.id)
 
         model.select(.expense)
         let expenseBack = model.output.selectedCategory?.name
@@ -211,10 +211,10 @@ struct EntryModelTests {
         let model = try await Self.newModel()
         let loaded = model.output.isChanged
 
-        model.state.press(.digit(5))
+        model.press(.digit(5))
         let typed = model.output.isChanged
 
-        model.state.press(.clear)
+        model.press(.clear)
         let cleared = model.output.isChanged
 
         model.state.fields.memo = "ランチ"
@@ -235,7 +235,7 @@ struct EntryModelTests {
         model.select(.transfer)
         let transfer = model.output.isChanged
 
-        model.state.press(.digit(5))
+        model.press(.digit(5))
         model.select(.expense)
 
         #expect(!income)
@@ -310,9 +310,9 @@ struct EntryModelTests {
         let model = try await Self.newModel()
 
         let empty = model.output.saveTitle
-        model.state.press(.digit(9))
-        model.state.press(.digit(8))
-        model.state.press(.digit(0))
+        model.press(.digit(9))
+        model.press(.digit(8))
+        model.press(.digit(0))
         let recorded = model.output.saveTitle
 
         #expect(empty == "金額を入れてください")
@@ -340,7 +340,7 @@ struct EntryModelTests {
     @Test
     func startsNextEntryKeepingChoices() async throws {
         let model = try await Self.newModel()
-        model.state.press(.digit(5))
+        model.press(.digit(5))
         model.state.fields.memo = "ランチ"
         let category = model.state.category.id
         let wallet = model.state.payment.walletId

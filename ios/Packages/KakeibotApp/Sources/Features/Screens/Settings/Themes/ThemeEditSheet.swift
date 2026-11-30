@@ -133,7 +133,7 @@ private extension ThemeEditSheet {
         let color = Color(hex: hex) ?? .clear
 
         return Button {
-            model.state.choose(hex, for: slot)
+            model.choose(hex, for: slot)
         } label: {
             Circle()
                 .fill(color)
@@ -168,7 +168,7 @@ private extension ThemeEditSheet {
         Binding {
             model.state.draft.name
         } set: { name in
-            model.state.rename(name)
+            model.rename(name)
         }
     }
 
@@ -176,7 +176,7 @@ private extension ThemeEditSheet {
         Binding {
             Color(hex: model.state.draft[keyPath: slot.keyPath]) ?? .clear
         } set: { color in
-            model.state.choose(color.hex, for: slot)
+            model.choose(color.hex, for: slot)
         }
     }
 

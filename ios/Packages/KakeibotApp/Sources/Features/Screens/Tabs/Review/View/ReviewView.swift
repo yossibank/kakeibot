@@ -92,7 +92,7 @@ extension ReviewView {
                 days: model.output.stampDays(of: tally),
                 entryDay: model.output.day(on:)
             ) { date in
-                model.state.open(afterSheet: .day(date))
+                model.open(afterSheet: .day(date))
             }
         }
     }
@@ -102,7 +102,7 @@ extension ReviewView {
     }
 
     func openPending() {
-        switch model.state.takePending() {
+        switch model.takePending() {
         case let .entry(id): onOpenEntry(id)
         case let .recurring(id): onOpenRecurring(id)
         case let .day(date): onOpenDay(date)

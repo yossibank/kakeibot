@@ -1,5 +1,4 @@
 import Core
-import DesignSystem
 import Foundation
 import Observation
 import Store
@@ -156,6 +155,10 @@ private extension CategoryEditModel {
 }
 
 public extension CategoryEditModel.Output {
+    var iconColor: String {
+        state.submodels.icon.state.fields.color
+    }
+
     var draft: EntryCategoryDraft {
         EntryCategoryDraft(
             kind: input.kind,

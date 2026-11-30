@@ -12,7 +12,7 @@ extension ScreenFlowTests {
         let tabs = await setup.openTabs()
         let entry = await setup.entryModel(type: .transfer)
         entry.type(10000)
-        entry.state.setFee(220)
+        entry.setFee(220)
 
         let recorded = try #require(await entry.save())
         await tabs.wait { $0.amounts.allSatisfy { $0.count == 2 } }
@@ -94,7 +94,7 @@ extension ScreenFlowTests {
         await editor.load()
 
         for key in AmountCalculator.Key.digits(of: 78000) {
-            editor.state.press(key)
+            editor.press(key)
         }
 
         editor.state.fields.memo = "家賃"

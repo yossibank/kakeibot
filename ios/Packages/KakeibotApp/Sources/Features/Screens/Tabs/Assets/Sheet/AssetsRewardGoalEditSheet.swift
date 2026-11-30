@@ -121,7 +121,7 @@ private extension AssetsRewardGoalEditSheet {
                 Keypad(calculator: model.state.submodels.calculator) {
                     closePanel()
                 } onKey: { key in
-                    model.state.press(key)
+                    model.press(key)
                 }
 
                 saveButton

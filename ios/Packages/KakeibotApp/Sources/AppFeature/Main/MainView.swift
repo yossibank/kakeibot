@@ -92,7 +92,7 @@ struct MainView: View {
     var body: some View {
         runningTabs
             .onChange(of: scenePhase) { _, phase in
-                model.state.changeScene(to: ForegroundReturn.Phase(phase))
+                model.changeScene(to: ForegroundReturn.Phase(phase))
             }
             .onChange(of: route) { _, route in
                 if isRevealed,
@@ -228,7 +228,7 @@ private extension MainView {
 
     var tabBar: some View {
         MainTabBar(
-            state: model.state,
+            model: model,
             hasSidebar: hasSidebar,
             isAddHinted: !setup.input.isEntryOpened
         ) {
@@ -303,15 +303,15 @@ private extension MainView {
         }
 
         if source != .deletion {
-            model.state.notices.undo.state.notices.deletion.dismiss()
+            model.state.notices.undo.dismissDeletion()
         }
 
         if source != .undoError {
-            model.state.notices.undo.state.notices.error.clear()
+            model.state.notices.undo.clearError()
         }
 
         if source != .tab {
-            model.state.hideTabNotices()
+            model.hideTabNotices()
         }
     }
 }

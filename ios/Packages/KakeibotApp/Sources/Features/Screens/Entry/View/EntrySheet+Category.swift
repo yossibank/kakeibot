@@ -18,7 +18,7 @@ extension EntrySheet {
                 tagItems,
                 selection: model.state.category.tagId,
                 onSelect: { id in
-                    model.state.toggleTag(id)
+                    model.toggleTag(id)
 
                     if model.state.category.tagId == id {
                         show(.amount)
@@ -226,7 +226,7 @@ private extension EntrySheet {
         Binding {
             model.state.screen.categoryPage
         } set: { page in
-            model.state.showCategoryPage(page)
+            model.showCategoryPage(page)
         }
     }
 
@@ -263,7 +263,7 @@ private extension EntrySheet {
     }
 
     func select(_ category: EntryCategory) {
-        model.state.setCategory(category.id)
+        model.setCategory(category.id)
 
         if model.output.tags.isEmpty {
             show(.amount)
@@ -276,13 +276,13 @@ private extension EntrySheet {
     ) {
         withAnimation(.snappy(duration: 0.25)) {
             layout.menuFrame = frame
-            model.state.openMenu(for: category)
+            model.openMenu(for: category)
         }
     }
 
     func closeCategoryMenu() {
         withAnimation(.snappy(duration: 0.2)) {
-            model.state.closeMenu()
+            model.closeMenu()
         }
     }
 }

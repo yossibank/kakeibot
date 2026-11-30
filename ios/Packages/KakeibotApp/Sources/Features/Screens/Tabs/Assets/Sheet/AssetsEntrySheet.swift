@@ -110,7 +110,7 @@ private extension AssetsEntrySheet {
                             title: item.title,
                             tag: item.tag,
                             detail: item.detail,
-                            route: item.route,
+                            route: item.route.map(EntryRow.Route.init),
                             memo: item.memo,
                             amount: item.amount,
                             type: item.type,

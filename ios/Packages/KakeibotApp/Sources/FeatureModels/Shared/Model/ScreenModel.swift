@@ -1,5 +1,3 @@
-import DesignSystem
-
 @MainActor
 public protocol ScreenModel: ScreenPerforming {
     associatedtype State: NoticesHolding

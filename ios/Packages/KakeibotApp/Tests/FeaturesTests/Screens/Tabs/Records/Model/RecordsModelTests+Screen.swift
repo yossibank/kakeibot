@@ -11,7 +11,7 @@ extension RecordsModelTests {
         let setup = try await Setup()
         let model = RecordsModel(parts: .system(setup.database), today: setup.today)
 
-        model.state.present(.markMenu(setup.today))
+        model.present(.markMenu(setup.today))
 
         #expect(model.state.markMenuDate == setup.today)
         #expect(model.state.sheet == nil)
@@ -20,12 +20,12 @@ extension RecordsModelTests {
 
         #expect(model.state.markMenuDate == setup.today)
 
-        model.state.present(.stamp(setup.today))
+        model.present(.stamp(setup.today))
 
         #expect(model.state.markMenuDate == nil)
         #expect(model.state.sheet == .stamp(setup.today))
 
-        model.state.closeMarkMenu()
+        model.closeMarkMenu()
 
         #expect(model.state.sheet == .stamp(setup.today))
 
@@ -39,22 +39,22 @@ extension RecordsModelTests {
         let setup = try await Setup()
         let model = RecordsModel(parts: .system(setup.database), today: setup.today)
 
-        model.state.present(.filter)
+        model.present(.filter)
         model.state.fields.filterTab = .tag
         model.state.presented.panel.sheet = nil
-        model.state.present(.filter)
+        model.present(.filter)
 
         #expect(model.state.fields.filterTab == .expense)
 
-        model.state.present(.reward(setup.today))
+        model.present(.reward(setup.today))
         model.state.presented.adding.show(.mark)
         model.state.presented.panel.sheet = nil
-        model.state.present(.stamp(setup.today))
+        model.present(.stamp(setup.today))
 
         #expect(model.state.presented.adding.current == nil)
 
         model.state.presented.adding.show(.mark)
-        model.state.finishAddingMark()
+        model.finishAddingMark()
 
         #expect(model.state.presented.adding.current == nil)
     }
@@ -66,13 +66,13 @@ extension RecordsModelTests {
         let id = Entry.ID()
         let before = model.state.fields.selection
 
-        model.state.select([])
+        model.select([])
         let started = model.state.fields.selection
 
-        model.state.select([id])
+        model.select([id])
         let selected = model.state.fields.selection
 
-        model.state.finishSelecting()
+        model.finishSelecting()
 
         #expect(before == nil)
         #expect(started == [])
@@ -87,9 +87,9 @@ extension RecordsModelTests {
         let first = Entry.ID()
         let second = Entry.ID()
 
-        model.state.toggleItems(of: first)
-        model.state.toggleItems(of: second)
-        model.state.toggleItems(of: first)
+        model.toggleItems(of: first)
+        model.toggleItems(of: second)
+        model.toggleItems(of: first)
 
         #expect(model.state.presented.openItemIds == [second])
     }
@@ -100,7 +100,7 @@ extension RecordsModelTests {
         let model = RecordsModel(parts: .system(setup.database), today: setup.today)
         let before = model.state.cursor.isMovingForward
 
-        model.state.head(forward: false)
+        model.head(forward: false)
 
         #expect(before)
         #expect(model.state.cursor.isMovingForward == false)

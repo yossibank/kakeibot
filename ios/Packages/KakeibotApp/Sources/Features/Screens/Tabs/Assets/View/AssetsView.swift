@@ -169,16 +169,16 @@ private extension AssetsView {
             AssetsOutlookSheet(
                 model: model,
                 onOpen: { id in
-                    model.state.open(afterSheet: .entry(id))
+                    model.open(afterSheet: .entry(id))
                 },
                 onOpenRecurring: { id in
-                    model.state.open(afterSheet: .recurring(id))
+                    model.open(afterSheet: .recurring(id))
                 }
             )
 
         case let .entries(source):
             AssetsEntrySheet(content: AssetsEntrySheet.Content(source)) { id in
-                model.state.open(afterSheet: .entry(id))
+                model.open(afterSheet: .entry(id))
             }
         }
     }
@@ -207,11 +207,11 @@ private extension AssetsView {
     }
 
     func addWallet(_ kind: Wallet.Kind) {
-        model.state.present(.newWallet(kind))
+        model.present(.newWallet(kind))
     }
 
     func openPending() {
-        switch model.state.takePending() {
+        switch model.takePending() {
         case let .entry(id): onOpenEntry(id)
         case let .recurring(id): onOpenRecurring(id)
         case nil: break

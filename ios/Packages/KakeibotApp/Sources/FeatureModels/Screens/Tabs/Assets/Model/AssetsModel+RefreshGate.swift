@@ -20,6 +20,10 @@ public extension AssetsModel.RefreshGate {
         return true
     }
 
+    mutating func stop() {
+        isRunning = false
+    }
+
     mutating func next() -> Bool {
         guard isRequested else {
             isRunning = false

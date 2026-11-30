@@ -33,17 +33,17 @@ struct CategoryEditModelTests {
     func renamesTagThroughCard() throws {
         let database = try Self.database()
         let model = CategoryEditModel(parts: .system(database), kind: .expense)
-        model.state.showTag(.add)
-        model.state.inputTag("朝ごはん")
-        let isAdded = model.state.commitTag()
-        model.state.closeTag()
+        model.showTag(.add)
+        model.inputTag("朝ごはん")
+        let isAdded = model.commitTag()
+        model.closeTag()
         let id = try #require(model.state.fields.tags.first?.id)
 
-        model.state.showTag(.rename(id))
+        model.showTag(.rename(id))
         let shown = model.state.presented.tagEdit
-        model.state.inputTag("モーニング")
-        let isRenamed = model.state.commitTag()
-        model.state.closeTag()
+        model.inputTag("モーニング")
+        let isRenamed = model.commitTag()
+        model.closeTag()
 
         #expect(isAdded)
         #expect(shown?.target == .rename(id))
@@ -58,12 +58,12 @@ struct CategoryEditModelTests {
         let database = try Self.database()
         let model = CategoryEditModel(parts: .system(database), kind: .expense)
 
-        model.state.showTag(.add)
-        let isAdded = model.state.commitTag()
+        model.showTag(.add)
+        let isAdded = model.commitTag()
         let problem = model.state.tagProblem
         let shown = model.state.presented.tagEdit
 
-        model.state.closeTag()
+        model.closeTag()
 
         #expect(!isAdded)
         #expect(problem == "タグの名前を入れてください")
@@ -181,16 +181,16 @@ struct CategoryEditModelTests {
 
         await model.load()
 
-        let added = model.state.addTag("朝ごはん") && model.state.addTag("昼ごはん")
-        let blankAdded = model.state.addTag(" ")
+        let added = model.addTag("朝ごはん") && model.addTag("昼ごはん")
+        let blankAdded = model.addTag(" ")
         let blankError = model.state.tagProblem
         let breakfast = try #require(model.state.fields.tags.first)
         let lunch = try #require(model.state.fields.tags.last)
-        let renamed = model.state.renameTag(lunch.id, to: "ランチ")
-        model.state.removeTag(breakfast.id)
-        let snackAdded = model.state.addTag("おやつ")
+        let renamed = model.renameTag(lunch.id, to: "ランチ")
+        model.removeTag(breakfast.id)
+        let snackAdded = model.addTag("おやつ")
         let snack = try #require(model.state.fields.tags.last)
-        model.state.moveTag(snack.id, to: 0)
+        model.moveTag(snack.id, to: 0)
 
         let changed = model.flow.output.isChanged
         _ = await model.save()
@@ -210,14 +210,14 @@ struct CategoryEditModelTests {
         let database = try Self.database()
         let model = CategoryEditModel(parts: .system(database), kind: .expense)
 
-        _ = model.state.addTag("朝ごはん")
-        _ = model.state.addTag("昼ごはん")
-        let duplicated = model.state.addTag(" 朝ごはん ")
+        _ = model.addTag("朝ごはん")
+        _ = model.addTag("昼ごはん")
+        let duplicated = model.addTag(" 朝ごはん ")
         let addError = model.state.tagProblem
         let lunch = try #require(model.state.fields.tags.last)
-        let renamed = model.state.renameTag(lunch.id, to: "朝ごはん")
+        let renamed = model.renameTag(lunch.id, to: "朝ごはん")
         let renameError = model.state.tagProblem
-        let kept = model.state.renameTag(lunch.id, to: "昼ごはん")
+        let kept = model.renameTag(lunch.id, to: "昼ごはん")
 
         #expect(!duplicated)
         #expect(addError == "同じ名前のタグがあります")
@@ -239,8 +239,8 @@ struct CategoryEditModelTests {
         )
         await model.load()
 
-        _ = model.state.addTag(" 朝ごはん ")
-        _ = model.state.addTag("昼ごはん")
+        _ = model.addTag(" 朝ごはん ")
+        _ = model.addTag("昼ごはん")
         let changed = model.flow.output.isChanged
         let discarded = try await database.categoryList().tags
 
@@ -264,7 +264,7 @@ struct CategoryEditModelTests {
             editing: food.id
         )
         await model.load()
-        _ = model.state.addTag("朝ごはん")
+        _ = model.addTag("朝ごはん")
         _ = await model.save()
         let reopened = CategoryEditModel(
             parts: .system(database),
@@ -274,7 +274,7 @@ struct CategoryEditModelTests {
         await reopened.load()
         let tag = try #require(reopened.state.fields.tags.first)
 
-        reopened.state.removeTag(tag.id)
+        reopened.removeTag(tag.id)
         let changed = reopened.flow.output.isChanged
         let stored = try await database.categoryList().tags
 
@@ -289,7 +289,7 @@ struct CategoryEditModelTests {
         let model = CategoryEditModel(parts: .system(database), kind: .expense)
         model.state.fields.name = "外食"
 
-        _ = model.state.addTag("朝ごはん")
+        _ = model.addTag("朝ごはん")
         let before = try await database.categoryList().tags
         let category = try #require(await model.save())
         let after = try await database.categoryList().tags

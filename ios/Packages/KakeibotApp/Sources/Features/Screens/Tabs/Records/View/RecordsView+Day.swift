@@ -142,7 +142,7 @@ extension RecordsView {
         if selection == nil {
             ForEach(model.output.adjustmentRows(on: date)) { row in
                 Button {
-                    model.state.present(.adjustment(row))
+                    model.present(.adjustment(row))
                 } label: {
                     RecordsAdjustmentRow(row: row)
                 }
@@ -156,13 +156,13 @@ extension RecordsView {
         layout.markAnchor = anchor
 
         withAnimation(.snappy(duration: 0.25)) {
-            model.state.present(.markMenu(date))
+            model.present(.markMenu(date))
         }
     }
 
     func closeMarkMenu() {
         withAnimation(.snappy(duration: 0.2)) {
-            model.state.closeMarkMenu()
+            model.closeMarkMenu()
         }
     }
 }
@@ -174,7 +174,7 @@ private extension RecordsView {
             title: row.title,
             tag: row.tag,
             detail: row.detail,
-            route: row.route,
+            route: row.route.map(EntryRow.Route.init),
             memo: row.memo,
             amount: row.amount,
             type: row.type,
@@ -189,6 +189,6 @@ private extension RecordsView {
             return
         }
 
-        model.state.select(model.output.toggling(id, in: selection))
+        model.select(model.output.toggling(id, in: selection))
     }
 }

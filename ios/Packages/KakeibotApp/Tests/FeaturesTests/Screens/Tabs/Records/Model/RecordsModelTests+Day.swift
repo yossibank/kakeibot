@@ -91,7 +91,7 @@ extension RecordsModelTests {
         let model = RecordsModel(parts: .system(setup.database), today: setup.today)
         let date = try #require(LocalDate("2026-08-03"))
         model.chooseLayout(.list)
-        model.state.fields.isSearching = true
+        model.openSearch()
         model.state.fields.searchText = "ランチ"
         model.state.fields.filter = EntryFilter(categoryIds: [category])
 
@@ -110,9 +110,9 @@ extension RecordsModelTests {
         let setup = try await Setup()
         let model = RecordsModel(parts: .system(setup.database), today: setup.today)
         let selected = try #require(LocalDate("2026-07-03"))
-        model.state.move(months: -3)
+        model.move(months: -3)
         model.state.fields.selectedDate = selected
-        model.state.fields.isSearching = true
+        model.openSearch()
         model.state.fields.searchText = "ランチ"
 
         model.openCurrentMonth()
@@ -129,7 +129,7 @@ extension RecordsModelTests {
         let model = RecordsModel(parts: .system(setup.database), today: setup.today)
         let isCurrentAtFirst = model.output.isCurrentMonth
 
-        model.state.move(months: -1)
+        model.move(months: -1)
 
         #expect(isCurrentAtFirst)
         #expect(!model.output.isCurrentMonth)
@@ -184,7 +184,7 @@ extension RecordsModelTests {
         let firstNine = Array(ids.prefix(9))
         var deleted: [[Entry.ID]] = []
 
-        model.state.requestDelete(firstNine) {
+        model.requestDelete(firstNine) {
             deleted.append($0)
         }
 
@@ -193,7 +193,7 @@ extension RecordsModelTests {
 
         deleted = []
 
-        model.state.requestDelete(ids) {
+        model.requestDelete(ids) {
             deleted.append($0)
         }
 
@@ -201,16 +201,16 @@ extension RecordsModelTests {
         #expect(model.output.pendingDeleteCount == 10)
         #expect(deleted.isEmpty)
 
-        model.state.cancelDelete()
+        model.cancelDelete()
 
         #expect(!model.state.presented.prompt.isShowing(.delete))
         #expect(deleted.isEmpty)
 
-        model.state.requestDelete(ids) {
+        model.requestDelete(ids) {
             deleted.append($0)
         }
 
-        model.state.confirmDelete {
+        model.confirmDelete {
             deleted.append($0)
         }
 

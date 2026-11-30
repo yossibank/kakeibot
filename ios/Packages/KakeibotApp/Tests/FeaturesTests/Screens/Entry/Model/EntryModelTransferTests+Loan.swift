@@ -28,7 +28,7 @@ extension EntryModelTransferTests {
 
         await model.load()
         model.setWallet(setup.bank)
-        model.state.setDestination(loan.id)
+        model.setDestination(loan.id)
         model.payOffLoan()
 
         #expect(model.output.loanRemaining == AmountCalculator.maxValue + 1000)

@@ -1,5 +1,4 @@
 import Core
-import DesignSystem
 import Foundation
 import Observation
 import Store
@@ -12,6 +11,7 @@ public final class AssetsModel: ScreenModel {
     public let output: Output
 
     let dependencies: ScreenParts
+    let runtime = Runtime()
 
     public init(
         parts: ScreenParts,
@@ -83,6 +83,11 @@ public extension AssetsModel {
             self.summary = AssetsSummary(latest)
         }
     }
+
+    @MainActor
+    internal final class Runtime {
+        var refresh: Task<Void, Never>?
+    }
 }
 
 public extension AssetsModel {
@@ -115,6 +120,10 @@ public extension AssetsModel {
     }
 
     func run() async {
+        defer {
+            stopRefresh()
+        }
+
         await observeAll([
             {
                 await self.observe()
@@ -151,8 +160,16 @@ public extension AssetsModel {
 
 private extension AssetsModel {
     func refreshLater() {
-        Task {
-            await refresh()
+        guard state.refresh.request() else {
+            return
+        }
+
+        runtime.refresh = Task { [weak self] in
+            await self?.drainRefresh()
+
+            if !Task.isCancelled {
+                self?.runtime.refresh = nil
+            }
         }
     }
 
@@ -161,11 +178,34 @@ private extension AssetsModel {
             return
         }
 
-        while state.refresh.next() {
+        await drainRefresh()
+
+        if Task.isCancelled {
+            state.refresh.stop()
+        }
+    }
+
+    func drainRefresh() async {
+        while !Task.isCancelled, state.refresh.next() {
             let summary = await AssetsSummary.make(input.latest)
+
+            guard !Task.isCancelled else {
+                return
+            }
+
             input.summary = summary
             state.fields.billPage = BillPage.clamped(state.fields.billPage, in: summary.billPages)
         }
+    }
+
+    func stopRefresh() {
+        guard let refresh = runtime.refresh else {
+            return
+        }
+
+        refresh.cancel()
+        runtime.refresh = nil
+        state.refresh.stop()
     }
 
     func observe() async {

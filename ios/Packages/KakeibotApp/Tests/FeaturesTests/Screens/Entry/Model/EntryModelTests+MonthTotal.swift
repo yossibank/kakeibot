@@ -20,8 +20,8 @@ extension EntryModelTests {
         await model.load()
 
         let empty = model.output.monthTotalText
-        model.state.press(.digit(3))
-        model.state.press(.doubleZero)
+        model.press(.digit(3))
+        model.press(.doubleZero)
 
         #expect(empty == "今月の食費 ¥1,000")
         #expect(model.output.monthTotalText == "今月の食費 ¥1,000 → ¥1,300")
@@ -30,14 +30,14 @@ extension EntryModelTests {
     @Test
     func showsMonthTotalOfTypeWithoutCategory() async throws {
         let model = try await Self.newModel()
-        model.state.setDate(LocalDate(Date(), in: .current))
-        model.state.setCategory(nil)
-        model.state.press(.digit(2))
+        model.setDate(LocalDate(Date(), in: .current))
+        model.setCategory(nil)
+        model.press(.digit(2))
 
         #expect(model.output.monthTotalText == "今月の支出 ¥0 → ¥2")
 
         model.select(.income)
-        model.state.setCategory(nil)
+        model.setCategory(nil)
 
         #expect(model.output.monthTotalText == "今月の収入 ¥0 → ¥2")
     }
@@ -56,11 +56,11 @@ extension EntryModelTests {
         )
 
         await model.load()
-        model.state.press(.delete)
-        model.state.press(.delete)
-        model.state.press(.delete)
-        model.state.press(.digit(7))
-        model.state.press(.doubleZero)
+        model.press(.delete)
+        model.press(.delete)
+        model.press(.delete)
+        model.press(.digit(7))
+        model.press(.doubleZero)
 
         #expect(model.output.monthTotalText == "今月の食費 ¥500 → ¥700")
     }
@@ -79,7 +79,7 @@ extension EntryModelTests {
         )
 
         await model.load()
-        model.state.setDate(entry.date.adding(days: -62))
+        model.setDate(entry.date.adding(days: -62))
 
         #expect(model.output.monthTotalText == "今月の食費 ¥500 → ¥0")
     }

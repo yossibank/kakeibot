@@ -1,5 +1,4 @@
 import Core
-import DesignSystem
 import Foundation
 
 public extension EntryModel {
@@ -13,6 +12,47 @@ public extension EntryModel {
 public extension EntryModel {
     func newItemModel(isSlipOpen: Bool = false) -> EntryItemModel {
         EntryItemModel(isSlipOpen: isSlipOpen, wait: dependencies.wait)
+    }
+
+    func addItem(
+        name: String,
+        quantity: Int = 1,
+        amount: Int,
+        taxRate: EntryItem.TaxRate? = nil
+    ) {
+        state.addItem(name: name, quantity: quantity, amount: amount, taxRate: taxRate)
+    }
+
+    func updateItem(
+        at index: Int,
+        name: String,
+        quantity: Int = 1,
+        amount: Int,
+        taxRate: EntryItem.TaxRate? = nil
+    ) {
+        state.updateItem(
+            at: index,
+            name: name,
+            quantity: quantity,
+            amount: amount,
+            taxRate: taxRate
+        )
+    }
+
+    func removeItem(at index: Int) -> EntryModel.RemovedItem? {
+        state.removeItem(at: index)
+    }
+
+    func restoreItem(_ removed: EntryModel.RemovedItem) {
+        state.restoreItem(removed)
+    }
+
+    func setTaxIncluded(_ isIncluded: Bool) {
+        state.setTaxIncluded(isIncluded)
+    }
+
+    func adjustToItems() {
+        state.adjustToItems()
     }
 }
 

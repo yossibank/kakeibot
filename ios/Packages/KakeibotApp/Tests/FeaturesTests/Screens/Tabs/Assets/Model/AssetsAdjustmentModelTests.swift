@@ -30,7 +30,7 @@ struct AssetsAdjustmentModelTests {
         let adjust = model.adjustModel(for: row)
 
         for key in [AmountCalculator.Key.digit(1), .digit(2), .digit(0)] {
-            adjust.state.press(key)
+            adjust.press(key)
         }
 
         await adjust.flow.save().value
@@ -70,9 +70,9 @@ struct AssetsAdjustmentModelTests {
         let adjust = model.adjustModel(for: row)
 
         let opened = adjust.flow.output.isChanged
-        adjust.state.press(.digit(5))
+        adjust.press(.digit(5))
         let typed = adjust.flow.output.isChanged
-        adjust.state.press(.delete)
+        adjust.press(.delete)
 
         #expect(!opened)
         #expect(typed)

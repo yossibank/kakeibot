@@ -1,5 +1,4 @@
 import Core
-import DesignSystem
 import Foundation
 
 public extension EntryModel.Output {

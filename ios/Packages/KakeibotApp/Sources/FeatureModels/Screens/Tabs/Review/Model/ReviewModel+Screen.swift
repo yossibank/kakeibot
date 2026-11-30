@@ -28,6 +28,14 @@ public extension ReviewModel {
             state.open(afterSheet: .entry(id))
         }
     }
+
+    func open(afterSheet opening: ReviewModel.Opening) {
+        state.open(afterSheet: opening)
+    }
+
+    func takePending() -> ReviewModel.Opening? {
+        state.takePending()
+    }
 }
 
 public extension ReviewModel.Sheet {
@@ -38,7 +46,7 @@ public extension ReviewModel.Sheet {
     }
 }
 
-public extension ReviewModel.State {
+extension ReviewModel.State {
     func open(afterSheet opening: ReviewModel.Opening) {
         presented.pending = opening
         presented.analysisShare.closeAll()

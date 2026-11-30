@@ -20,12 +20,12 @@ extension CategoryEditSheet {
         isTagFocused = nil
 
         withAnimation(.snappy(duration: 0.2)) {
-            model.state.closeTag()
+            model.closeTag()
         }
     }
 
     func commitTag() {
-        guard model.state.commitTag() else {
+        guard model.commitTag() else {
             return
         }
 
@@ -48,10 +48,10 @@ extension CategoryEditSheet {
 private extension CategoryEditSheet {
     func showTag(_ target: TagEdit.Target) {
         focus = nil
-        model.state.setIgnoresKeyboard(true)
+        model.setIgnoresKeyboard(true)
 
         withAnimation(.snappy(duration: 0.25)) {
-            model.state.showTag(target)
+            model.showTag(target)
         }
     }
 }

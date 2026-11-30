@@ -36,7 +36,7 @@ struct RecordsModelTests {
         #expect(model.output.expenseTotal == 4960)
         #expect(model.output.incomeTotal == 250_000)
 
-        model.state.move(months: -1)
+        model.move(months: -1)
 
         #expect(model.state.cursor.month.description == "2026-09")
         #expect(model.output.days.map(\.date.description) == ["2026-09-30"])
@@ -58,7 +58,7 @@ struct RecordsModelTests {
 
         first.cancel()
         await first.value
-        model.state.move(months: -1)
+        model.move(months: -1)
         try await setup.save(.expense, amount: 500, on: "2026-09-30")
 
         let second = Task {
@@ -168,7 +168,7 @@ struct RecordsModelTests {
 
         #expect(model.output.listRecurrings(on: day).count == 1)
 
-        model.state.fields.isSearching = true
+        model.openSearch()
 
         #expect(model.output.listRecurrings(on: day).isEmpty)
     }
@@ -228,7 +228,7 @@ struct RecordsModelTests {
         let initial = model.output.shownDate
         model.state.fields.selectedDate = chosen
         let selected = model.output.shownDate
-        model.state.move(months: -1)
+        model.move(months: -1)
         let moved = model.output.shownDate
 
         #expect(initial == setup.today)

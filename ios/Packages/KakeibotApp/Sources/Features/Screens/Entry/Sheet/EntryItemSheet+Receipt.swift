@@ -63,7 +63,7 @@ extension EntryItemSheet {
                 .foregroundStyle(Palette.amber)
 
             Button {
-                model.state.adjustToItems()
+                model.adjustToItems()
             } label: {
                 Text("調整")
                     .textFont(.caption, weight: .semibold)
@@ -101,7 +101,7 @@ extension EntryItemSheet {
             CapsulePicker(
                 selection: Binding(
                     get: { model.state.items.taxIncluded },
-                    set: { model.state.setTaxIncluded($0) }
+                    set: { model.setTaxIncluded($0) }
                 ),
                 options: Self.taxModeOptions,
                 size: .small

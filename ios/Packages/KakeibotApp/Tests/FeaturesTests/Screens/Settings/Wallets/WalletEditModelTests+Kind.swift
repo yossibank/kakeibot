@@ -39,10 +39,10 @@ extension WalletEditModelTests {
         let setup = try await Setup()
         let model = WalletEditModel(parts: .system(setup.database), kind: .card)
 
-        model.state.setKind(.bank)
+        model.setKind(.bank)
         let bank = model.state.isNegative
         let bankGlyph = model.state.submodels.icon.state.fields.glyph
-        model.state.setKind(.loan)
+        model.setKind(.loan)
 
         #expect(!bank)
         #expect(bankGlyph == .bank)
@@ -55,8 +55,8 @@ extension WalletEditModelTests {
         let setup = try await Setup()
         let model = WalletEditModel(parts: .system(setup.database), kind: .card)
         model.state.fields.name = "楽天カード"
-        model.state.press(.digit(5))
-        model.state.press(.doubleZero)
+        model.press(.digit(5))
+        model.press(.doubleZero)
 
         let saved = try #require(await model.save())
 

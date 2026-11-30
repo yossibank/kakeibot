@@ -107,7 +107,7 @@ public struct HomeView: View {
                 days: model.output.stampDays(of: tally),
                 entryDay: model.output.day(on:)
             ) { date in
-                model.state.pickStampDay(date)
+                model.pickStampDay(date)
             }
         }
         .backdrop()
@@ -179,7 +179,7 @@ private extension HomeView {
                             title: row.title,
                             tag: row.tag,
                             detail: row.detail,
-                            route: row.route,
+                            route: row.route.map(EntryRow.Route.init),
                             memo: row.memo,
                             amount: row.amount,
                             type: row.type,
@@ -224,8 +224,8 @@ private extension HomeView {
                 appIcon: appIcon,
                 isSheetOpen: isSheetOpen,
                 onOpen: onOpenSetup,
-                onChange: model.state.customize,
-                onSheetClose: model.state.finishCustomizing,
+                onChange: model.customize,
+                onSheetClose: model.finishCustomizing,
                 onClose: {
                     model.perform {
                         await $0.hide(.customize)
@@ -271,7 +271,7 @@ private extension HomeView {
     }
 
     func openPendingDay() {
-        if let date = model.state.takePendingDay() {
+        if let date = model.takePendingDay() {
             onOpenDay(date)
         }
     }
