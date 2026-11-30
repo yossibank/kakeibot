@@ -199,7 +199,7 @@ private extension EntrySheet {
                     }
                 }
 
-            if let category = model.state.presented.overlay.current?.menuCategory {
+            if let category = model.state.menuCategory {
                 categoryMenuLayer(category, at: layout.menuFrame)
             }
 
@@ -224,7 +224,7 @@ private extension EntrySheet {
         content
             .haptic(
                 .impact(weight: .medium),
-                trigger: model.state.presented.overlay.current?.menuCategory
+                trigger: model.state.menuCategory
             ) { _, category in
                 category != nil
             }

@@ -93,3 +93,9 @@ extension SyncModel.State {
         }
     }
 }
+
+public extension SyncModel.State {
+    var offer: SyncModel.Offer? {
+        presented.dialog.current?.offer
+    }
+}

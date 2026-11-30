@@ -6,7 +6,7 @@ import SwiftUI
 extension EntrySheet {
     var sheetBinding: Binding<EntryModel.Sheet?> {
         Binding {
-            model.state.presented.overlay.current?.sheet
+            model.state.sheet
         } set: { sheet in
             if let sheet {
                 model.open(sheet)

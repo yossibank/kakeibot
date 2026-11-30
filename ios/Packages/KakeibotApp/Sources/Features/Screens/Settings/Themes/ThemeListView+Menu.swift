@@ -95,7 +95,7 @@ private extension ThemeListView {
 
     func closeMenu() {
         withAnimation(.snappy(duration: 0.2)) {
-            model.close(model.state.presented.overlay.current?.menu.map { .menu($0) })
+            model.close(model.state.menu.map { .menu($0) })
         }
     }
 

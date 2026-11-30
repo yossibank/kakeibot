@@ -272,3 +272,13 @@ public extension EntryModel {
         state.confirmDiscard()
     }
 }
+
+public extension EntryModel.State {
+    var sheet: EntryModel.Sheet? {
+        presented.overlay.current?.sheet
+    }
+
+    var menuCategory: EntryCategory? {
+        presented.overlay.current?.menuCategory
+    }
+}

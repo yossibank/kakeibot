@@ -155,3 +155,17 @@ public extension ThemeListModel {
         state.close(overlay)
     }
 }
+
+public extension ThemeListModel.State {
+    var menu: ThemeChoice? {
+        presented.overlay.current?.menu
+    }
+
+    var editing: ThemeListModel.EditTarget? {
+        presented.overlay.current?.editing
+    }
+
+    var offer: ThemeListModel.Offer? {
+        presented.overlay.current?.offer
+    }
+}
