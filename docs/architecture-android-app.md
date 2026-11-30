@@ -109,6 +109,7 @@ iOS の FeatureModels は DesignSystem に頼る。Android の `designsystem` �
 | 入力の保存の形 | モデルの隣の `<名前>Saved.kt` の `saved` が、`fields` と金額を JSON の文字にする。DB から読んだ `input` は残さない |
 | 入力の読み戻し | 文字をモデルの `saved` の引数に渡す。`load` が DB を読んで `baseline` を決めた後に当てるので、変えたかの判定はそのままである |
 | 残さない入力 | `RecordsModel` の選んだ日と、`RecurringListModel` の並べ替えの途中。どちらも打った値ではない |
+| 残さない子のモデル | 品目のシートの `EntryItemModel` は親が作るので、作り直すとシートは閉じる |
 | 作り方の確認 | `remember<名前>Model` は、`rememberSaveable` と `Saver` で作る。`make verify` の `saver-check` が、ほかの作り方を止める |
 | 子の画面のモデル | `State` の `submodels` に持ち、親のモデルが作る。品目のシートの `EntryItemModel` は、シートを開くたびに `State.openItems` が作り直す |
 | 確認・引き出し・選んだ行 | モデルの `State` に置く。`EntryModel.Overlay`（`presented.overlay`）・`RecurringPanel` が当たる |
