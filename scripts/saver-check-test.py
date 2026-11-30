@@ -12,11 +12,12 @@ MODEL_SOURCES = {
 class EntryModel(
     parts: ScreenParts,
     saved: String? = null,
-) {
-    class State {
-        var fields: Fields by mutableStateOf(Fields())
-            private set
-    }
+)
+""",
+    "EntryModelState.kt": """
+class EntryModelState {
+    var fields: Fields by mutableStateOf(Fields())
+        private set
 }
 """,
     "TotalModel.kt": """

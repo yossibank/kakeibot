@@ -9,7 +9,7 @@ FOLDERS = [
     os.path.join("android", "app", "src", "main", "kotlin", "com", "yossibank", "kakeibot", "appfeature"),
 ]
 EXTENSION = ".kt"
-PART = re.compile(r"^\s*(?:(?:public|internal|private|final)\s+)*class\s+(?P<part>State|Input)\b")
+PART = re.compile(r"^\s*(?:(?:public|internal|private|final)\s+)*class\s+(?:\w*(?:Model|Flow))?(?P<part>State|Input)\b")
 DECLARATION = re.compile(
     r"^\s*(?P<modifiers>(?:@\w+(?:\([^)]*\))?\s+"
     r"|(?:public|internal|private|override|lateinit)\s+)*)"

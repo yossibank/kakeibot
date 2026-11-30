@@ -11,60 +11,68 @@ APP_KOTLIN = os.path.join(
     "android", "app", "src", "main", "kotlin", "com", "yossibank", "kakeibot", "appfeature", "AppModel.kt"
 )
 KOTLIN_SOURCE = """
-class EntryModel {
-    class State(
-        date: LocalDate,
-        wait: ScreenWait,
-    ) {
-        val notices = Notices(wait)
-        val presented = Presented()
+class EntryModelState(
+    date: LocalDate,
+    wait: ScreenWait,
+) {
+    val notices = Notices(wait)
+    val presented = Presented()
 
-        var form: EntryForm by mutableStateOf(
-            EntryForm(date = date),
-        )
-            private set
+    var form: EntryForm by mutableStateOf(
+        EntryForm(date = date),
+    )
+        private set
 
-        var focus: FieldFocus by mutableStateOf(FieldFocus())
-            private set
+    var focus: FieldFocus by mutableStateOf(FieldFocus())
+        private set
 
-        private val foreground = ForegroundReturn()
+    private val foreground = ForegroundReturn()
 
-        val round: Int
-            get() = notices.round
+    val round: Int
+        get() = notices.round
 //MEMBER
 
-        data class Fields(
-            val amount: Int = 0,
-        )
-    }
+    data class Fields(
+        val amount: Int = 0,
+    )
+}
 
-    class Input(
-        val isAvailable: Boolean,
-        today: LocalDate,
-    ) {
-        var today: LocalDate by mutableStateOf(today)
-            internal set
+class EntryModelInput(
+    val isAvailable: Boolean,
+    today: LocalDate,
+) {
+    var today: LocalDate by mutableStateOf(today)
+        internal set
 
-        var isHidden: Boolean by mutableStateOf(false)
-            internal set
+    var isHidden: Boolean by mutableStateOf(false)
+        internal set
 //INPUT
-    }
+}
 
+class EntryModel {
     private class Runtime {
         var silenceJob: Job? = null
     }
 }
+
+class EditFlow {
+    class State(
+        wait: ScreenWait,
+    ) {
+//NESTED
+    }
+}
 """
 KOTLIN_CASES = [
-    ("裸の Boolean", "        var isChosen = false\n            private set", "裸の値は State の直下に置かない"),
-    ("裸の数", "        var count by mutableIntStateOf(0)\n            private set", "裸の値は State の直下に置かない"),
-    ("裸の List", "        val ids: List<Long> = emptyList()", "裸の値は State の直下に置かない"),
-    ("直下のエラー", "        val error = ErrorNotice()", "知らせは State の直下に置かず"),
-    ("private set の無い var", "        var tabs: TabSelection by mutableStateOf(TabSelection())", "（private set）"),
+    ("裸の Boolean", "    var isChosen = false\n        private set", "裸の値は State の直下に置かない"),
+    ("裸の数", "    var count by mutableIntStateOf(0)\n        private set", "裸の値は State の直下に置かない"),
+    ("裸の List", "    val ids: List<Long> = emptyList()", "裸の値は State の直下に置かない"),
+    ("直下のエラー", "    val error = ErrorNotice()", "知らせは State の直下に置かず"),
+    ("private set の無い var", "    var tabs: TabSelection by mutableStateOf(TabSelection())", "（private set）"),
 ]
 KOTLIN_INPUT_CASES = [
-    ("Input の Job", "        var job: Job? = null", "動いている Task と Job は Input に置かない"),
-    ("Input の実行中の印", "        var isStarting: Boolean by mutableStateOf(false)\n            internal set", "実行中の印と、走らせ直すための印は Input に置かない"),
+    ("Input の Job", "    var job: Job? = null", "動いている Task と Job は Input に置かない"),
+    ("Input の実行中の印", "    var isStarting: Boolean by mutableStateOf(false)\n        internal set", "実行中の印と、走らせ直すための印は Input に置かない"),
 ]
 
 
@@ -75,10 +83,11 @@ def write(root, relative, text):
         file.write(text)
 
 
-def run(kotlin_member="", kotlin_input="", app=False):
+def run(kotlin_member="", kotlin_input="", kotlin_nested="", app=False):
     with tempfile.TemporaryDirectory() as root:
         for kotlin, chosen in ((KOTLIN, not app), (APP_KOTLIN, app)):
             kotlin_text = KOTLIN_SOURCE.replace("//MEMBER", kotlin_member if chosen else "")
+            kotlin_text = kotlin_text.replace("//NESTED", kotlin_nested if chosen else "")
             write(root, kotlin, kotlin_text.replace("//INPUT", kotlin_input if chosen else ""))
         command = [sys.executable, "-I", CHECK, "--root", root]
         return subprocess.run(command, capture_output=True, text=True, check=False)
@@ -93,6 +102,7 @@ def main():
 
     cases = [(name, {"kotlin_member": member}, expected) for name, member, expected in KOTLIN_CASES]
     cases += [(name, {"kotlin_input": member}, expected) for name, member, expected in KOTLIN_INPUT_CASES]
+    cases += [("入れ子の State の裸の値", {"kotlin_nested": "        val ids: List<Long> = emptyList()"}, "裸の値は State の直下に置かない")]
     cases += [
         (f"アプリの {name}", {"kotlin_member": member, "app": True}, expected)
         for name, member, expected in KOTLIN_CASES[:1]

@@ -5,7 +5,7 @@ import sys
 
 MODELS = os.path.join("android", "featuremodels", "src", "main")
 SCREENS = os.path.join("android", "app", "src", "main")
-MODEL = re.compile(r"^(?:(?:public|internal)\s+)?class\s+(?P<name>\w+Model)\b")
+MODEL = re.compile(r"^(?:(?:public|internal)\s+)?class\s+(?P<name>\w+Model)(?:State)?\b")
 FIELDS = re.compile(r"^\s*(?:(?:public|internal)\s+)?var\s+fields\s*:")
 MAKER = re.compile(r"\b(?P<maker>remember\w*|Saver)\s*[({<]")
 STRING = re.compile(r'"(?:\\.|[^"\\])*"')
