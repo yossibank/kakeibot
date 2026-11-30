@@ -84,6 +84,32 @@
 
 知らせは `make layout-report` で見る。`+` のファイルを本体に戻しても 300 行に収まる時も、知らせる。
 
+### Kotlin のファイル
+
+Android も同じ決まりで分ける。Kotlin は、ファイルの名前に `+` を使えず、入れ子の型をほかのファイルに書けない。
+
+そこで、`+` を抜いた名前のファイルの頭に、同じ名前の型を置く。
+
+| iOS | Android | 入れる物 |
+| --- | --- | --- |
+| `EntryModel.swift` | `EntryModel.kt` | クラス・`Dependencies`・`Runtime`・操作。画面が名前で書く enum と sealed（`EntryModel.Field`）も置く |
+| `EntryModel+State.swift` | `EntryModelState.kt` | `class EntryModelState`。`Fields`・`Presented` などの枠は、中に入れ子で置く |
+| `EntryModel+Input.swift` | `EntryModelInput.kt` | `class EntryModelInput` |
+| `EntryModel+Output.swift` | `EntryModelOutput.kt` | `class EntryModelOutput`。話題に入らない出す値を、メンバーで書く |
+| `EntryModel+Fields.swift` | `EntryModelFields.kt` | State が 300 行を超える時に、`class EntryModelFields` を外に出す。`Presented` も同じ |
+| `EntryModel+<話題>.swift` | `EntryModel<話題>.kt` | 本体か Output が 300 行を超える時だけ作る。話題の拡張関数と拡張プロパティを一緒に置く |
+| `EntryModel+<型>.swift` | `EntryModel<型>.kt` | 80 行を超える値の型。`EntryModelSaved.kt` が当たる |
+| `EntrySheet+<区切り>.swift` | `EntrySheet<区切り>.kt` | 画面が 300 行を超える時だけ作る。`EntrySheetDeck.kt` が当たる |
+
+- モデルの中に、`State`・`Input`・`Output` を入れ子で書かない。小さいモデルも分ける。
+- 出す値だけを `EntryModelOutput<話題>.kt` に分けない。
+- 画面のファイルは、`Parts`・`Body`・`Layout`・`Rows` のような役割の名前で分けない。
+- 本体のファイルに一緒に置ける型は、本体の名前で始まる型だけである（`TemplateEditModelSaved`）。
+- 行の数の扱いは、Swift と同じである。`make verify` の `file-split-check` が、次の物を止める。
+  - 400 行を超えたファイル
+  - `<型>ModelOutput<話題>.kt` のファイル
+  - 同じ名前の型の無い枠のファイルと、モデルの中の枠
+
 ## 🏷️ 名前の付け方
 
 名前の決まりの表で決まらない名前は、次の決まりで付ける。

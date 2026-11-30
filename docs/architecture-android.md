@@ -56,6 +56,9 @@ Android は、次の技術を使う。
 | --- | --- |
 | 失敗しうる `init?` | companion の `parse(text)`、または `of(...)` |
 | 関連値のある enum | sealed interface。case は PascalCase |
+| 関連値の無い enum の値 | 小文字で始める（`EntryModel.Field.amount`・`MainModel.Tab.home`）。iOS の case と同じ名前になる |
+| 定数（`const val` と、変わらない `val`） | 小文字で始める（`saveFailed`・`recentEntryLimit`）。近くの値と重なる時は、役割を足した名前にする（`entrySheet`・`formatVersion`） |
+| Swift の `Protocols/` のフォルダ | `interfaces/`。`store/records/interfaces/` に、表の束ねの interface を置く |
 | `name` など Kotlin の予約された名前 | 別の名前にし、rawValue は iOS のまま |
 | `DraftProblem` を投げる | `DraftProblemException` |
 | 金額の和と、和を返す戻り値 | `Long` |
@@ -110,7 +113,7 @@ iOS は、`AppModel` だけが Store を import する。Android は、その口
 | Android | iOS との違い |
 | --- | --- |
 | `tabs/home/`・`tabs/assets/` | 4 つのタブを `model/`・`view/` にそろえて分ける。iOS のホームは分けていない |
-| `settings/menu/SettingsMenuWeekStart.kt` | 週の始まりを選ぶ画面。iOS は、設定の入口の行の中で選ぶ |
+| `settings/menu/SettingsMenuSheet.kt` の `SettingsMenuWeekStart` | 週の始まりを選ぶ画面。iOS は、設定の入口の行の中で選ぶ |
 | `settingsparts/board/SettingsUndoNotice.kt` | 非表示と削除の取り消しの知らせ。iOS は `undoNotice` と `deletionNotice` に分かれる |
 | `shared/tab/TabScreen.kt` | タブの外枠。iOS の `tabScreen` は失敗の画面だけを持ち、今日と監視は `MainView` が持つ |
 | `entry/parts/EntryTransferArea.kt` | 振替の欄を縦に並べる枠。iOS は `EntrySheet+Transfer` に置く |
