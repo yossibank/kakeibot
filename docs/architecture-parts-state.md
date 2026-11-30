@@ -112,14 +112,16 @@ ID の型（`…ID`・`Identifier<…>`）も裸の値として扱う。その O
 
 文字の欄に `Binding` で渡す値は、`public var` に残す（`name`・`memo`・`searchText`）。ほかの値に響かない選択（`billShift`・`billPage`）も残す。
 
-### 画面はモデルの関数を呼ぶ
+### State は値だけを持つ
 
-`State` の値を変える関数は `internal` にし、画面から呼ばない。画面が呼ぶ口は、モデルの `public` の関数だけにする。
+`State` は値だけを持ち、値を変える処理はモデルの関数に置く。変える処理を 1 か所にまとめ、2 重に書かないためである。
 
-- モデルは、同じ名前の関数で `State` の関数に渡す（`model.setCategory(id)`）
-- 設定の一覧の `open`・`ask` などは、`SettingsBoardModel` の拡張が渡す
-- `Features` は別のモジュールなので、`State` の関数を呼ぶとビルドで止まる
-- `presented` の `Shown` の `show`・`close` は、画面が直に呼んでよい
+- iOS の `State` とその拡張には、関数と書ける計算プロパティを置かない。`init`・読むだけの計算プロパティ・`private` の補助は置ける。
+- 画面が呼ぶ口は、モデルの `public` の関数だけにする。設定の一覧の `open`・`ask` などは、`SettingsBoardModel` の拡張に置く。
+- 値の型（`PendingDay`）の `mutating func` は、モデルの関数から呼ぶ。
+- `presented` の `Shown` の `show`・`close` は、画面が直に呼んでよい。
+
+`make verify` の state-check が、`State` の関数を止める。
 
 Android の入力の下書きの `data class`（`EntryForm` など）は、`fields.form` に持つ。下書きの外の印（固定費の休日の扱いを人が選んだか）も、`fields` に並べる。
 

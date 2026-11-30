@@ -204,6 +204,26 @@ extension StateCase {
             name: "名前の付いた State の class",
             member: "final class DraftState {\n    var count = 0\n}",
             message: StateMessage.namedState
+        ),
+        StateCase(
+            name: "State の関数",
+            member: "final class State {\n    func open() {}\n}",
+            message: StateMessage.function
+        ),
+        StateCase(
+            name: "State の拡張の関数",
+            member: "extension EntryModel.State {\n    func open() {}\n}",
+            message: StateMessage.function
+        ),
+        StateCase(
+            name: "State の拡張の書ける計算プロパティ",
+            member: "extension EntryModel.State {\n    var total: Int {\n        get { 0 }\n        set {}\n    }\n}",
+            message: StateMessage.function
+        ),
+        StateCase(
+            name: "共通の State の拡張の関数",
+            member: "extension SettingsBoardState {\n    func open() {}\n}",
+            message: StateMessage.function
         )
     ]
 

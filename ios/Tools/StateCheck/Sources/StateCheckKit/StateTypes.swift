@@ -5,6 +5,7 @@ public enum StateTypes {
     public static let handles: Set = ["Task", "Job"]
     public static let sharedStates: Set = ["ErrorNoticeState", "SettingsBoardMovingState"]
     public static let openFrames: Set = ["fields", "presented"]
+    public static let stateProtocols: Set = ["SettingsBoardState"]
 
     public static let bare: Set = [
         "Bool", "Int", "Int8", "Int16", "Int32", "Int64", "UInt", "Double", "Float", "CGFloat",

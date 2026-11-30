@@ -31,7 +31,7 @@
 
 画面が書く入口は、モデルの `state` の `fields` と `presented` の枠だけにする。枠の一覧は [architecture-parts-state の「State の枠」](architecture-parts-state.md#️-state-の枠)にある。ほかの枠と値は画面から書けない型にし、変える時はモデルの関数を呼ぶ。
 
-`State` の関数は、画面から呼ばない。決まりは [architecture-parts-state の「画面はモデルの関数を呼ぶ」](architecture-parts-state.md#画面はモデルの関数を呼ぶ)にある。
+`State` は値だけを持ち、値を変えるのはモデルの関数である。決まりは [architecture-parts-state の「State は値だけを持つ」](architecture-parts-state.md#state-は値だけを持つ)にある。
 
 | 項目 | 決まり |
 | --- | --- |

@@ -24,10 +24,24 @@ final class StateVisitor: SyntaxVisitor {
 
         if name == "State" || StateTypes.sharedStates.contains(name) {
             members(of: node.memberBlock).forEach(checkState)
+            checkFunctions(in: node.memberBlock, isPrivate: false)
         } else if name == "Input" {
             members(of: node.memberBlock).forEach(checkInput)
         } else if name.hasSuffix("State") {
             report(StateMessage.namedState, name: name, at: node.classKeyword)
+        }
+
+        return .visitChildren
+    }
+
+    override func visit(_ node: ExtensionDeclSyntax) -> SyntaxVisitorContinueKind {
+        let parts = node.extendedType.trimmedDescription.split(separator: ".")
+        let isState = parts.count > 1 && parts.last == "State"
+        let shared = StateTypes.sharedStates.union(StateTypes.stateProtocols)
+        let isShared = parts.count == 1 && shared.contains(String(parts[0]))
+
+        if isState || isShared {
+            checkFunctions(in: node.memberBlock, isPrivate: node.modifiers.isPrivate)
         }
 
         return .visitChildren
@@ -99,6 +113,27 @@ private extension StateVisitor {
         }
     }
 
+    func checkFunctions(
+        in block: MemberBlockSyntax,
+        isPrivate: Bool
+    ) {
+        guard !isPrivate else {
+            return
+        }
+
+        for item in block.members {
+            if let function = item.decl.as(FunctionDeclSyntax.self), !function.modifiers.isPrivate {
+                report(StateMessage.function, name: function.name.text, at: function.funcKeyword)
+            }
+
+            if let variable = item.decl.as(VariableDeclSyntax.self), !variable.modifiers.isPrivate,
+               variable.hasSetter {
+                let name = variable.bindings.first?.pattern.trimmedDescription ?? ""
+                report(StateMessage.function, name: name, at: variable.bindingSpecifier)
+            }
+        }
+    }
+
     func checkInput(_ member: StateMember) {
         if let message = Self.inputMessage(for: member) {
             report(message, member: member)
@@ -160,6 +195,24 @@ private extension StateVisitor {
         }
 
         return behaviors.contains(name) || StateTypes.sharedBehaviors.contains(name)
+    }
+}
+
+private extension DeclModifierListSyntax {
+    var isPrivate: Bool {
+        contains { ["private", "fileprivate"].contains($0.name.text) }
+    }
+}
+
+private extension VariableDeclSyntax {
+    var hasSetter: Bool {
+        bindings.contains { binding in
+            guard case let .accessors(accessors) = binding.accessorBlock?.accessors else {
+                return false
+            }
+
+            return accessors.contains { $0.accessorSpecifier.text == "set" }
+        }
     }
 }
 

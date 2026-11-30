@@ -95,8 +95,7 @@ private extension StateCheckerTests {
             }
 
             var total: Int {
-                get { fields.amount }
-                set { fields.amount = newValue }
+                fields.amount
             }
 
             struct Fields {
@@ -159,6 +158,16 @@ private extension StateCheckerTests {
         func matches() -> Bool {
             true
         }
+    }
+
+    public extension EntryModel.State {
+        var isFull: Bool {
+            total > 0
+        }
+    }
+
+    private extension EntryModel.State {
+        func clear() {}
     }
     """
 
