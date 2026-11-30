@@ -48,14 +48,12 @@ fun EntrySheet(
     onChange: (EntryChange) -> Unit,
     onClose: () -> Unit,
 ) {
-    val model = remember(parts, editing, date) {
-        EntryModel(
-            parts = parts,
-            today = today,
-            editing = editing,
-            date = date ?: today,
-        )
-    }
+    val model = rememberEntryModel(
+        parts = parts,
+        today = today,
+        editing = editing,
+        date = date,
+    )
 
     val notice = remember(parts) { EntryNoticeModel(parts) }
     val voice = rememberEntryVoice(model = model, parts = parts)

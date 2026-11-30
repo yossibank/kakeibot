@@ -23,6 +23,7 @@ import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenPerforming
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenWait
 import com.yossibank.kakeibot.featuremodels.shared.model.Shown
+import com.yossibank.kakeibot.featuremodels.shared.notice.Deletion
 import com.yossibank.kakeibot.featuremodels.shared.notification.NotificationPermission
 import com.yossibank.kakeibot.store.database.AppDatabase
 import com.yossibank.kakeibot.store.queries.methods.entryOptions
@@ -32,7 +33,6 @@ import com.yossibank.kakeibot.store.queries.types.EntryOptions
 import com.yossibank.kakeibot.store.writes.methods.deleteRecurring
 import com.yossibank.kakeibot.store.writes.methods.saveRecurring
 import com.yossibank.kakeibot.store.writes.methods.setRecurringHidden
-import com.yossibank.kakeibot.store.writes.types.Deletion
 
 class RecurringEditModel(
     parts: ScreenParts,
@@ -40,9 +40,10 @@ class RecurringEditModel(
     type: Entry.Kind = Entry.Kind.expense,
     editingId: Identifier<Recurring>? = null,
     permission: NotificationPermission = NotificationPermission.allowed,
+    saved: String? = null,
 ) : ScreenPerforming {
     val state = State(today, type, isScheduleOpen = editingId == null, wait = parts.wait)
-    val input = Input(editingId, today)
+    val input = Input(editingId, today).apply { restored = RecurringEditModelSaved.parse(saved) }
     val output = Output(input, state)
     val flow = EditFlow(task = state.task, source = Source())
 
@@ -148,6 +149,13 @@ class RecurringEditModel(
             repayment = repayment.loaded(final = recurring.finalAmount)
         }
 
+        internal fun restore(saved: RecurringEditModelSaved) {
+            fields = saved.fields
+            submodels.calculator = AmountCalculator(amount = saved.amount)
+            submodels.feeCalculator = AmountCalculator(amount = saved.fee)
+            repayment = saved.repayment
+        }
+
         internal fun setCount(count: AmountCalculator) {
             repayment = repayment.counted(count)
         }
@@ -188,6 +196,8 @@ class RecurringEditModel(
 
         var authorization by mutableStateOf(NotificationAuthorization.allowed)
             internal set
+
+        internal var restored: RecurringEditModelSaved? = null
     }
 
     class Output(
@@ -262,6 +272,7 @@ class RecurringEditModel(
             presetDestination()
             chooseCountMode()
             input.baseline = output.draft
+            restore()
         }
     }
 
@@ -297,9 +308,11 @@ class RecurringEditModel(
     private suspend fun delete(): Deletion? {
         val id = input.editingId ?: return null
 
-        return dependencies.database.deleteRecurring(
-            id = id,
-            at = dependencies.clock.now,
+        return Deletion(
+            store = dependencies.database.deleteRecurring(
+                id = id,
+                at = dependencies.clock.now,
+            ),
         )
     }
 
@@ -314,6 +327,12 @@ class RecurringEditModel(
         )
 
         input.isHidden = isHidden
+    }
+
+    private fun restore() {
+        val restored = input.restored ?: return
+        input.restored = null
+        state.restore(restored)
     }
 
     private suspend fun loadLoanBalances() {

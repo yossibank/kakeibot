@@ -94,7 +94,7 @@ class EditFlowOutcomeTest {
         val outcome = assertNotNull(model.flow.state.outcome.value)
 
         assertNotNull(deletion)
-        assertEquals(deletion.id, outcome.deletion?.id)
+        assertEquals(deletion.store.id, outcome.deletion?.store?.id)
         assertTrue(outcome.closes)
     }
 

@@ -4,9 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.yossibank.kakeibot.appfeature.app.AppModel
-import com.yossibank.kakeibot.store.database.AppDatabase
-import com.yossibank.kakeibot.store.database.file
-import com.yossibank.kakeibot.store.queries.methods.notificationInput
+import com.yossibank.kakeibot.featuremodels.shared.model.AppStorage
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -26,15 +24,14 @@ class NotificationBootReceiver : BroadcastReceiver() {
         val app = context.applicationContext
 
         CoroutineScope(Dispatchers.IO).launch {
-            var database: AppDatabase? = null
+            var storage: AppStorage? = null
 
             try {
-                val opened = AppDatabase.file(app, now = Instant.now())
+                val opened = AppStorage.file(app, now = Instant.now())
 
-                database = opened
+                storage = opened
 
-                val today = AppModel.deviceDay()
-                val plan = opened.notificationInput(from = today).plan(today = today)
+                val plan = opened.notificationPlan(today = AppModel.deviceDay())
 
                 NotificationScheduler(app).apply(plan, now = Instant.now())
             } catch (error: CancellationException) {
@@ -42,7 +39,7 @@ class NotificationBootReceiver : BroadcastReceiver() {
             } catch (_: Exception) {
                 return@launch
             } finally {
-                database?.close()
+                storage?.close()
                 result.finish()
             }
         }

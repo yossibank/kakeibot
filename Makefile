@@ -79,6 +79,7 @@ verify: verify-docs
 	@scripts/verify.sh --reset
 	scripts/verify.sh spacing-check python3 -I scripts/spacing-check.py
 	scripts/verify.sh state-check-test python3 -I scripts/state-check-test.py
+	scripts/verify.sh saver-check-test python3 -I scripts/saver-check-test.py
 	scripts/verify.sh boundary-check-test python3 -I scripts/boundary-check-test.py
 	@test -f $(CLAUDE_CONFIG)/dotclaude/hooks/swift-style-check.py || { echo "NG claude-config に swift-style-check が無い: $(CLAUDE_CONFIG)"; exit 1; }
 	@ktlint --version | grep -qx 'ktlint version $(KTLINT_VERSION)' || { echo "NG ktlint は $(KTLINT_VERSION) を使う"; exit 1; }
@@ -96,12 +97,12 @@ verify: verify-docs
 	scripts/verify.sh kotlin-layout python3 -I $(CLAUDE_CONFIG)/dotclaude/hooks/kotlin-layout-check.py $$(git ls-files --cached --others --exclude-standard '*.kt')
 	scripts/verify.sh features-no-store sh -c '! grep -rnE "^(@testable )?import Store$$" ios/Packages/KakeibotApp/Sources/Features'
 	scripts/verify.sh app-feature-no-store sh -c '! grep -rlE "^(@testable )?import Store$$" ios/Packages/KakeibotApp/Sources/AppFeature | grep -vxE "ios/Packages/KakeibotApp/Sources/AppFeature/App/AppModel(\+(Pro|State|Sync))?\.swift"'
-	scripts/verify.sh android-features-no-store sh -c '! grep -rnE "^import com\.yossibank\.kakeibot\.store" android/app/src/main/kotlin/com/yossibank/kakeibot/features'
 	scripts/verify.sh kit-test swift test --package-path ios/Packages/KakeibotKit
 	scripts/verify.sh --xcode $(XCODE_VERSION) app-build scripts/no-warnings.sh $(XCODEBUILD) $(ANY_SIMULATOR) build
 	scripts/verify.sh android-test $(GRADLE) :core:test :store:jvmTest :featuremodels:testDebugUnitTest
 	scripts/verify.sh android-build $(GRADLE) :app:assembleDebug
 	scripts/verify.sh state-check python3 -I scripts/state-check.py
+	scripts/verify.sh saver-check python3 -I scripts/saver-check.py
 	scripts/verify.sh boundary-check python3 -I scripts/boundary-check.py
 	@scripts/verify.sh --summary
 

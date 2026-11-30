@@ -45,9 +45,10 @@ class EntryModel(
     today: LocalDate,
     editing: Identifier<Entry>? = null,
     date: LocalDate = today,
+    saved: String? = null,
 ) : ScreenPerforming {
     val state = State(date, parts.wait)
-    val input = Input(today, editing)
+    val input = Input(today, editing).apply { restored = EntryModelSaved.parse(saved) }
     val output = Output(input, state)
 
     private val dependencies = Dependencies(parts.database, parts.clock)
@@ -245,6 +246,7 @@ class EntryModel(
             internal set
 
         internal var baseline: EntrySnapshot? by mutableStateOf(null)
+        internal var restored: EntryModelSaved? = null
     }
 
     class Output(
@@ -287,6 +289,7 @@ class EntryModel(
 
             state.focus(output.startField)
             input.baseline = output.snapshot
+            restore()
         }
     }
 

@@ -34,6 +34,8 @@ iOS の言語は Swift 6 で、ほかの技術は共通の形と同じである�
 | `scripts/spacing-check.py` | 余白・間隔・角の丸みの数値が 4 の倍数か。2 以下と、式の中の値は見ない | `make verify` |
 | `scripts/state-check.py` | モデルと `AppModel` の `State`・`Input` が [architecture-parts-state](architecture-parts-state.md) に沿うか。`State` は知らせ・裸の値・書ける `var`、`Input` は `Task`・`Job`・実行中の印を見る | `make verify` |
 | `scripts/state-check-test.py` | `state-check.py` を、仮の State と Input に通して確かめる | `make verify` |
+| `scripts/saver-check.py` | Android の `fields` を持つモデルを、`rememberSaveable` と `Saver` で作るか。決まりは [architecture-android-app](architecture-android-app.md) にある | `make verify` |
+| `scripts/saver-check-test.py` | `saver-check.py` を、仮のモデルと画面に通して確かめる | `make verify` |
 | `scripts/boundary-check.py` | 画面が `state` の先を 3 段より深く読むか、モデルの `Task` が `runtime` の外にあるか。[architecture-parts-state](architecture-parts-state.md#モデルの-task-は-runtime-に持つ) に沿うかを見る | `make verify` |
 | `scripts/boundary-check-test.py` | `boundary-check.py` を、仮の画面とモデルに通して確かめる | `make verify` |
 | `scripts/no-warnings.sh` | アプリのビルドを包み、外のパッケージを除いた `warning:` で失敗にする。差分ビルドなので、組み直したファイルの警告だけを見る | `make verify` |

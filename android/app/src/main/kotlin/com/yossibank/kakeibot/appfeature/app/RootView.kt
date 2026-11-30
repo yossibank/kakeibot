@@ -22,9 +22,8 @@ import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
 import com.yossibank.kakeibot.designsystem.theme.PaletteScene
 import com.yossibank.kakeibot.designsystem.theme.textFont
+import com.yossibank.kakeibot.featuremodels.shared.model.AppStorage
 import com.yossibank.kakeibot.notifications.NotificationScheduler
-import com.yossibank.kakeibot.store.database.AppDatabase
-import com.yossibank.kakeibot.store.database.file
 import java.time.Instant
 
 @Composable
@@ -35,12 +34,12 @@ fun RootView(
     val context = LocalContext.current.applicationContext
     val model: AppModel = viewModel { AppModel(scheduler = NotificationScheduler(context)) }
 
-    val openDatabase: suspend () -> AppDatabase = {
-        AppDatabase.file(context, now = Instant.now())
+    val openStorage: suspend () -> AppStorage = {
+        AppStorage.file(context, now = Instant.now())
     }
 
     LaunchedEffect(model) {
-        model.open(openDatabase)
+        model.open(openStorage)
     }
 
     LifecycleResumeEffect(model) {
@@ -69,7 +68,7 @@ fun RootView(
                 )
 
                 AppModel.Launch.Failed -> OpenFailedView {
-                    model.retryOpen(openDatabase)
+                    model.retryOpen(openStorage)
                 }
             }
         }

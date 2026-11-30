@@ -11,7 +11,7 @@
 
 | 項目 | 決まり |
 | --- | --- |
-| 依存 | `:core`・`:store` と、Compose の runtime だけに頼る。Compose の UI と `:app` には頼らない |
+| 依存 | `:core`・`:store`（`implementation`）と、Compose の runtime だけに頼る。Compose の UI と `:app` には頼らない |
 | パッケージ | `com.yossibank.kakeibot.featuremodels`。iOS の `FeatureModels/<フォルダ>/X.swift` を、`featuremodels/<フォルダ>/X.kt` に置く |
 | 置く物 | Compose の UI を使わないモデル・値の型・文言。`android.speech` で声を聞く `EntryVoiceFlow` も置く |
 | 置かない物 | 絵の番号（`R.drawable`）や、画面の座標を持つ型。`RecurringDetailRow`・`RecurringLift` は `:app` に残す |
@@ -105,6 +105,12 @@ iOS も Android も、画面のモデルは見た目の部品のモジュール�
 | 行き先を開く前の待ち | シートが出ていれば閉じ、`MainModel.sheetCloseDelay` だけ待ってから開く。長さは iOS と同じ 600 ミリ秒で、`SheetLayer` が下がりきる |
 | 行き先の日付 | 入力の行き先は、`MainModel.Sheet.Entry` の `date` に入れる。`EntrySheet` が `EntryModel` に渡す |
 | 入口の状態の引き継ぎ | `appfeature/main/` の `rememberMainModel` が、タブとシートを保存する。保存の形は `MainModel` の `saved` と `restore` にある |
+| 入力を持つモデルは Saver で残す | 画面を作り直しても、打った値を残す。`fields` を持つモデルは、`:app` の `remember<名前>Model` で作る |
+| 入力の保存の形 | モデルの隣の `<名前>Saved.kt` の `saved` が、`fields` と金額を JSON の文字にする。DB から読んだ `input` は残さない |
+| 入力の読み戻し | 文字をモデルの `saved` の引数に渡す。`load` が DB を読んで `baseline` を決めた後に当てるので、変えたかの判定はそのままである |
+| 残さない入力 | `RecordsModel` の選んだ日と、`RecurringListModel` の並べ替えの途中。どちらも打った値ではない |
+| 残さない子のモデル | 品目のシートの `EntryItemModel` は親が作るので、作り直すとシートは閉じる |
+| 作り方の確認 | `remember<名前>Model` は、`rememberSaveable` と `Saver` で作る。`make verify` の `saver-check` が、ほかの作り方を止める |
 | 子の画面のモデル | `State` の `submodels` に持ち、親のモデルが作る。品目のシートの `EntryItemModel` は、シートを開くたびに `State.openItems` が作り直す |
 | 確認・引き出し・選んだ行 | モデルの `State` に置く。`EntryModel.Overlay`（`presented.overlay`）・`RecurringPanel` が当たる |
 | 画面が書いてよい値 | `State` の値のうち、`ScreenEditable` の型か、シートなどの enum・sealed の値だけ。ほかは `private set` か `internal set` にし、画面は `State` かモデルの関数を呼ぶ |

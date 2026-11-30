@@ -11,7 +11,7 @@ class ScreenParts internal constructor(
     internal val entryList: Flow<EntryList>,
     val wait: ScreenWait = ScreenWait.system,
 ) {
-    constructor(
+    internal constructor(
         database: AppDatabase,
         clock: ScreenClock,
         wait: ScreenWait = ScreenWait.system,

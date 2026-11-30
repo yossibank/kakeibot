@@ -18,6 +18,7 @@ import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenWait
 import com.yossibank.kakeibot.featuremodels.shared.model.Shown
 import com.yossibank.kakeibot.featuremodels.shared.model.UndoNotice
+import com.yossibank.kakeibot.featuremodels.shared.notice.Deletion
 import com.yossibank.kakeibot.featuremodels.shared.settingsparts.hint.SettingsFoldInput
 import com.yossibank.kakeibot.featuremodels.shared.settingsparts.hint.SettingsFoldModel
 import com.yossibank.kakeibot.store.database.AppDatabase
@@ -30,7 +31,6 @@ import com.yossibank.kakeibot.store.writes.methods.deleteRecurring
 import com.yossibank.kakeibot.store.writes.methods.reorder
 import com.yossibank.kakeibot.store.writes.methods.restore
 import com.yossibank.kakeibot.store.writes.methods.setRecurringHidden
-import com.yossibank.kakeibot.store.writes.types.Deletion
 import com.yossibank.kakeibot.store.writes.types.RecurringTable
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -331,15 +331,16 @@ class RecurringListModel(
 
     suspend fun restore(deletion: Deletion) {
         state.task.attempt(failure = ModelTask.restoreFailed) {
-            dependencies.database.restore(deletion)
+            dependencies.database.restore(deletion.store)
         }
     }
 
-    private suspend fun remove(id: Identifier<Recurring>): Deletion =
-        dependencies.database.deleteRecurring(
+    private suspend fun remove(id: Identifier<Recurring>): Deletion = Deletion(
+        store = dependencies.database.deleteRecurring(
             id = id,
             at = dependencies.clock.now,
-        )
+        ),
+    )
 
     private suspend fun <Value> observe(
         values: Flow<Value>,

@@ -3,6 +3,7 @@ import javax.inject.Inject
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -38,7 +39,7 @@ val sqliteNatives: Configuration = configurations.create("sqliteNatives") {
 
 dependencies {
     api(project(":core"))
-    api(project(":store"))
+    implementation(project(":store"))
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.compose.runtime)
     implementation(libs.kotlinx.coroutines.core)
