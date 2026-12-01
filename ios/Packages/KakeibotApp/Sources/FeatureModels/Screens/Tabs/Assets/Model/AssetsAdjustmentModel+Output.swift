@@ -24,16 +24,28 @@ public extension AssetsAdjustmentModel.Output {
         state.submodels.calculator.amount - input.balance
     }
 
+    var isTyped: Bool {
+        !state.submodels.calculator.tokens.isEmpty
+    }
+
+    var isSame: Bool {
+        isTyped && difference == 0
+    }
+
     var canSave: Bool {
-        difference != 0
+        isTyped && difference != 0
+    }
+
+    var problem: String? {
+        if !isTyped {
+            return "実際の残高を入れてください"
+        }
+
+        return isSame ? "記録の残高と同じです" : nil
     }
 
     var differenceText: String {
-        canSave ? Yen.text(difference, type: .income) : "なし"
-    }
-
-    var differenceNote: String {
-        canSave ? "差は今日の記録に入ります" : "記録の残高と同じです"
+        Yen.text(difference, type: .income)
     }
 
     var saveTitle: String {

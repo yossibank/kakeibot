@@ -6,6 +6,8 @@ import SwiftUI
 struct AssetsAdjustmentSheet: View {
     @State private var model: AssetsAdjustmentModel
 
+    @Environment(\.themeStyle.corner) private var corner
+
     init(model: AssetsAdjustmentModel) {
         _model = State(initialValue: model)
     }
@@ -24,7 +26,11 @@ extension AssetsAdjustmentSheet {
         VStack(spacing: 20) {
             header
 
-            slip
+            VStack(spacing: 8) {
+                balances
+
+                outcome
+            }
 
             Keypad(
                 calculator: model.state.submodels.calculator,
@@ -58,110 +64,164 @@ private extension AssetsAdjustmentSheet {
         }
     }
 
-    var slip: some View {
-        VStack(spacing: 12) {
-            VStack(spacing: 4) {
-                Text("残高照合")
-                    .textFont(.caption, weight: .semibold)
-                    .tracking(4)
-                    .foregroundStyle(Palette.accent)
+    var balances: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                IconBadge(model.input.icon, size: Self.iconSize)
 
                 Text(model.input.wallet.name)
                     .textFont(.subheadline, weight: .semibold)
                     .foregroundStyle(Palette.text)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+
+                Spacer(minLength: 8)
+
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text("記録の残高")
+                        .textFont(.caption2)
+                        .foregroundStyle(Palette.subtext)
+
+                    AmountText(
+                        model.input.balance,
+                        font: .style(.subheadline, weight: .semibold),
+                        color: Palette.subtext
+                    )
+                    .strikethrough(model.output.canSave, color: Palette.subtext)
+                    .lineLimit(1)
+                }
+                .fixedSize()
+            }
+            .padding(.bottom, 16)
+
+            HStack(spacing: 12) {
+                Text("実際の残高")
+                    .textFont(.subheadline, weight: .semibold)
+                    .foregroundStyle(Palette.text)
+                    .fixedSize()
+
+                actualField
+            }
+            .padding(.top, 16)
+            .topHairline()
+        }
+        .padding(16)
+        .card()
+    }
+
+    var actualField: some View {
+        let shape = RoundedRectangle(cornerRadius: corner.radius(12))
+
+        return HStack(spacing: 4) {
+            if model.output.isTyped {
+                AmountText(
+                    model.state.submodels.calculator.amount,
+                    font: .size(.title, weight: .bold),
+                    color: Palette.accentStrong
+                )
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .contentTransition(.numericText())
+                .animation(.snappy, value: model.state.submodels.calculator.amount)
+            } else {
+                Text("¥")
+                    .displayFont(.title, weight: .bold)
+                    .foregroundStyle(Palette.hint)
             }
 
-            EntryReceiptRule(style: .dashed)
-
-            line(
-                "記録の残高",
-                value: Yen.text(model.input.balance),
-                titleColor: Palette.subtext,
-                valueColor: Palette.subtext
-            )
-
-            handLine
-
-            EntryReceiptRule(style: .double)
-
-            line(
-                "調整",
-                value: model.output.differenceText,
-                titleColor: differenceColor,
-                valueColor: model.output.canSave ? differenceColor : Palette.subtext,
-                weight: .semibold
-            )
-
-            Text(model.output.differenceNote)
-                .textFont(.caption)
-                .foregroundStyle(Palette.subtext)
-                .frame(maxWidth: .infinity, alignment: .trailing)
-                .multilineTextAlignment(.trailing)
-                .fixedSize(horizontal: false, vertical: true)
+            Capsule()
+                .fill(Palette.accent)
+                .frame(width: 2, height: 28)
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 28)
-        .background {
-            Self.shape
-                .fill(Palette.paper)
-                .shadow(color: Palette.shadow.opacity(0.6), radius: 12, y: 4)
-        }
+        .padding(.horizontal, 12)
+        .frame(maxWidth: .infinity, minHeight: Self.fieldHeight, alignment: .trailing)
+        .background(Palette.lit.opacity(.subtle), in: shape)
         .overlay {
-            Self.shape
-                .stroke(Palette.paperEdge, lineWidth: 1)
+            shape
+                .strokeBorder(Palette.accent, lineWidth: 1.5)
         }
     }
 
-    var handLine: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text("手元の額")
-                .textFont(.subheadline, weight: .semibold)
-                .foregroundStyle(Palette.text)
-                .fixedSize()
+    var outcome: some View {
+        let shape = RoundedRectangle(cornerRadius: corner.radius(16))
+        let isReady = model.output.canSave
 
-            EntryReceiptLeader()
+        return HStack(spacing: 12) {
+            Image(systemName: model.output.isSame ? "checkmark" : RecordsAdjustmentRow.systemImage)
+                .sansFont(.small, weight: .light)
+                .foregroundStyle(model.output.isTyped ? Palette.accent : Palette.hint)
+                .frame(width: Self.iconSize, height: Self.iconSize)
 
+            outcomeText
+
+            Spacer(minLength: 8)
+
+            outcomeAmount
+        }
+        .padding(.horizontal, 16)
+        .frame(minHeight: Self.outcomeHeight)
+        .background(isReady ? Palette.faint : Color.clear, in: shape)
+        .overlay {
+            shape
+                .strokeBorder(
+                    isReady ? differenceColor.opacity(.muted) : Palette.outline,
+                    style: StrokeStyle(lineWidth: 1, dash: isReady ? [] : [5, 4])
+                )
+        }
+    }
+
+    @ViewBuilder
+    var outcomeText: some View {
+        if model.output.canSave {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(RecordsAdjustmentRow.title)
+                    .textFont(.subheadline)
+                    .foregroundStyle(Palette.text)
+
+                Text("今日の記録に追加")
+                    .textFont(.caption2)
+                    .foregroundStyle(Palette.subtext)
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+        } else if model.output.isSame {
+            Text("記録の残高と同じ")
+                .textFont(.subheadline)
+                .foregroundStyle(Palette.subtext)
+        } else {
+            blankBar(width: 96)
+        }
+    }
+
+    @ViewBuilder
+    var outcomeAmount: some View {
+        if model.output.canSave {
             AmountText(
-                model.state.submodels.calculator.amount,
-                font: .size(.title, weight: .bold),
-                color: Palette.accentStrong
+                model.output.difference,
+                font: .style(.body, weight: .semibold),
+                sign: .plus,
+                color: differenceColor
             )
             .lineLimit(1)
-            .fixedSize()
-            .contentTransition(.numericText())
-            .animation(.snappy, value: model.state.submodels.calculator.amount)
+            .minimumScaleFactor(0.5)
+        } else if !model.output.isTyped {
+            blankBar(width: 56)
         }
     }
 
-    func line(
-        _ title: String,
-        value: String,
-        titleColor: Color,
-        valueColor: Color,
-        weight: Font.Weight = .regular
-    ) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text(title)
-                .textFont(.subheadline, weight: weight)
-                .foregroundStyle(titleColor)
-                .fixedSize()
-
-            EntryReceiptLeader()
-
-            Text(value)
-                .textFont(.subheadline, weight: weight)
-                .monospacedDigit()
-                .foregroundStyle(valueColor)
-                .lineLimit(1)
-                .fixedSize()
-        }
+    func blankBar(width: CGFloat) -> some View {
+        Capsule()
+            .fill(Palette.hint.opacity(.soft))
+            .frame(width: width, height: Self.blankHeight)
     }
 }
 
 private extension AssetsAdjustmentSheet {
     static let slotSize: CGFloat = 44
-    static let shape = EntryReceiptShape(tooth: 12, hasTopEdge: true)
+    static let iconSize: CGFloat = 32
+    static let fieldHeight: CGFloat = 52
+    static let outcomeHeight: CGFloat = 60
+    static let blankHeight: CGFloat = 10
 
     var differenceColor: Color {
         model.output.difference < 0 ? Palette.rose : Palette.accent
