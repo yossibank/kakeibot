@@ -178,6 +178,16 @@ struct SnapshotTests {
 }
 
 private extension SnapshotTests {
+    static let moreItems = [
+        ("卵", 248),
+        ("バナナ", 158),
+        ("ヨーグルト", 414),
+        ("ティッシュ", 328),
+        ("豚こま肉", 498),
+        ("キャベツ", 198),
+        ("麦茶", 216)
+    ]
+
     static var keyboard: some View {
         Text("キーボード")
             .textFont(.subheadline, weight: .semibold)
@@ -261,6 +271,28 @@ private extension SnapshotTests {
             Self.itemCase("entry-item-cancelled", "消した品目") { model, items in
                 items.remove(1, from: model)
             },
+            Self.itemCase("entry-item-cancelled-two", "続けて消した品目") { model, items in
+                items.remove(1, from: model)
+                items.remove(2, from: model)
+            },
+            Self.itemCase("entry-item-store", "店名が空の時") { model, _ in
+                model.state.fields.memo = ""
+            },
+            Self.itemCase("entry-item-tax", "② 税率を選んだ時") { model, items in
+                items.startAdding(in: model)
+                items.choose("ヨーグルト")
+
+                for key: AmountCalculator.Key in [.digit(1), .digit(3), .digit(8)] {
+                    items.press(key)
+                }
+
+                items.setTaxRate(.reduced)
+            },
+            Self.itemCase("entry-item-many", "品目が画面に収まらない時") { model, _ in
+                for (name, amount) in Self.moreItems {
+                    model.addItem(name: name, amount: amount, taxRate: .reduced)
+                }
+            },
             Self.itemCase("entry-item-added", "追加した直後") { model, items in
                 items.startAdding(in: model)
                 items.choose("ヨーグルト")
@@ -276,6 +308,7 @@ private extension SnapshotTests {
             let hasKeyboard = items.output.isInputting && items.output.isNaming
 
             let sheet = EntryItemSheet(model: model, items: items)
+                .environment(\.snapshotWriteInHidden, name == "entry-item-many")
                 .frame(width: Self.phone.width, height: Self.phone.height)
                 .overlay(alignment: .bottom) {
                     if hasKeyboard {

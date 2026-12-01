@@ -26,15 +26,19 @@ public struct CompactKeypad: View {
     }
 
     public var body: some View {
-        Grid(horizontalSpacing: 8, verticalSpacing: Self.rowSpacing) {
-            ForEach(Array(Self.rows.enumerated()), id: \.offset) { row, keys in
-                GridRow {
-                    ForEach(keys, id: \.self) { key in
-                        digitButton(key)
-                    }
-
-                    trailingKey(at: row)
+        Grid(horizontalSpacing: 8, verticalSpacing: 0) {
+            GridRow {
+                ForEach(0...Self.digitColumns, id: \.self) { _ in
+                    Color.clear
+                        .frame(height: 0)
                 }
+            }
+
+            GridRow {
+                digitGrid
+                    .gridCellColumns(Self.digitColumns)
+
+                trailingColumn
             }
         }
         .haptic(.impact(weight: .light), trigger: pressCount)
@@ -131,7 +135,7 @@ private extension CompactKeypad {
             .lineLimit(1)
             .minimumScaleFactor(0.8)
             .foregroundStyle(submit.isEnabled ? Palette.backgroundBottom : Palette.hint)
-            .frame(maxWidth: .infinity, minHeight: keyHeight)
+            .frame(maxWidth: .infinity, minHeight: submitHeight)
             .background {
                 submitFace
             }
@@ -153,19 +157,27 @@ private extension CompactKeypad {
         }
     }
 
-    @ViewBuilder
-    func trailingKey(at row: Int) -> some View {
-        switch row {
-        case 0:
-            deleteButton
-        case Self.rows.count - 1:
-            submitButton
-        default:
-            if accessories.indices.contains(row - 1) {
-                accessoryButton(accessories[row - 1])
-            } else {
-                Color.clear
+    var digitGrid: some View {
+        Grid(horizontalSpacing: 8, verticalSpacing: Self.rowSpacing) {
+            ForEach(Array(Self.rows.enumerated()), id: \.offset) { _, keys in
+                GridRow {
+                    ForEach(keys, id: \.self) { key in
+                        digitButton(key)
+                    }
+                }
             }
+        }
+    }
+
+    var trailingColumn: some View {
+        VStack(spacing: Self.rowSpacing) {
+            deleteButton
+
+            ForEach(Array(shownAccessories.enumerated()), id: \.offset) { _, accessory in
+                accessoryButton(accessory)
+            }
+
+            submitButton
         }
     }
 
@@ -212,6 +224,7 @@ private extension CompactKeypad {
 
 private extension CompactKeypad {
     static let clearPressDuration = 0.5
+    static let digitColumns = 3
 
     static let rows: [[AmountCalculator.Key]] = [
         [.digit(7), .digit(8), .digit(9)],
@@ -219,6 +232,15 @@ private extension CompactKeypad {
         [.digit(1), .digit(2), .digit(3)],
         [.doubleZero, .digit(0), .tripleZero]
     ]
+
+    var shownAccessories: [Keypad.Accessory] {
+        Array(accessories.prefix(Self.rows.count - 2))
+    }
+
+    var submitHeight: CGFloat {
+        let span = CGFloat(Self.rows.count - 1 - shownAccessories.count)
+        return keyHeight * span + Self.rowSpacing * (span - 1)
+    }
 
     var shape: RoundedRectangle {
         RoundedRectangle(cornerRadius: corner.radius(12))

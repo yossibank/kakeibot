@@ -46,6 +46,25 @@ private extension EntryItemSheet {
             .tint(Palette.accent)
             .submitLabel(.done)
             .focused($focus, equals: .store)
+            .padding(.vertical, 4)
+            .padding(.horizontal, Self.storeInset)
+            .overlay(alignment: .trailing) {
+                Image(systemName: "pencil")
+                    .sansFont(.small, weight: .semibold)
+                    .foregroundStyle(Palette.accent)
+                    .padding(.trailing, 12)
+                    .allowsHitTesting(false)
+            }
+            .background {
+                if model.state.fields.store.isEmpty {
+                    RoundedRectangle(cornerRadius: corner.radius(8))
+                        .strokeBorder(
+                            Palette.outline,
+                            style: StrokeStyle(lineWidth: 1, dash: [5, 4])
+                        )
+                }
+            }
+            .padding(.horizontal, -12)
 
             Text(dateText)
                 .textFont(.footnote)
@@ -91,9 +110,9 @@ private extension EntryItemSheet {
             EntryReceiptRule(style: .dashed)
 
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("小計")
-                    .textFont(.subheadline)
-                    .foregroundStyle(Palette.subtext)
+                Text("合計")
+                    .textFont(.subheadline, weight: .semibold)
+                    .foregroundStyle(Palette.text)
 
                 Text("\(items.output.liveCount)点")
                     .textFont(.caption)
@@ -103,9 +122,9 @@ private extension EntryItemSheet {
                 Spacer()
 
                 AmountText(
-                    items.output.liveSubtotal,
+                    items.output.liveTotal,
                     font: .size(.headline, weight: .bold),
-                    color: Palette.text
+                    color: Palette.accentStrong
                 )
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
@@ -141,6 +160,11 @@ private extension EntryItemSheet {
         .buttonStyle(.plain)
         .padding(.horizontal, -12)
         .padding(.top, 8)
+        .onGeometryChange(for: CGFloat.self) { proxy in
+            proxy.frame(in: .named(Self.receiptSpace)).maxY
+        } action: { bottom in
+            layout.writeInBottom = bottom
+        }
     }
 
     var blankLine: some View {
@@ -166,6 +190,7 @@ private extension EntryItemSheet {
 }
 
 private extension EntryItemSheet {
+    static let storeInset: CGFloat = 36
     static let writeInNameWidth: CGFloat = 88
     static let blankNameWidth: CGFloat = 110
     static let blankAmountWidth: CGFloat = 44

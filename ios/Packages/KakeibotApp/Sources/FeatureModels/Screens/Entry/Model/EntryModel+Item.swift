@@ -3,10 +3,11 @@ import Foundation
 import Observation
 
 public extension EntryModel {
-    struct RemovedItem: Hashable, Sendable {
+    struct RemovedItem: Hashable, Identifiable, Sendable {
         public let id = UUID()
-        public let index: Int
         public let item: EntryItem.Draft
+
+        public internal(set) var index: Int
     }
 }
 
@@ -57,7 +58,7 @@ public extension EntryModel {
             return nil
         }
 
-        let removed = EntryModel.RemovedItem(index: index, item: state.items.list[index])
+        let removed = EntryModel.RemovedItem(item: state.items.list[index], index: index)
 
         changeItems {
             state.items.list.remove(at: index)

@@ -66,7 +66,7 @@ public extension EntryItemModel {
 
         public internal(set) var isSlipOpen: Bool
         public internal(set) var step: Step = .name
-        public internal(set) var cancelled: EntryModel.RemovedItem?
+        public internal(set) var cancelled: [EntryModel.RemovedItem] = []
     }
 
     @MainActor
@@ -156,14 +156,6 @@ public extension EntryItemModel.Draft {
 
     mutating func toggleDiscount() {
         isDiscount.toggle()
-    }
-
-    mutating func cycleTaxRate() {
-        taxRate = switch taxRate {
-        case nil: .reduced
-        case .reduced: .standard
-        case .standard: nil
-        }
     }
 
     mutating func setQuantity(_ value: Int) {

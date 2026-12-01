@@ -8,8 +8,8 @@ extension EntryItemSheet {
         HStack(spacing: 12) {
             cancelMark
 
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                VStack(alignment: .leading, spacing: 1) {
+            VStack(spacing: 4) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
                         if items.output.isReduced(draft.lineItem) {
                             reducedMark
@@ -21,18 +21,26 @@ extension EntryItemSheet {
                             EntryReceiptDiscountBadge()
                         }
                     }
+                    .layoutPriority(1)
 
+                    EntryReceiptLeader()
+
+                    liveAmount
+                        .layoutPriority(2)
+                }
+
+                HStack(spacing: 8) {
                     Text(items.output.liveQuantityText)
                         .textFont(.caption)
                         .monospacedDigit()
                         .foregroundStyle(draft.hasPrice ? Palette.subtext : Palette.hint)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+
+                    Spacer(minLength: 8)
+
+                    taxPicker
                 }
-                .layoutPriority(1)
-
-                EntryReceiptLeader()
-
-                liveAmount
-                    .layoutPriority(2)
             }
         }
         .padding(.vertical, 8)
@@ -96,7 +104,7 @@ extension EntryItemSheet {
             Spacer(minLength: 8)
 
             Button {
-                restore()
+                restore(removed.id)
             } label: {
                 Label("戻す", systemImage: "arrow.uturn.backward")
                     .textFont(.caption, weight: .semibold)
@@ -140,6 +148,18 @@ private extension EntryItemSheet {
                 .tapArea(12)
         }
         .buttonStyle(.plain)
+    }
+
+    var taxPicker: some View {
+        CapsulePicker(
+            selection: Binding(
+                get: { draft.taxRate },
+                set: { items.setTaxRate($0) }
+            ),
+            options: Self.taxRateOptions,
+            size: .small
+        )
+        .frame(width: Self.taxRateWidth)
     }
 
     @ViewBuilder

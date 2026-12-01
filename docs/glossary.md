@@ -30,7 +30,7 @@
 | 品目 | 品目 | `EntryItem` | 記録の下に並べる明細の 1 行。品名・数量・金額・税率を持ち、カテゴリは持たない |
 |  | 伝票の段 | `EntryItemModel.Step` | 品目のシートの伝票の 2 段。品名を打つ `name` と、単価と数量を打つ `amount` |
 |  | 入れている行 | `EntryItemModel.Line.live` | 品目のシートで、伝票に入れている値をそのまま出すレシートの行。変更の時は、その品目の行に替わる |
-| 取消 | 消した品目 | `EntryItemModel.Presented.cancelled` | 品目のシートで消した品目。元の位置に「取消」の印と「戻す」を付けて残し、合計には入れない |
+| 取消 | 消した品目 | `EntryItemModel.Presented.cancelled` | 品目のシートで消した品目。シートを閉じるまで、元の位置に「取消」の印と「戻す」を付けて全部残し、合計には入れない |
 | ※ | 軽減税率の印 | `EntryItemModel.Output.marksReduced` | 品目の税率が混ざる時だけ、8% の品目の頭に付ける印 |
 | 残高の調整 | 残高の調整 | `Adjustment` | 口座の残高を今の額に合わせるために足す、符号付きの額。支出や収入の合計には入れない |
 | 実際の残高 | 実際の残高 | `AssetsAdjustmentModel.Output.difference` | 「残高を合わせる」で入れる、口座の今の本当の額。記録の残高との差が、残高の調整になる |

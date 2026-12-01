@@ -14,7 +14,9 @@ extension EntryItemSheet {
             .padding(.vertical, 8)
         } else {
             HStack(spacing: 12) {
-                addButton
+                if isWriteInHidden {
+                    addButton
+                }
 
                 PrimaryButton("完了") {
                     dismiss()
@@ -92,9 +94,9 @@ extension EntryItemSheet {
         }
     }
 
-    func restore() {
+    func restore(_ id: EntryModel.RemovedItem.ID) {
         withAnimation(.snappy) {
-            items.restore(in: model)
+            items.restore(id, in: model)
         }
     }
 
@@ -193,9 +195,6 @@ private extension EntryItemSheet {
         [
             Keypad.Accessory("値引", isActive: draft.isDiscount) {
                 items.toggleDiscount()
-            },
-            Keypad.Accessory(items.output.taxTitle, isActive: draft.taxRate != nil) {
-                items.cycleTaxRate()
             }
         ]
     }

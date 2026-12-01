@@ -66,6 +66,8 @@ extension EntryItemSheet {
         var safeHeight: CGFloat = 0
         var fullHeight: CGFloat = 0
         var keyboardHeight: CGFloat?
+        var viewportHeight: CGFloat = 0
+        var writeInBottom: CGFloat = 0
     }
 
     enum Field: Hashable {
@@ -78,6 +80,8 @@ extension EntryItemSheet {
     static let discountIndent: CGFloat = 12
     static let markSize: CGFloat = 22
     static let taxModeWidth: CGFloat = 136
+    static let taxRateWidth: CGFloat = 160
+    static let receiptSpace = "receipt"
     static let stripHeight: CGFloat = 44
     static let defaultPadHeight: CGFloat = 300
     static let padBottom: CGFloat = 8
@@ -86,6 +90,12 @@ extension EntryItemSheet {
     static let taxModeOptions: [CapsulePicker<Bool>.Option] = [
         .init("外税", value: false),
         .init("内税", value: true)
+    ]
+
+    static let taxRateOptions: [CapsulePicker<EntryItem.TaxRate?>.Option] = [
+        .init("税込", value: nil),
+        .init("8%", value: .reduced),
+        .init("10%", value: .standard)
     ]
 
     var draft: EntryItemModel.Draft {
@@ -98,6 +108,10 @@ extension EntryItemSheet {
 
     var coveredHeight: CGFloat {
         layout.fullHeight - layout.safeHeight
+    }
+
+    var isWriteInHidden: Bool {
+        layout.viewportHeight > 0 && layout.writeInBottom > layout.viewportHeight
     }
 
     var padHeight: CGFloat {
@@ -179,6 +193,12 @@ private extension EntryItemSheet {
                 receipt
                     .padding(.horizontal, 20)
                     .padding(.vertical, 16)
+                    .coordinateSpace(.named(Self.receiptSpace))
+            }
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                proxy.size.height
+            } action: { height in
+                layout.viewportHeight = height
             }
             .defaultScrollAnchor(isInputting ? .bottom : .top)
             .scrollBounceBehavior(.basedOnSize)

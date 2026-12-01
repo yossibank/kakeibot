@@ -86,7 +86,6 @@ public extension EntryItemModel {
             update(in: entry)
         } else {
             add(to: entry)
-            state.presented.cancelled = nil
             state.notices.added.show(entry.state.items.list.count - 1)
             reset(for: entry)
             state.outcome.send(.live)
@@ -138,15 +137,23 @@ public extension EntryItemModel {
             state.fields.draft.shiftEditing(afterRemoving: index)
         }
 
-        state.presented.cancelled = removed
+        keep(removed)
     }
 
-    func restore(in entry: EntryModel) {
-        guard let removed = state.presented.cancelled else {
+    func restore(
+        _ id: EntryModel.RemovedItem.ID,
+        in entry: EntryModel
+    ) {
+        guard let position = state.presented.cancelled.firstIndex(where: { $0.id == id }) else {
             return
         }
 
-        state.presented.cancelled = nil
+        let removed = state.presented.cancelled.remove(at: position)
+
+        for later in state.presented.cancelled.indices[position...] {
+            state.presented.cancelled[later].index += 1
+        }
+
         state.notices.added.clear()
         state.fields.draft.shiftEditing(afterRestoring: removed.index)
         entry.restoreItem(removed)
@@ -207,8 +214,8 @@ public extension EntryItemModel {
         state.fields.draft.toggleDiscount()
     }
 
-    func cycleTaxRate() {
-        state.fields.draft.cycleTaxRate()
+    func setTaxRate(_ rate: EntryItem.TaxRate?) {
+        state.fields.draft.taxRate = rate
     }
 
     func changeQuantity(by step: Int) {
@@ -218,5 +225,18 @@ public extension EntryItemModel {
     func choose(_ suggestion: String) {
         state.fields.draft.name = suggestion
         showAmount()
+    }
+}
+
+private extension EntryItemModel {
+    func keep(_ removed: EntryModel.RemovedItem) {
+        let position = state.presented.cancelled.firstIndex { $0.index > removed.index }
+            ?? state.presented.cancelled.endIndex
+
+        for later in state.presented.cancelled.indices[position...] {
+            state.presented.cancelled[later].index -= 1
+        }
+
+        state.presented.cancelled.insert(removed, at: position)
     }
 }

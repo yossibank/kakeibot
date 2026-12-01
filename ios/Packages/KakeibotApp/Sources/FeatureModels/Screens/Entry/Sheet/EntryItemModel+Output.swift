@@ -30,16 +30,20 @@ public extension EntryItemModel.Output {
 
     var lines: [EntryItemModel.Line] {
         let draft = state.fields.draft
+        let cancelled = state.presented.cancelled
+        var lines: [EntryItemModel.Line] = []
 
-        var lines: [EntryItemModel.Line] = items.enumerated().map { index, item in
-            isInputting && draft.isEditing(index)
-                ? .live
-                : .item(index: index, item: item)
+        for (index, item) in items.enumerated() {
+            lines += cancelled.filter { $0.index == index }.map { .cancelled($0) }
+
+            if isInputting, draft.isEditing(index) {
+                lines.append(.live)
+            } else {
+                lines.append(.item(index: index, item: item))
+            }
         }
 
-        if let cancelled = state.presented.cancelled {
-            lines.insert(.cancelled(cancelled), at: min(cancelled.index, lines.count))
-        }
+        lines += cancelled.filter { $0.index >= items.count }.map { .cancelled($0) }
 
         if isInputting, draft.editing == nil {
             lines.append(.live)
@@ -48,15 +52,14 @@ public extension EntryItemModel.Output {
         return lines
     }
 
-    var liveSubtotal: Int {
-        let draft = state.fields.draft
-        let subtotal = entry.itemTotals.subtotal
-
-        if let edited = editedItem {
-            return subtotal - edited.amount + draft.lineAmount
+    var liveTotal: Int {
+        guard entry.amount == 0 || entry.amount == entry.itemTotal else {
+            return entry.amount
         }
 
-        return subtotal + (draft.canSubmit ? draft.lineAmount : 0)
+        let total = EntryItemTotal(liveItems, taxIncluded: entry.state.items.taxIncluded).total
+
+        return (0...AmountCalculator.maxValue).contains(total) ? total : entry.amount
     }
 
     var liveCount: Int {
@@ -108,14 +111,6 @@ public extension EntryItemModel.Output {
         state.fields.draft.editing == nil ? "追加" : "変更"
     }
 
-    var taxTitle: String {
-        switch state.fields.draft.taxRate {
-        case nil: "税込"
-        case .reduced: "税 8%"
-        case .standard: "税 10%"
-        }
-    }
-
     func isReduced(_ item: EntryItem.Draft) -> Bool {
         marksReduced && item.taxRate == .reduced
     }
@@ -126,6 +121,43 @@ public extension EntryItemModel.Output {
 
     func isPeeking(_ index: Int) -> Bool {
         state.notices.swipeHint.isShowing(index)
+    }
+}
+
+private extension EntryItemModel.Output {
+    var items: [EntryItem.Draft] {
+        entry.state.items.list
+    }
+
+    var liveItems: [EntryItem.Draft] {
+        let draft = state.fields.draft
+
+        guard draft.canSubmit else {
+            return items
+        }
+
+        guard let index = draft.editing?.index else {
+            return items + [draft.lineItem]
+        }
+
+        var list = items
+
+        if list.indices.contains(index) {
+            list[index] = draft.lineItem
+        }
+
+        return list
+    }
+
+    var editedItem: EntryItem.Draft? {
+        guard
+            let index = state.fields.draft.editing?.index,
+            items.indices.contains(index)
+        else {
+            return nil
+        }
+
+        return items[index]
     }
 }
 
@@ -143,22 +175,5 @@ public extension EntryItemModel.Line {
         case let .row(index): "item-\(index)"
         case .live: "live"
         }
-    }
-}
-
-private extension EntryItemModel.Output {
-    var items: [EntryItem.Draft] {
-        entry.state.items.list
-    }
-
-    var editedItem: EntryItem.Draft? {
-        guard
-            let index = state.fields.draft.editing?.index,
-            items.indices.contains(index)
-        else {
-            return nil
-        }
-
-        return items[index]
     }
 }
