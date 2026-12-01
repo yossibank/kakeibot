@@ -4,7 +4,7 @@ import FeatureModels
 import SwiftUI
 
 struct EntryItemSheet: View {
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.dismiss) var dismiss
 
     let model: EntryModel
 
@@ -16,7 +16,21 @@ struct EntryItemSheet: View {
     @Environment(\.themeStyle.corner) var corner
 
     var body: some View {
-        content
+        Color.clear
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                proxy.size.height
+            } action: { height in
+                layout.safeHeight = height
+            }
+            .overlay {
+                content
+                    .onGeometryChange(for: CGFloat.self) { proxy in
+                        proxy.size.height
+                    } action: { height in
+                        layout.fullHeight = height
+                    }
+                    .ignoresSafeArea(.keyboard)
+            }
             .overlay {
                 if items.state.presented.overlay.isShowing(.help) {
                     EntryGuideCard(guide: .items) {
@@ -39,15 +53,19 @@ struct EntryItemSheet: View {
             .onChange(of: items.state.presented.isSlipOpen) {
                 followStep()
             }
+            .onChange(of: coveredHeight) { _, height in
+                if height >= Self.minPadHeight {
+                    layout.keyboardHeight = height
+                }
+            }
     }
 }
 
 extension EntryItemSheet {
     struct Layout {
-        var scrollPosition = ScrollPosition()
-        var scrollGeometry: ScrollGeometry?
-        var slipHeight: CGFloat = 0
-        var barHeight: CGFloat = 0
+        var safeHeight: CGFloat = 0
+        var fullHeight: CGFloat = 0
+        var keyboardHeight: CGFloat?
     }
 
     enum Field: Hashable {
@@ -58,7 +76,12 @@ extension EntryItemSheet {
 
 extension EntryItemSheet {
     static let discountIndent: CGFloat = 12
+    static let markSize: CGFloat = 22
     static let taxModeWidth: CGFloat = 136
+    static let stripHeight: CGFloat = 44
+    static let defaultPadHeight: CGFloat = 300
+    static let padBottom: CGFloat = 8
+    static let minPadHeight = CompactKeypad.minHeight + padBottom
 
     static let taxModeOptions: [CapsulePicker<Bool>.Option] = [
         .init("外税", value: false),
@@ -71,6 +94,14 @@ extension EntryItemSheet {
 
     var isInputting: Bool {
         items.output.isInputting
+    }
+
+    var coveredHeight: CGFloat {
+        layout.fullHeight - layout.safeHeight
+    }
+
+    var padHeight: CGFloat {
+        layout.keyboardHeight ?? Self.defaultPadHeight
     }
 
     var receiptShape: EntryReceiptShape {
@@ -111,19 +142,9 @@ private extension EntryItemSheet {
 
             if isInputting {
                 slip
-                    .onGeometryChange(for: CGFloat.self) { proxy in
-                        proxy.size.height
-                    } action: { height in
-                        layout.slipHeight = height
-                    }
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             } else {
-                addBar
-                    .onGeometryChange(for: CGFloat.self) { proxy in
-                        proxy.size.height
-                    } action: { height in
-                        layout.barHeight = height
-                    }
+                bottomBar
             }
         }
         .background {
@@ -144,10 +165,6 @@ private extension EntryItemSheet {
             }
 
             Spacer()
-
-            RingButton(systemImage: "checkmark", style: .prominent) {
-                dismiss()
-            }
         }
         .overlay {
             SheetTitle("品目")
@@ -166,19 +183,13 @@ private extension EntryItemSheet {
             .defaultScrollAnchor(isInputting ? .bottom : .top)
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
-            .scrollDismissesKeyboard(.interactively)
-            .scrollPosition($layout.scrollPosition)
-            .onScrollGeometryChange(for: ScrollGeometry.self) { geometry in
-                geometry
-            } action: { _, geometry in
-                layout.scrollGeometry = geometry
-            }
+            .scrollDismissesKeyboard(isInputting ? .never : .interactively)
             .onOutcome(items.state.outcome) { target in
                 withAnimation(.snappy) {
                     proxy.scrollTo(
                         EntryItemModel.Line.id(of: target),
                         anchor: target == .live
-                            ? .bottom
+                            ? nil
                             : .top
                     )
                 }
@@ -189,7 +200,7 @@ private extension EntryItemSheet {
 
 private extension EntryItemSheet {
     func followStep() {
-        if isInputting, items.state.presented.step == .name {
+        if isInputting, items.output.isNaming {
             focus = .name
         } else if focus == .name {
             focus = nil

@@ -5,45 +5,44 @@ import SwiftUI
 
 extension EntryItemSheet {
     var liveLine: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-            VStack(alignment: .leading, spacing: 1) {
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    if items.output.isReduced(draft.lineItem) {
-                        reducedMark
+        HStack(spacing: 12) {
+            cancelMark
+
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                VStack(alignment: .leading, spacing: 1) {
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        if items.output.isReduced(draft.lineItem) {
+                            reducedMark
+                        }
+
+                        liveName
+
+                        if draft.isDiscount {
+                            EntryReceiptDiscountBadge()
+                        }
                     }
 
-                    liveName
-
-                    if draft.isDiscount {
-                        EntryReceiptDiscountBadge()
-                    }
-                }
-
-                if let quantity = EntryModel.quantityText(for: draft.lineItem) {
-                    Text(quantity)
+                    Text(items.output.liveQuantityText)
                         .textFont(.caption)
                         .monospacedDigit()
-                        .foregroundStyle(Palette.subtext)
+                        .foregroundStyle(draft.hasPrice ? Palette.subtext : Palette.hint)
                 }
-            }
-
-            EntryReceiptLeader()
-
-            liveAmount
                 .layoutPriority(1)
+
+                EntryReceiptLeader()
+
+                liveAmount
+                    .layoutPriority(2)
+            }
         }
-        .padding(.vertical, 12)
-        .padding(.horizontal, 8)
+        .padding(.vertical, 8)
+        .padding(.horizontal, 12)
         .background {
-            Rectangle()
-                .fill(Palette.lit.opacity(.subtle))
-                .overlay(alignment: .leading) {
-                    Rectangle()
-                        .fill(Palette.accent)
-                        .frame(width: 3)
-                }
+            RoundedRectangle(cornerRadius: corner.radius(8))
+                .fill(Palette.faint)
+                .strokeBorder(Palette.accent, lineWidth: 1.5)
         }
-        .padding(.horizontal, -8)
+        .padding(.horizontal, -12)
         .padding(.vertical, 4)
     }
 
@@ -75,14 +74,7 @@ extension EntryItemSheet {
                     font: .style(.subheadline),
                     color: amountColor
                 )
-                .layoutPriority(1)
-
-                if isAdded {
-                    Image(systemName: "checkmark.circle.fill")
-                        .sansFont(.body, weight: .semibold)
-                        .foregroundStyle(Palette.accent)
-                        .transition(.scale.combined(with: .opacity))
-                }
+                .layoutPriority(2)
             }
             .padding(.vertical, 8)
             .padding(.horizontal, 4)
@@ -133,9 +125,26 @@ extension EntryItemSheet {
 }
 
 private extension EntryItemSheet {
+    var cancelMark: some View {
+        Button {
+            closeSlip()
+        } label: {
+            Image(systemName: "xmark")
+                .sansFont(.micro, weight: .bold)
+                .foregroundStyle(Palette.subtext)
+                .frame(width: Self.markSize, height: Self.markSize)
+                .overlay {
+                    Circle()
+                        .strokeBorder(Palette.outline, lineWidth: 1)
+                }
+                .tapArea(12)
+        }
+        .buttonStyle(.plain)
+    }
+
     @ViewBuilder
     var liveName: some View {
-        if isNaming {
+        if items.output.isNaming {
             TextField(
                 "品名",
                 text: Bindable(items.state).fields.draft.name,
@@ -149,7 +158,6 @@ private extension EntryItemSheet {
             .onSubmit {
                 items.showAmount()
             }
-            .activeSlot(true)
         } else {
             Button {
                 items.showName()
@@ -158,27 +166,26 @@ private extension EntryItemSheet {
                     .textFont(.subheadline, weight: .semibold)
                     .foregroundStyle(draft.isDiscount ? Palette.rose : Palette.text)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                     .contentShape(.rect)
             }
             .buttonStyle(.plain)
         }
     }
 
+    @ViewBuilder
     var liveAmount: some View {
-        Group {
-            if draft.hasPrice {
-                AmountText(
-                    draft.lineAmount,
-                    font: .style(.subheadline, weight: .semibold),
-                    color: draft.isDiscount ? Palette.rose : Palette.accentStrong
-                )
-            } else {
-                Text("¥—")
-                    .textFont(.subheadline)
-                    .foregroundStyle(Palette.hint)
-            }
+        if draft.hasPrice {
+            AmountText(
+                draft.lineAmount,
+                font: .style(.subheadline, weight: .semibold),
+                color: draft.isDiscount ? Palette.rose : Palette.accentStrong
+            )
+        } else {
+            Text("¥—")
+                .textFont(.subheadline)
+                .foregroundStyle(Palette.hint)
         }
-        .activeSlot(!isNaming)
     }
 
     var reducedMark: some View {
@@ -239,24 +246,5 @@ private extension EntryItemSheet {
                     }
             }
         }
-    }
-}
-
-private extension EntryItemSheet {
-    var isNaming: Bool {
-        items.state.presented.step == .name
-    }
-}
-
-private extension View {
-    func activeSlot(_ isActive: Bool) -> some View {
-        padding(.bottom, 2)
-            .overlay(alignment: .bottom) {
-                if isActive {
-                    Rectangle()
-                        .fill(Palette.accent)
-                        .frame(height: 2)
-                }
-            }
     }
 }

@@ -11,81 +11,94 @@ struct EntryItemPriceLine: View {
     let onQuantity: (Int) -> Void
 
     var body: some View {
-        HStack(spacing: 4) {
-            token(for: .unit) {
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
+        HStack(spacing: 8) {
+            Button {
+                onSelect(.unit)
+            } label: {
+                HStack(spacing: 4) {
                     Text("単価")
-                        .textFont(.footnote)
-                        .foregroundStyle(Palette.readoutInk.opacity(labelOpacity(for: .unit)))
+                        .textFont(.caption, weight: .semibold)
+                        .foregroundStyle(Palette.subtext)
 
-                    valueText(Yen.text(draft.unit.amount))
+                    Spacer(minLength: 4)
+
+                    valueText(Yen.text(draft.unit.amount), isDimmed: draft.unit.amount == 0)
+
+                    caret(for: .unit)
                 }
+                .padding(.horizontal, 12)
+                .frame(maxWidth: .infinity, minHeight: Self.height)
+                .background {
+                    field(for: .unit)
+                }
+                .contentShape(.rect)
             }
+            .buttonStyle(.plain)
 
-            symbol("×")
+            Text("×")
+                .textFont(.body)
+                .foregroundStyle(Palette.subtext)
 
-            stepButton("minus", step: -1, isEnabled: draft.quantityValue > 1)
+            HStack(spacing: 0) {
+                stepButton("minus", step: -1, isEnabled: draft.quantityValue > 1)
 
-            token(for: .quantity) {
-                valueText("\(draft.quantityValue)")
-                    .frame(minWidth: 18)
+                Button {
+                    onSelect(.quantity)
+                } label: {
+                    HStack(spacing: 4) {
+                        valueText("\(draft.quantityValue)", isDimmed: false)
+
+                        caret(for: .quantity)
+                    }
+                    .frame(minWidth: 36, minHeight: Self.height)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+
+                stepButton("plus", step: 1, isEnabled: true)
             }
-
-            stepButton("plus", step: 1, isEnabled: true)
-
-            Spacer(minLength: 4)
-
-            symbol("=")
-
-            AmountText(
-                draft.lineAmount,
-                font: .size(.headline, weight: .bold),
-                color: draft.isDiscount ? Palette.rose : Palette.readoutInk
-            )
-            .lineLimit(1)
-            .minimumScaleFactor(0.5)
+            .background {
+                field(for: .quantity)
+            }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 4)
-        .background(Palette.readout, in: .rect(cornerRadius: corner.radius(12)))
     }
 }
 
 private extension EntryItemPriceLine {
-    func token(
-        for target: EntryItemModel.Target,
-        @ViewBuilder label: () -> some View
-    ) -> some View {
+    func field(for target: EntryItemModel.Target) -> some View {
         let isSelected = draft.target == target
+        let shape = RoundedRectangle(cornerRadius: corner.radius(12))
 
-        return Button {
-            onSelect(target)
-        } label: {
-            label()
-                .padding(.horizontal, 8)
-                .padding(.vertical, 8)
-                .background(
-                    isSelected ? Palette.readoutInk.opacity(.soft) : Color.clear,
-                    in: .rect(cornerRadius: corner.radius(8))
-                )
-                .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
+        return shape
+            .fill(isSelected ? Palette.lit.opacity(.subtle) : Palette.faint)
+            .overlay {
+                shape
+                    .strokeBorder(
+                        isSelected ? Palette.accent : Palette.hairline,
+                        lineWidth: isSelected ? 1.5 : 1
+                    )
+            }
     }
 
-    func valueText(_ value: String) -> some View {
+    @ViewBuilder
+    func caret(for target: EntryItemModel.Target) -> some View {
+        if draft.target == target {
+            Capsule()
+                .fill(Palette.accent)
+                .frame(width: 2, height: 20)
+        }
+    }
+
+    func valueText(
+        _ value: String,
+        isDimmed: Bool
+    ) -> some View {
         Text(value)
             .displayFont(.headline, weight: .bold)
             .monospacedDigit()
-            .foregroundStyle(Palette.readoutInk)
+            .foregroundStyle(isDimmed ? Palette.hint : Palette.text)
             .lineLimit(1)
             .minimumScaleFactor(0.5)
-    }
-
-    func symbol(_ text: String) -> some View {
-        Text(text)
-            .textFont(.body)
-            .foregroundStyle(Palette.readoutInk.opacity(.medium))
     }
 
     func stepButton(
@@ -97,12 +110,10 @@ private extension EntryItemPriceLine {
             onQuantity(step)
         } label: {
             Image(systemName: systemImage)
-                .sansFont(.caption, weight: .bold)
-                .foregroundStyle(Palette.readoutInk
-                    .opacity(isEnabled ? 1 : Emphasis.muted.rawValue))
-                .frame(width: Self.stepSize, height: Self.stepSize)
-                .background(Palette.readoutInk.opacity(.subtle), in: .circle)
-                .contentShape(.circle)
+                .sansFont(.small, weight: .bold)
+                .foregroundStyle(isEnabled ? Palette.accentStrong : Palette.hint)
+                .frame(width: Self.height, height: Self.height)
+                .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .disabled(!isEnabled)
@@ -110,9 +121,5 @@ private extension EntryItemPriceLine {
 }
 
 private extension EntryItemPriceLine {
-    static let stepSize: CGFloat = 30
-
-    func labelOpacity(for target: EntryItemModel.Target) -> Double {
-        draft.target == target ? Emphasis.strong.rawValue : Emphasis.medium.rawValue
-    }
+    static let height: CGFloat = 44
 }

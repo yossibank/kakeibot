@@ -82,8 +82,26 @@ public extension EntryItemModel.Output {
         items.isEmpty
     }
 
-    var editingTitle: String? {
-        state.fields.draft.editing.map { "品目 \($0.index + 1) を変更" }
+    var isNaming: Bool {
+        state.presented.step == .name
+    }
+
+    var canShowAmount: Bool {
+        !state.fields.draft.trimmedName.isEmpty
+    }
+
+    var canFinish: Bool {
+        state.fields.draft.editing == nil && !canShowAmount
+    }
+
+    var stepTitle: String {
+        canFinish ? "完了" : "次へ"
+    }
+
+    var liveQuantityText: String {
+        let draft = state.fields.draft
+        let unit = draft.unit.amount > 0 ? Yen.text(draft.unit.amount) : "¥—"
+        return "\(draft.quantityValue) × \(unit)"
     }
 
     var submitTitle: String {

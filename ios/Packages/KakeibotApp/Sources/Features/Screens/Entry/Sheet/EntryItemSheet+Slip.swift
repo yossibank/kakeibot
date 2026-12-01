@@ -4,29 +4,57 @@ import FeatureModels
 import SwiftUI
 
 extension EntryItemSheet {
-    var addBar: some View {
-        PrimaryButton("＋ 品目を追加") {
-            startAdding()
+    @ViewBuilder
+    var bottomBar: some View {
+        if items.output.isEmpty {
+            PrimaryButton("＋ 品目を追加") {
+                startAdding()
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 8)
+        } else {
+            HStack(spacing: 12) {
+                addButton
+
+                PrimaryButton("完了") {
+                    dismiss()
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 8)
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 8)
-        .padding(.bottom, 8)
     }
 
     var slip: some View {
-        VStack(spacing: 12) {
-            slipHeader
-
-            if items.state.presented.step == .name {
-                nameStep
-            } else {
-                amountStep
+        VStack(spacing: 0) {
+            Group {
+                if items.output.isNaming {
+                    nameStrip
+                } else {
+                    amountStrip
+                }
             }
+            .frame(height: Self.stripHeight)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+
+            CompactKeypad(
+                accessories: accessories,
+                keyHeight: CompactKeypad.keyHeight(filling: padHeight - Self.padBottom),
+                submit: CompactKeypad.Submit(
+                    items.output.submitTitle,
+                    isEnabled: items.output.canSubmit
+                ) {
+                    submit()
+                }
+            ) { key in
+                items.press(key)
+            }
+            .disabled(items.output.isNaming)
+            .opacity(items.output.isNaming ? Emphasis.muted.rawValue : 1)
+            .padding(.horizontal, 16)
+            .frame(height: padHeight, alignment: .top)
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 16)
-        .padding(.bottom, 8)
-        .fixedSize(horizontal: false, vertical: true)
         .background {
             UnevenRoundedRectangle(
                 topLeadingRadius: corner.radius(20),
@@ -69,92 +97,92 @@ extension EntryItemSheet {
             items.restore(in: model)
         }
     }
+
+    func closeSlip() {
+        focus = nil
+
+        withAnimation(.snappy) {
+            items.close()
+        }
+    }
 }
 
 private extension EntryItemSheet {
-    var slipHeader: some View {
-        HStack(spacing: 8) {
-            VStack(alignment: .leading, spacing: 2) {
-                if let title = items.output.editingTitle {
-                    SectionTitle(title)
+    var addButton: some View {
+        Button {
+            startAdding()
+        } label: {
+            Label("品目", systemImage: "plus")
+                .textFont(.body, weight: .bold)
+                .foregroundStyle(Palette.accentStrong)
+                .padding(.horizontal, 24)
+                .frame(minHeight: 56)
+                .overlay {
+                    Capsule()
+                        .strokeBorder(Palette.outline, lineWidth: 1)
                 }
-
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text("小計")
-                        .textFont(.caption)
-                        .foregroundStyle(Palette.subtext)
-
-                    AmountText(
-                        items.output.liveSubtotal,
-                        font: .size(.headline, weight: .bold),
-                        color: Palette.text
-                    )
-
-                    Text("\(items.output.liveCount)点")
-                        .textFont(.caption)
-                        .monospacedDigit()
-                        .foregroundStyle(Palette.subtext)
-                }
-            }
-
-            Spacer()
-
-            if let editing = draft.editing {
-                RingButton(systemImage: "trash", style: .destructive) {
-                    remove(editing.index)
-                }
-            }
-
-            RingButton(systemImage: "xmark") {
-                closeSlip()
-            }
+                .contentShape(.capsule)
         }
+        .buttonStyle(.plain)
     }
 
-    var nameStep: some View {
-        VStack(spacing: 12) {
-            if !suggestions.isEmpty {
-                ScrollView(.horizontal) {
-                    HStack(spacing: 8) {
-                        ForEach(suggestions, id: \.self) { suggestion in
-                            ChipButton {
-                                items.choose(suggestion)
-                            } content: {
-                                Text(suggestion)
-                                    .sharedTextScale()
-                            }
+    var nameStrip: some View {
+        HStack(spacing: 12) {
+            ScrollView(.horizontal) {
+                HStack(spacing: 8) {
+                    ForEach(suggestions, id: \.self) { suggestion in
+                        ChipButton {
+                            choose(suggestion)
+                        } content: {
+                            Text(suggestion)
+                                .sharedTextScale()
                         }
                     }
-                    .sharesTextScale(id: suggestions)
                 }
-                .scrollIndicators(.hidden)
+                .sharesTextScale(id: suggestions)
             }
+            .scrollIndicators(.hidden)
+            .frame(maxWidth: .infinity, alignment: .leading)
 
-            PrimaryButton("次へ　単価と数量") {
-                items.showAmount()
-            }
-            .disabled(draft.trimmedName.isEmpty)
+            stepButton
         }
     }
 
-    var amountStep: some View {
-        VStack(spacing: 8) {
+    var stepButton: some View {
+        Button {
+            if items.output.canFinish {
+                dismiss()
+            } else {
+                showAmount()
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Text(items.output.stepTitle)
+                    .textFont(.subheadline, weight: .bold)
+
+                Image(systemName: items.output.canFinish ? "checkmark" : "arrow.right")
+                    .sansFont(.small, weight: .bold)
+            }
+            .padding(.horizontal, 20)
+            .frame(minHeight: Self.stripHeight)
+            .goldBackground()
+        }
+        .buttonStyle(.plain)
+        .disabled(!items.output.canFinish && !items.output.canShowAmount)
+    }
+
+    var amountStrip: some View {
+        HStack(spacing: 8) {
             EntryItemPriceLine(
                 draft: draft,
                 onSelect: { items.select($0) },
                 onQuantity: { items.changeQuantity(by: $0) }
             )
 
-            CompactKeypad(
-                accessories: accessories,
-                submit: CompactKeypad.Submit(
-                    items.output.submitTitle,
-                    isEnabled: items.output.canSubmit
-                ) {
-                    submit()
+            if let editing = draft.editing {
+                RingButton(systemImage: "trash", style: .destructive) {
+                    remove(editing.index)
                 }
-            ) { key in
-                items.press(key)
             }
         }
     }
@@ -176,48 +204,31 @@ private extension EntryItemSheet {
         model.output.itemNameSuggestions(for: draft.name)
     }
 
+    func showAmount() {
+        withAnimation(.snappy) {
+            items.showAmount()
+        }
+    }
+
+    func choose(_ suggestion: String) {
+        withAnimation(.snappy) {
+            items.choose(suggestion)
+        }
+    }
+
     func submit() {
         guard items.output.canSubmit else {
             return
         }
 
-        if draft.editing != nil {
+        let isEditing = draft.editing != nil
+
+        withAnimation(.snappy) {
             items.submit(in: model)
-            closeSlip()
-        } else {
-            withAnimation(.snappy) {
-                items.submit(in: model)
-            }
-        }
-    }
 
-    func closeSlip() {
-        focus = nil
-
-        guard
-            let geometry = layout.scrollGeometry,
-            geometry.contentOffset.y > settledOffset(of: geometry) + 1
-        else {
-            withAnimation(.snappy) {
-                items.close()
-            }
-
-            return
-        }
-
-        withAnimation(.smooth(duration: 0.35)) {
-            layout.scrollPosition.scrollTo(y: settledOffset(of: geometry))
-        } completion: {
-            withAnimation(.snappy) {
+            if isEditing {
                 items.close()
             }
         }
-    }
-
-    func settledOffset(of geometry: ScrollGeometry) -> CGFloat {
-        let insets = geometry.contentInsets
-        let grownHeight = geometry.containerSize.height + layout.slipHeight - layout.barHeight
-        let maxOffset = geometry.contentSize.height + insets.bottom - grownHeight
-        return max(-insets.top, maxOffset)
     }
 }

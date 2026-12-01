@@ -183,7 +183,7 @@ private extension SnapshotTests {
             .textFont(.subheadline, weight: .semibold)
             .foregroundStyle(Palette.subtext)
             .frame(maxWidth: .infinity)
-            .frame(height: 336)
+            .frame(height: EntryItemSheet.defaultPadHeight)
             .background(Palette.line)
     }
 
@@ -212,8 +212,33 @@ private extension SnapshotTests {
             Self.itemCase("entry-item-sheet", "品目あり") { _, _ in },
             ("entry-item-empty", "品目なし", emptyModel, emptyModel.newItemModel()),
             Self.itemCase("entry-item-name", "① 品名") { model, items in
+                model.input.recentItemNames = ["ヨーグルト", "ヨーグルトドリンク", "牛乳"]
                 items.startAdding(in: model)
-                items.state.fields.draft.name = "ヨーグルト"
+                items.state.fields.draft.name = "ヨーグ"
+            },
+            Self.itemCase("entry-item-done", "① 品名が空の時の完了") { model, items in
+                items.startAdding(in: model)
+                items.choose("ヨーグルト")
+                items.press(.digit(4))
+                items.press(.digit(1))
+                items.press(.digit(4))
+                items.submit(in: model)
+            },
+            Self.itemCase("entry-item-long", "② 長い品名と大きな金額") { model, items in
+                items.startAdding(in: model)
+                items.choose("北海道産の生乳だけで作った無糖のヨーグルト")
+
+                for key: AmountCalculator.Key in [
+                    .digit(9),
+                    .digit(8),
+                    .digit(7),
+                    .digit(6),
+                    .digit(5)
+                ] {
+                    items.press(key)
+                }
+
+                items.changeQuantity(by: 11)
             },
             Self.itemCase("entry-item-amount", "② 単価と数量") { model, items in
                 items.startAdding(in: model)
@@ -248,13 +273,15 @@ private extension SnapshotTests {
         ]
 
         for (name, title, model, items) in sheets {
+            let hasKeyboard = items.output.isInputting && items.output.isNaming
+
             let sheet = EntryItemSheet(model: model, items: items)
-                .safeAreaInset(edge: .bottom, spacing: 0) {
-                    if name == "entry-item-name" {
+                .frame(width: Self.phone.width, height: Self.phone.height)
+                .overlay(alignment: .bottom) {
+                    if hasKeyboard {
                         Self.keyboard
                     }
                 }
-                .frame(width: Self.phone.width, height: Self.phone.height)
                 .background(Color(uiColor: .systemBackground))
 
             try Self.write(
@@ -264,7 +291,8 @@ private extension SnapshotTests {
                 to: "\(name).png"
             )
 
-            if ["entry-item-sheet", "entry-item-amount", "entry-item-cancelled"].contains(name) {
+            if ["entry-item-sheet", "entry-item-amount", "entry-item-cancelled", "entry-item-long"]
+                .contains(name) {
                 try Self.write(
                     sheet
                         .environment(\.palette, ThemePreset.black.palette)

@@ -218,6 +218,8 @@ entry-item.follows-edited-row-when-rows-are-removed-and-restored	EntryItemModelT
 entry-item.keeps-cancelled-row-in-place-until-next-add	EntryItemModelTests/keepsCancelledRowInPlaceUntilNextAdd		未移植	Android は消した品目を下の知らせで出し、時間で消す
 entry-item.closes-slip-when-edited-row-is-removed	EntryItemModelTests/closesSlipWhenEditedRowIsRemoved		未移植	Android の伝票に、変更中の品目を消すごみ箱が無い
 entry-item.moves-between-name-and-amount-steps	EntryItemModelTests/movesBetweenNameAndAmountSteps		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
+entry-item.finishes-only-from-blank-new-row	EntryItemModelTests/finishesOnlyFromBlankNewRow		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
+entry-item.shows-quantity-and-unit-of-live-row	EntryItemModelTests/showsQuantityAndUnitOfLiveRow		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
 entry-item.starts-next-name-step-after-adding	EntryItemModelTests/startsNextNameStepAfterAdding		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
 entry-item.counts-draft-in-live-subtotal	EntryItemModelTests/countsDraftInLiveSubtotal		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
 entry-item.cycles-tax-rate-and-keeps-quantity-above-zero	EntryItemModelTests/cyclesTaxRateAndKeepsQuantityAboveZero		未移植	Android は税率を 3 つの切り替えで選び、数量の − ＋ が無い
@@ -322,7 +324,7 @@ assets.leaves-out-future-card-usage-from-debts		AssetsModelTest/leavesOutFutureC
 assets.leaves-out-entries-when-today-goes-back		AssetsModelTest/leavesOutEntriesWhenTodayGoesBack	Androidのみ	今日が戻った時に記録を残高から外すことは、iOS にテストが無い
 assets.leaves-out-hidden-wallets		AssetsModelTest/leavesOutHiddenWallets	Androidのみ	非表示の口座を資産に出さない。iOS は口座の編集を通す流れのテストで確かめる
 assets.describes-breakdown-of-total		AssetsModelTest/describesBreakdownOfTotal	Androidのみ	「手持ち・未払い」の内訳の文。iOS は画面で組み立て、テストが無い
-assets-adjustment.*	AssetsAdjustmentModelTests/*		未移植	残高を手元の額に合わせるモデルと画面が Android に無い
+assets-adjustment.*	AssetsAdjustmentModelTests/*		未移植	残高を実際の残高に合わせるモデルと画面が Android に無い
 assets-reward-goal-edit.*	AssetsRewardGoalEditModelTests/*		未移植	ごほうびの目標を編集するモデルと画面が Android に無い
 assets-entry-sheet.*	AssetsEntrySheetTests/*		未移植	カードごとの未払いの記録を並べるシートが Android に無い
 assets-wallet-section.splits-owned-and-owed-totals	AssetsWalletSectionTests/splitsOwnedAndOwedTotals		未確認	Android も資産と負債に分けるが、合計のテストが無い

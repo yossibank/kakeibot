@@ -9,21 +9,24 @@ public struct CompactKeypad: View {
     @Environment(\.themeStyle.corner) private var corner
 
     let accessories: [Keypad.Accessory]
+    let keyHeight: CGFloat
     let submit: Submit
     let onKey: (AmountCalculator.Key) -> Void
 
     public init(
         accessories: [Keypad.Accessory],
+        keyHeight: CGFloat = CompactKeypad.minKeyHeight,
         submit: Submit,
         onKey: @escaping (AmountCalculator.Key) -> Void
     ) {
         self.accessories = accessories
+        self.keyHeight = max(Self.minKeyHeight, keyHeight)
         self.submit = submit
         self.onKey = onKey
     }
 
     public var body: some View {
-        Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+        Grid(horizontalSpacing: 8, verticalSpacing: Self.rowSpacing) {
             ForEach(Array(Self.rows.enumerated()), id: \.offset) { row, keys in
                 GridRow {
                     ForEach(keys, id: \.self) { key in
@@ -69,6 +72,25 @@ public extension CompactKeypad {
     }
 }
 
+public extension CompactKeypad {
+    static let minKeyHeight: CGFloat = 48
+    static let rowSpacing: CGFloat = 8
+
+    static var minHeight: CGFloat {
+        height(keyHeight: minKeyHeight)
+    }
+
+    static func height(keyHeight: CGFloat) -> CGFloat {
+        let count = CGFloat(rows.count)
+        return keyHeight * count + rowSpacing * (count - 1)
+    }
+
+    static func keyHeight(filling height: CGFloat) -> CGFloat {
+        let count = CGFloat(rows.count)
+        return max(minKeyHeight, (height - rowSpacing * (count - 1)) / count)
+    }
+}
+
 private extension CompactKeypad {
     var deleteButton: some View {
         Button {
@@ -77,7 +99,7 @@ private extension CompactKeypad {
             Image(systemName: "delete.left")
                 .sansFont(.headline, weight: .light)
                 .foregroundStyle(Palette.text)
-                .frame(maxWidth: .infinity, minHeight: Self.keyHeight)
+                .frame(maxWidth: .infinity, minHeight: keyHeight)
                 .overlay {
                     shape
                         .stroke(Palette.outline, lineWidth: 0.75)
@@ -109,7 +131,7 @@ private extension CompactKeypad {
             .lineLimit(1)
             .minimumScaleFactor(0.8)
             .foregroundStyle(submit.isEnabled ? Palette.backgroundBottom : Palette.hint)
-            .frame(maxWidth: .infinity, minHeight: Self.keyHeight)
+            .frame(maxWidth: .infinity, minHeight: keyHeight)
             .background {
                 submitFace
             }
@@ -154,7 +176,7 @@ private extension CompactKeypad {
             Text(Self.title(of: key))
                 .displayFont(style: .title2)
                 .foregroundStyle(Palette.text)
-                .frame(maxWidth: .infinity, minHeight: Self.keyHeight)
+                .frame(maxWidth: .infinity, minHeight: keyHeight)
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -170,7 +192,7 @@ private extension CompactKeypad {
                 .foregroundStyle(accessory.isActive ? Palette.accentStrong : Palette.text)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
-                .frame(maxWidth: .infinity, minHeight: Self.keyHeight)
+                .frame(maxWidth: .infinity, minHeight: keyHeight)
                 .background(
                     accessory.isActive ? Palette.lit.opacity(.subtle) : Color.clear,
                     in: shape
@@ -189,7 +211,6 @@ private extension CompactKeypad {
 }
 
 private extension CompactKeypad {
-    static let keyHeight: CGFloat = 48
     static let clearPressDuration = 0.5
 
     static let rows: [[AmountCalculator.Key]] = [

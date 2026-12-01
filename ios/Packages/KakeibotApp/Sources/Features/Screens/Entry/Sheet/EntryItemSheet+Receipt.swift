@@ -12,13 +12,14 @@ extension EntryItemSheet {
 
             receiptLines
 
-            if !isInputting {
+            if isInputting {
+                runningTotal
+            } else {
                 summary
             }
         }
         .padding(.horizontal, 20)
-        .padding(.top, 28)
-        .padding(.bottom, isInputting ? 20 : 28)
+        .padding(.vertical, 28)
         .background {
             receiptShape
                 .fill(Palette.paper)
@@ -85,6 +86,33 @@ private extension EntryItemSheet {
         }
     }
 
+    var runningTotal: some View {
+        VStack(spacing: 12) {
+            EntryReceiptRule(style: .dashed)
+
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text("小計")
+                    .textFont(.subheadline)
+                    .foregroundStyle(Palette.subtext)
+
+                Text("\(items.output.liveCount)点")
+                    .textFont(.caption)
+                    .monospacedDigit()
+                    .foregroundStyle(Palette.subtext)
+
+                Spacer()
+
+                AmountText(
+                    items.output.liveSubtotal,
+                    font: .size(.headline, weight: .bold),
+                    color: Palette.text
+                )
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+            }
+        }
+    }
+
     var writeInLine: some View {
         Button {
             startAdding()
@@ -93,7 +121,7 @@ private extension EntryItemSheet {
                 Image(systemName: "plus")
                     .sansFont(.caption, weight: .bold)
                     .foregroundStyle(Palette.paper)
-                    .frame(width: 22, height: 22)
+                    .frame(width: Self.markSize, height: Self.markSize)
                     .background(Palette.accent, in: .circle)
 
                 blankBar(width: Self.writeInNameWidth, color: Palette.accent.opacity(.soft))

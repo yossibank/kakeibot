@@ -203,6 +203,43 @@ struct EntryItemModelTests {
     }
 
     @Test
+    func finishesOnlyFromBlankNewRow() async throws {
+        let entry = try await EntryModelTests.newModel()
+        let items = entry.newItemModel()
+        entry.addItem(name: "牛乳", amount: 200)
+
+        items.startAdding(in: entry)
+        let blank = (items.output.canFinish, items.output.canShowAmount, items.output.stepTitle)
+        items.state.fields.draft.name = "パン"
+        let named = (items.output.canFinish, items.output.canShowAmount, items.output.stepTitle)
+        items.edit(0, in: entry)
+        items.showName()
+        items.state.fields.draft.name = ""
+
+        #expect(blank == (true, false, "完了"))
+        #expect(named == (false, true, "次へ"))
+        #expect(!items.output.canFinish)
+        #expect(!items.output.canShowAmount)
+        #expect(items.output.stepTitle == "次へ")
+    }
+
+    @Test
+    func showsQuantityAndUnitOfLiveRow() async throws {
+        let entry = try await EntryModelTests.newModel()
+        let items = entry.newItemModel()
+
+        items.startAdding(in: entry)
+        let unpriced = items.output.liveQuantityText
+        items.press(.digit(1))
+        items.press(.digit(3))
+        items.press(.digit(8))
+        items.changeQuantity(by: 2)
+
+        #expect(unpriced == "1 × ¥—")
+        #expect(items.output.liveQuantityText == "3 × ¥138")
+    }
+
+    @Test
     func startsNextNameStepAfterAdding() async throws {
         let entry = try await EntryModelTests.newModel()
         let clock = ManualWait()
