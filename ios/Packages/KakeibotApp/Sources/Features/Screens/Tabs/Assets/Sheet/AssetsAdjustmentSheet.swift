@@ -34,6 +34,7 @@ extension AssetsAdjustmentSheet {
 
             Keypad(
                 calculator: model.state.submodels.calculator,
+                showsTax: false,
                 onKey: model.press
             )
 

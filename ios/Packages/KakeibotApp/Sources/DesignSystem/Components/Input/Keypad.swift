@@ -9,6 +9,7 @@ public struct Keypad: View {
     let calculator: AmountCalculator
     let accessories: [Accessory]
     let maxKeyHeight: CGFloat
+    let showsTax: Bool
     let onDone: (() -> Void)?
     let onKey: (AmountCalculator.Key) -> Void
 
@@ -16,18 +17,20 @@ public struct Keypad: View {
         calculator: AmountCalculator,
         accessories: [Accessory] = [],
         maxKeyHeight: CGFloat = 50,
+        showsTax: Bool = true,
         onDone: (() -> Void)? = nil,
         onKey: @escaping (AmountCalculator.Key) -> Void
     ) {
         self.calculator = calculator
         self.accessories = accessories
         self.maxKeyHeight = maxKeyHeight
+        self.showsTax = showsTax
         self.onDone = onDone
         self.onKey = onKey
     }
 
     public var body: some View {
-        let rows = Array(Self.rows.enumerated())
+        let rows = Array((showsTax ? Self.rows : Self.plainRows).enumerated())
 
         Grid(horizontalSpacing: 8, verticalSpacing: 8) {
             ForEach(rows, id: \.offset) { _, row in
@@ -37,6 +40,7 @@ public struct Keypad: View {
                             accessoryButton(accessory)
                         } else if key == .delete {
                             deleteButton
+                                .gridCellColumns(showsTax ? 1 : 2)
                         } else {
                             button(for: key)
                         }
@@ -177,30 +181,18 @@ private extension Keypad {
         case .tripleZero:
             digitText("000")
 
-        case .delete, .clear:
+        case .delete:
             Image(systemName: "delete.left")
                 .sansFont(.headline, weight: .light)
                 .foregroundStyle(Palette.text)
 
+        case .clear:
+            Text("C")
+                .textFont(size: .headline)
+                .foregroundStyle(Palette.text)
+
         case let .tax(rate):
-            let labelColor = isActive ? Palette.accent : Palette.subtext
-            let valueColor = isActive ? Palette.accentStrong : Palette.text
-
-            VStack(spacing: 0) {
-                Text("税込")
-                    .textFont(size: .micro)
-                    .tracking(3)
-                    .foregroundStyle(labelColor)
-
-                HStack(alignment: .firstTextBaseline, spacing: 1) {
-                    Text(String(rate.rawValue))
-                        .displayFont(.headline)
-
-                    Text("%")
-                        .displayFont(.caption)
-                }
-                .foregroundStyle(valueColor)
-            }
+            taxLabel(rate, isActive: isActive)
 
         case let .operation(operation):
             Text(operation.symbol)
@@ -217,6 +209,27 @@ private extension Keypad {
                     .sansFont(.headline, weight: .light)
                     .foregroundStyle(Palette.text)
             }
+        }
+    }
+
+    func taxLabel(
+        _ rate: AmountCalculator.TaxRate,
+        isActive: Bool
+    ) -> some View {
+        VStack(spacing: 0) {
+            Text("税込")
+                .textFont(size: .micro)
+                .tracking(3)
+                .foregroundStyle(isActive ? Palette.accent : Palette.subtext)
+
+            HStack(alignment: .firstTextBaseline, spacing: 1) {
+                Text(String(rate.rawValue))
+                    .displayFont(.headline)
+
+                Text("%")
+                    .displayFont(.caption)
+            }
+            .foregroundStyle(isActive ? Palette.accentStrong : Palette.text)
         }
     }
 
@@ -247,6 +260,10 @@ private extension Keypad {
         [.digit(7), .digit(8), .digit(9), .operation(.add)],
         [.doubleZero, .digit(0), .tripleZero, .equals]
     ]
+
+    static let plainRows: [[AmountCalculator.Key]] = [
+        [.delete, .clear, .operation(.divide)]
+    ] + rows.dropFirst()
 
     func accessory(for key: AmountCalculator.Key) -> Accessory? {
         guard

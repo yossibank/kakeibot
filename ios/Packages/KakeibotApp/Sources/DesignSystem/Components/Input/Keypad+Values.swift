@@ -19,7 +19,7 @@ extension Keypad {
         isActive: Bool
     ) -> Color {
         switch key {
-        case .delete: Palette.accent.opacity(.muted)
+        case .delete, .clear: Palette.accent.opacity(.muted)
         case .tax: isActive ? Palette.accent : Palette.accent.opacity(.muted)
         case .equals: showsDone ? Palette.accent.opacity(.muted) : Color.clear
         default: Color.clear
