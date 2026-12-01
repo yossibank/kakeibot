@@ -156,7 +156,7 @@ extension EntryGuideCard.Guide {
             .init(
                 systemImage: "arrow.left",
                 title: "削除",
-                detail: "品目を左に滑らせるか、変更中のごみ箱で消します。消した行の「戻す」で戻せます。"
+                detail: "品目を左に滑らせるか、変更中のごみ箱で消します。右上の矢印で、消した順に戻せます。"
             ),
             .init(
                 systemImage: "tag",

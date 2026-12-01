@@ -78,14 +78,10 @@ private extension EntryItemSheet {
         VStack(spacing: 0) {
             ForEach(items.output.lines) { line in
                 switch line {
-                case let .item(index, item):
+                case let .item(index, _, item):
                     itemRow(item, at: index)
                         .id(line.id)
                         .transition(.move(edge: .top).combined(with: .opacity))
-
-                case let .cancelled(removed):
-                    cancelledRow(removed)
-                        .transition(.opacity)
 
                 case .live:
                     liveLine

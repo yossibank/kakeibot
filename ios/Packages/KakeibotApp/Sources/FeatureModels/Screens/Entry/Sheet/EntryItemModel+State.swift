@@ -67,6 +67,19 @@ public extension EntryItemModel {
         public internal(set) var isSlipOpen: Bool
         public internal(set) var step: Step = .name
         public internal(set) var cancelled: [EntryModel.RemovedItem] = []
+        public internal(set) var struckRow: Int?
+
+        var rowKeys: [Int]
+        var nextRowKey: Int
+
+        init(
+            isSlipOpen: Bool,
+            rowCount: Int
+        ) {
+            self.isSlipOpen = isSlipOpen
+            self.rowKeys = Array(0..<rowCount)
+            self.nextRowKey = rowCount
+        }
     }
 
     @MainActor
@@ -92,9 +105,10 @@ public extension EntryItemModel {
 
         init(
             isSlipOpen: Bool,
+            rowCount: Int,
             wait: ScreenWait
         ) {
-            self.presented = Presented(isSlipOpen: isSlipOpen)
+            self.presented = Presented(isSlipOpen: isSlipOpen, rowCount: rowCount)
             self.notices = Notices(wait: wait)
         }
     }

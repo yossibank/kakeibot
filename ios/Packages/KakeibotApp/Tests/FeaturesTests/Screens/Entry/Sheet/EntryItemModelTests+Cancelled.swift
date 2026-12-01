@@ -14,19 +14,19 @@ extension EntryItemModelTests {
         items.edit(1, in: entry)
 
         items.remove(0, from: entry)
-        let removed = try #require(items.state.presented.cancelled.first)
+        let removed = try #require(items.state.presented.cancelled.last)
         let shifted = items.state.fields.draft.editing?.index
-        items.restore(removed.id, in: entry)
+        items.restoreLast(in: entry)
 
         #expect(removed.item.name == "牛乳")
         #expect(shifted == 0)
         #expect(items.state.fields.draft.isEditing(1))
-        #expect(items.state.presented.cancelled.isEmpty)
+        #expect(!items.output.canRestore)
         #expect(entry.state.items.list.map(\.name) == ["牛乳", "パン"])
     }
 
     @Test
-    func keepsCancelledRowsInPlaceAfterNextAdd() async throws {
+    func leavesCancelledRowsOutOfLinesAndRestoresAfterNextAdd() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
         entry.addItem(name: "牛乳", amount: 200)
@@ -39,14 +39,20 @@ extension EntryItemModelTests {
         items.press(.digit(9))
         items.submit(in: entry)
         items.close()
+        let lines = Self.names(of: items.output.lines)
+        let count = items.output.cancelledCount
+        items.restoreLast(in: entry)
 
         #expect(subtotal == 300)
-        #expect(Self.names(of: items.output.lines) == ["取消 牛乳", "パン", "卵"])
-        #expect(entry.state.items.list.map(\.name) == ["パン", "卵"])
+        #expect(lines == ["パン", "卵"])
+        #expect(count == 1)
+        #expect(entry.state.items.list.map(\.name) == ["牛乳", "パン", "卵"])
+        #expect(items.output.isAdded(0))
+        #expect(items.state.outcome.value == .row(0))
     }
 
     @Test
-    func restoresCancelledRowsToTheirPlacesInAnyOrder() async throws {
+    func restoresCancelledRowsNewestFirstToTheirPlaces() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
 
@@ -58,23 +64,26 @@ extension EntryItemModelTests {
         items.remove(0, from: entry)
         items.remove(0, from: entry)
         items.remove(1, from: entry)
-        let cancelled = Self.names(of: items.output.lines)
-        let ids = items.state.presented.cancelled.map(\.id)
-        items.restore(ids[1], in: entry)
-        let afterFirst = Self.names(of: items.output.lines)
-        items.restore(ids[3], in: entry)
-        items.remove(1, from: entry)
-        let afterMixed = Self.names(of: items.output.lines)
+        let left = entry.state.items.list.map(\.name)
+        let count = items.output.cancelledCount
+        items.restoreLast(in: entry)
+        let afterFirst = entry.state.items.list.map(\.name)
+        items.remove(0, from: entry)
+        items.restoreLast(in: entry)
+        let afterMixed = entry.state.items.list.map(\.name)
+        items.restoreLast(in: entry)
+        let afterThird = entry.state.items.list.map(\.name)
+        items.restoreLast(in: entry)
+        items.restoreLast(in: entry)
+        items.restoreLast(in: entry)
 
-        for removed in items.state.presented.cancelled {
-            items.restore(removed.id, in: entry)
-        }
-
-        #expect(cancelled == ["取消 牛乳", "取消 パン", "取消 卵", "洗剤", "取消 弁当"])
-        #expect(afterFirst == ["取消 牛乳", "パン", "取消 卵", "洗剤", "取消 弁当"])
-        #expect(afterMixed == ["取消 牛乳", "パン", "取消 卵", "取消 洗剤", "弁当"])
+        #expect(left == ["洗剤"])
+        #expect(count == 4)
+        #expect(afterFirst == ["洗剤", "弁当"])
+        #expect(afterMixed == ["洗剤", "弁当"])
+        #expect(afterThird == ["パン", "洗剤", "弁当"])
         #expect(entry.state.items.list.map(\.name) == ["牛乳", "パン", "卵", "洗剤", "弁当"])
-        #expect(items.state.presented.cancelled.isEmpty)
+        #expect(!items.output.canRestore)
     }
 
     @Test
@@ -90,12 +99,12 @@ extension EntryItemModelTests {
         items.remove(0, from: entry)
         items.remove(1, from: entry)
         let shifted = items.state.fields.draft.editing?.index
-        let first = try #require(items.state.presented.cancelled.first)
-        items.restore(first.id, in: entry)
+        items.restoreLast(in: entry)
 
         #expect(shifted == 1)
         #expect(items.state.fields.draft.isEditing(2))
-        #expect(Self.names(of: items.output.lines) == ["牛乳", "パン", "取消 卵", "入力中"])
+        #expect(items.output.cancelledCount == 1)
+        #expect(Self.names(of: items.output.lines) == ["パン", "卵", "入力中"])
     }
 
     @Test
@@ -111,14 +120,71 @@ extension EntryItemModelTests {
         #expect(items.state.fields.draft.editing == nil)
         #expect(items.state.presented.cancelled.map(\.item.name) == ["牛乳"])
     }
+
+    @Test
+    func strikesOneRowUntilItIsRemoved() async throws {
+        let entry = try await EntryModelTests.newModel()
+        let items = entry.newItemModel()
+        entry.addItem(name: "牛乳", amount: 200)
+        entry.addItem(name: "パン", amount: 300)
+
+        items.strike(5, in: entry)
+        let missing = items.output.isStriking
+        items.strike(1, in: entry)
+        items.strike(0, in: entry)
+        let struck = [items.output.isStruck(0), items.output.isStruck(1)]
+        items.remove(1, from: entry)
+
+        #expect(!missing)
+        #expect(struck == [false, true])
+        #expect(!items.output.isStriking)
+        #expect(entry.state.items.list.map(\.name) == ["牛乳"])
+    }
+
+    @Test
+    func keepsRowIdsOfOtherRowsWhenRowsAreRemovedAndRestored() async throws {
+        let entry = try await EntryModelTests.newModel()
+
+        for name in ["牛乳", "パン", "卵"] {
+            entry.addItem(name: name, amount: 100)
+        }
+
+        let items = entry.newItemModel()
+        let before = items.output.lines.map(\.id)
+
+        items.remove(1, from: entry)
+        let afterRemove = items.output.lines.map(\.id)
+        items.restoreLast(in: entry)
+        let afterRestore = items.output.lines.map(\.id)
+
+        #expect(Set(before).count == 3)
+        #expect(afterRemove == [before[0], before[2]])
+        #expect(afterRestore.first == before[0])
+        #expect(afterRestore.last == before[2])
+        #expect(!before.contains(afterRestore[1]))
+        #expect(items.output.lineId(of: .row(1)) == afterRestore[1])
+    }
+
+    @Test
+    func leavesItemsAloneWhenNothingIsCancelled() async throws {
+        let entry = try await EntryModelTests.newModel()
+        let items = entry.newItemModel()
+        entry.addItem(name: "牛乳", amount: 200)
+        let outcome = items.state.outcome
+
+        items.restoreLast(in: entry)
+
+        #expect(entry.state.items.list.map(\.name) == ["牛乳"])
+        #expect(items.state.outcome == outcome)
+        #expect(Set(items.output.lines.map(\.id)).count == 1)
+    }
 }
 
 private extension EntryItemModelTests {
     static func names(of lines: [EntryItemModel.Line]) -> [String] {
         lines.map { line in
             switch line {
-            case let .item(_, item): item.name
-            case let .cancelled(removed): "取消 \(removed.item.name)"
+            case let .item(_, _, item): item.name
             case .live: "入力中"
             }
         }

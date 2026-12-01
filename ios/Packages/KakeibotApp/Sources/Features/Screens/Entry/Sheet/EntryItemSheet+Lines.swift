@@ -23,7 +23,9 @@ extension EntryItemSheet {
                     }
                     .layoutPriority(1)
 
-                    EntryReceiptLeader()
+                    if !items.output.isNaming {
+                        EntryReceiptLeader()
+                    }
 
                     liveAmount
                         .layoutPriority(2)
@@ -40,6 +42,7 @@ extension EntryItemSheet {
                     Spacer(minLength: 8)
 
                     taxPicker
+                        .opacity(items.output.isNaming ? Emphasis.muted.rawValue : 1)
                 }
             }
         }
@@ -60,6 +63,7 @@ extension EntryItemSheet {
     ) -> some View {
         let isSuspect = model.output.suspectItemIndices.contains(index)
         let isAdded = items.output.isAdded(index)
+        let isStruck = items.output.isStruck(index)
         let amountColor = isSuspect ? Palette.amber : item.amount < 0 ? Palette.rose : Palette.text
 
         return SwipeRow(
@@ -84,6 +88,13 @@ extension EntryItemSheet {
                 )
                 .layoutPriority(2)
             }
+            .opacity(isStruck ? Emphasis.medium.rawValue : 1)
+            .overlay {
+                Rectangle()
+                    .fill(Palette.rose)
+                    .frame(height: 1)
+                    .scaleEffect(x: isStruck ? 1 : 0, anchor: .leading)
+            }
             .padding(.vertical, 8)
             .padding(.horizontal, 4)
             .background {
@@ -91,44 +102,6 @@ extension EntryItemSheet {
             }
         }
         .padding(.horizontal, -4)
-    }
-
-    func cancelledRow(_ removed: EntryModel.RemovedItem) -> some View {
-        HStack(spacing: 8) {
-            Text(removed.item.trimmedName)
-                .textFont(.subheadline)
-                .strikethrough(color: Palette.rose)
-                .foregroundStyle(Palette.hint)
-                .lineLimit(1)
-
-            Spacer(minLength: 8)
-
-            Button {
-                restore(removed.id)
-            } label: {
-                Label("戻す", systemImage: "arrow.uturn.backward")
-                    .textFont(.caption, weight: .semibold)
-                    .foregroundStyle(Palette.accent)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 4)
-                    .overlay {
-                        Capsule()
-                            .stroke(Palette.outline, lineWidth: 1)
-                    }
-                    .frame(minHeight: 32)
-                    .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-
-            AmountText(removed.item.amount, font: .style(.subheadline), color: Palette.hint)
-                .strikethrough(color: Palette.rose)
-        }
-        .padding(.vertical, 8)
-        .overlay {
-            EntryReceiptVoidBadge()
-                .offset(x: -30)
-                .allowsHitTesting(false)
-        }
     }
 }
 

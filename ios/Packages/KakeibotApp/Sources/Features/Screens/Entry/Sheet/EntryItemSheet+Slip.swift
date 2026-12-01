@@ -89,14 +89,30 @@ extension EntryItemSheet {
     }
 
     func remove(_ index: Int) {
-        withAnimation(.snappy) {
-            items.remove(index, from: model)
+        guard !items.output.isStriking else {
+            return
+        }
+
+        guard !(isInputting && draft.isEditing(index)) else {
+            withAnimation(.snappy) {
+                items.remove(index, from: model)
+            }
+
+            return
+        }
+
+        withAnimation(.easeOut(duration: Self.strikeDuration)) {
+            items.strike(index, in: model)
+        } completion: {
+            withAnimation(.snappy) {
+                items.remove(index, from: model)
+            }
         }
     }
 
-    func restore(_ id: EntryModel.RemovedItem.ID) {
+    func restore() {
         withAnimation(.snappy) {
-            items.restore(id, in: model)
+            items.restoreLast(in: model)
         }
     }
 

@@ -14,7 +14,11 @@ public final class EntryItemModel {
         isSlipOpen: Bool,
         wait: ScreenWait
     ) {
-        let state = State(isSlipOpen: isSlipOpen, wait: wait)
+        let state = State(
+            isSlipOpen: isSlipOpen,
+            rowCount: entry.state.items.list.count,
+            wait: wait
+        )
 
         self.state = state
         self.output = Output(state: state, entry: entry)
@@ -85,7 +89,9 @@ public extension EntryItemModel {
         if state.fields.draft.editing != nil {
             update(in: entry)
         } else {
+            followRows(of: entry)
             add(to: entry)
+            insertRowKey(at: entry.state.items.list.count - 1)
             state.notices.added.show(entry.state.items.list.count - 1)
             reset(for: entry)
             state.outcome.send(.live)
@@ -119,14 +125,30 @@ public extension EntryItemModel {
         )
     }
 
+    func strike(
+        _ index: Int,
+        in entry: EntryModel
+    ) {
+        guard state.presented.struckRow == nil, entry.state.items.hasItem(at: index) else {
+            return
+        }
+
+        state.presented.row.closeAll()
+        state.presented.struckRow = index
+    }
+
     func remove(
         _ index: Int,
         from entry: EntryModel
     ) {
+        state.presented.struckRow = nil
+        followRows(of: entry)
+
         guard let removed = entry.removeItem(at: index) else {
             return
         }
 
+        state.presented.rowKeys.remove(at: index)
         state.presented.row.closeAll()
         state.notices.added.clear()
 
@@ -137,26 +159,24 @@ public extension EntryItemModel {
             state.fields.draft.shiftEditing(afterRemoving: index)
         }
 
-        keep(removed)
+        state.presented.cancelled.append(removed)
     }
 
-    func restore(
-        _ id: EntryModel.RemovedItem.ID,
-        in entry: EntryModel
-    ) {
-        guard let position = state.presented.cancelled.firstIndex(where: { $0.id == id }) else {
+    func restoreLast(in entry: EntryModel) {
+        guard let removed = state.presented.cancelled.popLast() else {
             return
         }
 
-        let removed = state.presented.cancelled.remove(at: position)
+        followRows(of: entry)
 
-        for later in state.presented.cancelled.indices[position...] {
-            state.presented.cancelled[later].index += 1
-        }
+        let index = min(removed.index, entry.state.items.list.count)
 
-        state.notices.added.clear()
-        state.fields.draft.shiftEditing(afterRestoring: removed.index)
         entry.restoreItem(removed)
+        insertRowKey(at: index)
+        state.presented.row.closeAll()
+        state.fields.draft.shiftEditing(afterRestoring: index)
+        state.notices.added.show(index)
+        state.outcome.send(.row(index))
     }
 
     func scroll(
@@ -229,14 +249,21 @@ public extension EntryItemModel {
 }
 
 private extension EntryItemModel {
-    func keep(_ removed: EntryModel.RemovedItem) {
-        let position = state.presented.cancelled.firstIndex { $0.index > removed.index }
-            ?? state.presented.cancelled.endIndex
+    func followRows(of entry: EntryModel) {
+        let count = entry.state.items.list.count
 
-        for later in state.presented.cancelled.indices[position...] {
-            state.presented.cancelled[later].index -= 1
+        guard state.presented.rowKeys.count != count else {
+            return
         }
 
-        state.presented.cancelled.insert(removed, at: position)
+        let first = state.presented.nextRowKey
+
+        state.presented.rowKeys = Array(first..<first + count)
+        state.presented.nextRowKey = first + count
+    }
+
+    func insertRowKey(at index: Int) {
+        state.presented.rowKeys.insert(state.presented.nextRowKey, at: index)
+        state.presented.nextRowKey += 1
     }
 }

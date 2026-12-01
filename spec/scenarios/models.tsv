@@ -215,10 +215,13 @@ entry-item.turns-discount-negative-and-halves-unit	EntryItemModelTests/turnsDisc
 entry-item.refuses-draft-without-name-or-price	EntryItemModelTests/refusesDraftWithoutNameOrPrice	EntryItemModelTest/refusesDraftWithoutNameOrPrice	対応	
 entry-item.updates-edited-item	EntryItemModelTests/updatesEditedItem	EntryItemModelTest/updatesEditedItem	対応	
 entry-item.follows-edited-row-when-rows-are-removed-and-restored	EntryItemModelTests/followsEditedRowWhenRowsAreRemovedAndRestored	EntryItemModelTest/followsEditedRowWhenRowsAreRemovedAndRestored	対応	
-entry-item.keeps-cancelled-rows-in-place-after-next-add	EntryItemModelTests/keepsCancelledRowsInPlaceAfterNextAdd		未移植	Android は消した品目を下の知らせで出し、時間で消す
-entry-item.restores-cancelled-rows-to-their-places-in-any-order	EntryItemModelTests/restoresCancelledRowsToTheirPlacesInAnyOrder		未移植	Android は消した品目を下の知らせで出し、時間で消す
+entry-item.leaves-cancelled-rows-out-of-lines-and-restores-after-next-add	EntryItemModelTests/leavesCancelledRowsOutOfLinesAndRestoresAfterNextAdd		未移植	Android は消した品目を下の知らせで出し、時間で消す
+entry-item.restores-cancelled-rows-newest-first-to-their-places	EntryItemModelTests/restoresCancelledRowsNewestFirstToTheirPlaces		未移植	Android は消した品目を下の知らせで出し、時間で消す
 entry-item.follows-edited-row-while-other-rows-stay-cancelled	EntryItemModelTests/followsEditedRowWhileOtherRowsStayCancelled		未移植	Android は消した品目を下の知らせで出し、時間で消す
 entry-item.closes-slip-when-edited-row-is-removed	EntryItemModelTests/closesSlipWhenEditedRowIsRemoved		未移植	Android の伝票に、変更中の品目を消すごみ箱が無い
+entry-item.strikes-one-row-until-it-is-removed	EntryItemModelTests/strikesOneRowUntilItIsRemoved		未移植	Android の品目の行は、消す前に線を引く動きを持たない
+entry-item.keeps-row-ids-of-other-rows-when-rows-are-removed-and-restored	EntryItemModelTests/keepsRowIdsOfOtherRowsWhenRowsAreRemovedAndRestored		未移植	Android の品目の行は、消した行を畳む動きのための行の id を持たない
+entry-item.leaves-items-alone-when-nothing-is-cancelled	EntryItemModelTests/leavesItemsAloneWhenNothingIsCancelled		未移植	Android は消した品目を下の知らせで出し、時間で消す
 entry-item.moves-between-name-and-amount-steps	EntryItemModelTests/movesBetweenNameAndAmountSteps		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
 entry-item.finishes-only-from-blank-new-row	EntryItemModelTests/finishesOnlyFromBlankNewRow		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
 entry-item.shows-quantity-and-unit-of-live-row	EntryItemModelTests/showsQuantityAndUnitOfLiveRow		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
@@ -231,8 +234,8 @@ entry-item.marks-reduced-items-only-when-rates-are-mixed	EntryItemModelTests/mar
 entry-item.shows-swipe-hint-only-once	EntryItemModelTests/showsSwipeHintOnlyOnce		未移植	Android に、行を払う見本を一度だけ見せる動きが無い
 entry-item.skips-swipe-hint-when-slip-opens	EntryItemModelTests/skipsSwipeHintWhenSlipOpensWhileWaiting		未移植	Android に、行を払う見本を一度だけ見せる動きが無い
 entry-item.asks-to-scroll-only-to-existing-rows	EntryItemModelTests/asksToScrollOnlyToExistingRows		未移植	品目のシートに、編集する行へ送る動きが無い
-entry-item.clears-removed-item-notice-after-duration		EntryItemModelTest/clearsRemovedItemNoticeAfterDuration	Androidのみ	iOS は消した品目を取消の印で残し、時間で消さない
-entry-item.restores-removed-item-before-duration-ends		EntryItemModelTest/restoresRemovedItemBeforeDurationEnds	Androidのみ	iOS は消した品目を、行の「戻す」で戻す
+entry-item.clears-removed-item-notice-after-duration		EntryItemModelTest/clearsRemovedItemNoticeAfterDuration	Androidのみ	iOS は消した品目を閉じるまで持ち、時間で消さない
+entry-item.restores-removed-item-before-duration-ends		EntryItemModelTest/restoresRemovedItemBeforeDurationEnds	Androidのみ	iOS は消した品目を、右上のボタンで新しい方から戻す
 entry-item.keeps-draft-when-slip-closes		EntryItemModelTest/keepsDraftWhenSlipCloses	Androidのみ	入力の枠を閉じても書きかけの品名を残す。iOS にこのテストが無い
 entry-item.starts-fresh-each-time-items-open		EntryItemModelTest/startsFreshEachTimeItemsOpen	Androidのみ	品目のシートを開くたびに新しいモデルにする。iOS は画面がモデルを作る
 closing.begins-and-cancels-closing	ClosingTests/beginsAndCancelsClosing		未移植	Android の入力に、閉じ始めた後の保存と見張りを止める印が無い

@@ -275,6 +275,20 @@ private extension SnapshotTests {
                 items.remove(1, from: model)
                 items.remove(2, from: model)
             },
+            Self.itemCase("entry-item-cancelled-input", "消した後に入れている時") { model, items in
+                items.remove(1, from: model)
+                items.startAdding(in: model)
+                items.choose("ヨーグルト")
+
+                for key: AmountCalculator.Key in [.digit(1), .digit(3), .digit(8)] {
+                    items.press(key)
+                }
+            },
+            Self.itemCase("entry-item-restored", "消した品目を戻した直後") { model, items in
+                items.remove(1, from: model)
+                items.remove(2, from: model)
+                items.restoreLast(in: model)
+            },
             Self.itemCase("entry-item-store", "店名が空の時") { model, _ in
                 model.state.fields.memo = ""
             },

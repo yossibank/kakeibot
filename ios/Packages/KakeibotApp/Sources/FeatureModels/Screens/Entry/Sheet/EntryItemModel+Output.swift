@@ -17,8 +17,7 @@ public extension EntryItemModel {
     }
 
     enum Line: Hashable, Identifiable, Sendable {
-        case item(index: Int, item: EntryItem.Draft)
-        case cancelled(EntryModel.RemovedItem)
+        case item(index: Int, key: Int, item: EntryItem.Draft)
         case live
     }
 }
@@ -30,20 +29,12 @@ public extension EntryItemModel.Output {
 
     var lines: [EntryItemModel.Line] {
         let draft = state.fields.draft
-        let cancelled = state.presented.cancelled
-        var lines: [EntryItemModel.Line] = []
 
-        for (index, item) in items.enumerated() {
-            lines += cancelled.filter { $0.index == index }.map { .cancelled($0) }
-
-            if isInputting, draft.isEditing(index) {
-                lines.append(.live)
-            } else {
-                lines.append(.item(index: index, item: item))
-            }
+        var lines: [EntryItemModel.Line] = items.enumerated().map { index, item in
+            isInputting && draft.isEditing(index)
+                ? .live
+                : .item(index: index, key: rowKey(at: index), item: item)
         }
-
-        lines += cancelled.filter { $0.index >= items.count }.map { .cancelled($0) }
 
         if isInputting, draft.editing == nil {
             lines.append(.live)
@@ -71,6 +62,18 @@ public extension EntryItemModel.Output {
         }
 
         return count + (draft.canSubmit ? draft.lineQuantity : 0)
+    }
+
+    var cancelledCount: Int {
+        state.presented.cancelled.count
+    }
+
+    var canRestore: Bool {
+        !state.presented.cancelled.isEmpty
+    }
+
+    var isStriking: Bool {
+        state.presented.struckRow != nil
     }
 
     var marksReduced: Bool {
@@ -119,8 +122,19 @@ public extension EntryItemModel.Output {
         state.notices.added.isShowing(index)
     }
 
+    func isStruck(_ index: Int) -> Bool {
+        state.presented.struckRow == index
+    }
+
     func isPeeking(_ index: Int) -> Bool {
         state.notices.swipeHint.isShowing(index)
+    }
+
+    func lineId(of target: EntryItemModel.ScrollTarget) -> String {
+        switch target {
+        case let .row(index): EntryItemModel.Line.rowId(rowKey(at: index))
+        case .live: EntryItemModel.Line.liveId
+        }
     }
 }
 
@@ -159,21 +173,29 @@ private extension EntryItemModel.Output {
 
         return items[index]
     }
+
+    func rowKey(at index: Int) -> Int {
+        let keys = state.presented.rowKeys
+
+        guard keys.count == items.count, keys.indices.contains(index) else {
+            return -index - 1
+        }
+
+        return keys[index]
+    }
 }
 
 public extension EntryItemModel.Line {
+    static let liveId = "live"
+
     var id: String {
         switch self {
-        case let .item(index, _): Self.id(of: .row(index))
-        case let .cancelled(removed): "cancelled-\(removed.id)"
-        case .live: Self.id(of: .live)
+        case let .item(_, key, _): Self.rowId(key)
+        case .live: Self.liveId
         }
     }
 
-    static func id(of target: EntryItemModel.ScrollTarget) -> String {
-        switch target {
-        case let .row(index): "item-\(index)"
-        case .live: "live"
-        }
+    static func rowId(_ key: Int) -> String {
+        "item-\(key)"
     }
 }
