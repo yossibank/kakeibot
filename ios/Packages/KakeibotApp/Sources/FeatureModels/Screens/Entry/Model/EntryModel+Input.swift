@@ -19,6 +19,7 @@ public extension EntryModel {
         public internal(set) var editingId: Entry.ID?
 
         var readings: [String: String] = [:]
+        var itemTaxRates: [String: EntryItem.TaxRate?] = [:]
         var allTemplates: [EntryTemplate] = []
         var cardBills: [Recurring] = []
         var budgets: [Budget] = []

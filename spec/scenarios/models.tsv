@@ -236,6 +236,12 @@ entry-item.marks-reduced-items-only-when-rates-are-mixed	EntryItemModelTests/mar
 entry-item.shows-swipe-hint-only-once	EntryItemModelTests/showsSwipeHintOnlyOnce		未移植	Android に、行を払う見本を一度だけ見せる動きが無い
 entry-item.skips-swipe-hint-when-slip-opens	EntryItemModelTests/skipsSwipeHintWhenSlipOpensWhileWaiting		未移植	Android に、行を払う見本を一度だけ見せる動きが無い
 entry-item.asks-to-scroll-only-to-existing-rows	EntryItemModelTests/asksToScrollOnlyToExistingRows		未移植	品目のシートに、編集する行へ送る動きが無い
+entry-item.fills-saved-tax-rate-of-chosen-name	EntryItemModelTests/fillsSavedTaxRateOfChosenName		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
+entry-item.fills-saved-tax-rate-of-typed-name	EntryItemModelTests/fillsSavedTaxRateOfTypedName		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
+entry-item.keeps-last-row-tax-rate-for-unknown-name	EntryItemModelTests/keepsLastRowTaxRateForUnknownName		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
+entry-item.prefers-tax-rate-of-same-name-on-receipt	EntryItemModelTests/prefersTaxRateOfSameNameOnReceipt		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
+entry-item.keeps-tax-rate-chosen-by-hand	EntryItemModelTests/keepsTaxRateChosenByHand		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
+entry-item.keeps-tax-rate-of-edited-row-and-discount	EntryItemModelTests/keepsTaxRateOfEditedRowAndDiscount		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
 entry-item.clears-removed-item-notice-after-duration		EntryItemModelTest/clearsRemovedItemNoticeAfterDuration	Androidのみ	iOS は消した品目を閉じるまで持ち、時間で消さない
 entry-item.restores-removed-item-before-duration-ends		EntryItemModelTest/restoresRemovedItemBeforeDurationEnds	Androidのみ	iOS は消した品目を、右上のボタンで新しい方から戻す
 entry-item.keeps-draft-when-slip-closes		EntryItemModelTest/keepsDraftWhenSlipCloses	Androidのみ	入力の枠を閉じても書きかけの品名を残す。iOS にこのテストが無い

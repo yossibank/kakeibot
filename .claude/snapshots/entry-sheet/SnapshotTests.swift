@@ -351,6 +351,15 @@ private extension SnapshotTests {
 
                 items.setTaxRate(.reduced)
             },
+            Self.itemCase("entry-item-recalled", "② 前回の税率が入った時") { model, items in
+                model.input.itemTaxRates = ["ヨーグルト": .reduced]
+                items.startAdding(in: model)
+                items.choose("ヨーグルト")
+
+                for key: AmountCalculator.Key in [.digit(1), .digit(3), .digit(8)] {
+                    items.press(key)
+                }
+            },
             Self.itemCase("entry-item-many", "品目が画面に収まらない時") { model, _ in
                 for (name, amount) in Self.moreItems {
                     model.addItem(name: name, amount: amount, taxRate: .reduced)

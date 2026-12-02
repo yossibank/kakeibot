@@ -65,8 +65,19 @@ public extension EntryItemModel {
     }
 
     func showAmount() {
-        guard !state.fields.draft.trimmedName.isEmpty else {
+        let draft = state.fields.draft
+
+        guard !draft.trimmedName.isEmpty else {
             return
+        }
+
+        if draft.followsSavedTaxRate {
+            let rate = output.entry.itemTaxRate(
+                for: draft.trimmedName,
+                otherwise: draft.startingTaxRate
+            )
+
+            state.fields.draft.followTaxRate(rate)
         }
 
         state.presented.step = .amount
@@ -235,7 +246,7 @@ public extension EntryItemModel {
     }
 
     func setTaxRate(_ rate: EntryItem.TaxRate?) {
-        state.fields.draft.taxRate = rate
+        state.fields.draft.chooseTaxRate(rate)
     }
 
     func changeQuantity(by step: Int) {

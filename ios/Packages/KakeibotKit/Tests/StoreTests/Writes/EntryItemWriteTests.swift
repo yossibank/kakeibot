@@ -216,6 +216,37 @@ struct EntryItemWriteTests {
 
         #expect(frequent == ["パン", "牛乳", "納豆"])
     }
+
+    @Test
+    func readsLatestTaxRateOfEachItemName() async throws {
+        let setup = try await EntryWriteTests.Setup()
+
+        let batches: [[EntryItem.Draft]] = [
+            [
+                EntryItem.Draft(name: "牛乳", amount: 198, taxRate: .standard),
+                EntryItem.Draft(name: "弁当", amount: 540, taxRate: .reduced)
+            ],
+            [
+                EntryItem.Draft(name: "牛乳", amount: 198, taxRate: .reduced),
+                EntryItem.Draft(name: "弁当", amount: 540),
+                EntryItem.Draft(name: "値引", amount: -30, taxRate: .reduced)
+            ]
+        ]
+
+        for (offset, items) in batches.enumerated() {
+            var draft = setup.draft
+            draft.items = items
+
+            let now = setup.now.addingTimeInterval(TimeInterval(offset * 60))
+            try await setup.database.saveEntry(draft, at: now)
+        }
+
+        let rates = try await setup.database.itemTaxRates(limit: 10)
+
+        let expected: [String: EntryItem.TaxRate?] = ["牛乳": .reduced, "弁当": nil]
+
+        #expect(rates == expected)
+    }
 }
 
 private extension EntryItemWriteTests {

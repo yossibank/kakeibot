@@ -213,6 +213,21 @@ public extension EntryModel.Output {
         isPro || input.receiptSavedCount < EntryModel.freeReceiptLimit
     }
 
+    func itemTaxRate(
+        for name: String,
+        otherwise fallback: EntryItem.TaxRate?
+    ) -> EntryItem.TaxRate? {
+        if let listed = state.items.list.last(where: { $0.name == name && $0.amount > 0 }) {
+            return listed.taxRate
+        }
+
+        guard let saved = input.itemTaxRates[name] else {
+            return fallback
+        }
+
+        return saved
+    }
+
     func itemNameSuggestions(for text: String) -> [String] {
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             let listed = Set(state.items.list.map(\.name))

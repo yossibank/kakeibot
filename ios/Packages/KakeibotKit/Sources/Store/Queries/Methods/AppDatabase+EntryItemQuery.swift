@@ -26,6 +26,19 @@ public extension AppDatabase {
         }
     }
 
+    func itemTaxRates(limit: Int) async throws -> [String: EntryItem.TaxRate?] {
+        try await writer.read { db in
+            let rows = try Row.fetchAll(db, sql: Self.itemTaxRatesSQL, arguments: [limit])
+
+            let pairs = rows.map { row in
+                let rate: Int? = row["tax_rate"]
+                return (row["name"] as String, rate.flatMap(EntryItem.TaxRate.init(rawValue:)))
+            }
+
+            return Dictionary(pairs) { first, _ in first }
+        }
+    }
+
     func itemNames(at store: String) async throws -> [String: String] {
         try await writer.read { db in
             let names = try ItemName.filter(Column("store") == store).fetchAll(db)
@@ -71,6 +84,14 @@ private extension AppDatabase {
     WHERE amount > 0
     GROUP BY name
     ORDER BY COUNT(*) DESC, MAX(updated_at) DESC
+    LIMIT ?
+    """
+
+    static let itemTaxRatesSQL = """
+    SELECT name, tax_rate, MAX(updated_at) FROM entry_item
+    WHERE amount > 0
+    GROUP BY name
+    ORDER BY MAX(updated_at) DESC
     LIMIT ?
     """
 }

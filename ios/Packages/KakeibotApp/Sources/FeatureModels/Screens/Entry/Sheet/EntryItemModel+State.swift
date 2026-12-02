@@ -29,16 +29,20 @@ public extension EntryItemModel {
 
     struct Draft: Equatable, Sendable {
         public var name = ""
-        public var taxRate: EntryItem.TaxRate?
         public var target: Target = .unit
 
+        public private(set) var taxRate: EntryItem.TaxRate?
         public private(set) var unit = AmountCalculator()
         public private(set) var quantity = AmountCalculator(amount: 1)
         public private(set) var isDiscount = false
         public private(set) var editing: Editing?
 
+        private(set) var startingTaxRate: EntryItem.TaxRate?
+        private(set) var hasChosenTaxRate = false
+
         init(taxRate: EntryItem.TaxRate? = nil) {
             self.taxRate = taxRate
+            self.startingTaxRate = taxRate
         }
 
         init(
@@ -157,6 +161,10 @@ public extension EntryItemModel.Draft {
         keptItem != nil || unit.amount > 0
     }
 
+    var followsSavedTaxRate: Bool {
+        editing == nil && !hasChosenTaxRate && !isDiscount
+    }
+
     func isEditing(_ index: Int) -> Bool {
         editing?.index == index
     }
@@ -166,6 +174,15 @@ public extension EntryItemModel.Draft {
         case .unit: unit.press(key)
         case .quantity: quantity.press(key)
         }
+    }
+
+    mutating func chooseTaxRate(_ rate: EntryItem.TaxRate?) {
+        taxRate = rate
+        hasChosenTaxRate = true
+    }
+
+    mutating func followTaxRate(_ rate: EntryItem.TaxRate?) {
+        taxRate = rate
     }
 
     mutating func toggleDiscount() {

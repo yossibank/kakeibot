@@ -19,6 +19,7 @@ extension EntryModel {
 extension EntryModel {
     static let recentMemoLimit = 50
     static let recentItemNameLimit = 50
+    static let itemTaxRateLimit = 200
     static let memoSuggestionLimit = 6
 
     static func message(for error: any Error) -> String {
