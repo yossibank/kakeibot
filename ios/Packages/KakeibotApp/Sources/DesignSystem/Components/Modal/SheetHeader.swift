@@ -35,7 +35,10 @@ public extension SheetHeader where Trailing == SheetHeaderSlot {
         onClose: @escaping () -> Void,
         @ViewBuilder title: () -> Title
     ) {
-        self.init(onClose: onClose, title: title) {
+        self.init(
+            onClose: onClose,
+            title: title
+        ) {
             SheetHeaderSlot()
         }
     }
@@ -60,7 +63,10 @@ public extension SheetHeader where Title == SheetTitle, Trailing == SheetHeaderS
         _ text: String,
         onClose: @escaping () -> Void
     ) {
-        self.init(text, onClose: onClose) {
+        self.init(
+            text,
+            onClose: onClose
+        ) {
             SheetHeaderSlot()
         }
     }

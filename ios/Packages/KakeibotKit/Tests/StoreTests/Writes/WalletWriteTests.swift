@@ -325,7 +325,11 @@ extension WalletWriteTests.Setup {
             initialBalance: -38000
         )
 
-        self.init(database: database, now: now, draft: draft)
+        self.init(
+            database: database,
+            now: now,
+            draft: draft
+        )
     }
 
     func wallet(named name: String) async throws -> Wallet {

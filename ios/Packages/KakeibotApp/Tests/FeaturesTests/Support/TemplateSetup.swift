@@ -14,7 +14,11 @@ extension TemplateSetup {
         let date = try #require(LocalDate("2026-10-15"))
 
         try database.insertDefaultsIfEmpty(at: Date())
-        self.init(database: database, date: date)
+
+        self.init(
+            database: database,
+            date: date
+        )
     }
 
     func saveTag(_ name: String) async throws -> EntryTag {

@@ -21,7 +21,10 @@ public struct WidgetRecord: Hashable, Sendable {
 
         let clearedNoSpendDate = parts.dropFirst().first.flatMap(LocalDate.init)
 
-        self.init(entryId: entryId, clearedNoSpendDate: clearedNoSpendDate)
+        self.init(
+            entryId: entryId,
+            clearedNoSpendDate: clearedNoSpendDate
+        )
     }
 }
 

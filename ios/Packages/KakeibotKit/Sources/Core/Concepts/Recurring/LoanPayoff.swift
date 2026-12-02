@@ -44,7 +44,11 @@ public struct LoanPayoff: Hashable, Sendable {
                 count += 1
 
                 if remaining <= 0 {
-                    self.init(count: count, lastDate: payment.date)
+                    self.init(
+                        count: count,
+                        lastDate: payment.date
+                    )
+
                     return
                 }
             }

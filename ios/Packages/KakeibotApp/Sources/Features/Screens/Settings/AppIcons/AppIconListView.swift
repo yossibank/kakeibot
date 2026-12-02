@@ -4,9 +4,9 @@ import FeatureModels
 import SwiftUI
 
 public struct AppIconListView: View {
-    @Bindable private var model: AppIconListModel
-
     @State private var hintModel: SettingsHintModel
+
+    private let model: AppIconListModel
 
     public init(
         model: AppIconListModel,

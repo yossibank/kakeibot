@@ -156,7 +156,12 @@ extension SyncShareCategoryTests.Setup {
 
         try await base.database.startSharing(shared)
 
-        self.init(base: base, shared: shared, other: other, food: food)
+        self.init(
+            base: base,
+            shared: shared,
+            other: other,
+            food: food
+        )
     }
 
     func draft(wallet: Wallet.ID) throws -> EntryDraft {

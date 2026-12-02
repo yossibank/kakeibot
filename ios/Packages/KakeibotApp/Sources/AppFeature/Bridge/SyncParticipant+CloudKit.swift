@@ -15,7 +15,10 @@ extension SyncParticipant {
             return nil
         }
 
-        self.init(name: Self.name(of: participant.userIdentity), state: state)
+        self.init(
+            name: Self.name(of: participant.userIdentity),
+            state: state
+        )
     }
 }
 

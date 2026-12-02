@@ -43,7 +43,12 @@ public struct Holdings: Hashable, Sendable {
         let investments = total(.investment)
         let loans = total(.loan)
 
-        self.init(onHand: onHand, cards: cards, investments: investments, loans: loans)
+        self.init(
+            onHand: onHand,
+            cards: cards,
+            investments: investments,
+            loans: loans
+        )
     }
 }
 

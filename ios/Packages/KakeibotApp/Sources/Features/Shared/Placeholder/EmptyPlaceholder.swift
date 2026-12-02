@@ -53,7 +53,10 @@ extension EmptyPlaceholder where Action == PrimaryButton? {
         text: String,
         onRecord: (() -> Void)?
     ) {
-        self.init(systemImage: systemImage, text: text) {
+        self.init(
+            systemImage: systemImage,
+            text: text
+        ) {
             onRecord.map {
                 PrimaryButton("記録する", action: $0)
             }

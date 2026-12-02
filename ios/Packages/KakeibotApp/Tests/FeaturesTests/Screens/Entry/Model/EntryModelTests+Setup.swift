@@ -17,7 +17,11 @@ extension EntryModelTests.Setup {
         let date = try #require(LocalDate("2026-10-12"))
 
         try database.insertDefaultsIfEmpty(at: Date())
-        self.init(database: database, date: date)
+
+        self.init(
+            database: database,
+            date: date
+        )
     }
 
     func saveEntry(amount: Int) async throws -> Entry {

@@ -166,6 +166,10 @@ extension EntryTemplateWriteTests.Setup {
             walletId: options.wallets[0].id
         )
 
-        self.init(database: database, now: now, draft: draft)
+        self.init(
+            database: database,
+            now: now,
+            draft: draft
+        )
     }
 }

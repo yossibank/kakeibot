@@ -148,7 +148,11 @@ extension EntryCategoryWriteTests.Setup {
 
         try database.insertDefaultsIfEmpty(at: now)
 
-        self.init(database: database, now: now, draft: draft)
+        self.init(
+            database: database,
+            now: now,
+            draft: draft
+        )
     }
 
     func category(named name: String) async throws -> EntryCategory {

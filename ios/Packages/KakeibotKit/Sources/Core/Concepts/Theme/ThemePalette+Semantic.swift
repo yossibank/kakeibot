@@ -142,7 +142,12 @@ private extension ThemePalette.HSL {
         let lightness = (high + low) / 2
 
         guard delta > 0 else {
-            self.init(hue: 0, saturation: 0, lightness: lightness)
+            self.init(
+                hue: 0,
+                saturation: 0,
+                lightness: lightness
+            )
+
             return
         }
 
@@ -156,7 +161,11 @@ private extension ThemePalette.HSL {
 
         let hue = (sector < 0 ? sector + 6 : sector) * 60
 
-        self.init(hue: hue, saturation: saturation, lightness: lightness)
+        self.init(
+            hue: hue,
+            saturation: saturation,
+            lightness: lightness
+        )
     }
 
     func lightness(by amount: Double) -> ThemePalette.HSL {

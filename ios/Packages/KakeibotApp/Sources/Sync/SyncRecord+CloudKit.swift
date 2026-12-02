@@ -17,7 +17,10 @@ extension SyncRecord {
             return nil
         }
 
-        self.init(key: key, values: values)
+        self.init(
+            key: key,
+            values: values
+        )
     }
 
     func record(
@@ -51,7 +54,10 @@ extension SyncKey {
 
         let id = String(parts[1])
 
-        self.init(table: table, id: id)
+        self.init(
+            table: table,
+            id: id
+        )
     }
 
     func recordID(in zoneID: CKRecordZone.ID) -> CKRecord.ID {
@@ -65,7 +71,10 @@ extension SyncRecordID {
             return nil
         }
 
-        self.init(key: key, zoneName: recordID.zoneID.zoneName)
+        self.init(
+            key: key,
+            zoneName: recordID.zoneID.zoneName
+        )
     }
 }
 

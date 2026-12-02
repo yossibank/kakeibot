@@ -22,13 +22,17 @@ public struct EntryCategoryDraft: NamedIconDraft, Hashable, Sendable {
         _ category: EntryCategory,
         icon: Icon
     ) {
-        self.init(kind: category.kind, name: category.name, mark: icon.mark, color: icon.color)
+        self.init(
+            kind: category.kind,
+            name: category.name,
+            mark: icon.mark,
+            color: icon.color
+        )
     }
 }
 
 public extension EntryCategoryDraft {
     typealias Mark = IconDraft.Mark
-
     typealias Problem = DraftProblem
 }
 

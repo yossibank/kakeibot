@@ -22,7 +22,10 @@ public struct YearMonth: Hashable, Sendable {
             return nil
         }
 
-        self.init(year: numbers[0], month: numbers[1])
+        self.init(
+            year: numbers[0],
+            month: numbers[1]
+        )
     }
 }
 

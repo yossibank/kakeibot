@@ -4,10 +4,10 @@ import FeatureModels
 import SwiftUI
 
 struct RecordsFilterSheet: View {
-    @Bindable var model: RecordsModel
-
     @Environment(\.dismiss) private var dismiss
     @Environment(\.themeStyle.corner) private var corner
+
+    let model: RecordsModel
 
     var body: some View {
         VStack(spacing: 20) {

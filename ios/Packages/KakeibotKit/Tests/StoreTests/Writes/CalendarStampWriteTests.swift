@@ -97,6 +97,11 @@ extension CalendarStampWriteTests.Setup {
 
         let shelf = try await database.shelfIconList().shelfIcons.map(\.iconId)
 
-        self.init(database: database, now: now, day: day, shelf: shelf)
+        self.init(
+            database: database,
+            now: now,
+            day: day,
+            shelf: shelf
+        )
     }
 }

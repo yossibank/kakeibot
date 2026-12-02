@@ -13,7 +13,10 @@ public struct RewardGoalDraft: Draft, Hashable, Sendable {
     }
 
     public init(_ goal: RewardGoal) {
-        self.init(name: goal.name, targetAmount: goal.targetAmount)
+        self.init(
+            name: goal.name,
+            targetAmount: goal.targetAmount
+        )
     }
 }
 

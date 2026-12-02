@@ -4,10 +4,9 @@ import FeatureModels
 import SwiftUI
 
 public struct AssetsView: View {
-    @Bindable var model: AssetsModel
-
     @Environment(\.themeStyle.corner) var corner
 
+    let model: AssetsModel
     let onOpenWallet: (Wallet.ID) -> Void
     let onOpenRecurring: (Recurring.ID) -> Void
     let onMarkReward: () -> Void

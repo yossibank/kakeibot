@@ -15,7 +15,6 @@ public extension TemplateListModel {
     }
 
     typealias Presented = SettingsBoardShown<EntryTemplate.ID, Destination>
-
     typealias Notices = SettingsBoardNotices<EntryTemplate.ID>
 
     @MainActor

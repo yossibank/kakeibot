@@ -132,7 +132,11 @@ extension ShelfIconWriteTests.Setup {
 
         try database.insertShelfIfEmpty(at: now)
 
-        self.init(database: database, now: now, draft: draft)
+        self.init(
+            database: database,
+            now: now,
+            draft: draft
+        )
     }
 
     func firstShelfIcon() async throws -> ShelfIcon {

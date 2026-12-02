@@ -206,6 +206,11 @@ extension WidgetEntryWriteTests.Setup {
             walletId: options.wallets[0].id
         )
 
-        self.init(database: database, now: now, today: today, draft: draft)
+        self.init(
+            database: database,
+            now: now,
+            today: today,
+            draft: draft
+        )
     }
 }

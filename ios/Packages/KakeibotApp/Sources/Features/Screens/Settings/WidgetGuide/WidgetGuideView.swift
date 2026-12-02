@@ -8,7 +8,10 @@ public struct WidgetGuideView: View {
     @State private var hintModel: SettingsHintModel
 
     public init(parts: ScreenParts) {
-        self.init(parts: parts, place: .home)
+        self.init(
+            parts: parts,
+            place: .home
+        )
     }
 
     init(

@@ -15,7 +15,6 @@ public extension CategoryListModel {
     }
 
     typealias Presented = SettingsBoardShown<EntryCategory.ID, Destination>
-
     typealias Notices = SettingsBoardNotices<EntryCategory.ID>
 
     @MainActor

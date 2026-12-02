@@ -19,9 +19,7 @@ public struct NotificationPermission: Sendable {
 
 public extension NotificationPermission {
     typealias Check = @Sendable () async -> NotificationAuthorization
-
     typealias Request = @Sendable () async -> Bool
-
     typealias Reschedule = @Sendable () async -> Void
 }
 

@@ -219,6 +219,9 @@ extension RecurringWriteTests.Setup {
             try recurring.insert(db)
         }
 
-        self.init(database: database, now: now)
+        self.init(
+            database: database,
+            now: now
+        )
     }
 }

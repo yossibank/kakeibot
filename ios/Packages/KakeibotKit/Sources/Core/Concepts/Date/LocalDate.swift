@@ -25,7 +25,10 @@ public struct LocalDate: Hashable, Sendable {
             return nil
         }
 
-        self.init(yearMonth: yearMonth, day: day)
+        self.init(
+            yearMonth: yearMonth,
+            day: day
+        )
     }
 
     public init?(_ text: String) {
@@ -36,7 +39,11 @@ public struct LocalDate: Hashable, Sendable {
             return nil
         }
 
-        self.init(year: numbers[0], month: numbers[1], day: numbers[2])
+        self.init(
+            year: numbers[0],
+            month: numbers[1],
+            day: numbers[2]
+        )
     }
 
     public init(

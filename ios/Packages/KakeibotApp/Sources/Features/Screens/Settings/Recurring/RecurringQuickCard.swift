@@ -4,8 +4,7 @@ import FeatureModels
 import SwiftUI
 
 struct RecurringQuickCard: View {
-    @Bindable var model: RecurringEditModel
-
+    let model: RecurringEditModel
     let onOpen: (RecurringEditSheet.Panel) -> Void
 
     var body: some View {

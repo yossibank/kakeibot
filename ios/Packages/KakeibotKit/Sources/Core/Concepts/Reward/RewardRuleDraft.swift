@@ -21,7 +21,11 @@ public struct RewardRuleDraft: Draft, Hashable, Sendable {
     ) {
         let iconDraft = IconDraft(icon)
 
-        self.init(name: rule.name, amount: rule.amount, icon: iconDraft)
+        self.init(
+            name: rule.name,
+            amount: rule.amount,
+            icon: iconDraft
+        )
     }
 }
 

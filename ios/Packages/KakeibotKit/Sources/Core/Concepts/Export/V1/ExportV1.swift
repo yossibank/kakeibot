@@ -175,7 +175,11 @@ extension ExportV1: Codable {
             throw ReadError.missingTransfer
         }
 
-        self.init(exportedAt: exportedAt, app: app, data: data)
+        self.init(
+            exportedAt: exportedAt,
+            app: app,
+            data: data
+        )
     }
 
     public func encode(to encoder: any Encoder) throws {

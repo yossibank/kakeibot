@@ -90,6 +90,10 @@ extension NoSpendDayWriteTests.Setup {
 
         try database.insertDefaultsIfEmpty(at: now)
 
-        self.init(database: database, now: now, date: date)
+        self.init(
+            database: database,
+            now: now,
+            date: date
+        )
     }
 }

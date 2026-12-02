@@ -52,6 +52,10 @@ extension ReviewSummary.Breakdown {
             byWallet[entry.walletId, default: 0] += entry.amount
         }
 
-        self.init(total: total, byCategory: byCategory, byWallet: byWallet)
+        self.init(
+            total: total,
+            byCategory: byCategory,
+            byWallet: byWallet
+        )
     }
 }

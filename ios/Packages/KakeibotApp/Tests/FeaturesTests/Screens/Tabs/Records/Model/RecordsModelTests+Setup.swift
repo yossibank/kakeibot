@@ -17,7 +17,11 @@ extension RecordsModelTests.Setup {
         let today = try #require(LocalDate("2026-10-17"))
 
         try database.insertDefaultsIfEmpty(at: Date())
-        self.init(database: database, today: today)
+
+        self.init(
+            database: database,
+            today: today
+        )
     }
 
     func save(

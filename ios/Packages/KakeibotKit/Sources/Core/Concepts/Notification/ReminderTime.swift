@@ -29,7 +29,10 @@ public struct ReminderTime: Hashable, Sendable {
             return nil
         }
 
-        self.init(hour: hour, minute: minute)
+        self.init(
+            hour: hour,
+            minute: minute
+        )
     }
 }
 

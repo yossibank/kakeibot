@@ -215,6 +215,9 @@ private extension SyncRecord {
 
         let key = SyncKey(table: table, id: row["record_id"])
 
-        self.init(key: key, values: values)
+        self.init(
+            key: key,
+            values: values
+        )
     }
 }

@@ -4,10 +4,9 @@ import FeatureModels
 import SwiftUI
 
 public struct HomeView: View {
-    @Bindable var model: HomeModel
-
     @State var layout = Layout()
 
+    let model: HomeModel
     let onUseTemplate: (EntryTemplate) -> Void
     let onShowAllTemplates: () -> Void
     let onOpenOrderMenu: (CGRect) -> Void

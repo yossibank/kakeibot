@@ -86,7 +86,10 @@ extension EntryItemSheet {
         model: EntryModel,
         isSlipOpen: Bool = false
     ) {
-        self.init(model: model, items: model.newItemModel(isSlipOpen: isSlipOpen))
+        self.init(
+            model: model,
+            items: model.newItemModel(isSlipOpen: isSlipOpen)
+        )
     }
 
     init(

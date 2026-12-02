@@ -39,7 +39,11 @@ extension Color {
         let green = Double((value >> 8) & 0xFF) / 255
         let blue = Double(value & 0xFF) / 255
 
-        self.init(red: red, green: green, blue: blue)
+        self.init(
+            red: red,
+            green: green,
+            blue: blue
+        )
     }
 
     init(semantic: ThemePalette.Semantic) {
@@ -121,6 +125,11 @@ extension UIColor {
         let green = CGFloat((value >> 8) & 0xFF) / 255
         let blue = CGFloat(value & 0xFF) / 255
 
-        self.init(red: red, green: green, blue: blue, alpha: 1)
+        self.init(
+            red: red,
+            green: green,
+            blue: blue,
+            alpha: 1
+        )
     }
 }

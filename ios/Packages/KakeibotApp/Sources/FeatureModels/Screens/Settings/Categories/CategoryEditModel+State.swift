@@ -80,6 +80,9 @@ public extension CategoryEditModel.State {
 
 extension CategoryEditModel.EditingTag {
     init(_ tag: EntryTag) {
-        self.init(id: UUID(), draft: EntryTagDraft(tag))
+        self.init(
+            id: UUID(),
+            draft: EntryTagDraft(tag)
+        )
     }
 }

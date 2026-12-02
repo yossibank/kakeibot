@@ -4,12 +4,11 @@ import FeatureModels
 import SwiftUI
 
 public struct RecordsView: View {
-    @Bindable var model: RecordsModel
-
     @State var layout = Layout()
 
     @FocusState var isSearchFocused: Bool
 
+    let model: RecordsModel
     let onOpenEntry: (Entry.ID) -> Void
     let onAddEntry: (LocalDate) -> Void
     let onOpenRecurring: (Recurring.ID) -> Void
