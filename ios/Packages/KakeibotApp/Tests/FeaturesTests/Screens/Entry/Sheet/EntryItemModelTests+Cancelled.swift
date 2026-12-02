@@ -142,6 +142,24 @@ extension EntryItemModelTests {
     }
 
     @Test
+    func keepsCancelledRowsWhileRowIsStruck() async throws {
+        let entry = try await EntryModelTests.newModel()
+        let items = entry.newItemModel()
+        entry.addItem(name: "牛乳", amount: 200)
+        entry.addItem(name: "パン", amount: 300)
+        items.remove(0, from: entry)
+
+        items.strike(0, in: entry)
+        items.restoreLast(in: entry)
+        let names = entry.state.items.list.map(\.name)
+        items.remove(0, from: entry)
+
+        #expect(names == ["パン"])
+        #expect(items.state.presented.cancelled.map(\.item.name) == ["牛乳", "パン"])
+        #expect(entry.state.items.list.isEmpty)
+    }
+
+    @Test
     func keepsRowIdsOfOtherRowsWhenRowsAreRemovedAndRestored() async throws {
         let entry = try await EntryModelTests.newModel()
 

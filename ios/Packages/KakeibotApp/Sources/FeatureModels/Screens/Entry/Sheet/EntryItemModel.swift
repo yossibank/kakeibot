@@ -174,7 +174,10 @@ public extension EntryItemModel {
     }
 
     func restoreLast(in entry: EntryModel) {
-        guard let removed = state.presented.cancelled.popLast() else {
+        guard
+            state.presented.struckRow == nil,
+            let removed = state.presented.cancelled.popLast()
+        else {
             return
         }
 
