@@ -6,7 +6,7 @@ import com.yossibank.kakeibot.store.database.AppDatabase
 import com.yossibank.kakeibot.store.database.observation
 import com.yossibank.kakeibot.store.database.read
 import com.yossibank.kakeibot.store.queries.types.RewardRuleList
-import com.yossibank.kakeibot.store.records.protocols.decoded
+import com.yossibank.kakeibot.store.records.interfaces.decoded
 import com.yossibank.kakeibot.store.records.rows.RewardLogTotal
 import com.yossibank.kakeibot.store.records.rows.RewardRuleRecord
 import com.yossibank.kakeibot.store.records.rows.rewardRule

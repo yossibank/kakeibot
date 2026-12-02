@@ -4,6 +4,8 @@ import re
 import sys
 
 PACKAGES = os.path.join("ios", "Packages")
+ANDROID = "android"
+APP_SCREENS = os.path.join("android", "app", "src", "main")
 FAIL_LIMIT = 400
 NOTICE_LIMIT = 300
 VALUE_TYPE_LIMIT = 80
@@ -21,6 +23,13 @@ EXTENSION = re.compile(
     r"^(?:@\w+(?:\([^)]*\))?\s+)*(?:(?:public|package|internal|fileprivate|private)\s+)?extension\s+"
     r"(?P<target>\[[^\]]*\]|[\w.]+)"
 )
+KOTLIN_FRAMES = {"State", "Input", "Output", "Fields", "Presented"}
+KOTLIN_STATE_PARTS = {"Fields", "Presented"}
+KOTLIN_OLD_OUTPUT = re.compile(r"^\w+(?:Model|Flow)Output[A-Z]\w*$")
+KOTLIN_OWNER = re.compile(r"(?:Model|Flow)(?=[A-Z])")
+KOTLIN_VIEW = re.compile(r"^(?P<screen>\w+?(?:View|Sheet))(?P<section>[A-Z]\w*)$")
+KOTLIN_NESTED_FRAME = re.compile(r"^    (?:(?:public|internal|private|data|final|open)\s+)*class\s+(?P<frame>State|Input|Output)\b", re.M)
+KOTLIN_MODIFIERS = r"^(?:(?:public|internal|private|data|final|open|sealed|abstract|enum|value|inline|@\w+)\s+)*"
 NESTED = re.compile(r"^\s{4}(?:@\w+(?:\([^)]*\))?\s+)*(?:(?:public|package|internal|fileprivate|private)\s+)?"
                     r"(?:(?:final|indirect)\s+)*(?:struct|class|enum|actor)\s+(?P<name>\w+)")
 
@@ -140,6 +149,12 @@ def model_notice(path, model, role, sizes):
 
 
 def check(root):
+    errors, notices = check_swift(root)
+    kotlin_errors, kotlin_notices = check_kotlin(root)
+    return errors + kotlin_errors, notices + kotlin_notices
+
+
+def check_swift(root):
     errors = []
     notices = []
     files = list(swift_files(root))
@@ -179,6 +194,140 @@ def check(root):
             base = base_of(path, owner, os.path.dirname(path), bases)
             base_name = os.path.splitext(os.path.basename(base))[0] if base else ""
             message = merge_notice(path, base, sizes, f"{base_name} のファイルに戻せる") if base else None
+
+        if message:
+            notices.append(f"{relative}:1: notice: {message}")
+
+    return errors, notices
+
+
+def kotlin_files(root):
+    for directory, folders, files in os.walk(os.path.join(root, ANDROID)):
+        folders[:] = sorted(folder for folder in folders if not folder.startswith(".") and folder != "build")
+
+        for name in sorted(files):
+            if name.endswith(".kt"):
+                yield os.path.join(directory, name)
+
+
+def is_test(relative):
+    parts = relative.split(os.sep)
+
+    if "src" not in parts[:-1]:
+        return True
+
+    source_set = parts[parts.index("src") + 1]
+    return source_set.startswith("test") or source_set.endswith("Test")
+
+
+def declares(path, name, kinds="class"):
+    pattern = re.compile(KOTLIN_MODIFIERS + rf"(?:{kinds})\s+{name}\b", re.M)
+
+    with open(path, encoding="utf-8") as file:
+        return bool(pattern.search(file.read()))
+
+
+def nested_frame(path):
+    with open(path, encoding="utf-8") as file:
+        match = KOTLIN_NESTED_FRAME.search(file.read())
+
+    return match.group("frame") if match else None
+
+
+def kotlin_owner(path, name, sizes):
+    """名前を、同じフォルダに本体のある <型>Model か <型>Flow と、残りの役割に分ける。"""
+    folder = os.path.dirname(path)
+
+    for match in KOTLIN_OWNER.finditer(name):
+        model = name[: match.end()]
+        framed = any(os.path.join(folder, f"{model}{frame}.kt") in sizes for frame in ("State", "Input", "Output"))
+
+        if os.path.join(folder, f"{model}.kt") in sizes and (model.endswith("Model") or framed):
+            return model, name[match.end():]
+
+    return None, None
+
+
+def acts_on_kotlin(path, model):
+    """モデルの本体に関数を足しているか。出す値だけの話題は <型>ModelOutput に戻す。"""
+    pattern = re.compile(r"^(?:(?:public|internal|private|suspend|inline)\s+)*fun\s+(?:<[^>]*>\s+)?" + model + r"\.", re.M)
+
+    with open(path, encoding="utf-8") as file:
+        return bool(pattern.search(file.read()))
+
+
+def kotlin_model_notice(path, model, role, sizes):
+    """画面のモデルの分けたファイルのうち、本体か枠に戻せる物を見る。"""
+    folder = os.path.dirname(path)
+    body = os.path.join(folder, f"{model}.kt")
+    state = os.path.join(folder, f"{model}State.kt")
+    output = os.path.join(folder, f"{model}Output.kt")
+    name = model + role
+
+    if role in KOTLIN_STATE_PARTS:
+        return merge_notice(path, state, sizes, f"{model}State に戻せる")
+
+    if role in KOTLIN_FRAMES:
+        return None
+
+    if declares(path, name, "class|interface|object"):
+        if sizes[path] > VALUE_TYPE_LIMIT:
+            return None
+
+        target = state if state in sizes else body
+        target_name = os.path.splitext(os.path.basename(target))[0]
+        return merge_notice(path, target, sizes, f"{VALUE_TYPE_LIMIT} 行までの値の型は {target_name} に戻せる")
+
+    if not acts_on_kotlin(path, model) and output in sizes:
+        return merge_notice(path, output, sizes, f"話題のファイルは {model}Output に戻せる")
+
+    return merge_notice(path, body, sizes, f"話題のファイルは {model} に戻せる")
+
+
+def kotlin_view_notice(path, relative, name, sizes):
+    """画面の区切りのファイルのうち、本体の画面に戻せる物を見る。"""
+    if not relative.startswith(APP_SCREENS + os.sep) or not (match := KOTLIN_VIEW.match(name)):
+        return None
+
+    screen = match.group("screen")
+    base = os.path.join(os.path.dirname(path), f"{screen}.kt")
+    return merge_notice(path, base, sizes, f"{screen} のファイルに戻せる") if base in sizes else None
+
+
+def check_kotlin(root):
+    errors = []
+    notices = []
+    files = list(kotlin_files(root))
+    sizes = {path: count(path) for path in files}
+
+    for path in files:
+        relative = os.path.relpath(path, root)
+        name = os.path.splitext(os.path.basename(path))[0]
+        test = is_test(relative)
+
+        if sizes[path] > FAIL_LIMIT:
+            errors.append(f"{relative}:1: error: 1 つのファイルは {FAIL_LIMIT} 行までにする（今は {sizes[path]} 行）")
+        elif sizes[path] > NOTICE_LIMIT and not test:
+            notices.append(f"{relative}:1: notice: {NOTICE_LIMIT} 行を超えた（{sizes[path]} 行）。分けるか、小さくできないかを見る")
+
+        if test:
+            continue
+
+        if name.endswith("Model") and (nested := nested_frame(path)):
+            errors.append(f"{relative}:1: error: {name} の中に {nested} を置かない。{name}{nested}.kt の {name}{nested} に分ける")
+
+        if KOTLIN_OLD_OUTPUT.match(name):
+            errors.append(f"{relative}:1: error: <型>ModelOutput<話題>.kt は使わない。話題の操作と出す値を <型>Model<話題>.kt にまとめる")
+
+        model, role = kotlin_owner(path, name, sizes)
+
+        if model and role in KOTLIN_FRAMES and not declares(path, name):
+            errors.append(f"{relative}:1: error: {name}.kt に class {name} が無い。枠のファイルは同じ名前の型を置く")
+
+        if model:
+            message = kotlin_model_notice(path, model, role, sizes)
+        else:
+            message = kotlin_view_notice(path, relative, name, sizes)
 
         if message:
             notices.append(f"{relative}:1: notice: {message}")

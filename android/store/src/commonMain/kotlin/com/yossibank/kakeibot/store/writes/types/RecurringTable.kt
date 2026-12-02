@@ -1,7 +1,7 @@
 package com.yossibank.kakeibot.store.writes.types
 
 import com.yossibank.kakeibot.core.concepts.recurring.Recurring
-import com.yossibank.kakeibot.store.records.protocols.SortableTable
+import com.yossibank.kakeibot.store.records.interfaces.SortableTable
 import com.yossibank.kakeibot.store.writes.methods.RecurringWriteError
 import com.yossibank.kakeibot.store.writes.methods.RecurringWriteException
 

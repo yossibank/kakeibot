@@ -47,7 +47,7 @@ internal fun VoiceText.amount(skipping: VoiceText.Span?): VoiceText.Found<Int>? 
         .filterNot { overlaps(it.span, skipping) }
         .mapNotNull { match ->
             VoiceText.number(match.groupValues[1])?.let { VoiceText.Found(it, match.span) }
-        }.lastOrNull { it.value in 1..MAX_AMOUNT }
+        }.lastOrNull { it.value in 1..maxAmount }
 
     if (withYen != null) {
         return withYen
@@ -58,7 +58,7 @@ internal fun VoiceText.amount(skipping: VoiceText.Span?): VoiceText.Found<Int>? 
         .filterNot { overlaps(it.span, skipping) }
         .mapNotNull { match ->
             match.groupValues[1].toIntOrNull()?.let { VoiceText.Found(it, match.span) }
-        }.lastOrNull { it.value in 1..MAX_AMOUNT }
+        }.lastOrNull { it.value in 1..maxAmount }
 
     if (withSign != null) {
         return withSign
@@ -69,7 +69,7 @@ internal fun VoiceText.amount(skipping: VoiceText.Span?): VoiceText.Found<Int>? 
         .filterNot { overlaps(it.span, skipping) }
         .mapNotNull { match ->
             match.groupValues[1].toIntOrNull()?.let { VoiceText.Found(it, match.span) }
-        }.firstOrNull { it.value in 1..MAX_AMOUNT }
+        }.firstOrNull { it.value in 1..maxAmount }
 }
 
 internal fun VoiceText.date(today: LocalDate): VoiceText.Found<LocalDate>? {
@@ -78,7 +78,7 @@ internal fun VoiceText.date(today: LocalDate): VoiceText.Found<LocalDate>? {
     daysAgoPattern.find(text)?.let { match ->
         val days = VoiceText.number(match.groupValues[1])
 
-        if (days != null && days <= MAX_DAYS_AGO) {
+        if (days != null && days <= maxDaysAgo) {
             return VoiceText.Found(today.adding(days = -days), match.span)
         }
     }
@@ -196,8 +196,8 @@ private fun recent(
     return LocalDate.of(yearMonth = today.yearMonth.adding(months = -1), day = day)
 }
 
-private const val MAX_AMOUNT = 999_999_999
-private const val MAX_DAYS_AGO = 60
+private const val maxAmount = 999_999_999
+private const val maxDaysAgo = 60
 
 private val yenPattern = Regex("([0-9〇零一二三四五六七八九十百千万]+)\\s*(?:円|えん)")
 private val signPattern = Regex("¥\\s*([0-9]+)")

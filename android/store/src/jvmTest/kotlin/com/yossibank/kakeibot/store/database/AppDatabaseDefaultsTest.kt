@@ -4,9 +4,9 @@ import com.yossibank.kakeibot.core.concepts.category.EntryCategory
 import com.yossibank.kakeibot.core.concepts.icon.Icon
 import com.yossibank.kakeibot.core.concepts.wallet.Wallet
 import com.yossibank.kakeibot.store.database.inMemory
-import com.yossibank.kakeibot.store.records.protocols.decoded
-import com.yossibank.kakeibot.store.records.protocols.storedValue
-import com.yossibank.kakeibot.store.records.protocols.unarchivedInOrder
+import com.yossibank.kakeibot.store.records.interfaces.decoded
+import com.yossibank.kakeibot.store.records.interfaces.storedValue
+import com.yossibank.kakeibot.store.records.interfaces.unarchivedInOrder
 import com.yossibank.kakeibot.store.records.rows.IconRecord
 import com.yossibank.kakeibot.store.records.rows.ShelfIconRecord
 import com.yossibank.kakeibot.store.records.rows.icon

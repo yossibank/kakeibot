@@ -22,7 +22,7 @@ fun Modifier.card(cornerRadius: Dp = 24.dp): Modifier {
         .background(Palette.card)
         .border(
             width = 1.dp,
-            color = Palette.accent.opacity(Emphasis.Muted),
+            color = Palette.accent.opacity(Emphasis.muted),
             shape = shape,
         )
 }

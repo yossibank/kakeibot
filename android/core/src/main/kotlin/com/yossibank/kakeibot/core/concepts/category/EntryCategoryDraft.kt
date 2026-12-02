@@ -85,6 +85,6 @@ data class EntryCategoryDraft(
         get() = name.trim()
 
     companion object {
-        val maxTextLength = IconDraft.MAX_TEXT_LENGTH
+        val maxTextLength = IconDraft.maxTextLength
     }
 }

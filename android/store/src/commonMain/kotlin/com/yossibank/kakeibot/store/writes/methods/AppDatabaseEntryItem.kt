@@ -7,8 +7,8 @@ import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.store.database.AppDatabase
 import com.yossibank.kakeibot.store.database.read
 import com.yossibank.kakeibot.store.database.write
-import com.yossibank.kakeibot.store.records.protocols.decoded
-import com.yossibank.kakeibot.store.records.protocols.storedValue
+import com.yossibank.kakeibot.store.records.interfaces.decoded
+import com.yossibank.kakeibot.store.records.interfaces.storedValue
 import com.yossibank.kakeibot.store.records.rows.EntryItemRecord
 import com.yossibank.kakeibot.store.records.rows.ItemNameRecord
 import com.yossibank.kakeibot.store.records.rows.entryItem

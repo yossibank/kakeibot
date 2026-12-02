@@ -51,15 +51,11 @@ import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.BalanceLine
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.afterLine
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.amount
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.currentLine
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.icon
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.idleAfterLine
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.isOverSourceBalance
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.swapWallets
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.toWallet
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.wallet
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.walletTitle
 import com.yossibank.kakeibot.featuremodels.shared.amount.AmountText
 import com.yossibank.kakeibot.featuremodels.shared.entrylist.EntryText
 import com.yossibank.kakeibot.core.concepts.icon.Icon as EntryIcon
@@ -99,12 +95,12 @@ internal fun EntryTransferPanel(model: EntryModel) {
 
 @Composable
 private fun LinkLine() {
-    val link = Palette.accent.opacity(Emphasis.Medium)
+    val link = Palette.accent.opacity(Emphasis.medium)
 
     Canvas(
         modifier = Modifier
             .padding(start = 16.dp)
-            .width(ICON_SIZE)
+            .width(iconSize)
             .fillMaxHeight(),
     ) {
         drawLine(
@@ -128,7 +124,7 @@ private fun SwapButton(onSwap: () -> Unit) {
             .background(Palette.card)
             .border(
                 width = 1.dp,
-                color = Palette.accent.opacity(Emphasis.Medium),
+                color = Palette.accent.opacity(Emphasis.medium),
                 shape = CircleShape,
             ).clickable(onClick = onSwap),
         contentAlignment = Alignment.Center,
@@ -153,7 +149,7 @@ private fun Flow(
         modifier = modifier
             .height(24.dp)
             .clip(CircleShape)
-            .background(Palette.accent.opacity(Emphasis.Subtle))
+            .background(Palette.accent.opacity(Emphasis.subtle))
             .padding(horizontal = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -169,7 +165,7 @@ private fun Flow(
             FittedText(
                 text = AmountText.text(amount),
                 color = Palette.accentStrong,
-                style = textFont(size = FontSize.Caption),
+                style = textFont(size = FontSize.caption),
             )
         }
     }
@@ -196,11 +192,11 @@ private fun WalletCard(
             .background(Palette.card)
             .border(
                 width = 1.dp,
-                color = Palette.accent.opacity(Emphasis.Medium),
+                color = Palette.accent.opacity(Emphasis.medium),
                 shape = shape,
             ).clickable {
                 model.state.focus(
-                    if (isSource) EntryModel.Field.Wallet else EntryModel.Field.ToWallet,
+                    if (isSource) EntryModel.Field.wallet else EntryModel.Field.toWallet,
                 )
             }.padding(
                 start = 16.dp,
@@ -242,12 +238,12 @@ private fun CardIcon(icon: EntryIcon?) {
 
     Box(
         modifier = Modifier
-            .size(ICON_SIZE)
+            .size(iconSize)
             .clip(iconShape)
-            .background(tint.opacity(Emphasis.Subtle))
+            .background(tint.opacity(Emphasis.subtle))
             .border(
                 width = 1.5.dp,
-                color = tint.opacity(Emphasis.Medium),
+                color = tint.opacity(Emphasis.medium),
                 shape = iconShape,
             ),
         contentAlignment = Alignment.Center,
@@ -282,7 +278,7 @@ private fun RowScope.CardInfo(
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             style = textFont(
-                size = FontSize.Small,
+                size = FontSize.small,
                 weight = FontWeight.Bold,
             ),
         )
@@ -323,7 +319,7 @@ private fun RoleTag(
     } else {
         Modifier.border(
             width = 1.dp,
-            color = Palette.accent.opacity(Emphasis.Medium),
+            color = Palette.accent.opacity(Emphasis.medium),
             shape = CircleShape,
         )
     }
@@ -338,7 +334,7 @@ private fun RoleTag(
             text = title,
             color = if (isSource) Palette.backgroundBottom else Palette.accent,
             style = textFont(
-                size = FontSize.Micro,
+                size = FontSize.micro,
                 weight = FontWeight.Bold,
             ),
         )
@@ -357,15 +353,15 @@ private fun BalanceText(
         FittedText(
             text = line.title,
             color = color,
-            style = textFont(size = FontSize.Caption),
+            style = textFont(size = FontSize.caption),
         )
 
         FittedText(
             text = AmountText.text(line.amount.toInt()),
             color = color,
-            style = displayFont(size = FontSize.Small),
+            style = displayFont(size = FontSize.small),
         )
     }
 }
 
-private val ICON_SIZE = 44.dp
+private val iconSize = 44.dp

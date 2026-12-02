@@ -2,18 +2,15 @@ package com.yossibank.kakeibot.featuremodels.screens.entry.voice
 
 import android.content.Context
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
 import com.yossibank.kakeibot.core.concepts.voice.VoiceReading
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.undo
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.voiceHints
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.voiceReading
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenClock
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenPerforming
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenWait
-import com.yossibank.kakeibot.featuremodels.shared.model.UndoNotice
 import com.yossibank.kakeibot.featuremodels.shared.model.perform
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -26,9 +23,9 @@ class EntryVoiceFlow internal constructor(
     sleep: suspend (Long) -> Unit,
     silenceMillis: Long,
 ) : ScreenPerforming {
-    val state = State(wait)
-    val input = Input(isAvailable, silenceMillis)
-    val output = Output(state)
+    val state = EntryVoiceFlowState(wait)
+    val input = EntryVoiceFlowInput(isAvailable, silenceMillis)
+    val output = EntryVoiceFlowOutput(state)
 
     private val runtime = Runtime()
 
@@ -48,7 +45,7 @@ class EntryVoiceFlow internal constructor(
         makeSource = { EntryVoiceRecognizer.make(context) },
         wait = wait,
         sleep = { millis -> delay(millis) },
-        silenceMillis = SILENCE_MILLIS,
+        silenceMillis = defaultSilenceMillis,
     )
 
     sealed interface Phase {
@@ -75,66 +72,6 @@ class EntryVoiceFlow internal constructor(
         fun started(at: Long): Silence = copy(startedAt = at)
 
         fun cleared(): Silence = copy(startedAt = null)
-    }
-
-    data class Rounds(
-        val starts: Int = 0,
-        val ends: Int = 0,
-    ) {
-        fun started(): Rounds = copy(starts = starts + 1)
-
-        fun ended(): Rounds = copy(ends = ends + 1)
-    }
-
-    class Notices(
-        wait: ScreenWait,
-    ) {
-        val result = UndoNotice<EntryVoiceResult>(wait)
-    }
-
-    class State(
-        wait: ScreenWait,
-    ) {
-        val notices = Notices(wait)
-
-        var phase: Phase by mutableStateOf(Phase.Idle)
-            private set
-
-        var rounds: Rounds by mutableStateOf(Rounds())
-            private set
-
-        fun start() {
-            phase = Phase.Listening()
-            rounds = rounds.started()
-        }
-
-        fun finish(transcript: String) {
-            phase = Phase.Reading(transcript = transcript)
-            rounds = rounds.ended()
-        }
-
-        fun countEnd() {
-            rounds = rounds.ended()
-        }
-
-        fun move(to: Phase) {
-            phase = to
-        }
-    }
-
-    class Input(
-        val isAvailable: Boolean,
-        val silenceMillis: Long,
-    )
-
-    class Output(
-        private val state: State,
-    ) {
-        val isActive: Boolean
-            get() = state.phase != Phase.Idle
-
-        val listening: Phase.Listening?
-            get() = state.phase as? Phase.Listening
     }
 
     private class Dependencies(
@@ -165,7 +102,7 @@ class EntryVoiceFlow internal constructor(
         val source = dependencies.makeSource() ?: return
 
         clearNotice()
-        model.state.focus(EntryModel.Field.Amount)
+        model.state.focus(EntryModel.Field.amount)
         runtime.source = source
 
         runtime.session = Session(
@@ -287,7 +224,7 @@ class EntryVoiceFlow internal constructor(
 
     private fun fail(error: Int) {
         val outcome = EntryVoiceSpeech.outcome(error = error) {
-            runtime.source?.download() ?: EntryVoiceResult.Outcome.Unsupported
+            runtime.source?.download() ?: EntryVoiceResult.Outcome.unsupported
         }
 
         reset()
@@ -309,7 +246,7 @@ class EntryVoiceFlow internal constructor(
     private fun follow(level: Float) {
         val listening = output.listening ?: return
 
-        if (level >= VOICE_LEVEL) {
+        if (level >= voiceLevel) {
             runtime.silenceJob?.cancel()
             runtime.silenceJob = null
 
@@ -358,10 +295,10 @@ class EntryVoiceFlow internal constructor(
     }
 
     private companion object {
-        const val SILENCE_MILLIS = 1_000L
-        const val VOICE_LEVEL = 0.2f
-        const val LEVEL_COUNT = 16
+        const val defaultSilenceMillis = 1_000L
+        const val voiceLevel = 0.2f
+        const val levelCount = 16
 
-        val quietLevels: List<Float> = List(LEVEL_COUNT) { 0f }
+        val quietLevels: List<Float> = List(levelCount) { 0f }
     }
 }

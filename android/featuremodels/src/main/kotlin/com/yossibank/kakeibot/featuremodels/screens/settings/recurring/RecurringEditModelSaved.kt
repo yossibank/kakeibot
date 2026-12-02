@@ -20,8 +20,8 @@ internal data class RecurringEditModelSaved(
     val isCountAuto: Boolean,
     val manualFinal: Int?,
 ) {
-    val fields: RecurringEditModel.Fields
-        get() = RecurringEditModel.Fields(
+    val fields: RecurringEditModelState.Fields
+        get() = RecurringEditModelState.Fields(
             form = form.form,
             isHolidayShiftChosen = isHolidayShiftChosen,
         )

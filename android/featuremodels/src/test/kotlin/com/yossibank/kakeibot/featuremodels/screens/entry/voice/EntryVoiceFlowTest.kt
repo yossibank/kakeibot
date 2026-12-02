@@ -1,21 +1,19 @@
 package com.yossibank.kakeibot.featuremodels.screens.entry.voice
 
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.amount
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.isDateFromVoice
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.isMemoFromVoice
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.isWalletFromVoice
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.loadedModel
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.store
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.wallets
 import com.yossibank.kakeibot.featuremodels.screens.entry.voice.EntryVoiceResult.Outcome
 import com.yossibank.kakeibot.featuremodels.shared.model.UndoNotice
 import com.yossibank.kakeibot.featuremodels.support.FakeVoiceClock
 import com.yossibank.kakeibot.featuremodels.support.FakeVoiceSource
 import com.yossibank.kakeibot.featuremodels.support.ManualWait
-import com.yossibank.kakeibot.featuremodels.support.VOICE_SILENCE_MILLIS
 import com.yossibank.kakeibot.featuremodels.support.modelTest
 import com.yossibank.kakeibot.featuremodels.support.voiceFlow
+import com.yossibank.kakeibot.featuremodels.support.voiceSilenceMillis
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -64,7 +62,7 @@ class EntryVoiceFlowTest {
         assertTrue(model.output.isDateFromVoice)
         assertTrue(model.output.isWalletFromVoice)
         assertTrue(model.output.isMemoFromVoice)
-        assertEquals(Outcome.Applied, flow.state.notices.result.current?.outcome)
+        assertEquals(Outcome.applied, flow.state.notices.result.current?.outcome)
         assertEquals(4, flow.state.notices.result.current?.count)
         assertEquals("声から 4 つ入れました", flow.state.notices.result.current?.title)
         assertEquals(EntryVoiceFlow.Phase.Idle, flow.state.phase)
@@ -91,8 +89,8 @@ class EntryVoiceFlowTest {
 
         assertEquals(0, model.output.amount)
         assertEquals(setup.today.adding(days = -1), model.state.fields.form.date)
-        assertEquals(EntryModel.Field.Amount, model.state.focus.field)
-        assertEquals(Outcome.MissingAmount, flow.state.notices.result.current?.outcome)
+        assertEquals(EntryModel.Field.amount, model.state.focus.field)
+        assertEquals(Outcome.missingAmount, flow.state.notices.result.current?.outcome)
         assertEquals("「昨日のコンビニ」", flow.state.notices.result.current?.message)
         assertEquals(false, flow.state.notices.result.current?.canUndo)
         assertNull(flow.state.notices.result.current?.undo)
@@ -106,7 +104,7 @@ class EntryVoiceFlowTest {
         flow.start(model, today = setup.today)
         flow.finish()
 
-        assertEquals(Outcome.Unheard, flow.state.notices.result.current?.outcome)
+        assertEquals(Outcome.unheard, flow.state.notices.result.current?.outcome)
         assertEquals("聞き取れませんでした", flow.state.notices.result.current?.title)
         assertNull(flow.state.notices.result.current?.message)
         assertEquals(EntryVoiceFlow.Phase.Idle, flow.state.phase)
@@ -122,7 +120,7 @@ class EntryVoiceFlowTest {
         flow.start(model, today = setup.today)
         source.say("500円")
         runCurrent()
-        clock.advance(millis = VOICE_SILENCE_MILLIS)
+        clock.advance(millis = voiceSilenceMillis)
         runCurrent()
 
         assertEquals(EntryVoiceFlow.Phase.Idle, flow.state.phase)
@@ -168,7 +166,7 @@ class EntryVoiceFlowTest {
         flow.cancel()
 
         assertNull(before)
-        assertEquals(VOICE_SILENCE_MILLIS, flow.input.silenceMillis)
+        assertEquals(voiceSilenceMillis, flow.input.silenceMillis)
         assertNotNull(first)
         assertNull(cleared)
         assertNotNull(second)
@@ -188,7 +186,7 @@ class EntryVoiceFlowTest {
         source.hear(0f)
         val counting = flow.output.listening?.silence?.startedAt != null
         runCurrent()
-        clock.advance(millis = VOICE_SILENCE_MILLIS)
+        clock.advance(millis = voiceSilenceMillis)
         runCurrent()
 
         assertTrue(counting)

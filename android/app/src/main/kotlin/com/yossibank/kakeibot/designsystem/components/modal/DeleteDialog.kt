@@ -39,7 +39,7 @@ fun DeleteDialog(
                 text = title,
                 color = Palette.text,
                 style = textFont(
-                    size = FontSize.Body,
+                    size = FontSize.body,
                     weight = FontWeight.SemiBold,
                 ),
             )

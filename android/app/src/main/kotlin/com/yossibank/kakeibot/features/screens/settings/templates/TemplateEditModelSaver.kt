@@ -5,7 +5,6 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import com.yossibank.kakeibot.core.concepts.entry.EntryTemplateDraft
 import com.yossibank.kakeibot.featuremodels.screens.settings.templates.TemplateEditModel
-import com.yossibank.kakeibot.featuremodels.screens.settings.templates.saved
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
 
 @Composable

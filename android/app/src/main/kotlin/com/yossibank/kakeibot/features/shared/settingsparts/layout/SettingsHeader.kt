@@ -44,7 +44,7 @@ fun SettingsHeader(
                 .padding(horizontal = 56.dp),
             color = Palette.accentStrong,
             textAlign = TextAlign.Center,
-            style = displayFont(size = FontSize.Headline),
+            style = displayFont(size = FontSize.headline),
         )
 
         Box(modifier = Modifier.align(Alignment.CenterEnd)) {

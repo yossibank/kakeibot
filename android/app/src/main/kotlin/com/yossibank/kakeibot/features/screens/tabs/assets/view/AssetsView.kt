@@ -1,23 +1,16 @@
 package com.yossibank.kakeibot.features.screens.tabs.assets.view
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
 import com.yossibank.kakeibot.designsystem.components.icon.IconTile
@@ -56,7 +49,7 @@ fun AssetsView(
             Text(
                 text = "資産",
                 color = Palette.accentStrong,
-                style = displayFont(size = FontSize.Headline),
+                style = displayFont(size = FontSize.headline),
             )
         }
 
@@ -100,7 +93,7 @@ private fun TotalCard(model: AssetsModel) {
         AmountText(
             amount = model.output.total.clamped,
             style = displayFont(
-                size = FontSize.LargeTitle,
+                size = FontSize.largeTitle,
                 weight = FontWeight.Bold,
             ),
             color = Palette.accentStrong,
@@ -109,7 +102,7 @@ private fun TotalCard(model: AssetsModel) {
         FittedText(
             text = model.output.breakdownText,
             color = Palette.subtext,
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
 
         Hairline()
@@ -119,13 +112,13 @@ private fun TotalCard(model: AssetsModel) {
                 text = "純資産",
                 modifier = Modifier.weight(1f),
                 color = Palette.subtext,
-                style = textFont(style = FontTextStyle.Caption),
+                style = textFont(style = FontTextStyle.caption),
             )
 
             AmountText(
                 amount = model.output.netWorth.clamped,
                 style = displayFont(
-                    size = FontSize.Body,
+                    size = FontSize.body,
                     weight = FontWeight.SemiBold,
                 ),
                 color = if (model.output.netWorth < 0) Palette.rose else Palette.text,
@@ -183,19 +176,19 @@ private fun WalletRow(row: AssetsModel.Row) {
             FittedText(
                 text = row.name,
                 color = Palette.text,
-                style = textFont(style = FontTextStyle.Subheadline),
+                style = textFont(style = FontTextStyle.subheadline),
             )
 
             Text(
                 text = row.kind.title,
                 color = Palette.subtext,
-                style = textFont(style = FontTextStyle.Caption),
+                style = textFont(style = FontTextStyle.caption),
             )
         }
 
         AmountText(
             amount = row.balance.clamped,
-            style = displayFont(size = FontSize.Body),
+            style = displayFont(size = FontSize.body),
             color = if (row.balance < 0) Palette.rose else Palette.text,
         )
     }
@@ -211,7 +204,7 @@ private fun Caption(
         modifier = modifier,
         color = Palette.accent,
         style = textFont(
-            style = FontTextStyle.Caption,
+            style = FontTextStyle.caption,
             weight = FontWeight.SemiBold,
         ),
     )

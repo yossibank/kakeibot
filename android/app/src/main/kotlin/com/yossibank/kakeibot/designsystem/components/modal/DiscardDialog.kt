@@ -37,7 +37,7 @@ fun DiscardDialog(
                 text = "保存せずに閉じますか",
                 color = Palette.text,
                 style = textFont(
-                    size = FontSize.Body,
+                    size = FontSize.body,
                     weight = FontWeight.SemiBold,
                 ),
             )

@@ -4,8 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import com.yossibank.kakeibot.featuremodels.screens.main.MainModel
-import com.yossibank.kakeibot.featuremodels.screens.main.restore
-import com.yossibank.kakeibot.featuremodels.screens.main.saved
 
 @Composable
 internal fun rememberMainModel(): MainModel = rememberSaveable(saver = saver) { MainModel() }

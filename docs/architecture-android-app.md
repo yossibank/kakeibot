@@ -77,7 +77,8 @@ iOS も Android も、画面のモデルは見た目の部品のモジュール�
 | `AppModel` の形 | 画面のモデルと同じ `state`・`input`・`runtime`・`dependencies` を持つ。`:app` の中なので、値は `private set` にして関数から書く |
 | 連動する値 | `private set` にして、`State` の関数で一緒に書き換える |
 | 操作の置き場所 | 状態だけを変える操作は `State` の関数に置く。DB や `output` が要る操作は、モデルの関数に置く |
-| 分けたファイル | `Output` の計算は、`EntryModelOutputText.kt` のように拡張プロパティのファイルへ出す |
+| 分けたファイル | 枠は、`EntryModelState.kt` の `class EntryModelState` のように分ける。決まりは [architecture-naming](architecture-naming.md#kotlin-のファイル) にある |
+| 見えるかどうか | 1 つのファイルだけが使う関数と値は `private` にする。話題のファイルや枠のファイルから呼ぶ物だけを `internal` にする |
 | 画面からの読み方 | `model.state.x`・`model.input.x`・`model.output.x` の形で読む。モデルに転送のプロパティを足さない |
 | 入力の下書き | 1 つの `data class` にまとめ、`fields.form` に持つ。`EntryForm`・`RecurringEditForm`・`EntryTemplateDraft` が当たる |
 | 下書きの決まり | 書き換えは `State` の `update` に通す。口座・カテゴリ・日付を変えた時の消し込みは、下書きの型の関数に置く |
@@ -106,7 +107,8 @@ iOS も Android も、画面のモデルは見た目の部品のモジュール�
 | 行き先の日付 | 入力の行き先は、`MainModel.Sheet.Entry` の `date` に入れる。`EntrySheet` が `EntryModel` に渡す |
 | 入口の状態の引き継ぎ | `appfeature/main/` の `rememberMainModel` が、タブとシートを保存する。保存の形は `MainModel` の `saved` と `restore` にある |
 | 入力を持つモデルは Saver で残す | 画面を作り直しても、打った値を残す。`fields` を持つモデルは、`:app` の `remember<名前>Model` で作る |
-| 入力の保存の形 | モデルの隣の `<名前>Saved.kt` の `saved` が、`fields` と金額を JSON の文字にする。DB から読んだ `input` は残さない |
+| 入力の保存の形 | モデルの `saved` が、`fields` と金額を JSON の文字にする。DB から読んだ `input` は残さない |
+| 保存の型 | `<名前>ModelSaved` は本体のファイルに置く。80 行を超えたら `<名前>ModelSaved.kt` に分ける |
 | 入力の読み戻し | 文字をモデルの `saved` の引数に渡す。`load` が DB を読んで `baseline` を決めた後に当てるので、変えたかの判定はそのままである |
 | 残さない入力 | `RecordsModel` の選んだ日と、`RecurringListModel` の並べ替えの途中。どちらも打った値ではない |
 | 残さない子のモデル | 品目のシートの `EntryItemModel` は親が作るので、作り直すとシートは閉じる |

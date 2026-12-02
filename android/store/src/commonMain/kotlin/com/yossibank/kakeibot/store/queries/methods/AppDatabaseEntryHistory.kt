@@ -4,7 +4,7 @@ import com.yossibank.kakeibot.store.database.AppDatabase
 import com.yossibank.kakeibot.store.database.read
 import com.yossibank.kakeibot.store.database.write
 import com.yossibank.kakeibot.store.queries.types.EntryHistory
-import com.yossibank.kakeibot.store.records.protocols.decoded
+import com.yossibank.kakeibot.store.records.interfaces.decoded
 import com.yossibank.kakeibot.store.records.rows.EntryRecord
 import com.yossibank.kakeibot.store.records.rows.entry
 import com.yossibank.kakeibot.store.records.settingkeys.SettingKey

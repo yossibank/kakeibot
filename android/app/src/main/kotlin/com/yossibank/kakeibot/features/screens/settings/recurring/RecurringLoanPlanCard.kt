@@ -65,7 +65,7 @@ fun RecurringLoanPlanCard(
                 AmountText(
                     amount = finalAmount,
                     style = textFont(
-                        style = FontTextStyle.Subheadline,
+                        style = FontTextStyle.subheadline,
                         weight = FontWeight.SemiBold,
                     ),
                     color = Palette.text,
@@ -99,7 +99,7 @@ private fun Summary(
             AmountText(
                 amount = total.clamped,
                 style = displayFont(
-                    size = FontSize.Title,
+                    size = FontSize.title,
                     weight = FontWeight.Bold,
                 ),
                 color = Palette.accentStrong,
@@ -116,7 +116,7 @@ private fun Summary(
                 text = "${end.year}年${end.month}月",
                 color = Palette.text,
                 style = textFont(
-                    style = FontTextStyle.Subheadline,
+                    style = FontTextStyle.subheadline,
                     weight = FontWeight.SemiBold,
                 ),
             )
@@ -138,7 +138,7 @@ private fun Note(
             text = note,
             modifier = Modifier.weight(1f),
             color = if (model.output.balanceGap == null) Palette.subtext else Palette.amber,
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
 
         if (!model.output.usesAutoCount && model.output.autoPlan != null) {
@@ -147,7 +147,7 @@ private fun Note(
                 modifier = Modifier.clickable(onClick = onMatch),
                 color = Palette.accent,
                 style = textFont(
-                    size = FontSize.Caption,
+                    size = FontSize.caption,
                     weight = FontWeight.Bold,
                 ),
             )
@@ -164,7 +164,7 @@ private fun Caption(
         text = text,
         modifier = modifier,
         color = Palette.subtext,
-        style = textFont(style = FontTextStyle.Caption),
+        style = textFont(style = FontTextStyle.caption),
     )
 }
 

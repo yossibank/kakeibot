@@ -2,8 +2,8 @@ package com.yossibank.kakeibot.store.writes.types
 
 import com.yossibank.kakeibot.core.concepts.icon.IconDraft
 import com.yossibank.kakeibot.core.concepts.icon.ShelfIcon
-import com.yossibank.kakeibot.store.records.protocols.IconBackedTable
-import com.yossibank.kakeibot.store.records.protocols.decoded
+import com.yossibank.kakeibot.store.records.interfaces.IconBackedTable
+import com.yossibank.kakeibot.store.records.interfaces.decoded
 import com.yossibank.kakeibot.store.records.rows.ShelfIconRecord
 import com.yossibank.kakeibot.store.records.rows.record
 import com.yossibank.kakeibot.store.records.rows.shelfIcon

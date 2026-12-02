@@ -60,6 +60,8 @@ iOS で分けたファイルと変えた名前のうち、次のものは Androi
 
 Android の `SortableRecord`・`ArchivableRecord` は、行の列だけを表す。iOS の同じ名前のプロトコルとは役割が違う。
 
+iOS が外に見せる `Sortable`・`Hidable`・`Archivable` は、値の型に付けるプロトコルである。Android は、書き込みの束ねの `SortableTable` などが同じ役をする。値の型に付けないので、名前は `Table` で終え、`store/records/interfaces/` に置く。
+
 表ごとの読み出し・挿入・全消しは、`records/rows/` の各ファイルにある一覧にまとめる。一覧は `walletTable` など小文字で始まる値で、型は `TableBinding` である。書き出しの読み戻しと、削除の取り消しは、この一覧を順に回す。
 
 > [!NOTE]

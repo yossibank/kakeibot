@@ -1,30 +1,31 @@
 package com.yossibank.kakeibot.features.screens.settings.menu
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.R
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
-import com.yossibank.kakeibot.core.concepts.date.MonthStartDay
 import com.yossibank.kakeibot.core.concepts.date.Weekday
 import com.yossibank.kakeibot.core.concepts.recurring.Recurring
 import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.designsystem.components.notice.NoticeBanner
 import com.yossibank.kakeibot.designsystem.components.surface.card
+import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
+import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.menu.SettingsMenuModel
 import com.yossibank.kakeibot.featuremodels.screens.settings.menu.SettingsMenuModel.Screen
+import com.yossibank.kakeibot.featuremodels.shared.datechoice.shortName
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
 import com.yossibank.kakeibot.featuremodels.shared.model.perform
 import com.yossibank.kakeibot.features.screens.settings.budgets.BudgetListView
@@ -34,12 +35,11 @@ import com.yossibank.kakeibot.features.screens.settings.recurring.RecurringListV
 import com.yossibank.kakeibot.features.shared.settingsparts.hint.SettingsHintButton
 import com.yossibank.kakeibot.features.shared.settingsparts.hint.SettingsIntroCard
 import com.yossibank.kakeibot.features.shared.settingsparts.hint.SettingsIntroNote
+import com.yossibank.kakeibot.features.shared.settingsparts.input.ChoiceChip
 import com.yossibank.kakeibot.features.shared.settingsparts.input.SettingsRow
 import com.yossibank.kakeibot.features.shared.settingsparts.layout.SettingsDivider
 import com.yossibank.kakeibot.features.shared.settingsparts.layout.SettingsFrame
-import com.yossibank.kakeibot.features.shared.settingsparts.layout.SettingsHeader
 import com.yossibank.kakeibot.features.shared.settingsparts.layout.SettingsNote
-import kotlinx.coroutines.CancellationException
 
 @Composable
 fun SettingsMenuSheet(
@@ -51,7 +51,7 @@ fun SettingsMenuSheet(
     val model = remember(parts) {
         SettingsMenuModel(
             parts = parts,
-            screen = if (openRecurring != null) Screen.Recurrings else Screen.Menu,
+            screen = if (openRecurring != null) Screen.recurrings else Screen.menu,
         )
     }
 
@@ -63,8 +63,8 @@ fun SettingsMenuSheet(
 
     fun back() {
         when (screen) {
-            Screen.Menu -> onClose()
-            else -> model.state.open(Screen.Menu)
+            Screen.menu -> onClose()
+            else -> model.state.open(Screen.menu)
         }
     }
 
@@ -77,7 +77,7 @@ fun SettingsMenuSheet(
         onBack = ::back,
     )
 
-    if (screen == Screen.Budgets) {
+    if (screen == Screen.budgets) {
         BudgetListView(
             parts = parts,
             today = today,
@@ -85,13 +85,51 @@ fun SettingsMenuSheet(
         )
     }
 
-    if (screen == Screen.Recurrings) {
+    if (screen == Screen.recurrings) {
         RecurringListView(
             parts = parts,
             today = today,
             onBack = ::back,
             opening = openRecurring,
         )
+    }
+}
+
+val Weekday.title: String
+    get() = "${shortName}曜日"
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun SettingsMenuWeekStart(
+    selection: Weekday,
+    onSelect: (Weekday) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .card()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            text = "カレンダーの左端の曜日と、振り返りの 1 週間の区切りに使います。",
+            color = Palette.subtext,
+            style = textFont(style = FontTextStyle.footnote),
+        )
+
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Weekday.week(startingOn = Weekday.sunday).forEach { weekday ->
+                ChoiceChip(
+                    title = weekday.title,
+                    isSelected = weekday == selection,
+                    onSelect = { onSelect(weekday) },
+                )
+            }
+        }
     }
 }
 
@@ -104,11 +142,11 @@ private fun SettingsMenuFrame(
 ) {
     SettingsFrame(
         title = screen.title,
-        isRoot = screen == Screen.Menu,
+        isRoot = screen == Screen.menu,
         onBack = onBack,
         followsKeyboard = true,
         trailing = {
-            if (screen == Screen.MonthStart) {
+            if (screen == Screen.monthStart) {
                 SettingsHintButton(
                     fold = model.input.monthStartHint,
                     model = model,
@@ -138,11 +176,11 @@ private fun SettingsMenuPage(
     today: LocalDate,
 ) {
     when (screen) {
-        Screen.Menu -> {
+        Screen.menu -> {
             SettingsMenuList(model = model)
         }
 
-        Screen.MonthStart -> {
+        Screen.monthStart -> {
             SettingsIntroCard(
                 icon = R.drawable.ic_calendar,
                 headline = "給料日に合わせて" to "1 か月を数えられます",
@@ -162,14 +200,14 @@ private fun SettingsMenuPage(
             )
         }
 
-        Screen.WeekStart -> {
+        Screen.weekStart -> {
             SettingsMenuWeekStart(
                 selection = model.input.weekStart,
                 onSelect = { weekday -> model.perform { it.choose(weekStart = weekday) } },
             )
         }
 
-        Screen.Budgets, Screen.Recurrings -> {}
+        Screen.budgets, Screen.recurrings -> {}
     }
 }
 
@@ -185,7 +223,7 @@ private fun SettingsMenuList(model: SettingsMenuModel) {
         SettingsRow(
             title = "予算",
             value = "",
-            onSelect = { model.state.open(Screen.Budgets) },
+            onSelect = { model.state.open(Screen.budgets) },
         )
 
         SettingsDivider()
@@ -193,7 +231,7 @@ private fun SettingsMenuList(model: SettingsMenuModel) {
         SettingsRow(
             title = "固定費",
             value = "${model.input.recurringCount} 件",
-            onSelect = { model.state.open(Screen.Recurrings) },
+            onSelect = { model.state.open(Screen.recurrings) },
         )
 
         SettingsDivider()
@@ -201,7 +239,7 @@ private fun SettingsMenuList(model: SettingsMenuModel) {
         SettingsRow(
             title = "月の始まり",
             value = model.input.monthStartDay.title,
-            onSelect = { model.state.open(Screen.MonthStart) },
+            onSelect = { model.state.open(Screen.monthStart) },
         )
 
         SettingsDivider()
@@ -209,7 +247,7 @@ private fun SettingsMenuList(model: SettingsMenuModel) {
         SettingsRow(
             title = "週の始まり",
             value = model.input.weekStart.title,
-            onSelect = { model.state.open(Screen.WeekStart) },
+            onSelect = { model.state.open(Screen.weekStart) },
         )
     }
 }

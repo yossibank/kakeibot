@@ -23,7 +23,7 @@ class EntryModelTransferTest {
         assertEquals(wallets[0].id, model.state.fields.form.walletId)
         assertEquals(wallets[1].id, model.state.fields.form.toWalletId)
         assertNull(model.state.fields.form.categoryId)
-        assertEquals(EntryModel.Field.Transfer, model.state.focus.field)
+        assertEquals(EntryModel.Field.transfer, model.state.focus.field)
         assertEquals("財布 → 銀行", model.output.routeText)
         assertFalse(model.output.isChanged)
     }
@@ -259,7 +259,7 @@ class EntryModelTransferTest {
         val model = setup.transferModel()
         model.press(5, 0, 0, 0)
 
-        model.state.focus(EntryModel.Field.Fee)
+        model.state.focus(EntryModel.Field.fee)
         model.press(1, 1, 0)
         val saved = model.save()
         val entries = setup.database.entryList().entries
@@ -274,11 +274,11 @@ class EntryModelTransferTest {
     fun keepsFeeOnlyForTransfer() = modelTest(today = "2026-10-12") { setup ->
         val model = setup.loadedModel()
 
-        model.state.focus(EntryModel.Field.Fee)
+        model.state.focus(EntryModel.Field.fee)
         val field = model.state.focus.field
         model.state.setFee(110)
 
-        assertEquals(EntryModel.Field.Amount, field)
+        assertEquals(EntryModel.Field.amount, field)
         assertEquals(0, model.output.fee)
     }
 

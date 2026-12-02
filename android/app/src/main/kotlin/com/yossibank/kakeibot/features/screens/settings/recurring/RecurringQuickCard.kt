@@ -41,13 +41,6 @@ import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringEditModel
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringPanel
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringText
-import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.billDates
-import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.billRecurring
-import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.categories
-import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.isCardBill
-import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.select
-import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.walletTitle
-import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.wallets
 import com.yossibank.kakeibot.featuremodels.shared.entrylist.EntryText
 import com.yossibank.kakeibot.features.shared.settingsparts.input.ChoiceChip
 import com.yossibank.kakeibot.features.shared.settingsparts.layout.SettingsDivider
@@ -69,7 +62,7 @@ fun RecurringQuickCard(
                 model = model,
                 onSelect = {
                     val isCardBill = model.output.isCardBill
-                    onOpen(if (isCardBill) RecurringPanel.Closing else RecurringPanel.Amount)
+                    onOpen(if (isCardBill) RecurringPanel.closing else RecurringPanel.amount)
                 },
             )
         }
@@ -141,7 +134,7 @@ private fun Section(
             text = title,
             color = Palette.accent,
             style = textFont(
-                style = FontTextStyle.Caption,
+                style = FontTextStyle.caption,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -178,14 +171,14 @@ private fun AmountButton(
                 text = "カードの利用分",
                 modifier = Modifier.weight(1f),
                 color = Palette.accentStrong,
-                style = displayFont(size = FontSize.Headline),
+                style = displayFont(size = FontSize.headline),
             )
         } else {
             AmountText(
                 amount = model.output.amount,
                 modifier = Modifier.weight(1f),
                 style = displayFont(
-                    size = FontSize.Title,
+                    size = FontSize.title,
                     weight = FontWeight.Bold,
                 ),
                 color = if (model.output.amount > 0) Palette.accentStrong else Palette.hint,
@@ -258,7 +251,7 @@ private fun BillShiftChips(model: RecurringEditModel) {
         Text(
             text = "カードの請求",
             color = Palette.subtext,
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -300,7 +293,7 @@ private fun ScheduleHeader(model: RecurringEditModel) {
             modifier = Modifier.weight(1f),
             color = Palette.accent,
             style = textFont(
-                style = FontTextStyle.Caption,
+                style = FontTextStyle.caption,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -312,7 +305,7 @@ private fun ScheduleHeader(model: RecurringEditModel) {
                 day = model.state.fields.form.day,
             ),
             color = Palette.accentStrong,
-            style = textFont(style = FontTextStyle.Footnote),
+            style = textFont(style = FontTextStyle.footnote),
         )
 
         Icon(

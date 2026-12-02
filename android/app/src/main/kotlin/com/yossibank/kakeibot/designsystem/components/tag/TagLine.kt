@@ -133,7 +133,7 @@ private fun Hanging(
 
         TagCard(
             title = title,
-            style = if (isSelected) TagCardStyle.Selected else TagCardStyle.Plain,
+            style = if (isSelected) TagCardStyle.selected else TagCardStyle.plain,
         )
     }
 }

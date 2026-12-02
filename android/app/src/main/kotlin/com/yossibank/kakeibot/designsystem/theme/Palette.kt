@@ -118,17 +118,17 @@ object Palette {
     val hairline: Color
         @Composable
         @ReadOnlyComposable
-        get() = accent.opacity(Emphasis.Subtle)
+        get() = accent.opacity(Emphasis.subtle)
 
     val outline: Color
         @Composable
         @ReadOnlyComposable
-        get() = accent.opacity(Emphasis.Medium)
+        get() = accent.opacity(Emphasis.medium)
 
     val faint: Color
         @Composable
         @ReadOnlyComposable
-        get() = accent.opacity(Emphasis.Faint)
+        get() = accent.opacity(Emphasis.faint)
 
     val background: Brush
         @Composable

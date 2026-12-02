@@ -42,7 +42,6 @@ import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringListModel
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringRow
-import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.rows
 import com.yossibank.kakeibot.featuremodels.shared.model.perform
 import kotlin.math.roundToInt
 
@@ -89,7 +88,7 @@ fun RecurringHideTarget(
     lift: RecurringLift,
     modifier: Modifier = Modifier,
 ) {
-    val fill = if (lift.isOverHide) Palette.amber else Palette.amber.opacity(Emphasis.Soft)
+    val fill = if (lift.isOverHide) Palette.amber else Palette.amber.opacity(Emphasis.soft)
     val text = if (lift.isOverHide) Palette.backgroundTop else Palette.amber
 
     Row(
@@ -113,7 +112,7 @@ fun RecurringHideTarget(
             text = "ここで離すと止めて非表示",
             color = text,
             style = textFont(
-                size = FontSize.Body,
+                size = FontSize.body,
                 weight = FontWeight.SemiBold,
             ),
         )

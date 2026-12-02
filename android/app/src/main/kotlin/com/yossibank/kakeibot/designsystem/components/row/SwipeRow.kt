@@ -167,7 +167,7 @@ private fun Action(
             text = title,
             color = Palette.backgroundTop,
             style = textFont(
-                size = FontSize.Caption,
+                size = FontSize.caption,
                 weight = FontWeight.SemiBold,
             ),
         )

@@ -35,13 +35,13 @@ fun <Value> SegmentSwitch(
             .background(Palette.card)
             .border(
                 width = 1.dp,
-                color = Palette.accent.opacity(Emphasis.Muted),
+                color = Palette.accent.opacity(Emphasis.muted),
                 shape = CircleShape,
             ).padding(3.dp),
     ) {
         options.forEach { (value, title) ->
             val isSelected = value == selection
-            val fill = if (isSelected) Palette.accent.opacity(Emphasis.Soft) else Color.Transparent
+            val fill = if (isSelected) Palette.accent.opacity(Emphasis.soft) else Color.Transparent
 
             Box(
                 modifier = Modifier
@@ -56,7 +56,7 @@ fun <Value> SegmentSwitch(
                     text = title,
                     color = if (isSelected) Palette.accentStrong else Palette.subtext,
                     style = textFont(
-                        size = FontSize.Small,
+                        size = FontSize.small,
                         weight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                     ),
                 )

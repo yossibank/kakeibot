@@ -33,7 +33,7 @@ fun EntryVoiceFinishButton(
     modifier: Modifier = Modifier,
 ) {
     val fill = remember { Animatable(0f) }
-    val strongFill = Palette.accentStrong.opacity(Emphasis.Medium)
+    val strongFill = Palette.accentStrong.opacity(Emphasis.medium)
 
     LaunchedEffect(silenceStart) {
         if (silenceStart == null) {
@@ -71,7 +71,7 @@ fun EntryVoiceFinishButton(
             text = "話し終えた",
             color = Palette.backgroundTop,
             style = textFont(
-                size = FontSize.Small,
+                size = FontSize.small,
                 weight = FontWeight.Bold,
             ),
         )

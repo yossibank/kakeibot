@@ -25,8 +25,8 @@ fun HalfDial(
     modifier: Modifier = Modifier,
     color: Color = Palette.accent,
 ) {
-    val track = Palette.accent.opacity(Emphasis.Soft)
-    val tick = Palette.accent.opacity(Emphasis.Medium)
+    val track = Palette.accent.opacity(Emphasis.soft)
+    val tick = Palette.accent.opacity(Emphasis.medium)
     val major = Palette.accentStrong
 
     Canvas(
@@ -103,9 +103,9 @@ private fun DrawScope.drawScale(
     tick: Color,
     major: Color,
 ) {
-    repeat(TICKS + 1) { index ->
-        val isMajor = index % MAJOR_EVERY == 0
-        val angle = PI * index / TICKS
+    repeat(ticks + 1) { index ->
+        val isMajor = index % majorEvery == 0
+        val angle = PI * index / ticks
         val outer = radius - 10.dp.toPx()
         val inner = outer - (if (isMajor) 14.dp else 7.dp).toPx()
 
@@ -125,5 +125,5 @@ private fun DrawScope.drawScale(
     }
 }
 
-private const val TICKS = 30
-private const val MAJOR_EVERY = 5
+private const val ticks = 30
+private const val majorEvery = 5

@@ -11,7 +11,7 @@ import com.yossibank.kakeibot.store.queries.types.EntryList
 import com.yossibank.kakeibot.store.queries.types.NotificationInput
 import com.yossibank.kakeibot.store.queries.types.entryListJoin
 import com.yossibank.kakeibot.store.queries.types.upcomingCardBills
-import com.yossibank.kakeibot.store.records.protocols.decoded
+import com.yossibank.kakeibot.store.records.interfaces.decoded
 import com.yossibank.kakeibot.store.records.rows.NoSpendDayRecord
 import com.yossibank.kakeibot.store.records.rows.noSpendDay
 import com.yossibank.kakeibot.store.records.settingkeys.SettingKey

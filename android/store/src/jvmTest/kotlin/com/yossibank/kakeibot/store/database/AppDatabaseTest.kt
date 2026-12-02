@@ -17,9 +17,9 @@ class AppDatabaseTest {
     fun createsEveryTable() = runTest {
         val database = AppDatabase.inMemory()
 
-        val tables = database.rows(TABLE_QUERY).map { it["name"] }.toSet()
+        val tables = database.rows(tableQuery).map { it["name"] }.toSet()
 
-        assertEquals(TABLES, tables)
+        assertEquals(expectedTables, tables)
 
         database.close()
     }
@@ -49,12 +49,12 @@ class AppDatabaseTest {
     }
 
     private companion object {
-        const val TABLE_QUERY = """
+        const val tableQuery = """
             SELECT name FROM sqlite_master
             WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name <> 'room_master_table'
         """
 
-        val TABLES = setOf(
+        val expectedTables = setOf(
             "adjustment",
             "budget",
             "calendar_stamp",

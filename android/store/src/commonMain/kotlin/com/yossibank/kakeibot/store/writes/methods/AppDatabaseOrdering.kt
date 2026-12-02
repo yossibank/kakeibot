@@ -3,9 +3,9 @@ package com.yossibank.kakeibot.store.writes.methods
 import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.store.database.AppDatabase
 import com.yossibank.kakeibot.store.database.write
-import com.yossibank.kakeibot.store.records.protocols.HidableTable
-import com.yossibank.kakeibot.store.records.protocols.SortableTable
-import com.yossibank.kakeibot.store.records.protocols.reorder
+import com.yossibank.kakeibot.store.records.interfaces.HidableTable
+import com.yossibank.kakeibot.store.records.interfaces.SortableTable
+import com.yossibank.kakeibot.store.records.interfaces.reorder
 import com.yossibank.kakeibot.store.records.values.databaseValue
 import java.time.Instant
 

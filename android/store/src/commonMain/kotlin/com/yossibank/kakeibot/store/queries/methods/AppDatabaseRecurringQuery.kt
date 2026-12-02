@@ -4,7 +4,7 @@ import com.yossibank.kakeibot.core.concepts.recurring.Recurring
 import com.yossibank.kakeibot.store.database.AppDatabase
 import com.yossibank.kakeibot.store.database.observation
 import com.yossibank.kakeibot.store.database.read
-import com.yossibank.kakeibot.store.records.protocols.decoded
+import com.yossibank.kakeibot.store.records.interfaces.decoded
 import com.yossibank.kakeibot.store.records.rows.RecurringRecord
 import com.yossibank.kakeibot.store.records.rows.recurring
 import kotlinx.coroutines.flow.Flow

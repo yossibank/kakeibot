@@ -1,11 +1,9 @@
 package com.yossibank.kakeibot.designsystem.components.text
 
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextOverflow
 import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.designsystem.theme.Palette
 import com.yossibank.kakeibot.designsystem.theme.TextScale
@@ -17,7 +15,7 @@ fun AmountText(
     style: TextStyle,
     modifier: Modifier = Modifier,
     type: Entry.Kind? = null,
-    sign: AmountText.Sign = AmountText.Sign.Auto,
+    sign: AmountText.Sign = AmountText.Sign.auto,
     color: Color? = null,
     isCompact: Boolean = false,
 ) {
@@ -47,6 +45,6 @@ fun AmountText(
         style = style.copy(fontFeatureSettings = "tnum"),
         modifier = modifier,
         color = color ?: typeColor,
-        floor = TextScale.AMOUNT_FLOOR,
+        floor = TextScale.amountFloor,
     )
 }

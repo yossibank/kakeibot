@@ -93,14 +93,14 @@ class EntryItemModelTest {
         items.state.setName("値引")
         items.state.press(AmountCalculator.Key.Digit(5))
         items.state.press(AmountCalculator.Key.DoubleZero)
-        items.state.enter(EntryItemModel.Target.Quantity)
+        items.state.enter(EntryItemModel.Target.quantity)
 
         items.state.toggleDiscount()
         items.state.halveUnit()
 
         val draft = items.state.fields.draft
         assertTrue(draft.isDiscount)
-        assertEquals(EntryItemModel.Target.Unit, draft.target)
+        assertEquals(EntryItemModel.Target.unit, draft.target)
         assertEquals(250, draft.unit.amount)
         assertEquals(-250L, draft.lineAmount)
     }

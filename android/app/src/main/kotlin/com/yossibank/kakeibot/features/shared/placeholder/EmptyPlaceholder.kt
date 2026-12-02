@@ -45,7 +45,7 @@ fun EmptyPlaceholder(
             Text(
                 text = text,
                 color = Palette.subtext,
-                style = textFont(style = FontTextStyle.Footnote),
+                style = textFont(style = FontTextStyle.footnote),
             )
         }
 

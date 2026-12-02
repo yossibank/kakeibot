@@ -41,7 +41,7 @@ class RecordTest {
 
         sample.insert(database)
 
-        val row = database.rows(EXPENSE_QUERY).single()
+        val row = database.rows(expenseQuery).single()
 
         assertEquals(sample.expense.id.toString(), row["id"])
         assertEquals("expense", row["type"])
@@ -64,7 +64,7 @@ class RecordTest {
             val sample = RecordTestSample()
 
             sample.insert(database)
-            database.execute(EXPENSE_TIME_UPDATE, text)
+            database.execute(expenseTimeUpdate, text)
 
             val entry = database.entryDao().find(sample.expense.id.toString())?.entry()
 
@@ -223,7 +223,7 @@ class RecordTest {
     }
 
     private companion object {
-        const val EXPENSE_QUERY = "SELECT * FROM entry WHERE type = 'expense'"
-        const val EXPENSE_TIME_UPDATE = "UPDATE entry SET created_at = ? WHERE type = 'expense'"
+        const val expenseQuery = "SELECT * FROM entry WHERE type = 'expense'"
+        const val expenseTimeUpdate = "UPDATE entry SET created_at = ? WHERE type = 'expense'"
     }
 }

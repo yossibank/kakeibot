@@ -97,7 +97,7 @@ private fun PeriodCard(
         Text(
             text = "いまの期間",
             color = Palette.accent,
-            style = textFont(style = FontTextStyle.Caption2),
+            style = textFont(style = FontTextStyle.caption2),
         )
 
         Text(
@@ -106,13 +106,13 @@ private fun PeriodCard(
                 today = today,
             ),
             color = Palette.accentStrong,
-            style = displayFont(size = FontSize.Title),
+            style = displayFont(size = FontSize.title),
         )
 
         Text(
             text = "${month.month}月として数えます",
             color = Palette.subtext,
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
     }
 }
@@ -133,7 +133,7 @@ private fun ShiftSection(
         Text(
             text = "土日・祝日のとき",
             color = Palette.accent,
-            style = textFont(style = FontTextStyle.Caption2),
+            style = textFont(style = FontTextStyle.caption2),
         )
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -152,7 +152,7 @@ private fun ShiftSection(
                 today = today,
             ),
             color = Palette.subtext,
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
     }
 }

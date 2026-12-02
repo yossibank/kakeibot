@@ -2,7 +2,7 @@ package com.yossibank.kakeibot.featuremodels.support
 
 import com.yossibank.kakeibot.featuremodels.screens.entry.voice.EntryVoiceFlow
 
-const val VOICE_SILENCE_MILLIS = 100L
+const val voiceSilenceMillis = 100L
 
 internal fun voiceFlow(
     source: FakeVoiceSource,
@@ -14,5 +14,5 @@ internal fun voiceFlow(
     makeSource = { source },
     wait = wait.wait,
     sleep = clock::sleep,
-    silenceMillis = VOICE_SILENCE_MILLIS,
+    silenceMillis = voiceSilenceMillis,
 )

@@ -7,7 +7,7 @@ import com.yossibank.kakeibot.core.concepts.reward.RewardRule
 import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.store.database.AppDatabase
 import com.yossibank.kakeibot.store.database.write
-import com.yossibank.kakeibot.store.records.protocols.decoded
+import com.yossibank.kakeibot.store.records.interfaces.decoded
 import com.yossibank.kakeibot.store.records.rows.RewardGoalRecord
 import com.yossibank.kakeibot.store.records.rows.RewardLogRecord
 import com.yossibank.kakeibot.store.records.rows.record

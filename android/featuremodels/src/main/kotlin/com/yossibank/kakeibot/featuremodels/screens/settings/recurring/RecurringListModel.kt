@@ -1,23 +1,14 @@
 package com.yossibank.kakeibot.featuremodels.screens.settings.recurring
 
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
-import com.yossibank.kakeibot.core.concepts.date.MonthStartDay
 import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.core.concepts.recurring.Recurring
-import com.yossibank.kakeibot.core.concepts.recurring.total
-import com.yossibank.kakeibot.core.concepts.setting.SettingsScreen
 import com.yossibank.kakeibot.core.shared.Identifier
-import com.yossibank.kakeibot.featuremodels.shared.model.ErrorNotice
 import com.yossibank.kakeibot.featuremodels.shared.model.ModelTask
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenClock
-import com.yossibank.kakeibot.featuremodels.shared.model.ScreenEditable
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
-import com.yossibank.kakeibot.featuremodels.shared.model.ScreenWait
-import com.yossibank.kakeibot.featuremodels.shared.model.Shown
-import com.yossibank.kakeibot.featuremodels.shared.model.UndoNotice
 import com.yossibank.kakeibot.featuremodels.shared.notice.Deletion
 import com.yossibank.kakeibot.featuremodels.shared.settingsparts.hint.SettingsFoldInput
 import com.yossibank.kakeibot.featuremodels.shared.settingsparts.hint.SettingsFoldModel
@@ -41,9 +32,9 @@ class RecurringListModel(
     today: LocalDate,
     opening: Identifier<Recurring>? = null,
 ) : SettingsFoldModel {
-    val state = State(opening?.let { Editing.Existing(it) }, parts.wait)
-    val input = Input(today)
-    val output = Output(input, state)
+    val state = RecurringListModelState(opening?.let { Editing.Existing(it) }, parts.wait)
+    val input = RecurringListModelInput(today)
+    val output = RecurringListModelOutput(input, state)
 
     private val dependencies = Dependencies(parts.database, parts.clock, parts.entryList)
 
@@ -61,141 +52,6 @@ class RecurringListModel(
         data class One(
             val id: Identifier<Recurring>,
         ) : DeleteTarget
-    }
-
-    data class Fields(
-        val movingOrder: List<Identifier<Recurring>>? = null,
-    ) : ScreenEditable
-
-    class Presented(
-        editing: Editing?,
-    ) : ScreenEditable {
-        val editing = Shown(editing)
-        val deleting = Shown<DeleteTarget>()
-        val row = Shown<Identifier<Recurring>>()
-    }
-
-    class Notices(
-        wait: ScreenWait,
-    ) {
-        val error = ErrorNotice(wait)
-        val hidden = UndoNotice<Identifier<Recurring>>(wait)
-        val deleted = UndoNotice<Deletion>(wait)
-    }
-
-    class State(
-        editing: Editing?,
-        wait: ScreenWait,
-    ) {
-        val notices = Notices(wait)
-        val task = ModelTask(notices.error)
-        val presented = Presented(editing)
-
-        var fields: Fields by mutableStateOf(Fields())
-            private set
-
-        var type: Entry.Kind by mutableStateOf(Entry.Kind.expense)
-            private set
-
-        fun move(
-            id: Identifier<Recurring>,
-            to: Int,
-            among: List<Identifier<Recurring>>,
-        ) {
-            val order = (fields.movingOrder ?: among).toMutableList()
-            val from = order.indexOf(id)
-
-            if (from < 0) {
-                return
-            }
-
-            val target = to.coerceIn(0, order.lastIndex)
-
-            if (from == target) {
-                return
-            }
-
-            order.removeAt(from)
-            order.add(target, id)
-            fields = fields.copy(movingOrder = order)
-        }
-
-        fun cancelMoving() {
-            fields = fields.copy(movingOrder = null)
-        }
-
-        fun open(id: Identifier<Recurring>?) {
-            if (id == null) {
-                presented.row.closeAll()
-            } else {
-                presented.row.show(id)
-            }
-        }
-
-        fun select(type: Entry.Kind) {
-            presented.row.closeAll()
-            this.type = type
-        }
-    }
-
-    class Input(
-        today: LocalDate,
-    ) {
-        var today: LocalDate by mutableStateOf(today)
-            internal set
-
-        var recurrings: List<Recurring> by mutableStateOf(emptyList())
-            internal set
-
-        var list: EntryList? by mutableStateOf(null)
-            internal set
-
-        var monthStartDay: MonthStartDay by mutableStateOf(MonthStartDay.first)
-            internal set
-
-        val hint = SettingsFoldInput.hint(SettingsScreen.recurrings)
-        val hiddenList = SettingsFoldInput.hiddenList(SettingsScreen.recurrings)
-    }
-
-    class Output(
-        internal val input: Input,
-        internal val state: State,
-    ) {
-        val visible: List<Recurring>
-            get() = recurrings(isHidden = false)
-
-        val hidden: List<Recurring>
-            get() = recurrings(isHidden = true)
-
-        val monthTotal: Long
-            get() {
-                val period = input.today
-                    .periodMonth(startingOn = input.monthStartDay)
-                    .period(startingOn = input.monthStartDay)
-
-                val entries = input.list?.entries ?: return visible.total(
-                    of = state.type,
-                    range = period,
-                )
-
-                return visible.total(
-                    of = state.type,
-                    range = period,
-                    entries = entries,
-                )
-            }
-
-        val emptyText: String
-            get() = when (state.type) {
-                Entry.Kind.expense -> "家賃やサブスクなどを足すと、ここに並びます"
-                Entry.Kind.income -> "給料や年金などを足すと、ここに並びます"
-                Entry.Kind.transfer -> "カードの引き落としや積立などを足すと、ここに並びます"
-            }
-
-        private fun recurrings(isHidden: Boolean): List<Recurring> =
-            input.recurrings.filter { recurring ->
-                recurring.type == state.type && (recurring.archivedAt != null) == isHidden
-            }
     }
 
     private class Dependencies(
@@ -260,7 +116,7 @@ class RecurringListModel(
         val order = state.fields.movingOrder ?: return
         val others = input.recurrings.map { it.id }.filter { it !in order }
 
-        state.task.attempt(failure = ORDER_FAILED) {
+        state.task.attempt(failure = orderFailed) {
             dependencies.database.reorder(
                 RecurringTable,
                 ids = order + others,
@@ -277,7 +133,7 @@ class RecurringListModel(
         val isHidden = setHidden(
             id = id,
             isHidden = true,
-            failure = HIDE_FAILED,
+            failure = hideFailed,
         )
 
         if (isHidden) {
@@ -290,13 +146,13 @@ class RecurringListModel(
     suspend fun show(id: Identifier<Recurring>): Boolean = setHidden(
         id = id,
         isHidden = false,
-        failure = SHOW_FAILED,
+        failure = showFailed,
     )
 
     suspend fun delete(id: Identifier<Recurring>): Deletion? {
         state.cancelMoving()
 
-        val deletion = state.task.attempt(failure = DELETE_FAILED) { remove(id) }
+        val deletion = state.task.attempt(failure = deleteFailed) { remove(id) }
 
         deletion?.let(state.notices.deleted::show) ?: state.notices.deleted.dismiss()
 
@@ -311,7 +167,7 @@ class RecurringListModel(
         }
 
         if (deletions.any { it == null }) {
-            state.notices.error.show(BULK_DELETE_FAILED)
+            state.notices.error.show(bulkDeleteFailed)
         }
 
         val deletion = deletions.filterNotNull().takeIf { it.isNotEmpty() }?.let(Deletion::merging)
@@ -373,11 +229,11 @@ class RecurringListModel(
     companion object {
         const val loadFailedMessage = "固定費を読めませんでした"
 
-        private const val HIDE_FAILED = "非表示にできませんでした"
-        private const val SHOW_FAILED = "表示に戻せませんでした"
-        private const val DELETE_FAILED = "削除できませんでした"
-        private const val ORDER_FAILED = "並びを保存できませんでした"
-        private const val BULK_DELETE_FAILED = "削除できないものがありました"
+        private const val hideFailed = "非表示にできませんでした"
+        private const val showFailed = "表示に戻せませんでした"
+        private const val deleteFailed = "削除できませんでした"
+        private const val orderFailed = "並びを保存できませんでした"
+        private const val bulkDeleteFailed = "削除できないものがありました"
 
         fun title(type: Entry.Kind): String = if (type == Entry.Kind.transfer) "振替" else "固定費"
     }

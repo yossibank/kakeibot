@@ -11,26 +11,26 @@ class FieldFocusTest {
     fun startsOnCategoryMovingForward() {
         val focus = FieldFocus()
 
-        assertEquals(EntryModel.Field.Category, focus.field)
+        assertEquals(EntryModel.Field.category, focus.field)
         assertTrue(focus.isForward)
     }
 
     @Test
     fun movesBackwardToAnEarlierField() {
         val focus = FieldFocus()
-            .moved(to = EntryModel.Field.Amount, type = Entry.Kind.expense)
-            .moved(to = EntryModel.Field.Category, type = Entry.Kind.expense)
+            .moved(to = EntryModel.Field.amount, type = Entry.Kind.expense)
+            .moved(to = EntryModel.Field.category, type = Entry.Kind.expense)
 
-        assertEquals(EntryModel.Field.Category, focus.field)
+        assertEquals(EntryModel.Field.category, focus.field)
         assertFalse(focus.isForward)
     }
 
     @Test
     fun sendsTransferOnlyFieldsToAmountOutsideTransfers() {
         val focus = FieldFocus()
-            .moved(to = EntryModel.Field.Fee, type = Entry.Kind.expense)
+            .moved(to = EntryModel.Field.fee, type = Entry.Kind.expense)
 
-        assertEquals(EntryModel.Field.Amount, focus.field)
+        assertEquals(EntryModel.Field.amount, focus.field)
         assertTrue(focus.isForward)
     }
 }

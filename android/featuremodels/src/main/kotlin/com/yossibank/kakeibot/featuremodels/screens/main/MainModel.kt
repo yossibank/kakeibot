@@ -1,40 +1,34 @@
 package com.yossibank.kakeibot.featuremodels.screens.main
 
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
 import com.yossibank.kakeibot.core.concepts.notification.PlannedNotification
 import com.yossibank.kakeibot.core.concepts.recurring.Recurring
 import com.yossibank.kakeibot.core.shared.Identifier
-import com.yossibank.kakeibot.featuremodels.shared.model.ForegroundReturn
-import com.yossibank.kakeibot.featuremodels.shared.model.ObservationRound
-import com.yossibank.kakeibot.featuremodels.shared.model.ScreenEditable
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenPerforming
-import com.yossibank.kakeibot.featuremodels.shared.model.Shown
 import kotlinx.coroutines.delay
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import com.yossibank.kakeibot.core.concepts.entry.Entry as Record
 
 class MainModel(
-    tab: Tab = Tab.Home,
-    visitedTabs: Set<Tab> = setOf(Tab.Home),
+    tab: Tab = Tab.home,
+    visitedTabs: Set<Tab> = setOf(Tab.home),
     sheet: Sheet? = null,
     closeDelay: Duration = sheetCloseDelay,
 ) : ScreenPerforming {
-    val state = State(TabSelection(tab, visitedTabs), sheet)
+    val state = MainModelState(TabSelection(tab, visitedTabs), sheet)
 
     private val dependencies = Dependencies(closeDelay)
 
     enum class Tab(
         val title: String,
     ) {
-        Home("ホーム"),
-        Records("記録"),
-        Review("振り返り"),
-        Assets("資産"),
+        home("ホーム"),
+        records("記録"),
+        review("振り返り"),
+        assets("資産"),
     }
 
     sealed interface Sheet {
@@ -52,78 +46,13 @@ class MainModel(
     }
 
     data class TabSelection(
-        val current: Tab = Tab.Home,
-        val visited: Set<Tab> = setOf(Tab.Home),
+        val current: Tab = Tab.home,
+        val visited: Set<Tab> = setOf(Tab.home),
     ) {
         fun selected(tab: Tab): TabSelection = TabSelection(
             current = tab,
             visited = visited + tab,
         )
-    }
-
-    class Presented(
-        sheet: Sheet?,
-    ) : ScreenEditable {
-        val sheet = Shown(sheet)
-
-        private var settingsRound = 0
-
-        internal fun openSettings(recurring: Identifier<Recurring>) {
-            settingsRound += 1
-
-            sheet.show(
-                Sheet.Settings(
-                    recurring = recurring,
-                    round = settingsRound,
-                ),
-            )
-        }
-    }
-
-    class Notices {
-        var round: Int by mutableIntStateOf(0)
-            private set
-
-        fun next() {
-            round += 1
-        }
-    }
-
-    class State(
-        tabs: TabSelection,
-        sheet: Sheet?,
-    ) {
-        val presented = Presented(sheet)
-        val notices = Notices()
-
-        var tabs: TabSelection by mutableStateOf(tabs)
-            private set
-
-        val observation = ObservationRound()
-
-        private val foreground = ForegroundReturn()
-
-        fun select(tab: Tab) {
-            tabs = tabs.selected(tab)
-        }
-
-        fun restartObservation() {
-            observation.restart()
-        }
-
-        fun changeScene(to: ForegroundReturn.Phase) {
-            if (foreground.receive(to)) {
-                restartObservation()
-            }
-        }
-
-        fun hideTabNotices() {
-            notices.next()
-        }
-
-        internal fun openSettings(recurring: Identifier<Recurring>) {
-            presented.openSettings(recurring)
-        }
     }
 
     private class Dependencies(
@@ -141,18 +70,27 @@ class MainModel(
             }
 
             is PlannedNotification.Route.Entry -> {
-                state.select(Tab.Home)
+                state.select(Tab.home)
                 state.presented.sheet.show(Sheet.Entry(editing = null, date = route.date))
             }
 
             else -> {
-                state.select(Tab.Home)
+                state.select(Tab.home)
             }
         }
     }
 
     fun openEntry(editing: Identifier<Record>?) {
         state.presented.sheet.show(Sheet.Entry(editing = editing))
+    }
+
+    fun saved(): List<String> {
+        val tabs = listOf(
+            state.tabs.current.name,
+            state.tabs.visited.joinToString(tabSeparator) { it.name },
+        )
+
+        return tabs + savedSheet(state.presented.sheet.current)
     }
 
     private suspend fun closeSheet() {
@@ -162,5 +100,43 @@ class MainModel(
 
     companion object {
         val sheetCloseDelay: Duration = 600.milliseconds
+
+        fun restore(saved: List<String>): MainModel = MainModel(
+            tab = Tab.valueOf(saved[0]),
+            visitedTabs = saved[1].split(tabSeparator).map(Tab::valueOf).toSet(),
+            sheet = sheet(saved.drop(2)),
+        )
     }
 }
+
+private fun savedSheet(sheet: MainModel.Sheet?): List<String> = when (sheet) {
+    is MainModel.Sheet.Entry -> listOf(
+        entrySheet,
+        sheet.editing?.toString().orEmpty(),
+        sheet.date?.toString().orEmpty(),
+    )
+
+    MainModel.Sheet.Budget -> listOf(budgetSheet)
+
+    is MainModel.Sheet.Settings -> listOf(settingsSheet)
+
+    null -> emptyList()
+}
+
+private fun sheet(names: List<String>): MainModel.Sheet? = when (names.firstOrNull()) {
+    entrySheet -> MainModel.Sheet.Entry(
+        editing = names.getOrNull(1)?.let { Identifier.parse(it) },
+        date = names.getOrNull(2)?.let { LocalDate.parse(it) },
+    )
+
+    budgetSheet -> MainModel.Sheet.Budget
+
+    settingsSheet -> MainModel.Sheet.Settings()
+
+    else -> null
+}
+
+private const val entrySheet = "entry"
+private const val budgetSheet = "budget"
+private const val settingsSheet = "settings"
+private const val tabSeparator = ","

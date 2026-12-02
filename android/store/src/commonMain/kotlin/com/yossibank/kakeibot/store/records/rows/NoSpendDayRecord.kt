@@ -8,11 +8,11 @@ import androidx.room.Query
 import androidx.room.Upsert
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
 import com.yossibank.kakeibot.core.concepts.entry.NoSpendDay
-import com.yossibank.kakeibot.store.records.protocols.InsertableDao
-import com.yossibank.kakeibot.store.records.protocols.TableBinding
-import com.yossibank.kakeibot.store.records.protocols.decoded
-import com.yossibank.kakeibot.store.records.protocols.storedInstant
-import com.yossibank.kakeibot.store.records.protocols.storedValue
+import com.yossibank.kakeibot.store.records.interfaces.InsertableDao
+import com.yossibank.kakeibot.store.records.interfaces.TableBinding
+import com.yossibank.kakeibot.store.records.interfaces.decoded
+import com.yossibank.kakeibot.store.records.interfaces.storedInstant
+import com.yossibank.kakeibot.store.records.interfaces.storedValue
 import com.yossibank.kakeibot.store.records.values.databaseValue
 import com.yossibank.kakeibot.store.records.values.fromDatabaseValue
 

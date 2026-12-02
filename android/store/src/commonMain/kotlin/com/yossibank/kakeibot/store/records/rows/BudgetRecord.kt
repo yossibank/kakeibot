@@ -11,9 +11,9 @@ import com.yossibank.kakeibot.core.concepts.budget.Budget
 import com.yossibank.kakeibot.core.concepts.category.EntryCategory
 import com.yossibank.kakeibot.core.concepts.date.YearMonth
 import com.yossibank.kakeibot.core.shared.Identifier
-import com.yossibank.kakeibot.store.records.protocols.TableBinding
-import com.yossibank.kakeibot.store.records.protocols.UpdatableDao
-import com.yossibank.kakeibot.store.records.protocols.decoded
+import com.yossibank.kakeibot.store.records.interfaces.TableBinding
+import com.yossibank.kakeibot.store.records.interfaces.UpdatableDao
+import com.yossibank.kakeibot.store.records.interfaces.decoded
 import com.yossibank.kakeibot.store.records.values.databaseValue
 import com.yossibank.kakeibot.store.records.values.fromDatabaseValue
 

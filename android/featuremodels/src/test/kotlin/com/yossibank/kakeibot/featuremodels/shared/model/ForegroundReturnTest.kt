@@ -9,12 +9,12 @@ class ForegroundReturnTest {
         val foreground = ForegroundReturn()
 
         val results = listOf(
-            foreground.receive(ForegroundReturn.Phase.Inactive),
-            foreground.receive(ForegroundReturn.Phase.Active),
-            foreground.receive(ForegroundReturn.Phase.Background),
-            foreground.receive(ForegroundReturn.Phase.Inactive),
-            foreground.receive(ForegroundReturn.Phase.Active),
-            foreground.receive(ForegroundReturn.Phase.Active),
+            foreground.receive(ForegroundReturn.Phase.inactive),
+            foreground.receive(ForegroundReturn.Phase.active),
+            foreground.receive(ForegroundReturn.Phase.background),
+            foreground.receive(ForegroundReturn.Phase.inactive),
+            foreground.receive(ForegroundReturn.Phase.active),
+            foreground.receive(ForegroundReturn.Phase.active),
         )
 
         assertEquals(listOf(false, false, false, false, true, false), results)

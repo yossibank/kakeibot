@@ -23,7 +23,7 @@ class ReviewTextTest {
 
             val text = AmountText.text(
                 amount = amount.clamped,
-                sign = AmountText.Sign.Plus,
+                sign = AmountText.Sign.plus,
             )
 
             assertEquals(case.text("text"), text, case.summary)

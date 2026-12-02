@@ -13,7 +13,6 @@ import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.Palette
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.amount
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.loanRemaining
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.payOffLoan
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.recentTransfers
@@ -36,7 +35,7 @@ fun EntryTransferArea(
             Text(
                 text = "チャージ・カードの支払い・口座のあいだの移動",
                 color = Palette.subtext,
-                style = textFont(size = FontSize.Caption),
+                style = textFont(size = FontSize.caption),
             )
         }
 

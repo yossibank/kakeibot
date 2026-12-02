@@ -39,38 +39,38 @@ class EntryVoiceSpeechTest {
 
     @Test
     fun mapsRecognizerErrorsToOutcome() {
-        val download = { Outcome.Downloading }
+        val download = { Outcome.downloading }
 
         assertEquals(
-            Outcome.Unheard,
+            Outcome.unheard,
             EntryVoiceSpeech.outcome(SpeechRecognizer.ERROR_NO_MATCH, download),
         )
         assertEquals(
-            Outcome.Unheard,
+            Outcome.unheard,
             EntryVoiceSpeech.outcome(SpeechRecognizer.ERROR_SPEECH_TIMEOUT, download),
         )
         assertEquals(
-            Outcome.Downloading,
+            Outcome.downloading,
             EntryVoiceSpeech.outcome(SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE, download),
         )
         assertEquals(
-            Outcome.Unsupported,
+            Outcome.unsupported,
             EntryVoiceSpeech.outcome(SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, download),
         )
         assertNull(
             EntryVoiceSpeech.outcome(SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS, download),
         )
         assertEquals(
-            Outcome.Failed,
+            Outcome.failed,
             EntryVoiceSpeech.outcome(SpeechRecognizer.ERROR_NETWORK, download),
         )
     }
 
     @Test
     fun describesResult() {
-        val applied = EntryVoiceResult(outcome = Outcome.Applied, count = 4, text = "昨日のコンビニ")
-        val missing = EntryVoiceResult(outcome = Outcome.MissingAmount, count = 1, text = "昨日のコンビニ")
-        val unheard = EntryVoiceResult(outcome = Outcome.Unheard, count = 0, text = "")
+        val applied = EntryVoiceResult(outcome = Outcome.applied, count = 4, text = "昨日のコンビニ")
+        val missing = EntryVoiceResult(outcome = Outcome.missingAmount, count = 1, text = "昨日のコンビニ")
+        val unheard = EntryVoiceResult(outcome = Outcome.unheard, count = 0, text = "")
 
         assertEquals("声から 4 つ入れました", applied.title)
         assertTrue(applied.canUndo)

@@ -6,8 +6,6 @@ import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringEditModel
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringPanel
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringText
-import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.canUseClosingDay
-import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.isLoanRepayment
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.repaymentCount
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.scheduledEndDate
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.usesAutoCount
@@ -31,7 +29,7 @@ private val RecurringEditModel.transferRows: List<RecurringDetailRow>
         }
 
         val feeRow = RecurringDetailRow(
-            panel = RecurringPanel.Fee,
+            panel = RecurringPanel.fee,
             icon = R.drawable.ic_bank,
             value = if (output.fee > 0) AmountText.text(amount = output.fee) else "なし",
             isEmpty = output.fee == 0,
@@ -55,7 +53,7 @@ private val RecurringEditModel.countRow: RecurringDetailRow?
         }
 
         return RecurringDetailRow(
-            panel = RecurringPanel.Count,
+            panel = RecurringPanel.count,
             icon = R.drawable.ic_repeat,
             value = value,
             isEmpty = count == null,
@@ -69,7 +67,7 @@ private val RecurringEditModel.closingRow: RecurringDetailRow?
         }
 
         return RecurringDetailRow(
-            panel = RecurringPanel.Closing,
+            panel = RecurringPanel.closing,
             icon = R.drawable.ic_card,
             value = RecurringText.closingDay(state.fields.form.closingDay),
             isEmpty = state.fields.form.closingDay == null,
@@ -82,25 +80,25 @@ private val RecurringEditModel.scheduleRows: List<RecurringDetailRow>
 
         return listOf(
             RecurringDetailRow(
-                panel = RecurringPanel.Start,
+                panel = RecurringPanel.start,
                 icon = R.drawable.ic_calendar,
                 value = RecurringText.date(state.fields.form.startDate),
                 isEmpty = false,
             ),
             RecurringDetailRow(
-                panel = RecurringPanel.End,
+                panel = RecurringPanel.end,
                 icon = R.drawable.ic_calendar,
                 value = end?.let(RecurringText::date) ?: "なし",
                 isEmpty = end == null,
             ),
             RecurringDetailRow(
-                panel = RecurringPanel.Holiday,
+                panel = RecurringPanel.holiday,
                 icon = R.drawable.ic_calendar,
                 value = state.fields.form.holidayShift.title,
                 isEmpty = state.fields.form.holidayShift == HolidayShift.none,
             ),
             RecurringDetailRow(
-                panel = RecurringPanel.Remind,
+                panel = RecurringPanel.remind,
                 icon = R.drawable.ic_bell,
                 value = RecurringText.remind(state.fields.form.remindDaysBefore),
                 isEmpty = state.fields.form.remindDaysBefore == null,

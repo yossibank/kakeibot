@@ -11,9 +11,9 @@ import kotlinx.coroutines.flow.drop
 enum class Haptic(
     internal val type: HapticFeedbackType,
 ) {
-    Selection(HapticFeedbackType.TextHandleMove),
-    Impact(HapticFeedbackType.LongPress),
-    LightImpact(HapticFeedbackType.ContextClick),
+    selection(HapticFeedbackType.TextHandleMove),
+    impact(HapticFeedbackType.LongPress),
+    lightImpact(HapticFeedbackType.ContextClick),
 }
 
 @Composable

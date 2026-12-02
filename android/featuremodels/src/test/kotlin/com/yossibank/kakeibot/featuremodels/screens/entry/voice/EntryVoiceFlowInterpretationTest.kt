@@ -1,6 +1,5 @@
 package com.yossibank.kakeibot.featuremodels.screens.entry.voice
 
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.amount
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.loadedModel
 import com.yossibank.kakeibot.featuremodels.screens.entry.voice.EntryVoiceResult.Outcome
 import com.yossibank.kakeibot.featuremodels.support.FakeVoiceSource
@@ -54,6 +53,6 @@ class EntryVoiceFlowInterpretationTest {
         flow.finish()
 
         assertEquals(980, model.output.amount)
-        assertEquals(Outcome.Applied, flow.state.notices.result.current?.outcome)
+        assertEquals(Outcome.applied, flow.state.notices.result.current?.outcome)
     }
 }

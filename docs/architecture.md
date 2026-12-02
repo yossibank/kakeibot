@@ -34,11 +34,11 @@ iOS の言語は Swift 6 で、ほかの技術は共通の形と同じである�
 | `scripts/spacing-check.py` | 余白・間隔・角の丸みの数値が 4 の倍数か。2 以下と、式の中の値は見ない | `make verify` |
 | `ios/Tools/StateCheck` | Swift のモデルの `State`・`Input` が [architecture-parts-state](architecture-parts-state.md) に沿うか。swift-syntax で読む | `make verify` |
 | `ios/Tools/StateCheck` のテスト | 検査を、仮の State と Input に通して確かめる。`state-check-tool-test` の段 | `make verify` |
-| `scripts/state-check.py` | Kotlin のモデルの `State`・`Input`。`State` は知らせ・裸の値・書ける `var`、`Input` は `Job`・実行中の印を見る | `make verify` |
+| `scripts/state-check.py` | Kotlin のモデルの `State`・`Input`（`<名前>ModelState`・`<名前>ModelInput`）。`State` は知らせ・裸の値・書ける `var`、`Input` は `Job`・実行中の印を見る | `make verify` |
 | `scripts/state-check-test.py` | `state-check.py` を、仮の Kotlin の State と Input に通して確かめる | `make verify` |
 | `scripts/saver-check.py` | Android の `fields` を持つモデルを、`rememberSaveable` と `Saver` で作るか。決まりは [architecture-android-app](architecture-android-app.md) にある | `make verify` |
 | `scripts/saver-check-test.py` | `saver-check.py` を、仮のモデルと画面に通して確かめる | `make verify` |
-| `scripts/file-split-check.py` | Swift のファイルの大きさと `+` のファイルの分け方。`--report` で、止めない知らせも出す | `make verify`・`make layout-report` |
+| `scripts/file-split-check.py` | Swift と Kotlin のファイルの大きさと分け方。`--report` で、止めない知らせも出す | `make verify`・`make layout-report` |
 | `scripts/file-split-check-test.py` | `file-split-check.py` を、仮のファイルに通して確かめる | `make verify` |
 | `scripts/boundary-check.py` | 画面が `state` の先を 3 段より深く読むか、モデルの `Task` が `runtime` の外にあるか。[architecture-parts-state](architecture-parts-state.md#モデルの-task-は-runtime-に持つ) に沿うかを見る | `make verify` |
 | `scripts/boundary-check-test.py` | `boundary-check.py` を、仮の画面とモデルに通して確かめる | `make verify` |

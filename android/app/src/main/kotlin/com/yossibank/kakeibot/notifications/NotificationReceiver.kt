@@ -31,13 +31,13 @@ class NotificationReceiver : BroadcastReceiver() {
         }
 
         val identifier = intent.action ?: return
-        val link = intent.getStringExtra(EXTRA_LINK)
+        val link = intent.getStringExtra(extraLink)
 
         createChannel(context)
 
         val open = Intent(context, MainActivity::class.java)
             .setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            .putExtra(MainActivity.EXTRA_LINK, link)
+            .putExtra(MainActivity.extraLink, link)
 
         val tap = PendingIntent.getActivity(
             context,
@@ -47,11 +47,11 @@ class NotificationReceiver : BroadcastReceiver() {
         )
 
         val notification = NotificationCompat
-            .Builder(context, CHANNEL_ID)
+            .Builder(context, channelId)
             .setSmallIcon(R.drawable.ic_bell)
-            .setContentTitle(intent.getStringExtra(EXTRA_TITLE))
-            .setContentText(intent.getStringExtra(EXTRA_BODY))
-            .setStyle(NotificationCompat.BigTextStyle().bigText(intent.getStringExtra(EXTRA_BODY)))
+            .setContentTitle(intent.getStringExtra(extraTitle))
+            .setContentText(intent.getStringExtra(extraBody))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(intent.getStringExtra(extraBody)))
             .setContentIntent(tap)
             .setAutoCancel(true)
             .build()
@@ -60,15 +60,15 @@ class NotificationReceiver : BroadcastReceiver() {
     }
 
     companion object {
-        const val EXTRA_TITLE = "title"
-        const val EXTRA_BODY = "body"
-        const val EXTRA_LINK = "link"
+        const val extraTitle = "title"
+        const val extraBody = "body"
+        const val extraLink = "link"
 
-        private const val CHANNEL_ID = "reminders"
+        private const val channelId = "reminders"
 
         private fun createChannel(context: Context) {
             val channel = NotificationChannel(
-                CHANNEL_ID,
+                channelId,
                 "記録と固定費のお知らせ",
                 NotificationManager.IMPORTANCE_DEFAULT,
             )

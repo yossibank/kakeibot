@@ -1,30 +1,26 @@
 package com.yossibank.kakeibot.featuremodels.screens.entry.sheet
 
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.yossibank.kakeibot.core.concepts.entry.AmountCalculator
 import com.yossibank.kakeibot.core.concepts.entry.EntryItem
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.RemovedItem
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.addItem
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.removeItem
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.restoreItem
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.unitPrice
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.updateItem
-import com.yossibank.kakeibot.featuremodels.shared.model.ScreenEditable
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenWait
-import com.yossibank.kakeibot.featuremodels.shared.model.UndoNotice
 import kotlin.math.abs
 
 class EntryItemModel(
     wait: ScreenWait,
 ) {
-    val state = State(wait)
+    val state = EntryItemModelState(wait)
 
     enum class Target {
-        Unit,
-        Quantity,
+        unit,
+        quantity,
     }
 
     data class Editing(
@@ -35,7 +31,7 @@ class EntryItemModel(
     data class Draft(
         val name: String = "",
         val taxRate: AmountCalculator.TaxRate? = null,
-        val target: Target = Target.Unit,
+        val target: Target = Target.unit,
         val unit: AmountCalculator = AmountCalculator(),
         val quantity: AmountCalculator = AmountCalculator(amount = 1),
         val isDiscount: Boolean = false,
@@ -48,7 +44,7 @@ class EntryItemModel(
             get() = maxOf(1, quantity.amount)
 
         val activeCalculator: AmountCalculator
-            get() = if (target == Target.Unit) unit else quantity
+            get() = if (target == Target.unit) unit else quantity
 
         val lineQuantity: Int
             get() = keptItem?.quantity ?: quantityValue
@@ -73,12 +69,12 @@ class EntryItemModel(
         fun isEditing(index: Int): Boolean = editing?.index == index
 
         fun pressed(key: AmountCalculator.Key): Draft = when (target) {
-            Target.Unit -> copy(unit = unit.press(key))
-            Target.Quantity -> copy(quantity = quantity.press(key))
+            Target.unit -> copy(unit = unit.press(key))
+            Target.quantity -> copy(quantity = quantity.press(key))
         }
 
         fun halved(): Draft = copy(
-            target = Target.Unit,
+            target = Target.unit,
             unit = AmountCalculator(amount = unit.amount / 2),
         )
 
@@ -130,72 +126,6 @@ class EntryItemModel(
                     editing = Editing(index = index, item = item),
                 )
             }
-        }
-    }
-
-    data class Fields(
-        val draft: Draft = Draft(),
-    ) : ScreenEditable
-
-    class Presented : ScreenEditable {
-        var isSlipOpen: Boolean by mutableStateOf(false)
-            private set
-
-        internal fun openSlip() {
-            isSlipOpen = true
-        }
-
-        internal fun closeSlip() {
-            isSlipOpen = false
-        }
-    }
-
-    class Notices(
-        wait: ScreenWait,
-    ) {
-        val removed = UndoNotice<RemovedItem>(wait)
-    }
-
-    class State(
-        wait: ScreenWait,
-    ) {
-        val notices = Notices(wait)
-        val presented = Presented()
-
-        var fields: Fields by mutableStateOf(Fields())
-            private set
-
-        fun setName(name: String) {
-            change { copy(name = name) }
-        }
-
-        fun select(taxRate: AmountCalculator.TaxRate?) {
-            change { copy(taxRate = taxRate) }
-        }
-
-        fun enter(target: Target) {
-            change { copy(target = target) }
-        }
-
-        fun toggleDiscount() {
-            change { copy(isDiscount = !isDiscount) }
-        }
-
-        fun press(key: AmountCalculator.Key) {
-            change { pressed(key) }
-        }
-
-        fun halveUnit() {
-            change { halved() }
-        }
-
-        fun close() {
-            presented.closeSlip()
-            change { copy(editing = null) }
-        }
-
-        internal fun change(change: Draft.() -> Draft) {
-            fields = fields.copy(draft = fields.draft.change())
         }
     }
 

@@ -11,7 +11,7 @@ import com.yossibank.kakeibot.store.database.observation
 import com.yossibank.kakeibot.store.database.read
 import com.yossibank.kakeibot.store.queries.types.EntryList
 import com.yossibank.kakeibot.store.queries.types.EntryOptions
-import com.yossibank.kakeibot.store.records.protocols.decoded
+import com.yossibank.kakeibot.store.records.interfaces.decoded
 import com.yossibank.kakeibot.store.records.rows.AdjustmentRecord
 import com.yossibank.kakeibot.store.records.rows.EntryCategoryRecord
 import com.yossibank.kakeibot.store.records.rows.EntryRecord

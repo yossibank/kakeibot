@@ -46,7 +46,7 @@ fun EntryRouteLine(
                 fill = false,
             ),
             color = Palette.subtext,
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
 
         Box(
@@ -72,7 +72,7 @@ fun EntryRouteLine(
                 fill = false,
             ),
             color = Palette.accentStrong,
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
     }
 }

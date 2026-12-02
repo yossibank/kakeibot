@@ -12,7 +12,7 @@ import com.yossibank.kakeibot.store.queries.methods.entryListUpdates
 import com.yossibank.kakeibot.store.queries.methods.entryOptions
 import com.yossibank.kakeibot.store.queries.methods.latestEntryList
 import com.yossibank.kakeibot.store.queries.methods.recentMemos
-import com.yossibank.kakeibot.store.records.protocols.storedValue
+import com.yossibank.kakeibot.store.records.interfaces.storedValue
 import com.yossibank.kakeibot.store.records.values.databaseValue
 import com.yossibank.kakeibot.store.support.execute
 import com.yossibank.kakeibot.store.support.insertCardBill

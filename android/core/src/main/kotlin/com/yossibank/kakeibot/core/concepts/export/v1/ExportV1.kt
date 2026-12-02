@@ -97,8 +97,8 @@ data class ExportV1(
 
     fun json(): ByteArray {
         val root = buildJsonObject {
-            put("format", FORMAT)
-            put("version", VERSION)
+            put("format", formatName)
+            put("version", formatVersion)
             put("exportedAt", InstantSerializer.format(exportedAt))
             put("app", app.row())
             put("data", data.row())
@@ -108,8 +108,8 @@ data class ExportV1(
     }
 
     companion object {
-        const val FORMAT = "kakeibot-export"
-        const val VERSION = 1
+        const val formatName = "kakeibot-export"
+        const val formatVersion = 1
 
         fun of(json: ByteArray): ExportV1 {
             val element = Json.parseToJsonElement(json.toString(Charsets.UTF_8))
@@ -117,11 +117,11 @@ data class ExportV1(
             val format = root.string("format")
             val version = root.int("version")
 
-            if (format != FORMAT) {
+            if (format != formatName) {
                 throw ReadError.UnknownFormat(format)
             }
 
-            if (version != VERSION) {
+            if (version != formatVersion) {
                 throw ReadError.UnsupportedVersion(version)
             }
 

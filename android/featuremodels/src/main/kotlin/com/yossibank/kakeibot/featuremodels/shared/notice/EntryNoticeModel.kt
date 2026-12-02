@@ -4,8 +4,6 @@ import com.yossibank.kakeibot.featuremodels.shared.model.ModelTask
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenClock
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenPerforming
-import com.yossibank.kakeibot.featuremodels.shared.model.ScreenWait
-import com.yossibank.kakeibot.featuremodels.shared.model.UndoNotice
 import com.yossibank.kakeibot.store.database.AppDatabase
 import com.yossibank.kakeibot.store.writes.methods.deleteEntry
 import com.yossibank.kakeibot.store.writes.methods.restoreEntry
@@ -14,8 +12,8 @@ import kotlin.time.Duration.Companion.seconds
 class EntryNoticeModel(
     parts: ScreenParts,
 ) : ScreenPerforming {
-    val state = State(parts.wait)
-    val output = Output(state)
+    val state = EntryNoticeModelState(parts.wait)
+    val output = EntryNoticeModelOutput(state)
 
     private val dependencies = Dependencies(parts.database, parts.clock)
 
@@ -30,39 +28,6 @@ class EntryNoticeModel(
             val message: String,
         ) : Notice
     }
-
-    class Notices(
-        wait: ScreenWait,
-    ) {
-        internal val entry = UndoNotice<Notice>(wait)
-    }
-
-    class State(
-        wait: ScreenWait,
-    ) {
-        val notices = Notices(wait)
-
-        val notice: Notice?
-            get() = notices.entry.current
-
-        val id: Int?
-            get() = notices.entry.id
-
-        internal fun show(notice: Notice) {
-            notices.entry.show(
-                item = notice,
-                duration = notice.seconds.seconds,
-            )
-        }
-
-        internal fun clear() {
-            notices.entry.dismiss()
-        }
-    }
-
-    class Output(
-        internal val state: State,
-    )
 
     private class Dependencies(
         val database: AppDatabase,
@@ -81,7 +46,7 @@ class EntryNoticeModel(
         val change = (shown as? Notice.Changed)?.change ?: return
         val undone = ModelTask.quiet { undo(change) }
 
-        state.show(if (undone == null) Notice.Failed(UNDO_FAILED_MESSAGE) else Notice.Undone)
+        state.show(if (undone == null) Notice.Failed(undoFailedMessage) else Notice.Undone)
     }
 
     fun clear() {
@@ -130,11 +95,11 @@ class EntryNoticeModel(
     }
 
     companion object {
-        private const val UNDO_FAILED_MESSAGE = "取り消せませんでした"
+        private const val undoFailedMessage = "取り消せませんでした"
     }
 }
 
-val EntryNoticeModel.Output.change: EntryChange?
+val EntryNoticeModelOutput.change: EntryChange?
     get() = (state.notice as? EntryNoticeModel.Notice.Changed)?.change
 
 val EntryNoticeModel.Notice.message: String

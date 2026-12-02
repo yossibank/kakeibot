@@ -1,36 +1,21 @@
 package com.yossibank.kakeibot.features.screens.entry.parts
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.R
 import com.yossibank.kakeibot.core.concepts.entry.Entry
@@ -40,28 +25,17 @@ import com.yossibank.kakeibot.designsystem.components.surface.Hairline
 import com.yossibank.kakeibot.designsystem.components.surface.card
 import com.yossibank.kakeibot.designsystem.components.text.AmountText
 import com.yossibank.kakeibot.designsystem.components.text.FittedText
-import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.Metrics
 import com.yossibank.kakeibot.designsystem.theme.Palette
 import com.yossibank.kakeibot.designsystem.theme.displayFont
-import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.amount
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.categories
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.category
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.categoryText
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.dateValue
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.expressionText
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.fee
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.field
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.icon
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.isDateFromVoice
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.isWalletFromVoice
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.routeText
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.wallet
-import com.yossibank.kakeibot.featuremodels.screens.entry.model.walletTitle
 import com.yossibank.kakeibot.featuremodels.screens.entry.voice.EntryVoiceFlow
 import com.yossibank.kakeibot.featuremodels.shared.amount.AmountText
 import com.yossibank.kakeibot.features.screens.entry.voice.EntryVoiceWave
@@ -94,8 +68,8 @@ fun EntrySlip(
             title = "日付",
             value = model.output.dateValue,
             isFromVoice = model.output.isDateFromVoice,
-            isActive = model.state.focus.field == EntryModel.Field.Date,
-            onSelect = { model.state.focus(EntryModel.Field.Date) },
+            isActive = model.state.focus.field == EntryModel.Field.date,
+            onSelect = { model.state.focus(EntryModel.Field.date) },
         ) {
             DayTile(day = model.state.fields.form.date.day)
         }
@@ -127,8 +101,8 @@ private fun CategoryFields(
         value = preview?.categoryId
             ?.let { id -> model.output.categories.firstOrNull { it.id == id }?.name }
             ?: model.output.categoryText,
-        isActive = model.state.focus.field == EntryModel.Field.Category,
-        onSelect = { model.state.focus(EntryModel.Field.Category) },
+        isActive = model.state.focus.field == EntryModel.Field.category,
+        onSelect = { model.state.focus(EntryModel.Field.category) },
     ) {
         IconTile(
             icon = model.output.category?.let { model.output.icon(of = it.iconId) },
@@ -142,8 +116,8 @@ private fun CategoryFields(
         title = model.output.walletTitle,
         value = model.output.wallet?.name ?: "選ぶ",
         isFromVoice = model.output.isWalletFromVoice,
-        isActive = model.state.focus.field == EntryModel.Field.Wallet,
-        onSelect = { model.state.focus(EntryModel.Field.Wallet) },
+        isActive = model.state.focus.field == EntryModel.Field.wallet,
+        onSelect = { model.state.focus(EntryModel.Field.wallet) },
     ) {
         IconTile(
             icon = model.output.wallet?.let { model.output.icon(of = it.iconId) },
@@ -159,8 +133,8 @@ private fun TransferFields(model: EntryModel) {
     SlipRow(
         title = "振替",
         value = model.output.routeText,
-        isActive = field == EntryModel.Field.Transfer,
-        onSelect = { model.state.focus(EntryModel.Field.Transfer) },
+        isActive = field == EntryModel.Field.transfer,
+        onSelect = { model.state.focus(EntryModel.Field.transfer) },
     ) {
         SymbolTile(icon = R.drawable.ic_swap)
     }
@@ -170,8 +144,8 @@ private fun TransferFields(model: EntryModel) {
     SlipRow(
         title = "手数料",
         value = if (model.output.fee > 0) AmountText.text(model.output.fee) else "なし",
-        isActive = model.state.focus.field == EntryModel.Field.Fee,
-        onSelect = { model.state.focus(EntryModel.Field.Fee) },
+        isActive = model.state.focus.field == EntryModel.Field.fee,
+        onSelect = { model.state.focus(EntryModel.Field.fee) },
     ) {
         SymbolTile(icon = R.drawable.ic_bank)
     }
@@ -198,7 +172,7 @@ private fun SlipRow(
             text = title,
             color = if (isActive) Palette.accent else Palette.subtext,
             style = textFont(
-                size = FontSize.Small,
+                size = FontSize.small,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -210,7 +184,7 @@ private fun SlipRow(
             modifier = Modifier.voiceUnderline(isFromVoice),
             color = Palette.text,
             style = textFont(
-                size = FontSize.Body,
+                size = FontSize.body,
                 weight = FontWeight.Medium,
             ),
         )
@@ -229,13 +203,13 @@ private fun AmountRow(
     model: EntryModel,
     listening: EntryVoiceFlow.Phase.Listening?,
 ) {
-    val isActive = model.state.focus.field == EntryModel.Field.Amount
+    val isActive = model.state.focus.field == EntryModel.Field.amount
 
     EntrySlipActiveRow(
         isActive = isActive,
         modifier = Modifier
             .height(80.dp)
-            .clickable { model.state.focus(EntryModel.Field.Amount) },
+            .clickable { model.state.focus(EntryModel.Field.amount) },
     ) {
         YenMark()
 
@@ -243,7 +217,7 @@ private fun AmountRow(
             text = "金額",
             color = if (isActive) Palette.accent else Palette.subtext,
             style = textFont(
-                size = FontSize.Small,
+                size = FontSize.small,
                 weight = FontWeight.SemiBold,
             ),
         )
@@ -258,7 +232,7 @@ private fun AmountRow(
         AmountText(
             amount = amount,
             style = displayFont(
-                size = FontSize.Display,
+                size = FontSize.display,
                 weight = FontWeight.Bold,
             ),
             color = if (amount > 0) Palette.accentStrong else Palette.hint,
@@ -281,7 +255,7 @@ private fun YenMark() {
             text = "¥",
             color = Palette.backgroundTop,
             style = textFont(
-                size = FontSize.Body,
+                size = FontSize.body,
                 weight = FontWeight.Bold,
             ),
         )
@@ -293,7 +267,7 @@ private fun RowScope.AmountStatus(
     model: EntryModel,
     listening: EntryVoiceFlow.Phase.Listening?,
 ) {
-    val isFee = model.state.focus.field == EntryModel.Field.Fee
+    val isFee = model.state.focus.field == EntryModel.Field.fee
     val expression = if (isFee) null else model.output.expressionText
 
     if (listening != null) {
@@ -308,7 +282,7 @@ private fun RowScope.AmountStatus(
             text = expression ?: "",
             modifier = Modifier.weight(1f),
             color = Palette.hint,
-            style = textFont(size = FontSize.Caption),
+            style = textFont(size = FontSize.caption),
         )
     }
 }

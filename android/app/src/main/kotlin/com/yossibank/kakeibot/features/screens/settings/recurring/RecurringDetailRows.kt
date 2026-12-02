@@ -61,13 +61,13 @@ fun RecurringDetailRows(
                     text = row.panel.title,
                     modifier = Modifier.weight(1f),
                     color = Palette.text,
-                    style = textFont(style = FontTextStyle.Subheadline),
+                    style = textFont(style = FontTextStyle.subheadline),
                 )
 
                 FittedText(
                     text = row.value,
                     color = if (row.isEmpty) Palette.hint else Palette.accentStrong,
-                    style = textFont(style = FontTextStyle.Subheadline),
+                    style = textFont(style = FontTextStyle.subheadline),
                 )
 
                 Icon(

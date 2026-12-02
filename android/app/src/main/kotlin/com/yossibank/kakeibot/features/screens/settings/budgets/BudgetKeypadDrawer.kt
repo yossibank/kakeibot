@@ -1,39 +1,25 @@
 package com.yossibank.kakeibot.features.screens.settings.budgets
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.yossibank.kakeibot.R
 import com.yossibank.kakeibot.designsystem.components.button.PrimaryButton
 import com.yossibank.kakeibot.designsystem.components.input.Keypad
 import com.yossibank.kakeibot.designsystem.components.modal.BottomDrawer
@@ -48,10 +34,8 @@ import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.budgets.BudgetListModel
-import com.yossibank.kakeibot.featuremodels.screens.settings.budgets.suggestions
 import com.yossibank.kakeibot.featuremodels.shared.model.perform
 import com.yossibank.kakeibot.features.shared.model.EditSheet
-import com.yossibank.kakeibot.features.shared.settingsparts.input.RoundIconButton
 
 @Composable
 fun BudgetKeypadDrawer(model: BudgetListModel) {
@@ -78,7 +62,7 @@ private fun ColumnScope.Drawer(model: BudgetListModel) {
     AmountText(
         amount = model.state.submodels.calculator.amount,
         style = displayFont(
-            size = FontSize.LargeTitle,
+            size = FontSize.largeTitle,
             weight = FontWeight.Bold,
         ),
         color = Palette.accentStrong,
@@ -99,7 +83,7 @@ private fun ColumnScope.Drawer(model: BudgetListModel) {
             text = model.state.notices.error.message,
             modifier = Modifier.clickable(onClick = model.state.notices.error::clear),
             color = Palette.rose,
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
     }
 
@@ -122,7 +106,7 @@ private fun ColumnScope.Drawer(model: BudgetListModel) {
                     vertical = 12.dp,
                 ),
             color = Palette.rose,
-            style = textFont(style = FontTextStyle.Footnote),
+            style = textFont(style = FontTextStyle.footnote),
         )
     }
 }
@@ -151,8 +135,8 @@ private fun SuggestionChip(
     onSelect: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val fill = if (isSelected) SolidColor(Palette.accent.opacity(Emphasis.Soft)) else Palette.card
-    val rim = if (isSelected) Palette.accent else Palette.accent.opacity(Emphasis.Muted)
+    val fill = if (isSelected) SolidColor(Palette.accent.opacity(Emphasis.soft)) else Palette.card
+    val rim = if (isSelected) Palette.accent else Palette.accent.opacity(Emphasis.muted)
 
     Column(
         modifier = modifier
@@ -169,12 +153,12 @@ private fun SuggestionChip(
         FittedText(
             text = suggestion.title,
             color = Palette.subtext,
-            style = textFont(style = FontTextStyle.Caption2),
+            style = textFont(style = FontTextStyle.caption2),
         )
 
         AmountText(
             amount = suggestion.amount,
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
     }
 }

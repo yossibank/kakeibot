@@ -8,12 +8,12 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import com.yossibank.kakeibot.core.concepts.wallet.Valuation
-import com.yossibank.kakeibot.store.records.protocols.InsertableDao
-import com.yossibank.kakeibot.store.records.protocols.TableBinding
-import com.yossibank.kakeibot.store.records.protocols.WalletDatedRecord
-import com.yossibank.kakeibot.store.records.protocols.decoded
-import com.yossibank.kakeibot.store.records.protocols.decodedFields
-import com.yossibank.kakeibot.store.records.protocols.walletDatedColumns
+import com.yossibank.kakeibot.store.records.interfaces.InsertableDao
+import com.yossibank.kakeibot.store.records.interfaces.TableBinding
+import com.yossibank.kakeibot.store.records.interfaces.WalletDatedRecord
+import com.yossibank.kakeibot.store.records.interfaces.decoded
+import com.yossibank.kakeibot.store.records.interfaces.decodedFields
+import com.yossibank.kakeibot.store.records.interfaces.walletDatedColumns
 
 @Entity(
     tableName = "valuation",

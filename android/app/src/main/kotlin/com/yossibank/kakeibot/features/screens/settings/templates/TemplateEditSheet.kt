@@ -1,43 +1,28 @@
 package com.yossibank.kakeibot.features.screens.settings.templates
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.core.concepts.entry.EntryTemplate
 import com.yossibank.kakeibot.core.concepts.entry.EntryTemplateDraft
@@ -68,9 +53,7 @@ import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
 import com.yossibank.kakeibot.featuremodels.shared.model.perform
 import com.yossibank.kakeibot.features.shared.model.EditSheet
 import com.yossibank.kakeibot.features.shared.settingsparts.input.ChoiceChip
-import com.yossibank.kakeibot.features.shared.settingsparts.layout.SettingsDivider
 import com.yossibank.kakeibot.features.shared.settingsparts.layout.SettingsFrame
-import com.yossibank.kakeibot.features.shared.settingsparts.layout.SettingsHeader
 import com.yossibank.kakeibot.features.shared.settingsparts.layout.SettingsNote
 
 @Composable
@@ -190,14 +173,14 @@ private fun Preview(
         TemplateCard(
             icon = model.output.category?.let { model.output.icon(of = it.iconId) },
             detail = model.output.detail,
-            size = TemplateCardSize.Large,
+            size = TemplateCardSize.large,
             name = {
                 PlaceholderTextField(
                     value = model.state.fields.form.name,
                     onChange = { name -> model.state.update { copy(name = name) } },
                     placeholder = "名前を入れる",
                     style = displayFont(
-                        size = FontSize.Headline,
+                        size = FontSize.headline,
                         weight = FontWeight.Medium,
                     ),
                     modifier = Modifier.fillMaxWidth(),
@@ -208,7 +191,7 @@ private fun Preview(
             amount = {
                 TemplateCardAmount(
                     amount = model.output.amount,
-                    size = TemplateCardSize.Large,
+                    size = TemplateCardSize.large,
                 )
             },
         )
@@ -231,7 +214,7 @@ private fun MemoCard(
             value = model.state.fields.form.memo,
             onChange = { memo -> model.state.update { copy(memo = memo) } },
             placeholder = "メモを書く",
-            style = textFont(style = FontTextStyle.Body),
+            style = textFont(style = FontTextStyle.body),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
@@ -327,7 +310,7 @@ private fun SaveButton(
         text = model.state.notices.error.message,
         modifier = Modifier.clickable(onClick = model.state.notices.error::clear),
         color = Palette.rose,
-        style = textFont(size = FontSize.Caption),
+        style = textFont(size = FontSize.caption),
     )
 
     PrimaryButton(
@@ -349,7 +332,7 @@ private fun CapsulePreview(model: TemplateEditModel) {
             .clip(CircleShape)
             .border(
                 width = 1.dp,
-                color = Palette.accent.opacity(Emphasis.Muted),
+                color = Palette.accent.opacity(Emphasis.muted),
                 shape = CircleShape,
             ).padding(
                 start = 8.dp,
@@ -369,13 +352,13 @@ private fun CapsulePreview(model: TemplateEditModel) {
             text = model.state.fields.form.name.ifEmpty { "名前" },
             color = Palette.text,
             modifier = Modifier.weight(1f, fill = false),
-            style = textFont(size = FontSize.Caption),
+            style = textFont(size = FontSize.caption),
         )
 
         FittedText(
             text = model.output.amount?.let { AmountText.text(it) } ?: "毎回入れる",
             color = Palette.accentStrong,
-            style = displayFont(size = FontSize.Caption),
+            style = displayFont(size = FontSize.caption),
         )
     }
 }
@@ -385,7 +368,7 @@ private fun PreviewNote(text: String) {
     Text(
         text = text,
         color = Palette.subtext,
-        style = textFont(size = FontSize.Caption),
+        style = textFont(size = FontSize.caption),
     )
 }
 

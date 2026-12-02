@@ -56,7 +56,7 @@ internal fun RecordsDayCard(
                     bottom = 16.dp,
                 ),
                 color = Palette.subtext,
-                style = textFont(style = FontTextStyle.Subheadline),
+                style = textFont(style = FontTextStyle.subheadline),
             )
         }
 
@@ -96,14 +96,14 @@ private fun DayHeader(
             ),
             modifier = Modifier.alignByBaseline(),
             color = Palette.accentStrong,
-            style = displayFont(style = FontTextStyle.Title3),
+            style = displayFont(style = FontTextStyle.title3),
         )
 
         Text(
             text = "（${date.weekday.shortName}）",
             modifier = Modifier.alignByBaseline(),
             color = weekdayColor,
-            style = textFont(style = FontTextStyle.Caption),
+            style = textFont(style = FontTextStyle.caption),
         )
 
         if (date == today) {
@@ -112,7 +112,7 @@ private fun DayHeader(
                 modifier = Modifier.alignByBaseline(),
                 color = Palette.accent,
                 style = textFont(
-                    style = FontTextStyle.Caption2,
+                    style = FontTextStyle.caption2,
                     weight = FontWeight.SemiBold,
                 ),
             )
@@ -129,7 +129,7 @@ private fun RowScope.DayTotals(day: EntryDay) {
     if (day.expenseTotal > 0) {
         AmountText(
             amount = day.expenseTotal.toInt(),
-            style = displayFont(style = FontTextStyle.Footnote),
+            style = displayFont(style = FontTextStyle.footnote),
             modifier = Modifier.alignByBaseline(),
             type = Entry.Kind.expense,
         )
@@ -138,7 +138,7 @@ private fun RowScope.DayTotals(day: EntryDay) {
     if (day.incomeTotal > 0) {
         AmountText(
             amount = day.incomeTotal.toInt(),
-            style = displayFont(style = FontTextStyle.Footnote),
+            style = displayFont(style = FontTextStyle.footnote),
             modifier = Modifier.alignByBaseline(),
             type = Entry.Kind.income,
         )

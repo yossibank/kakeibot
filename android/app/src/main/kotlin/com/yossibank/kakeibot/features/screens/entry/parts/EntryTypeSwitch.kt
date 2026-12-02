@@ -61,7 +61,7 @@ fun EntryTypeSwitch(
                     .background(fill)
                     .border(
                         width = 1.dp,
-                        color = Palette.accent.opacity(Emphasis.Muted),
+                        color = Palette.accent.opacity(Emphasis.muted),
                         shape = shape,
                     ).clickable { onSelect(type) }
                     .padding(horizontal = 12.dp),
@@ -79,7 +79,7 @@ fun EntryTypeSwitch(
                     text = title,
                     color = color,
                     style = textFont(
-                        size = FontSize.Body,
+                        size = FontSize.body,
                         weight = FontWeight.SemiBold,
                     ),
                 )

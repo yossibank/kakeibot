@@ -45,7 +45,7 @@ fun ReviewComparison(
         Text(
             text = model.output.comparisonText,
             color = Palette.text,
-            style = textFont(style = FontTextStyle.Footnote),
+            style = textFont(style = FontTextStyle.footnote),
         )
     }
 }

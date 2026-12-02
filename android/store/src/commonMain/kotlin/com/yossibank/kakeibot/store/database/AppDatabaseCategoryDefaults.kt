@@ -3,7 +3,7 @@ package com.yossibank.kakeibot.store.database
 import com.yossibank.kakeibot.core.concepts.category.EntryCategory
 import com.yossibank.kakeibot.core.concepts.wallet.Wallet
 import com.yossibank.kakeibot.core.shared.Identifier
-import com.yossibank.kakeibot.store.records.protocols.nextSortOrder
+import com.yossibank.kakeibot.store.records.interfaces.nextSortOrder
 import com.yossibank.kakeibot.store.records.rows.record
 import com.yossibank.kakeibot.store.records.settingkeys.SettingKey
 import com.yossibank.kakeibot.store.records.settingkeys.feeCategory

@@ -42,7 +42,7 @@ class NotificationPermissionState(
         isAnswered: Boolean,
     ) {
         if (isAnswered) {
-            store.edit { putBoolean(KEY_ASKED, true) }
+            store.edit { putBoolean(keyAsked, true) }
         }
 
         answer?.complete(isGranted)
@@ -55,11 +55,11 @@ class NotificationPermissionState(
         get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
 
     private val store
-        get() = context.getSharedPreferences(STORE_NAME, Context.MODE_PRIVATE)
+        get() = context.getSharedPreferences(storeName, Context.MODE_PRIVATE)
 
     private fun authorization(): NotificationAuthorization = when {
         isEnabled -> NotificationAuthorization.allowed
-        canAsk && !store.getBoolean(KEY_ASKED, false) -> NotificationAuthorization.notDetermined
+        canAsk && !store.getBoolean(keyAsked, false) -> NotificationAuthorization.notDetermined
         else -> NotificationAuthorization.denied
     }
 
@@ -77,8 +77,8 @@ class NotificationPermissionState(
     }
 
     private companion object {
-        const val STORE_NAME = "notification-permission"
-        const val KEY_ASKED = "asked"
+        const val storeName = "notification-permission"
+        const val keyAsked = "asked"
     }
 }
 
