@@ -227,9 +227,9 @@ private extension CompactKeypad {
     static let digitColumns = 3
 
     static let rows: [[AmountCalculator.Key]] = [
-        [.digit(7), .digit(8), .digit(9)],
-        [.digit(4), .digit(5), .digit(6)],
         [.digit(1), .digit(2), .digit(3)],
+        [.digit(4), .digit(5), .digit(6)],
+        [.digit(7), .digit(8), .digit(9)],
         [.doubleZero, .digit(0), .tripleZero]
     ]
 

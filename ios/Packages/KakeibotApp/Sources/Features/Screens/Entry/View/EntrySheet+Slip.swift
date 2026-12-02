@@ -23,9 +23,6 @@ extension EntrySheet {
             onMemo: {
                 editMemo(true)
             },
-            onOpenItems: {
-                open(.items)
-            },
             onReceipt: quickReceipt,
             onVoice: quickVoice
         )

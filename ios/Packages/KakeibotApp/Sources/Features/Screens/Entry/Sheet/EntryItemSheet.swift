@@ -80,7 +80,7 @@ extension EntryItemSheet {
     static let discountIndent: CGFloat = 12
     static let markSize: CGFloat = 22
     static let countSize: CGFloat = 20
-    static let topFade: CGFloat = 16
+    static let fadeLength: CGFloat = 16
     static let strikeDuration = 0.2
     static let taxModeWidth: CGFloat = 136
     static let taxRateWidth: CGFloat = 160
@@ -229,7 +229,7 @@ private extension EntryItemSheet {
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(isInputting ? .never : .interactively)
-            .edgeFade(Self.topFade, edges: .top)
+            .edgeFade(Self.fadeLength, edges: isInputting ? .top : .all)
             .onOutcome(items.state.outcome) { target in
                 withAnimation(.snappy) {
                     proxy.scrollTo(items.output.lineId(of: target))

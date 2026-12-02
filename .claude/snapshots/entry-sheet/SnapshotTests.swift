@@ -135,19 +135,46 @@ struct SnapshotTests {
             )
         }
 
-        let itemModel = try await Self.model(
-            .expense,
-            digits: Self.itemDigits
-        )
+        let bandCases: [(String, String, [AmountCalculator.Key], String, EntryModel.Deck)] = [
+            ("entry-item-slip", "品目の入った紙のカード", Self.itemDigits, "スーパー山田", .category),
+            ("entry-item-band", "品目のまとめの帯", Self.itemTotalDigits, "スーパー山田", .amount),
+            ("entry-item-band-gap", "差額のある品目のまとめの帯", Self.itemDigits, "スーパー山田", .amount),
+            (
+                "entry-item-band-long",
+                "長い店名と品目のまとめの帯",
+                Self.itemDigits,
+                "イオンスタイル幕張新都心店",
+                .amount
+            )
+        ]
 
-        Self.addItems(to: itemModel)
+        for (name, title, digits, memo, deck) in bandCases {
+            let itemModel = try await Self.model(.expense, digits: digits)
 
-        let itemSlip = EntrySheet(model: itemModel)
-            .frame(width: Self.phone.width, height: Self.phone.height)
-            .background(Color(uiColor: .systemBackground))
-            .environment(\.colorScheme, .light)
+            Self.addItems(to: itemModel)
+            itemModel.state.fields.memo = memo
 
-        try Self.write(itemSlip, title: "記録の入力 › 品目の入った紙のカード", to: "entry-item-slip.png")
+            let light = EntrySheet(model: itemModel, deck: deck)
+                .frame(width: Self.phone.width, height: Self.phone.height)
+                .background(Color(uiColor: .systemBackground))
+                .environment(\.canScanReceipt, true)
+                .environment(\.colorScheme, .light)
+
+            try Self.write(light, title: "記録の入力 › \(title)", to: "\(name).png")
+
+            let dark = EntrySheet(model: itemModel, deck: deck)
+                .frame(width: Self.phone.width, height: Self.phone.height)
+                .background(Palette.background)
+                .environment(\.canScanReceipt, true)
+                .environment(\.palette, ThemePreset.black.palette)
+
+            try Self.write(
+                dark,
+                title: "記録の入力 › \(title)",
+                variant: Self.label(Self.phone, isDark: true),
+                to: "\(name)-dark.png"
+            )
+        }
 
         try await renderItemSheet()
 
@@ -480,7 +507,6 @@ private extension SnapshotTests {
             growth: 0,
             onSelect: { _ in },
             onMemo: {},
-            onOpenItems: {},
             onReceipt: nil,
             onVoice: nil
         )
@@ -512,7 +538,6 @@ private extension SnapshotTests {
             growth: 0,
             onSelect: { _ in },
             onMemo: {},
-            onOpenItems: {},
             onReceipt: {},
             onVoice: {}
         )
@@ -765,6 +790,12 @@ private extension SnapshotTests {
     static let smallDigits: [AmountCalculator.Key] = [.digit(1), .digit(2), .doubleZero]
     static let largeDigits = (2...9).reversed().map(AmountCalculator.Key.digit)
     static let itemDigits: [AmountCalculator.Key] = [.digit(6), .digit(6), .digit(6)]
+    static let itemTotalDigits: [AmountCalculator.Key] = [
+        .digit(1),
+        .digit(6),
+        .digit(4),
+        .digit(1)
+    ]
 
     static let cases: [(String, String, Entry.Kind, [AmountCalculator.Key], EntryModel.Deck)] = [
         ("entry-expense", "支出の金額", .expense, smallDigits, .amount),

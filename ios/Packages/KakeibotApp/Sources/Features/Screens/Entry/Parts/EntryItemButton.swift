@@ -10,11 +10,11 @@ struct EntryItemButton: View {
 
     var body: some View {
         Button(action: onOpen) {
-            HStack(spacing: 4) {
+            HStack(spacing: 8) {
                 Image(systemName: "receipt")
                     .foregroundStyle(Palette.accent)
 
-                Text("品目 \(count)件")
+                Text("\(count)点")
                     .foregroundStyle(Palette.accentStrong)
 
                 AmountText(
@@ -22,6 +22,8 @@ struct EntryItemButton: View {
                     font: .style(.caption, weight: .semibold),
                     color: Palette.text
                 )
+
+                Spacer(minLength: 0)
 
                 if adjustment != 0 {
                     Text("差額 \(Yen.text(adjustment))")
@@ -37,6 +39,7 @@ struct EntryItemButton: View {
             .lineLimit(1)
             .minimumScaleFactor(0.7)
             .padding(.horizontal, 12)
+            .frame(maxWidth: .infinity)
             .frame(height: Self.height)
             .background(fill, in: .capsule)
             .contentShape(.capsule)

@@ -6,9 +6,11 @@ import SwiftUI
 extension EntryItemSheet {
     var receipt: some View {
         VStack(spacing: 12) {
-            receiptHeader
+            if !isInputting {
+                receiptHeader
 
-            EntryReceiptRule(style: .dashed)
+                EntryReceiptRule(style: .dashed)
+            }
 
             receiptLines
 

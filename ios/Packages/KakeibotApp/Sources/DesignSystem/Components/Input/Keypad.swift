@@ -203,7 +203,7 @@ private extension Keypad {
             if !showsDone {
                 Text("＝")
                     .textFont(size: .headline, weight: .semibold)
-                    .foregroundStyle(Palette.backgroundBottom)
+                    .foregroundStyle(showsTax ? Palette.backgroundBottom : Palette.accentStrong)
             } else {
                 Image(systemName: "keyboard.chevron.compact.down")
                     .sansFont(.headline, weight: .light)

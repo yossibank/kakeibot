@@ -17,7 +17,6 @@ struct EntrySlip: View {
     let growth: CGFloat
     let onSelect: (EntryModel.Deck) -> Void
     let onMemo: () -> Void
-    let onOpenItems: () -> Void
     let onReceipt: (() -> Void)?
     let onVoice: (() -> Void)?
 
@@ -34,7 +33,6 @@ struct EntrySlip: View {
                 isMemoActive: isMemoActive,
                 height: memoHeight,
                 onMemo: onMemo,
-                onOpenItems: onOpenItems,
                 onReceipt: onReceipt,
                 onVoice: onVoice
             )
