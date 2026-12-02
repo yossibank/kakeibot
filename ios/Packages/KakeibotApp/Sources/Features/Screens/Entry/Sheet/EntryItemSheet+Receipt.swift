@@ -93,12 +93,6 @@ private extension EntryItemSheet {
 
             if !isInputting {
                 writeInLine
-
-                if items.output.isEmpty {
-                    blankLine
-
-                    blankLine
-                }
             }
         }
     }
@@ -165,18 +159,6 @@ private extension EntryItemSheet {
         }
     }
 
-    var blankLine: some View {
-        HStack(spacing: 12) {
-            blankBar(width: Self.blankNameWidth, color: Palette.hint.opacity(.soft))
-
-            EntryReceiptLeader()
-                .opacity(Emphasis.medium.rawValue)
-
-            blankBar(width: Self.blankAmountWidth, color: Palette.hint.opacity(.soft))
-        }
-        .padding(.vertical, 12)
-    }
-
     func blankBar(
         width: CGFloat,
         color: Color
@@ -190,7 +172,6 @@ private extension EntryItemSheet {
 private extension EntryItemSheet {
     static let storeInset: CGFloat = 36
     static let writeInNameWidth: CGFloat = 88
-    static let blankNameWidth: CGFloat = 110
     static let blankAmountWidth: CGFloat = 44
     static let blankHeight: CGFloat = 10
 }

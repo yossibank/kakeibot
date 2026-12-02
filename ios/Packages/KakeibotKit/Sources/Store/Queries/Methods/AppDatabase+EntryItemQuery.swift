@@ -20,6 +20,12 @@ public extension AppDatabase {
         }
     }
 
+    func frequentItemNames(limit: Int) async throws -> [String] {
+        try await writer.read { db in
+            try String.fetchAll(db, sql: Self.frequentItemNamesSQL, arguments: [limit])
+        }
+    }
+
     func itemNames(at store: String) async throws -> [String: String] {
         try await writer.read { db in
             let names = try ItemName.filter(Column("store") == store).fetchAll(db)
@@ -57,6 +63,14 @@ private extension AppDatabase {
     WHERE amount > 0
     GROUP BY name
     ORDER BY MAX(updated_at) DESC
+    LIMIT ?
+    """
+
+    static let frequentItemNamesSQL = """
+    SELECT name FROM entry_item
+    WHERE amount > 0
+    GROUP BY name
+    ORDER BY COUNT(*) DESC, MAX(updated_at) DESC
     LIMIT ?
     """
 }

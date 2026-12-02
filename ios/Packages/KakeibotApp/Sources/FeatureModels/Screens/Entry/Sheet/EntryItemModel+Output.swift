@@ -56,12 +56,14 @@ public extension EntryItemModel.Output {
     var liveCount: Int {
         let draft = state.fields.draft
         let count = entry.itemCount
+        let pieces = EntryModel.pieceCount(amount: draft.lineAmount, quantity: draft.lineQuantity)
 
         if let edited = editedItem {
-            return count - edited.quantity + draft.lineQuantity
+            let before = EntryModel.pieceCount(amount: edited.amount, quantity: edited.quantity)
+            return count - before + pieces
         }
 
-        return count + (draft.canSubmit ? draft.lineQuantity : 0)
+        return count + (draft.canSubmit ? pieces : 0)
     }
 
     var cancelledCount: Int {

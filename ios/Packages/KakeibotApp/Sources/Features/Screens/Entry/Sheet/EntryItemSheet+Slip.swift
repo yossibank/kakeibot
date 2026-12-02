@@ -161,6 +161,7 @@ private extension EntryItemSheet {
             }
             .scrollIndicators(.hidden)
             .frame(maxWidth: .infinity, alignment: .leading)
+            .sideFade(edges: .trailing)
 
             stepButton
         }

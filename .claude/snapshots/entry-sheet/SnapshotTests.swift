@@ -215,6 +215,13 @@ private extension SnapshotTests {
         ("麦茶", 216)
     ]
 
+    static let darkItemCases = [
+        "entry-item-sheet", "entry-item-amount", "entry-item-cancelled", "entry-item-long",
+        "entry-item-empty", "entry-item-start"
+    ]
+
+    static let frequentNames = ["牛乳", "卵", "食パン", "ヨーグルト", "バナナ", "納豆", "豚こま肉", "弁当", "ティッシュ"]
+
     static var keyboard: some View {
         Text("キーボード")
             .textFont(.subheadline, weight: .semibold)
@@ -253,7 +260,12 @@ private extension SnapshotTests {
                 items.startAdding(in: model)
                 items.state.fields.draft.name = "ヨーグ"
             },
+            Self.itemCase("entry-item-start", "① 足し始めの候補") { model, items in
+                model.input.frequentItemNames = Self.frequentNames
+                items.startAdding(in: model)
+            },
             Self.itemCase("entry-item-done", "① 品名が空の時の完了") { model, items in
+                model.input.frequentItemNames = Self.frequentNames
                 items.startAdding(in: model)
                 items.choose("ヨーグルト")
                 items.press(.digit(4))
@@ -365,8 +377,7 @@ private extension SnapshotTests {
                 to: "\(name).png"
             )
 
-            if ["entry-item-sheet", "entry-item-amount", "entry-item-cancelled", "entry-item-long"]
-                .contains(name) {
+            if Self.darkItemCases.contains(name) {
                 try Self.write(
                     sheet
                         .environment(\.palette, ThemePreset.black.palette)

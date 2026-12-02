@@ -21,4 +21,33 @@ public extension View {
             }
         }
     }
+
+    func sideFade(
+        _ length: CGFloat = 20,
+        edges: HorizontalEdge.Set = .all
+    ) -> some View {
+        mask {
+            HStack(spacing: 0) {
+                if edges.contains(.leading) {
+                    LinearGradient(
+                        colors: [.clear, .black],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                    .frame(width: length)
+                }
+
+                Color.black
+
+                if edges.contains(.trailing) {
+                    LinearGradient(
+                        colors: [.black, .clear],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                    .frame(width: length)
+                }
+            }
+        }
+    }
 }

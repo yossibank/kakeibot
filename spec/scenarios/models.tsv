@@ -15,8 +15,10 @@ entry.loads-items-when-editing	EntryModelTests/loadsItemsWhenEditing	EntryModelI
 entry.follows-item-total-with-tax	EntryModelTests/followsItemTotalWithTax	EntryModelItemTest/followsItemTotalWithTax	対応	
 entry.keeps-amount-when-item-total-is-negative	EntryModelTests/keepsAmountWhenItemTotalIsNegative	EntryModelItemTest/keepsAmountWhenItemTotalIsNegative	対応	
 entry.counts-items-with-quantity	EntryModelTests/countsItemsWithQuantity	EntryModelItemTest/followsItemTotalWithTax EntryModelItemTest/keepsAmountWhenItemTotalIsNegative	対応	合計と金額が合う時に hasItemAdjustment が false になる所を確かめていない
+entry.skips-discounts-in-item-count	EntryModelTests/skipsDiscountsInItemCount		未移植	Android は、値引の行も点数に数える
 entry.edits-store-as-first-memo-line	EntryModelTests/editsStoreAsFirstMemoLine	EntryModelItemTest/editsStoreAsFirstMemoLine	対応	
 entry.suggests-recent-item-names	EntryModelTests/suggestsRecentItemNames	EntryModelItemTest/suggestsRecentItemNames	対応	
+entry.suggests-frequent-item-names-when-blank	EntryModelTests/suggestsFrequentItemNamesWhenBlank		未移植	Android は、品名が空の時も新しい順に出し、今の品目にある品名を除かない
 entry.narrows-suggestions-by-typed-text	EntryModelTests/narrowsSuggestionsByTypedText		未移植	Android は、ひらがなとカタカナ・全角と半角を同じに見ず、頭が合う候補を先に並べない
 entry.suggests-kanji-by-reading	EntryModelTests/suggestsKanjiByReading		未移植	Android は、漢字の候補を読みで探さない
 entry.shows-recent-when-nothing-matches	EntryModelTests/showsRecentWhenNothingMatches		未移植	Android は、合う候補が無い時に最近の入力を並べない
