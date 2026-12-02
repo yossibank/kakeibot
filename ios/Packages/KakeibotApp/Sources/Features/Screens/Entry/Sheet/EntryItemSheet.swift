@@ -83,7 +83,7 @@ extension EntryItemSheet {
     static let fadeLength: CGFloat = 16
     static let strikeDuration = 0.2
     static let taxModeWidth: CGFloat = 136
-    static let receiptSpace = "receipt"
+    nonisolated static let receiptSpace = "receipt"
     static let stripHeight: CGFloat = 44
     static let defaultPadHeight: CGFloat = 300
     static let padBottom: CGFloat = 8
