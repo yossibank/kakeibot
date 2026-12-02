@@ -138,6 +138,26 @@ extension EntryModelTests {
     }
 
     @Test
+    func skipsDiscountsInItemCount() async throws {
+        let setup = try await Setup()
+        let model = EntryModel(parts: .system(setup.database), date: setup.date)
+        await model.load()
+        model.addItem(name: "牛乳", quantity: 2, amount: 396)
+        model.addItem(name: "値引", amount: -30)
+        let items = model.newItemModel()
+        items.startAdding(in: model)
+        items.choose("割引券")
+        items.press(.digit(5))
+        items.press(.digit(0))
+        let priced = items.output.liveCount
+        items.toggleDiscount()
+
+        #expect(model.output.itemCount == 2)
+        #expect(priced == 3)
+        #expect(items.output.liveCount == 2)
+    }
+
+    @Test
     func editsStoreAsFirstMemoLine() async throws {
         let setup = try await Setup()
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
@@ -175,6 +195,30 @@ extension EntryModelTests {
         #expect(Set(all) == ["牛乳", "低脂肪乳", "パン"])
         #expect(Set(milk) == ["牛乳", "低脂肪乳"])
         #expect(exact.isEmpty)
+    }
+
+    @Test
+    func suggestsFrequentItemNamesWhenBlank() async throws {
+        let setup = try await Setup()
+        let batches = [["卵", "牛乳"], ["牛乳", "パン"], ["パン"], ["パン", "納豆"]]
+
+        for (offset, names) in batches.enumerated() {
+            let entry = try await setup.saveEntry(amount: 500)
+            var edited = EntryDraft(entry)
+            edited.items = names.map { EntryItem.Draft(name: $0, amount: 100) }
+
+            let now = Date(timeIntervalSince1970: 1_791_000_000 + TimeInterval(offset * 60))
+            try await setup.database.saveEntry(edited, editing: entry.id, at: now)
+        }
+
+        let model = EntryModel(parts: .system(setup.database), date: setup.date)
+        await model.load()
+        let blank = model.output.itemNameSuggestions(for: "")
+        model.addItem(name: "牛乳", amount: 200)
+
+        #expect(blank == ["パン", "牛乳", "納豆", "卵"])
+        #expect(model.output.itemNameSuggestions(for: " ") == ["パン", "納豆", "卵"])
+        #expect(model.output.itemNameSuggestions(for: "乳") == ["牛乳"])
     }
 
     @Test

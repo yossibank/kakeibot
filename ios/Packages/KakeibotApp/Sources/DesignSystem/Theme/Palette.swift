@@ -56,16 +56,6 @@ public enum Palette {
         dark: \.accentDeep
     )
 
-    public static let readout = Color(
-        light: \.text,
-        dark: \.backgroundBottom
-    )
-
-    public static let readoutInk = Color(
-        light: \.paper,
-        dark: \.text
-    )
-
     public static let sticker = Color(
         light: { _ in 0xFFD84A },
         dark: { _ in 0xE6C04A }

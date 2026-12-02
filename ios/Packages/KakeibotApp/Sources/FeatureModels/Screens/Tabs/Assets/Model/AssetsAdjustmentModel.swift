@@ -16,11 +16,12 @@ public final class AssetsAdjustmentModel: ScreenPerforming {
     public init(
         parts: ScreenParts,
         wallet: Wallet,
+        icon: Icon?,
         balance: Int,
         today: LocalDate
     ) {
         let state = State(wait: parts.wait)
-        let input = Input(wallet: wallet, balance: balance, today: today)
+        let input = Input(wallet: wallet, icon: icon, balance: balance, today: today)
         let output = Output(input: input, state: state)
         let source = Source(state: state, input: input, output: output, parts: parts)
 
@@ -79,11 +80,11 @@ extension AssetsAdjustmentModel.Source: EditFlowSource {
     }
 
     var isChanged: Bool {
-        state.submodels.calculator.amount != 0
+        output.isTyped
     }
 
     var problem: String? {
-        output.canSave ? nil : output.differenceNote
+        output.problem
     }
 
     func store() async -> Void? {

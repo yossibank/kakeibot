@@ -135,19 +135,46 @@ struct SnapshotTests {
             )
         }
 
-        let itemModel = try await Self.model(
-            .expense,
-            digits: Self.itemDigits
-        )
+        let bandCases: [(String, String, [AmountCalculator.Key], String, EntryModel.Deck)] = [
+            ("entry-item-slip", "品目の入った紙のカード", Self.itemDigits, "スーパー山田", .category),
+            ("entry-item-band", "品目のまとめの帯", Self.itemTotalDigits, "スーパー山田", .amount),
+            ("entry-item-band-gap", "差額のある品目のまとめの帯", Self.itemDigits, "スーパー山田", .amount),
+            (
+                "entry-item-band-long",
+                "長い店名と品目のまとめの帯",
+                Self.itemDigits,
+                "イオンスタイル幕張新都心店",
+                .amount
+            )
+        ]
 
-        Self.addItems(to: itemModel)
+        for (name, title, digits, memo, deck) in bandCases {
+            let itemModel = try await Self.model(.expense, digits: digits)
 
-        let itemSlip = EntrySheet(model: itemModel)
-            .frame(width: Self.phone.width, height: Self.phone.height)
-            .background(Color(uiColor: .systemBackground))
-            .environment(\.colorScheme, .light)
+            Self.addItems(to: itemModel)
+            itemModel.state.fields.memo = memo
 
-        try Self.write(itemSlip, title: "記録の入力 › 品目の入った紙のカード", to: "entry-item-slip.png")
+            let light = EntrySheet(model: itemModel, deck: deck)
+                .frame(width: Self.phone.width, height: Self.phone.height)
+                .background(Color(uiColor: .systemBackground))
+                .environment(\.canScanReceipt, true)
+                .environment(\.colorScheme, .light)
+
+            try Self.write(light, title: "記録の入力 › \(title)", to: "\(name).png")
+
+            let dark = EntrySheet(model: itemModel, deck: deck)
+                .frame(width: Self.phone.width, height: Self.phone.height)
+                .background(Palette.background)
+                .environment(\.canScanReceipt, true)
+                .environment(\.palette, ThemePreset.black.palette)
+
+            try Self.write(
+                dark,
+                title: "記録の入力 › \(title)",
+                variant: Self.label(Self.phone, isDark: true),
+                to: "\(name)-dark.png"
+            )
+        }
 
         try await renderItemSheet()
 
@@ -178,12 +205,31 @@ struct SnapshotTests {
 }
 
 private extension SnapshotTests {
+    static let moreItems = [
+        ("卵", 248),
+        ("バナナ", 158),
+        ("ヨーグルト", 414),
+        ("ティッシュ", 328),
+        ("豚こま肉", 498),
+        ("キャベツ", 198),
+        ("麦茶", 216)
+    ]
+
+    static let darkItemCases = [
+        "entry-item-sheet", "entry-item-amount", "entry-item-cancelled", "entry-item-long",
+        "entry-item-empty", "entry-item-start", "entry-item-name", "entry-item-price"
+    ]
+
+    static let roseItemCases = ["entry-item-name", "entry-item-amount"]
+
+    static let frequentNames = ["牛乳", "卵", "食パン", "ヨーグルト", "バナナ", "納豆", "豚こま肉", "弁当", "ティッシュ"]
+
     static var keyboard: some View {
         Text("キーボード")
             .textFont(.subheadline, weight: .semibold)
             .foregroundStyle(Palette.subtext)
             .frame(maxWidth: .infinity)
-            .frame(height: 336)
+            .frame(height: EntryItemSheet.defaultPadHeight)
             .background(Palette.line)
     }
 
@@ -212,8 +258,46 @@ private extension SnapshotTests {
             Self.itemCase("entry-item-sheet", "品目あり") { _, _ in },
             ("entry-item-empty", "品目なし", emptyModel, emptyModel.newItemModel()),
             Self.itemCase("entry-item-name", "① 品名") { model, items in
+                model.input.recentItemNames = ["ヨーグルト", "ヨーグルトドリンク", "牛乳"]
                 items.startAdding(in: model)
-                items.state.fields.draft.name = "ヨーグルト"
+                items.state.fields.draft.name = "ヨーグ"
+            },
+            Self.itemCase("entry-item-start", "① 足し始めの候補") { model, items in
+                model.input.frequentItemNames = Self.frequentNames
+                items.startAdding(in: model)
+            },
+            Self.itemCase("entry-item-done", "① 品名が空の時の完了") { model, items in
+                model.input.frequentItemNames = Self.frequentNames
+                items.startAdding(in: model)
+                items.choose("ヨーグルト")
+                items.press(.digit(4))
+                items.press(.digit(1))
+                items.press(.digit(4))
+                items.submit(in: model)
+            },
+            Self.itemCase("entry-item-long", "② 長い品名と大きな金額") { model, items in
+                items.startAdding(in: model)
+                items.choose("北海道産の生乳だけで作った無糖のヨーグルト")
+
+                for key: AmountCalculator.Key in [
+                    .digit(9),
+                    .digit(8),
+                    .digit(7),
+                    .digit(6),
+                    .digit(5)
+                ] {
+                    items.press(key)
+                }
+
+                items.changeQuantity(by: 11)
+            },
+            Self.itemCase("entry-item-long-name", "① 長い品名") { model, items in
+                items.startAdding(in: model)
+                items.state.fields.draft.name = "北海道産の生乳だけで作った無糖のヨーグルト"
+            },
+            Self.itemCase("entry-item-price", "② 単価が空の時") { model, items in
+                items.startAdding(in: model)
+                items.choose("ヨーグルト")
             },
             Self.itemCase("entry-item-amount", "② 単価と数量") { model, items in
                 items.startAdding(in: model)
@@ -236,6 +320,51 @@ private extension SnapshotTests {
             Self.itemCase("entry-item-cancelled", "消した品目") { model, items in
                 items.remove(1, from: model)
             },
+            Self.itemCase("entry-item-cancelled-two", "続けて消した品目") { model, items in
+                items.remove(1, from: model)
+                items.remove(2, from: model)
+            },
+            Self.itemCase("entry-item-cancelled-input", "消した後に入れている時") { model, items in
+                items.remove(1, from: model)
+                items.startAdding(in: model)
+                items.choose("ヨーグルト")
+
+                for key: AmountCalculator.Key in [.digit(1), .digit(3), .digit(8)] {
+                    items.press(key)
+                }
+            },
+            Self.itemCase("entry-item-restored", "消した品目を戻した直後") { model, items in
+                items.remove(1, from: model)
+                items.remove(2, from: model)
+                items.restoreLast(in: model)
+            },
+            Self.itemCase("entry-item-store", "店名が空の時") { model, _ in
+                model.state.fields.memo = ""
+            },
+            Self.itemCase("entry-item-tax", "② 税率を選んだ時") { model, items in
+                items.startAdding(in: model)
+                items.choose("ヨーグルト")
+
+                for key: AmountCalculator.Key in [.digit(1), .digit(3), .digit(8)] {
+                    items.press(key)
+                }
+
+                items.setTaxRate(.reduced)
+            },
+            Self.itemCase("entry-item-recalled", "② 前回の税率が入った時") { model, items in
+                model.input.itemTaxRates = ["ヨーグルト": .reduced]
+                items.startAdding(in: model)
+                items.choose("ヨーグルト")
+
+                for key: AmountCalculator.Key in [.digit(1), .digit(3), .digit(8)] {
+                    items.press(key)
+                }
+            },
+            Self.itemCase("entry-item-many", "品目が画面に収まらない時") { model, _ in
+                for (name, amount) in Self.moreItems {
+                    model.addItem(name: name, amount: amount, taxRate: .reduced)
+                }
+            },
             Self.itemCase("entry-item-added", "追加した直後") { model, items in
                 items.startAdding(in: model)
                 items.choose("ヨーグルト")
@@ -248,13 +377,16 @@ private extension SnapshotTests {
         ]
 
         for (name, title, model, items) in sheets {
+            let hasKeyboard = items.output.isInputting && items.output.isNaming
+
             let sheet = EntryItemSheet(model: model, items: items)
-                .safeAreaInset(edge: .bottom, spacing: 0) {
-                    if name == "entry-item-name" {
+                .environment(\.snapshotWriteInHidden, name == "entry-item-many")
+                .frame(width: Self.phone.width, height: Self.phone.height)
+                .overlay(alignment: .bottom) {
+                    if hasKeyboard {
                         Self.keyboard
                     }
                 }
-                .frame(width: Self.phone.width, height: Self.phone.height)
                 .background(Color(uiColor: .systemBackground))
 
             try Self.write(
@@ -264,7 +396,7 @@ private extension SnapshotTests {
                 to: "\(name).png"
             )
 
-            if ["entry-item-sheet", "entry-item-amount", "entry-item-cancelled"].contains(name) {
+            if Self.darkItemCases.contains(name) {
                 try Self.write(
                     sheet
                         .environment(\.palette, ThemePreset.black.palette)
@@ -272,6 +404,17 @@ private extension SnapshotTests {
                     title: "記録の入力 › 品目のシート › \(title)",
                     variant: Self.label(Self.phone, isDark: true),
                     to: "\(name)-dark.png"
+                )
+            }
+
+            if Self.roseItemCases.contains(name) {
+                try Self.write(
+                    sheet
+                        .environment(\.palette, ThemePreset.rose.palette)
+                        .environment(\.colorScheme, .light),
+                    title: "記録の入力 › 品目のシート › \(title)",
+                    variant: "ローズ",
+                    to: "\(name)-rose.png"
                 )
             }
         }
@@ -405,7 +548,6 @@ private extension SnapshotTests {
             growth: 0,
             onSelect: { _ in },
             onMemo: {},
-            onOpenItems: {},
             onReceipt: nil,
             onVoice: nil
         )
@@ -437,7 +579,6 @@ private extension SnapshotTests {
             growth: 0,
             onSelect: { _ in },
             onMemo: {},
-            onOpenItems: {},
             onReceipt: {},
             onVoice: {}
         )
@@ -690,6 +831,12 @@ private extension SnapshotTests {
     static let smallDigits: [AmountCalculator.Key] = [.digit(1), .digit(2), .doubleZero]
     static let largeDigits = (2...9).reversed().map(AmountCalculator.Key.digit)
     static let itemDigits: [AmountCalculator.Key] = [.digit(6), .digit(6), .digit(6)]
+    static let itemTotalDigits: [AmountCalculator.Key] = [
+        .digit(1),
+        .digit(6),
+        .digit(4),
+        .digit(1)
+    ]
 
     static let cases: [(String, String, Entry.Kind, [AmountCalculator.Key], EntryModel.Deck)] = [
         ("entry-expense", "支出の金額", .expense, smallDigits, .amount),

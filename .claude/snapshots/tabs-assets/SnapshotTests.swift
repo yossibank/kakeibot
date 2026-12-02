@@ -100,6 +100,11 @@ struct SnapshotTests {
                     "assets-adjust-typed",
                     "資産 › 残高の調整 › 金額を入れた時",
                     [.digit(4), .digit(8), .digit(2), .doubleZero]
+                ),
+                (
+                    "assets-adjust-zero",
+                    "資産 › 残高の調整 › 0 を入れた時",
+                    [.digit(0)]
                 )
             ] {
                 let adjust = model.adjustModel(for: wallet)

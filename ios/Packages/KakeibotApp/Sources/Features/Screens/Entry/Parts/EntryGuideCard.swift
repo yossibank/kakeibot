@@ -146,7 +146,7 @@ extension EntryGuideCard.Guide {
             .init(
                 systemImage: "plus",
                 title: "追加",
-                detail: "点線の行か「＋ 品目を追加」を押し、品名を打って「次へ」。単価を打ち、数量は − ＋ で変えて「追加」します。"
+                detail: "点線の行を押し、品名を打って「次へ」。単価を打って「追加」します。終える時は「完了」、行をやめる時は ✕ を押します。"
             ),
             .init(
                 systemImage: "hand.tap",
@@ -156,12 +156,12 @@ extension EntryGuideCard.Guide {
             .init(
                 systemImage: "arrow.left",
                 title: "削除",
-                detail: "品目を左に滑らせるか、変更中のごみ箱で消します。消した行の「戻す」で戻せます。"
+                detail: "品目を左に滑らせるか、変更中のごみ箱で消します。右上の矢印で、消した順に戻せます。"
             ),
             .init(
                 systemImage: "tag",
                 title: "値引・税率",
-                detail: "「値引」で値引の行にします。税のキーは、押すたびに税込・8%・10% と変わります。"
+                detail: "「値引」で値引の行にします。税率は、入れている行の税込・8%・10% で選びます。"
             ),
             .init(systemImage: "equal", title: "調整", detail: "差額が出た時は、合計を品目の合計にそろえます。")
         ],

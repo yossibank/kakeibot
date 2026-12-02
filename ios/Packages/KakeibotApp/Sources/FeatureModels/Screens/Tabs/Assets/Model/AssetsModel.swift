@@ -65,6 +65,7 @@ public extension AssetsModel {
         AssetsAdjustmentModel(
             parts: dependencies,
             wallet: row.wallet,
+            icon: row.icon,
             balance: row.balance,
             today: output.today
         )

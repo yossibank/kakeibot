@@ -126,6 +126,13 @@ extension EntryModel {
         return (item.amount / item.quantity, item.quantity)
     }
 
+    static func pieceCount(
+        amount: Int,
+        quantity: Int
+    ) -> Int {
+        amount < 0 ? 0 : quantity
+    }
+
     static func itemNames(of items: [EntryItem.Draft]) -> String {
         items.map(\.trimmedName).joined(separator: "・")
     }
@@ -162,7 +169,10 @@ public extension EntryModel.Output {
     }
 
     var itemCount: Int {
-        state.items.list.reduce(0) { $0 + $1.quantity }
+        state.items.list.reduce(0) { $0 + EntryModel.pieceCount(
+            amount: $1.amount,
+            quantity: $1.quantity
+        ) }
     }
 
     var hasItemAdjustment: Bool {
@@ -203,8 +213,29 @@ public extension EntryModel.Output {
         isPro || input.receiptSavedCount < EntryModel.freeReceiptLimit
     }
 
+    func itemTaxRate(
+        for name: String,
+        otherwise fallback: EntryItem.TaxRate?
+    ) -> EntryItem.TaxRate? {
+        if let listed = state.items.list.last(where: { $0.name == name && $0.amount > 0 }) {
+            return listed.taxRate
+        }
+
+        guard let saved = input.itemTaxRates[name] else {
+            return fallback
+        }
+
+        return saved
+    }
+
     func itemNameSuggestions(for text: String) -> [String] {
-        EntryModel.suggestions(
+        guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            let listed = Set(state.items.list.map(\.name))
+            let names = input.frequentItemNames.filter { !listed.contains($0) }
+            return Array(names.prefix(EntryModel.itemSuggestionLimit))
+        }
+
+        return EntryModel.suggestions(
             from: input.recentItemNames,
             readings: input.readings,
             for: text,

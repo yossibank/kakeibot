@@ -46,8 +46,28 @@ struct AssetsAdjustmentModelTests {
     }
 
     @Test
-    func refusesToSaveWithoutDifference() async throws {
+    func adjustsNegativeBalanceToTypedZero() async throws {
         let setup = try await AssetsModelTests.Setup()
+        try await setup.save(.expense, 37580, on: "2026-10-10", from: setup.cash)
+        let model = AssetsModel(parts: .system(setup.database), today: setup.today)
+        await model.load()
+        let row = try #require(model.output.rows.first)
+        let adjust = model.adjustModel(for: row)
+
+        adjust.press(.digit(0))
+        let typed = (adjust.output.isTyped, adjust.flow.output.canSave)
+        await adjust.flow.save().value
+        await model.load()
+
+        #expect(typed == (true, true))
+        #expect(adjust.output.difference == 37580)
+        #expect(model.output.rows.first?.balance == 0)
+    }
+
+    @Test
+    func refusesToSaveBeforeTyping() async throws {
+        let setup = try await AssetsModelTests.Setup()
+        try await setup.save(.expense, 37580, on: "2026-10-10", from: setup.cash)
         let model = AssetsModel(parts: .system(setup.database), today: setup.today)
         await model.load()
         let row = try #require(model.output.rows.first)
@@ -56,7 +76,32 @@ struct AssetsAdjustmentModelTests {
         await adjust.flow.save().value
         let list = try await setup.database.entryList()
 
+        #expect(!adjust.output.isTyped)
         #expect(!adjust.flow.output.canSave)
+        #expect(adjust.output.problem == "実際の残高を入れてください")
+        #expect(adjust.output.saveTitle == "合わせる")
+        #expect(adjust.flow.state.outcome.value == nil)
+        #expect(list.adjustments.isEmpty)
+    }
+
+    @Test
+    func refusesToSaveSameAmount() async throws {
+        let setup = try await AssetsModelTests.Setup()
+        let model = AssetsModel(parts: .system(setup.database), today: setup.today)
+        await model.load()
+        let row = try #require(model.output.rows.first)
+        let adjust = model.adjustModel(for: row)
+
+        for character in String(row.balance) {
+            adjust.press(.digit(Int(String(character)) ?? 0))
+        }
+
+        await adjust.flow.save().value
+        let list = try await setup.database.entryList()
+
+        #expect(adjust.output.isSame)
+        #expect(!adjust.flow.output.canSave)
+        #expect(adjust.output.problem == "記録の残高と同じです")
         #expect(adjust.flow.state.outcome.value == nil)
         #expect(list.adjustments.isEmpty)
     }
@@ -88,8 +133,11 @@ struct AssetsAdjustmentModelTests {
         let row = try #require(model.output.rows.first)
         let adjust = model.adjustModel(for: row)
 
+        adjust.press(.digit(0))
+
         #expect(adjust.output.differenceText == "+¥37,580")
-        #expect(adjust.output.differenceNote == "差は今日の記録に入ります")
+        #expect(adjust.output.problem == nil)
         #expect(adjust.output.saveTitle == "+¥37,580 で合わせる")
+        #expect(adjust.input.icon == row.icon)
     }
 }

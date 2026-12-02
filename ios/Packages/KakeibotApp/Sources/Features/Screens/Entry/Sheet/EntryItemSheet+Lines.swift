@@ -4,47 +4,32 @@ import FeatureModels
 import SwiftUI
 
 extension EntryItemSheet {
-    var liveLine: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-            VStack(alignment: .leading, spacing: 1) {
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    if items.output.isReduced(draft.lineItem) {
-                        reducedMark
-                    }
+    var receiptLines: some View {
+        VStack(spacing: 0) {
+            ForEach(items.output.lines) { line in
+                switch line {
+                case let .item(index, _, item):
+                    itemRow(item, at: index)
+                        .id(line.id)
+                        .transition(.move(edge: .top).combined(with: .opacity))
 
-                    liveName
-
-                    if draft.isDiscount {
-                        EntryReceiptDiscountBadge()
-                    }
-                }
-
-                if let quantity = EntryModel.quantityText(for: draft.lineItem) {
-                    Text(quantity)
-                        .textFont(.caption)
-                        .monospacedDigit()
-                        .foregroundStyle(Palette.subtext)
+                case .live:
+                    liveLine
+                        .id(line.id)
+                        .zIndex(1)
                 }
             }
 
-            EntryReceiptLeader()
+            if !isInputting {
+                writeInLine
+            }
+        }
+    }
 
-            liveAmount
-                .layoutPriority(1)
-        }
-        .padding(.vertical, 12)
-        .padding(.horizontal, 8)
-        .background {
-            Rectangle()
-                .fill(Palette.lit.opacity(.subtle))
-                .overlay(alignment: .leading) {
-                    Rectangle()
-                        .fill(Palette.accent)
-                        .frame(width: 3)
-                }
-        }
-        .padding(.horizontal, -8)
-        .padding(.vertical, 4)
+    var reducedMark: some View {
+        Text("※")
+            .textFont(.caption)
+            .foregroundStyle(Palette.text)
     }
 
     func itemRow(
@@ -53,6 +38,7 @@ extension EntryItemSheet {
     ) -> some View {
         let isSuspect = model.output.suspectItemIndices.contains(index)
         let isAdded = items.output.isAdded(index)
+        let isStruck = items.output.isStruck(index)
         let amountColor = isSuspect ? Palette.amber : item.amount < 0 ? Palette.rose : Palette.text
 
         return SwipeRow(
@@ -75,14 +61,14 @@ extension EntryItemSheet {
                     font: .style(.subheadline),
                     color: amountColor
                 )
-                .layoutPriority(1)
-
-                if isAdded {
-                    Image(systemName: "checkmark.circle.fill")
-                        .sansFont(.body, weight: .semibold)
-                        .foregroundStyle(Palette.accent)
-                        .transition(.scale.combined(with: .opacity))
-                }
+                .layoutPriority(2)
+            }
+            .opacity(isStruck ? Emphasis.medium.rawValue : 1)
+            .overlay {
+                Rectangle()
+                    .fill(Palette.rose)
+                    .frame(height: 1)
+                    .scaleEffect(x: isStruck ? 1 : 0, anchor: .leading)
             }
             .padding(.vertical, 8)
             .padding(.horizontal, 4)
@@ -92,101 +78,9 @@ extension EntryItemSheet {
         }
         .padding(.horizontal, -4)
     }
-
-    func cancelledRow(_ removed: EntryModel.RemovedItem) -> some View {
-        HStack(spacing: 8) {
-            Text(removed.item.trimmedName)
-                .textFont(.subheadline)
-                .strikethrough(color: Palette.rose)
-                .foregroundStyle(Palette.hint)
-                .lineLimit(1)
-
-            Spacer(minLength: 8)
-
-            Button {
-                restore()
-            } label: {
-                Label("戻す", systemImage: "arrow.uturn.backward")
-                    .textFont(.caption, weight: .semibold)
-                    .foregroundStyle(Palette.accent)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 4)
-                    .overlay {
-                        Capsule()
-                            .stroke(Palette.outline, lineWidth: 1)
-                    }
-                    .frame(minHeight: 32)
-                    .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-
-            AmountText(removed.item.amount, font: .style(.subheadline), color: Palette.hint)
-                .strikethrough(color: Palette.rose)
-        }
-        .padding(.vertical, 8)
-        .overlay {
-            EntryReceiptVoidBadge()
-                .offset(x: -30)
-                .allowsHitTesting(false)
-        }
-    }
 }
 
 private extension EntryItemSheet {
-    @ViewBuilder
-    var liveName: some View {
-        if isNaming {
-            TextField(
-                "品名",
-                text: Bindable(items.state).fields.draft.name,
-                prompt: Text("品名を入れる").foregroundStyle(Palette.hint)
-            )
-            .textFont(.subheadline, weight: .semibold)
-            .foregroundStyle(Palette.text)
-            .tint(Palette.accent)
-            .submitLabel(.next)
-            .focused($focus, equals: .name)
-            .onSubmit {
-                items.showAmount()
-            }
-            .activeSlot(true)
-        } else {
-            Button {
-                items.showName()
-            } label: {
-                Text(draft.trimmedName)
-                    .textFont(.subheadline, weight: .semibold)
-                    .foregroundStyle(draft.isDiscount ? Palette.rose : Palette.text)
-                    .lineLimit(1)
-                    .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-        }
-    }
-
-    var liveAmount: some View {
-        Group {
-            if draft.hasPrice {
-                AmountText(
-                    draft.lineAmount,
-                    font: .style(.subheadline, weight: .semibold),
-                    color: draft.isDiscount ? Palette.rose : Palette.accentStrong
-                )
-            } else {
-                Text("¥—")
-                    .textFont(.subheadline)
-                    .foregroundStyle(Palette.hint)
-            }
-        }
-        .activeSlot(!isNaming)
-    }
-
-    var reducedMark: some View {
-        Text("※")
-            .textFont(.caption)
-            .foregroundStyle(Palette.text)
-    }
-
     func itemText(_ item: EntryItem.Draft) -> some View {
         let isNegative = item.amount < 0
 
@@ -239,24 +133,5 @@ private extension EntryItemSheet {
                     }
             }
         }
-    }
-}
-
-private extension EntryItemSheet {
-    var isNaming: Bool {
-        items.state.presented.step == .name
-    }
-}
-
-private extension View {
-    func activeSlot(_ isActive: Bool) -> some View {
-        padding(.bottom, 2)
-            .overlay(alignment: .bottom) {
-                if isActive {
-                    Rectangle()
-                        .fill(Palette.accent)
-                        .frame(height: 2)
-                }
-            }
     }
 }

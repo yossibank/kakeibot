@@ -152,14 +152,8 @@ private extension EntrySheet {
                 }
                 .padding(.top, Self.legendSpace)
             } else if !voice.output.isActive {
-                HStack(spacing: 8) {
-                    Spacer(minLength: 0)
-
-                    if model.output.showsItems {
-                        itemPill
-                    }
-                }
-                .frame(height: Self.amountTitleHeight)
+                itemRow
+                    .frame(height: Self.amountTitleHeight)
             }
 
             EntryLiveSlot {
@@ -177,6 +171,24 @@ private extension EntrySheet {
             }
         }
         .animation(.snappy, value: voice.output.isActive)
+    }
+
+    @ViewBuilder
+    var itemRow: some View {
+        if !model.output.showsItems {
+            Color.clear
+        } else if model.state.items.list.isEmpty {
+            itemPill
+                .frame(maxWidth: .infinity, alignment: .trailing)
+        } else {
+            EntryItemButton(
+                count: model.output.itemCount,
+                total: model.output.itemTotal,
+                adjustment: model.output.itemAdjustment
+            ) {
+                open(.items)
+            }
+        }
     }
 
     var itemPill: some View {

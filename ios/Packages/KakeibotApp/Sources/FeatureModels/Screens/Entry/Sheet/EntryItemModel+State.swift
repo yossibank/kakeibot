@@ -29,16 +29,20 @@ public extension EntryItemModel {
 
     struct Draft: Equatable, Sendable {
         public var name = ""
-        public var taxRate: EntryItem.TaxRate?
         public var target: Target = .unit
 
+        public private(set) var taxRate: EntryItem.TaxRate?
         public private(set) var unit = AmountCalculator()
         public private(set) var quantity = AmountCalculator(amount: 1)
         public private(set) var isDiscount = false
         public private(set) var editing: Editing?
 
+        private(set) var startingTaxRate: EntryItem.TaxRate?
+        private(set) var hasChosenTaxRate = false
+
         init(taxRate: EntryItem.TaxRate? = nil) {
             self.taxRate = taxRate
+            self.startingTaxRate = taxRate
         }
 
         init(
@@ -66,7 +70,20 @@ public extension EntryItemModel {
 
         public internal(set) var isSlipOpen: Bool
         public internal(set) var step: Step = .name
-        public internal(set) var cancelled: EntryModel.RemovedItem?
+        public internal(set) var cancelled: [EntryModel.RemovedItem] = []
+        public internal(set) var struckRow: Int?
+
+        var rowKeys: [Int]
+        var nextRowKey: Int
+
+        init(
+            isSlipOpen: Bool,
+            rowCount: Int
+        ) {
+            self.isSlipOpen = isSlipOpen
+            self.rowKeys = Array(0..<rowCount)
+            self.nextRowKey = rowCount
+        }
     }
 
     @MainActor
@@ -92,9 +109,10 @@ public extension EntryItemModel {
 
         init(
             isSlipOpen: Bool,
+            rowCount: Int,
             wait: ScreenWait
         ) {
-            self.presented = Presented(isSlipOpen: isSlipOpen)
+            self.presented = Presented(isSlipOpen: isSlipOpen, rowCount: rowCount)
             self.notices = Notices(wait: wait)
         }
     }
@@ -143,6 +161,10 @@ public extension EntryItemModel.Draft {
         keptItem != nil || unit.amount > 0
     }
 
+    var followsSavedTaxRate: Bool {
+        editing == nil && !hasChosenTaxRate && !isDiscount
+    }
+
     func isEditing(_ index: Int) -> Bool {
         editing?.index == index
     }
@@ -154,16 +176,17 @@ public extension EntryItemModel.Draft {
         }
     }
 
-    mutating func toggleDiscount() {
-        isDiscount.toggle()
+    mutating func chooseTaxRate(_ rate: EntryItem.TaxRate?) {
+        taxRate = rate
+        hasChosenTaxRate = true
     }
 
-    mutating func cycleTaxRate() {
-        taxRate = switch taxRate {
-        case nil: .reduced
-        case .reduced: .standard
-        case .standard: nil
-        }
+    mutating func followTaxRate(_ rate: EntryItem.TaxRate?) {
+        taxRate = rate
+    }
+
+    mutating func toggleDiscount() {
+        isDiscount.toggle()
     }
 
     mutating func setQuantity(_ value: Int) {

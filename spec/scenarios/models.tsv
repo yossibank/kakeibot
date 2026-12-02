@@ -15,8 +15,10 @@ entry.loads-items-when-editing	EntryModelTests/loadsItemsWhenEditing	EntryModelI
 entry.follows-item-total-with-tax	EntryModelTests/followsItemTotalWithTax	EntryModelItemTest/followsItemTotalWithTax	対応	
 entry.keeps-amount-when-item-total-is-negative	EntryModelTests/keepsAmountWhenItemTotalIsNegative	EntryModelItemTest/keepsAmountWhenItemTotalIsNegative	対応	
 entry.counts-items-with-quantity	EntryModelTests/countsItemsWithQuantity	EntryModelItemTest/followsItemTotalWithTax EntryModelItemTest/keepsAmountWhenItemTotalIsNegative	対応	合計と金額が合う時に hasItemAdjustment が false になる所を確かめていない
+entry.skips-discounts-in-item-count	EntryModelTests/skipsDiscountsInItemCount		未移植	Android は、値引の行も点数に数える
 entry.edits-store-as-first-memo-line	EntryModelTests/editsStoreAsFirstMemoLine	EntryModelItemTest/editsStoreAsFirstMemoLine	対応	
 entry.suggests-recent-item-names	EntryModelTests/suggestsRecentItemNames	EntryModelItemTest/suggestsRecentItemNames	対応	
+entry.suggests-frequent-item-names-when-blank	EntryModelTests/suggestsFrequentItemNamesWhenBlank		未移植	Android は、品名が空の時も新しい順に出し、今の品目にある品名を除かない
 entry.narrows-suggestions-by-typed-text	EntryModelTests/narrowsSuggestionsByTypedText		未移植	Android は、ひらがなとカタカナ・全角と半角を同じに見ず、頭が合う候補を先に並べない
 entry.suggests-kanji-by-reading	EntryModelTests/suggestsKanjiByReading		未移植	Android は、漢字の候補を読みで探さない
 entry.shows-recent-when-nothing-matches	EntryModelTests/showsRecentWhenNothingMatches		未移植	Android は、合う候補が無い時に最近の入力を並べない
@@ -215,18 +217,34 @@ entry-item.turns-discount-negative-and-halves-unit	EntryItemModelTests/turnsDisc
 entry-item.refuses-draft-without-name-or-price	EntryItemModelTests/refusesDraftWithoutNameOrPrice	EntryItemModelTest/refusesDraftWithoutNameOrPrice	対応	
 entry-item.updates-edited-item	EntryItemModelTests/updatesEditedItem	EntryItemModelTest/updatesEditedItem	対応	
 entry-item.follows-edited-row-when-rows-are-removed-and-restored	EntryItemModelTests/followsEditedRowWhenRowsAreRemovedAndRestored	EntryItemModelTest/followsEditedRowWhenRowsAreRemovedAndRestored	対応	
-entry-item.keeps-cancelled-row-in-place-until-next-add	EntryItemModelTests/keepsCancelledRowInPlaceUntilNextAdd		未移植	Android は消した品目を下の知らせで出し、時間で消す
+entry-item.leaves-cancelled-rows-out-of-lines-and-restores-after-next-add	EntryItemModelTests/leavesCancelledRowsOutOfLinesAndRestoresAfterNextAdd		未移植	Android は消した品目を下の知らせで出し、時間で消す
+entry-item.restores-cancelled-rows-newest-first-to-their-places	EntryItemModelTests/restoresCancelledRowsNewestFirstToTheirPlaces		未移植	Android は消した品目を下の知らせで出し、時間で消す
+entry-item.follows-edited-row-while-other-rows-stay-cancelled	EntryItemModelTests/followsEditedRowWhileOtherRowsStayCancelled		未移植	Android は消した品目を下の知らせで出し、時間で消す
 entry-item.closes-slip-when-edited-row-is-removed	EntryItemModelTests/closesSlipWhenEditedRowIsRemoved		未移植	Android の伝票に、変更中の品目を消すごみ箱が無い
+entry-item.strikes-one-row-until-it-is-removed	EntryItemModelTests/strikesOneRowUntilItIsRemoved		未移植	Android の品目の行は、消す前に線を引く動きを持たない
+entry-item.keeps-cancelled-rows-while-row-is-struck	EntryItemModelTests/keepsCancelledRowsWhileRowIsStruck		未移植	Android の品目の行は、消す前に線を引く動きを持たない
+entry-item.keeps-row-ids-of-other-rows-when-rows-are-removed-and-restored	EntryItemModelTests/keepsRowIdsOfOtherRowsWhenRowsAreRemovedAndRestored		未移植	Android の品目の行は、消した行を畳む動きのための行の id を持たない
+entry-item.leaves-items-alone-when-nothing-is-cancelled	EntryItemModelTests/leavesItemsAloneWhenNothingIsCancelled		未移植	Android は消した品目を下の知らせで出し、時間で消す
 entry-item.moves-between-name-and-amount-steps	EntryItemModelTests/movesBetweenNameAndAmountSteps		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
+entry-item.finishes-only-from-blank-new-row	EntryItemModelTests/finishesOnlyFromBlankNewRow		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
+entry-item.shows-quantity-and-unit-of-live-row	EntryItemModelTests/showsQuantityAndUnitOfLiveRow		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
 entry-item.starts-next-name-step-after-adding	EntryItemModelTests/startsNextNameStepAfterAdding		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
-entry-item.counts-draft-in-live-subtotal	EntryItemModelTests/countsDraftInLiveSubtotal		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
-entry-item.cycles-tax-rate-and-keeps-quantity-above-zero	EntryItemModelTests/cyclesTaxRateAndKeepsQuantityAboveZero		未移植	Android は税率を 3 つの切り替えで選び、数量の − ＋ が無い
+entry-item.counts-draft-and-tax-in-live-total	EntryItemModelTests/countsDraftAndTaxInLiveTotal		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
+entry-item.matches-closed-total-when-tax-is-included	EntryItemModelTests/matchesClosedTotalWhenTaxIsIncluded		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
+entry-item.keeps-entered-amount-as-live-total-when-it-differs	EntryItemModelTests/keepsEnteredAmountAsLiveTotalWhenItDiffersFromItems		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
+entry-item.sets-tax-rate-and-keeps-quantity-above-zero	EntryItemModelTests/setsTaxRateAndKeepsQuantityAboveZero		未移植	Android は数量の − ＋ が無い
 entry-item.marks-reduced-items-only-when-rates-are-mixed	EntryItemModelTests/marksReducedItemsOnlyWhenRatesAreMixed		未移植	Android は軽減税率の品目に、率の印を付ける
 entry-item.shows-swipe-hint-only-once	EntryItemModelTests/showsSwipeHintOnlyOnce		未移植	Android に、行を払う見本を一度だけ見せる動きが無い
 entry-item.skips-swipe-hint-when-slip-opens	EntryItemModelTests/skipsSwipeHintWhenSlipOpensWhileWaiting		未移植	Android に、行を払う見本を一度だけ見せる動きが無い
 entry-item.asks-to-scroll-only-to-existing-rows	EntryItemModelTests/asksToScrollOnlyToExistingRows		未移植	品目のシートに、編集する行へ送る動きが無い
-entry-item.clears-removed-item-notice-after-duration		EntryItemModelTest/clearsRemovedItemNoticeAfterDuration	Androidのみ	iOS は消した品目を取消の印で残し、時間で消さない
-entry-item.restores-removed-item-before-duration-ends		EntryItemModelTest/restoresRemovedItemBeforeDurationEnds	Androidのみ	iOS は消した品目を、行の「戻す」で戻す
+entry-item.fills-saved-tax-rate-of-chosen-name	EntryItemModelTests/fillsSavedTaxRateOfChosenName		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
+entry-item.fills-saved-tax-rate-of-typed-name	EntryItemModelTests/fillsSavedTaxRateOfTypedName		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
+entry-item.keeps-last-row-tax-rate-for-unknown-name	EntryItemModelTests/keepsLastRowTaxRateForUnknownName		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
+entry-item.prefers-tax-rate-of-same-name-on-receipt	EntryItemModelTests/prefersTaxRateOfSameNameOnReceipt		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
+entry-item.keeps-tax-rate-chosen-by-hand	EntryItemModelTests/keepsTaxRateChosenByHand		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
+entry-item.keeps-tax-rate-of-edited-row-and-discount	EntryItemModelTests/keepsTaxRateOfEditedRowAndDiscount		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
+entry-item.clears-removed-item-notice-after-duration		EntryItemModelTest/clearsRemovedItemNoticeAfterDuration	Androidのみ	iOS は消した品目を閉じるまで持ち、時間で消さない
+entry-item.restores-removed-item-before-duration-ends		EntryItemModelTest/restoresRemovedItemBeforeDurationEnds	Androidのみ	iOS は消した品目を、右上のボタンで新しい方から戻す
 entry-item.keeps-draft-when-slip-closes		EntryItemModelTest/keepsDraftWhenSlipCloses	Androidのみ	入力の枠を閉じても書きかけの品名を残す。iOS にこのテストが無い
 entry-item.starts-fresh-each-time-items-open		EntryItemModelTest/startsFreshEachTimeItemsOpen	Androidのみ	品目のシートを開くたびに新しいモデルにする。iOS は画面がモデルを作る
 closing.begins-and-cancels-closing	ClosingTests/beginsAndCancelsClosing		未移植	Android の入力に、閉じ始めた後の保存と見張りを止める印が無い
@@ -322,7 +340,7 @@ assets.leaves-out-future-card-usage-from-debts		AssetsModelTest/leavesOutFutureC
 assets.leaves-out-entries-when-today-goes-back		AssetsModelTest/leavesOutEntriesWhenTodayGoesBack	Androidのみ	今日が戻った時に記録を残高から外すことは、iOS にテストが無い
 assets.leaves-out-hidden-wallets		AssetsModelTest/leavesOutHiddenWallets	Androidのみ	非表示の口座を資産に出さない。iOS は口座の編集を通す流れのテストで確かめる
 assets.describes-breakdown-of-total		AssetsModelTest/describesBreakdownOfTotal	Androidのみ	「手持ち・未払い」の内訳の文。iOS は画面で組み立て、テストが無い
-assets-adjustment.*	AssetsAdjustmentModelTests/*		未移植	残高を手元の額に合わせるモデルと画面が Android に無い
+assets-adjustment.*	AssetsAdjustmentModelTests/*		未移植	残高を実際の残高に合わせるモデルと画面が Android に無い
 assets-reward-goal-edit.*	AssetsRewardGoalEditModelTests/*		未移植	ごほうびの目標を編集するモデルと画面が Android に無い
 assets-entry-sheet.*	AssetsEntrySheetTests/*		未移植	カードごとの未払いの記録を並べるシートが Android に無い
 assets-wallet-section.splits-owned-and-owed-totals	AssetsWalletSectionTests/splitsOwnedAndOwedTotals		未確認	Android も資産と負債に分けるが、合計のテストが無い

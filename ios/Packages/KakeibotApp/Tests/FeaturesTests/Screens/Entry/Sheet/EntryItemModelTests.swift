@@ -63,7 +63,7 @@ struct EntryItemModelTests {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
         items.state.fields.draft.name = " パン "
-        items.state.fields.draft.taxRate = .standard
+        items.setTaxRate(.standard)
         items.press(.digit(2))
         items.press(.doubleZero)
 
@@ -127,62 +127,6 @@ struct EntryItemModelTests {
     }
 
     @Test
-    func followsEditedRowWhenRowsAreRemovedAndRestored() async throws {
-        let entry = try await EntryModelTests.newModel()
-        let items = entry.newItemModel()
-        entry.addItem(name: "牛乳", amount: 200)
-        entry.addItem(name: "パン", amount: 300)
-        items.edit(1, in: entry)
-
-        items.remove(0, from: entry)
-        let removed = try #require(items.state.presented.cancelled)
-        let shifted = items.state.fields.draft.editing?.index
-        items.restore(in: entry)
-
-        #expect(removed.item.name == "牛乳")
-        #expect(shifted == 0)
-        #expect(items.state.fields.draft.isEditing(1))
-        #expect(items.state.presented.cancelled == nil)
-        #expect(entry.state.items.list.map(\.name) == ["牛乳", "パン"])
-    }
-
-    @Test
-    func keepsCancelledRowInPlaceUntilNextAdd() async throws {
-        let entry = try await EntryModelTests.newModel()
-        let items = entry.newItemModel()
-        entry.addItem(name: "牛乳", amount: 200)
-        entry.addItem(name: "パン", amount: 300)
-
-        items.remove(0, from: entry)
-        let lines = items.output.lines
-        let subtotal = entry.output.itemTotals.subtotal
-        items.startAdding(in: entry)
-        items.state.fields.draft.name = "卵"
-        items.press(.digit(9))
-        items.submit(in: entry)
-
-        #expect(lines.map(\.id).first?.hasPrefix("cancelled-") == true)
-        #expect(lines.count == 2)
-        #expect(subtotal == 300)
-        #expect(items.state.presented.cancelled == nil)
-        #expect(entry.state.items.list.map(\.name) == ["パン", "卵"])
-    }
-
-    @Test
-    func closesSlipWhenEditedRowIsRemoved() async throws {
-        let entry = try await EntryModelTests.newModel()
-        let items = entry.newItemModel()
-        entry.addItem(name: "牛乳", amount: 200)
-        items.edit(0, in: entry)
-
-        items.remove(0, from: entry)
-
-        #expect(!items.state.presented.isSlipOpen)
-        #expect(items.state.fields.draft.editing == nil)
-        #expect(items.state.presented.cancelled?.item.name == "牛乳")
-    }
-
-    @Test
     func movesBetweenNameAndAmountSteps() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
@@ -200,6 +144,43 @@ struct EntryItemModelTests {
         #expect(named == .amount)
         #expect(items.state.presented.step == .name)
         #expect(items.output.lines == [.live])
+    }
+
+    @Test
+    func finishesOnlyFromBlankNewRow() async throws {
+        let entry = try await EntryModelTests.newModel()
+        let items = entry.newItemModel()
+        entry.addItem(name: "牛乳", amount: 200)
+
+        items.startAdding(in: entry)
+        let blank = (items.output.canFinish, items.output.canShowAmount, items.output.stepTitle)
+        items.state.fields.draft.name = "パン"
+        let named = (items.output.canFinish, items.output.canShowAmount, items.output.stepTitle)
+        items.edit(0, in: entry)
+        items.showName()
+        items.state.fields.draft.name = ""
+
+        #expect(blank == (true, false, "完了"))
+        #expect(named == (false, true, "次へ"))
+        #expect(!items.output.canFinish)
+        #expect(!items.output.canShowAmount)
+        #expect(items.output.stepTitle == "次へ")
+    }
+
+    @Test
+    func showsQuantityAndUnitOfLiveRow() async throws {
+        let entry = try await EntryModelTests.newModel()
+        let items = entry.newItemModel()
+
+        items.startAdding(in: entry)
+        let unpriced = items.output.liveQuantityText
+        items.press(.digit(1))
+        items.press(.digit(3))
+        items.press(.digit(8))
+        items.changeQuantity(by: 2)
+
+        #expect(unpriced == "× 1")
+        #expect(items.output.liveQuantityText == "3 × ¥138")
     }
 
     @Test
@@ -227,38 +208,81 @@ struct EntryItemModelTests {
     }
 
     @Test
-    func countsDraftInLiveSubtotal() async throws {
+    func countsDraftAndTaxInLiveTotal() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
-        entry.addItem(name: "牛乳", amount: 200)
+        entry.addItem(name: "牛乳", amount: 200, taxRate: .reduced)
         items.startAdding(in: entry)
-        items.state.fields.draft.name = "パン"
-        let unpriced = (items.output.liveSubtotal, items.output.liveCount)
+        items.state.fields.draft.name = "洗剤"
+        let unpriced = (items.output.liveTotal, items.output.liveCount)
         items.press(.digit(3))
         items.press(.doubleZero)
         items.changeQuantity(by: 1)
-        let adding = (items.output.liveSubtotal, items.output.liveCount)
+        items.setTaxRate(.standard)
+        let adding = (items.output.liveTotal, items.output.liveCount)
+        items.submit(in: entry)
+        let added = entry.output.amount
         items.edit(0, in: entry)
         items.changeQuantity(by: 2)
+        let editing = (items.output.liveTotal, items.output.liveCount)
+        items.submit(in: entry)
 
-        #expect(unpriced == (200, 1))
-        #expect(adding == (800, 3))
-        #expect(items.output.liveSubtotal == 600)
-        #expect(items.output.liveCount == 3)
+        #expect(unpriced == (216, 1))
+        #expect(adding == (876, 3))
+        #expect(added == 876)
+        #expect(editing == (1308, 5))
+        #expect(entry.output.amount == 1308)
     }
 
     @Test
-    func cyclesTaxRateAndKeepsQuantityAboveZero() async throws {
+    func matchesClosedTotalWhenTaxIsIncluded() async throws {
+        let entry = try await EntryModelTests.newModel()
+        let items = entry.newItemModel()
+        entry.setTaxIncluded(true)
+        entry.addItem(name: "牛乳", amount: 216, taxRate: .reduced)
+        items.startAdding(in: entry)
+        items.state.fields.draft.name = "洗剤"
+        items.press(.digit(3))
+        items.press(.digit(3))
+        items.press(.digit(0))
+        items.setTaxRate(.standard)
+        let live = items.output.liveTotal
+        items.submit(in: entry)
+
+        #expect(live == 546)
+        #expect(entry.output.amount == 546)
+    }
+
+    @Test
+    func keepsEnteredAmountAsLiveTotalWhenItDiffersFromItems() async throws {
+        let entry = try await EntryModelTests.newModel()
+        let items = entry.newItemModel()
+        entry.addItem(name: "牛乳", amount: 200)
+        entry.press(.digit(9))
+        let entered = entry.output.amount
+        items.startAdding(in: entry)
+        items.state.fields.draft.name = "パン"
+        items.press(.digit(3))
+        let live = items.output.liveTotal
+        items.submit(in: entry)
+
+        #expect(entered != 200)
+        #expect(live == entered)
+        #expect(entry.output.amount == entered)
+    }
+
+    @Test
+    func setsTaxRateAndKeepsQuantityAboveZero() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
 
-        let rates = (0..<3).map { _ in
-            items.cycleTaxRate()
-            return items.state.fields.draft.taxRate
-        }
+        items.setTaxRate(.standard)
+        let rated = items.state.fields.draft.taxRate
+        items.setTaxRate(nil)
         items.changeQuantity(by: -3)
 
-        #expect(rates == [.reduced, .standard, nil])
+        #expect(rated == .standard)
+        #expect(items.state.fields.draft.taxRate == nil)
         #expect(items.state.fields.draft.quantityValue == 1)
     }
 

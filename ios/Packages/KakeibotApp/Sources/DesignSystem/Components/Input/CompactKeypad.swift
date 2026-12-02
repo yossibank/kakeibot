@@ -9,29 +9,36 @@ public struct CompactKeypad: View {
     @Environment(\.themeStyle.corner) private var corner
 
     let accessories: [Keypad.Accessory]
+    let keyHeight: CGFloat
     let submit: Submit
     let onKey: (AmountCalculator.Key) -> Void
 
     public init(
         accessories: [Keypad.Accessory],
+        keyHeight: CGFloat = CompactKeypad.minKeyHeight,
         submit: Submit,
         onKey: @escaping (AmountCalculator.Key) -> Void
     ) {
         self.accessories = accessories
+        self.keyHeight = max(Self.minKeyHeight, keyHeight)
         self.submit = submit
         self.onKey = onKey
     }
 
     public var body: some View {
-        Grid(horizontalSpacing: 8, verticalSpacing: 8) {
-            ForEach(Array(Self.rows.enumerated()), id: \.offset) { row, keys in
-                GridRow {
-                    ForEach(keys, id: \.self) { key in
-                        digitButton(key)
-                    }
-
-                    trailingKey(at: row)
+        Grid(horizontalSpacing: 8, verticalSpacing: 0) {
+            GridRow {
+                ForEach(0...Self.digitColumns, id: \.self) { _ in
+                    Color.clear
+                        .frame(height: 0)
                 }
+            }
+
+            GridRow {
+                digitGrid
+                    .gridCellColumns(Self.digitColumns)
+
+                trailingColumn
             }
         }
         .haptic(.impact(weight: .light), trigger: pressCount)
@@ -69,6 +76,25 @@ public extension CompactKeypad {
     }
 }
 
+public extension CompactKeypad {
+    static let minKeyHeight: CGFloat = 48
+    static let rowSpacing: CGFloat = 8
+
+    static var minHeight: CGFloat {
+        height(keyHeight: minKeyHeight)
+    }
+
+    static func height(keyHeight: CGFloat) -> CGFloat {
+        let count = CGFloat(rows.count)
+        return keyHeight * count + rowSpacing * (count - 1)
+    }
+
+    static func keyHeight(filling height: CGFloat) -> CGFloat {
+        let count = CGFloat(rows.count)
+        return max(minKeyHeight, (height - rowSpacing * (count - 1)) / count)
+    }
+}
+
 private extension CompactKeypad {
     var deleteButton: some View {
         Button {
@@ -77,7 +103,7 @@ private extension CompactKeypad {
             Image(systemName: "delete.left")
                 .sansFont(.headline, weight: .light)
                 .foregroundStyle(Palette.text)
-                .frame(maxWidth: .infinity, minHeight: Self.keyHeight)
+                .frame(maxWidth: .infinity, minHeight: keyHeight)
                 .overlay {
                     shape
                         .stroke(Palette.outline, lineWidth: 0.75)
@@ -109,7 +135,7 @@ private extension CompactKeypad {
             .lineLimit(1)
             .minimumScaleFactor(0.8)
             .foregroundStyle(submit.isEnabled ? Palette.backgroundBottom : Palette.hint)
-            .frame(maxWidth: .infinity, minHeight: Self.keyHeight)
+            .frame(maxWidth: .infinity, minHeight: submitHeight)
             .background {
                 submitFace
             }
@@ -131,19 +157,27 @@ private extension CompactKeypad {
         }
     }
 
-    @ViewBuilder
-    func trailingKey(at row: Int) -> some View {
-        switch row {
-        case 0:
-            deleteButton
-        case Self.rows.count - 1:
-            submitButton
-        default:
-            if accessories.indices.contains(row - 1) {
-                accessoryButton(accessories[row - 1])
-            } else {
-                Color.clear
+    var digitGrid: some View {
+        Grid(horizontalSpacing: 8, verticalSpacing: Self.rowSpacing) {
+            ForEach(Array(Self.rows.enumerated()), id: \.offset) { _, keys in
+                GridRow {
+                    ForEach(keys, id: \.self) { key in
+                        digitButton(key)
+                    }
+                }
             }
+        }
+    }
+
+    var trailingColumn: some View {
+        VStack(spacing: Self.rowSpacing) {
+            deleteButton
+
+            ForEach(Array(shownAccessories.enumerated()), id: \.offset) { _, accessory in
+                accessoryButton(accessory)
+            }
+
+            submitButton
         }
     }
 
@@ -154,7 +188,7 @@ private extension CompactKeypad {
             Text(Self.title(of: key))
                 .displayFont(style: .title2)
                 .foregroundStyle(Palette.text)
-                .frame(maxWidth: .infinity, minHeight: Self.keyHeight)
+                .frame(maxWidth: .infinity, minHeight: keyHeight)
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -170,7 +204,7 @@ private extension CompactKeypad {
                 .foregroundStyle(accessory.isActive ? Palette.accentStrong : Palette.text)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
-                .frame(maxWidth: .infinity, minHeight: Self.keyHeight)
+                .frame(maxWidth: .infinity, minHeight: keyHeight)
                 .background(
                     accessory.isActive ? Palette.lit.opacity(.subtle) : Color.clear,
                     in: shape
@@ -189,15 +223,24 @@ private extension CompactKeypad {
 }
 
 private extension CompactKeypad {
-    static let keyHeight: CGFloat = 48
     static let clearPressDuration = 0.5
+    static let digitColumns = 3
 
     static let rows: [[AmountCalculator.Key]] = [
-        [.digit(7), .digit(8), .digit(9)],
-        [.digit(4), .digit(5), .digit(6)],
         [.digit(1), .digit(2), .digit(3)],
+        [.digit(4), .digit(5), .digit(6)],
+        [.digit(7), .digit(8), .digit(9)],
         [.doubleZero, .digit(0), .tripleZero]
     ]
+
+    var shownAccessories: [Keypad.Accessory] {
+        Array(accessories.prefix(Self.rows.count - 2))
+    }
+
+    var submitHeight: CGFloat {
+        let span = CGFloat(Self.rows.count - 1 - shownAccessories.count)
+        return keyHeight * span + Self.rowSpacing * (span - 1)
+    }
 
     var shape: RoundedRectangle {
         RoundedRectangle(cornerRadius: corner.radius(12))

@@ -17,8 +17,7 @@ public extension EntryItemModel {
     }
 
     enum Line: Hashable, Identifiable, Sendable {
-        case item(index: Int, item: EntryItem.Draft)
-        case cancelled(EntryModel.RemovedItem)
+        case item(index: Int, key: Int, item: EntryItem.Draft)
         case live
     }
 }
@@ -34,11 +33,7 @@ public extension EntryItemModel.Output {
         var lines: [EntryItemModel.Line] = items.enumerated().map { index, item in
             isInputting && draft.isEditing(index)
                 ? .live
-                : .item(index: index, item: item)
-        }
-
-        if let cancelled = state.presented.cancelled {
-            lines.insert(.cancelled(cancelled), at: min(cancelled.index, lines.count))
+                : .item(index: index, key: rowKey(at: index), item: item)
         }
 
         if isInputting, draft.editing == nil {
@@ -48,26 +43,39 @@ public extension EntryItemModel.Output {
         return lines
     }
 
-    var liveSubtotal: Int {
-        let draft = state.fields.draft
-        let subtotal = entry.itemTotals.subtotal
-
-        if let edited = editedItem {
-            return subtotal - edited.amount + draft.lineAmount
+    var liveTotal: Int {
+        guard entry.amount == 0 || entry.amount == entry.itemTotal else {
+            return entry.amount
         }
 
-        return subtotal + (draft.canSubmit ? draft.lineAmount : 0)
+        let total = EntryItemTotal(liveItems, taxIncluded: entry.state.items.taxIncluded).total
+
+        return (0...AmountCalculator.maxValue).contains(total) ? total : entry.amount
     }
 
     var liveCount: Int {
         let draft = state.fields.draft
         let count = entry.itemCount
+        let pieces = EntryModel.pieceCount(amount: draft.lineAmount, quantity: draft.lineQuantity)
 
         if let edited = editedItem {
-            return count - edited.quantity + draft.lineQuantity
+            let before = EntryModel.pieceCount(amount: edited.amount, quantity: edited.quantity)
+            return count - before + pieces
         }
 
-        return count + (draft.canSubmit ? draft.lineQuantity : 0)
+        return count + (draft.canSubmit ? pieces : 0)
+    }
+
+    var cancelledCount: Int {
+        state.presented.cancelled.count
+    }
+
+    var canRestore: Bool {
+        !state.presented.cancelled.isEmpty
+    }
+
+    var isStriking: Bool {
+        state.presented.struckRow != nil
     }
 
     var marksReduced: Bool {
@@ -82,20 +90,34 @@ public extension EntryItemModel.Output {
         items.isEmpty
     }
 
-    var editingTitle: String? {
-        state.fields.draft.editing.map { "品目 \($0.index + 1) を変更" }
+    var isNaming: Bool {
+        state.presented.step == .name
+    }
+
+    var canShowAmount: Bool {
+        !state.fields.draft.trimmedName.isEmpty
+    }
+
+    var canFinish: Bool {
+        state.fields.draft.editing == nil && !canShowAmount
+    }
+
+    var stepTitle: String {
+        canFinish ? "完了" : "次へ"
+    }
+
+    var liveQuantityText: String {
+        let draft = state.fields.draft
+
+        guard draft.unit.amount > 0 else {
+            return "× \(draft.quantityValue)"
+        }
+
+        return "\(draft.quantityValue) × \(Yen.text(draft.unit.amount))"
     }
 
     var submitTitle: String {
         state.fields.draft.editing == nil ? "追加" : "変更"
-    }
-
-    var taxTitle: String {
-        switch state.fields.draft.taxRate {
-        case nil: "税込"
-        case .reduced: "税 8%"
-        case .standard: "税 10%"
-        }
     }
 
     func isReduced(_ item: EntryItem.Draft) -> Bool {
@@ -106,24 +128,18 @@ public extension EntryItemModel.Output {
         state.notices.added.isShowing(index)
     }
 
+    func isStruck(_ index: Int) -> Bool {
+        state.presented.struckRow == index
+    }
+
     func isPeeking(_ index: Int) -> Bool {
         state.notices.swipeHint.isShowing(index)
     }
-}
 
-public extension EntryItemModel.Line {
-    var id: String {
-        switch self {
-        case let .item(index, _): Self.id(of: .row(index))
-        case let .cancelled(removed): "cancelled-\(removed.id)"
-        case .live: Self.id(of: .live)
-        }
-    }
-
-    static func id(of target: EntryItemModel.ScrollTarget) -> String {
+    func lineId(of target: EntryItemModel.ScrollTarget) -> String {
         switch target {
-        case let .row(index): "item-\(index)"
-        case .live: "live"
+        case let .row(index): EntryItemModel.Line.rowId(rowKey(at: index))
+        case .live: EntryItemModel.Line.liveId
         }
     }
 }
@@ -131,6 +147,26 @@ public extension EntryItemModel.Line {
 private extension EntryItemModel.Output {
     var items: [EntryItem.Draft] {
         entry.state.items.list
+    }
+
+    var liveItems: [EntryItem.Draft] {
+        let draft = state.fields.draft
+
+        guard draft.canSubmit else {
+            return items
+        }
+
+        guard let index = draft.editing?.index else {
+            return items + [draft.lineItem]
+        }
+
+        var list = items
+
+        if list.indices.contains(index) {
+            list[index] = draft.lineItem
+        }
+
+        return list
     }
 
     var editedItem: EntryItem.Draft? {
@@ -142,5 +178,30 @@ private extension EntryItemModel.Output {
         }
 
         return items[index]
+    }
+
+    func rowKey(at index: Int) -> Int {
+        let keys = state.presented.rowKeys
+
+        guard keys.count == items.count, keys.indices.contains(index) else {
+            return -index - 1
+        }
+
+        return keys[index]
+    }
+}
+
+public extension EntryItemModel.Line {
+    static let liveId = "live"
+
+    var id: String {
+        switch self {
+        case let .item(_, key, _): Self.rowId(key)
+        case .live: Self.liveId
+        }
+    }
+
+    static func rowId(_ key: Int) -> String {
+        "item-\(key)"
     }
 }

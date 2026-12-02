@@ -14,7 +14,11 @@ public final class EntryItemModel {
         isSlipOpen: Bool,
         wait: ScreenWait
     ) {
-        let state = State(isSlipOpen: isSlipOpen, wait: wait)
+        let state = State(
+            isSlipOpen: isSlipOpen,
+            rowCount: entry.state.items.list.count,
+            wait: wait
+        )
 
         self.state = state
         self.output = Output(state: state, entry: entry)
@@ -61,8 +65,19 @@ public extension EntryItemModel {
     }
 
     func showAmount() {
-        guard !state.fields.draft.trimmedName.isEmpty else {
+        let draft = state.fields.draft
+
+        guard !draft.trimmedName.isEmpty else {
             return
+        }
+
+        if draft.followsSavedTaxRate {
+            let rate = output.entry.itemTaxRate(
+                for: draft.trimmedName,
+                otherwise: draft.startingTaxRate
+            )
+
+            state.fields.draft.followTaxRate(rate)
         }
 
         state.presented.step = .amount
@@ -85,8 +100,9 @@ public extension EntryItemModel {
         if state.fields.draft.editing != nil {
             update(in: entry)
         } else {
+            followRows(of: entry)
             add(to: entry)
-            state.presented.cancelled = nil
+            insertRowKey(at: entry.state.items.list.count - 1)
             state.notices.added.show(entry.state.items.list.count - 1)
             reset(for: entry)
             state.outcome.send(.live)
@@ -120,14 +136,30 @@ public extension EntryItemModel {
         )
     }
 
+    func strike(
+        _ index: Int,
+        in entry: EntryModel
+    ) {
+        guard state.presented.struckRow == nil, entry.state.items.hasItem(at: index) else {
+            return
+        }
+
+        state.presented.row.closeAll()
+        state.presented.struckRow = index
+    }
+
     func remove(
         _ index: Int,
         from entry: EntryModel
     ) {
+        state.presented.struckRow = nil
+        followRows(of: entry)
+
         guard let removed = entry.removeItem(at: index) else {
             return
         }
 
+        state.presented.rowKeys.remove(at: index)
         state.presented.row.closeAll()
         state.notices.added.clear()
 
@@ -138,18 +170,27 @@ public extension EntryItemModel {
             state.fields.draft.shiftEditing(afterRemoving: index)
         }
 
-        state.presented.cancelled = removed
+        state.presented.cancelled.append(removed)
     }
 
-    func restore(in entry: EntryModel) {
-        guard let removed = state.presented.cancelled else {
+    func restoreLast(in entry: EntryModel) {
+        guard
+            state.presented.struckRow == nil,
+            let removed = state.presented.cancelled.popLast()
+        else {
             return
         }
 
-        state.presented.cancelled = nil
-        state.notices.added.clear()
-        state.fields.draft.shiftEditing(afterRestoring: removed.index)
+        followRows(of: entry)
+
+        let index = min(removed.index, entry.state.items.list.count)
+
         entry.restoreItem(removed)
+        insertRowKey(at: index)
+        state.presented.row.closeAll()
+        state.fields.draft.shiftEditing(afterRestoring: index)
+        state.notices.added.show(index)
+        state.outcome.send(.row(index))
     }
 
     func scroll(
@@ -207,8 +248,8 @@ public extension EntryItemModel {
         state.fields.draft.toggleDiscount()
     }
 
-    func cycleTaxRate() {
-        state.fields.draft.cycleTaxRate()
+    func setTaxRate(_ rate: EntryItem.TaxRate?) {
+        state.fields.draft.chooseTaxRate(rate)
     }
 
     func changeQuantity(by step: Int) {
@@ -218,5 +259,25 @@ public extension EntryItemModel {
     func choose(_ suggestion: String) {
         state.fields.draft.name = suggestion
         showAmount()
+    }
+}
+
+private extension EntryItemModel {
+    func followRows(of entry: EntryModel) {
+        let count = entry.state.items.list.count
+
+        guard state.presented.rowKeys.count != count else {
+            return
+        }
+
+        let first = state.presented.nextRowKey
+
+        state.presented.rowKeys = Array(first..<first + count)
+        state.presented.nextRowKey = first + count
+    }
+
+    func insertRowKey(at index: Int) {
+        state.presented.rowKeys.insert(state.presented.nextRowKey, at: index)
+        state.presented.nextRowKey += 1
     }
 }

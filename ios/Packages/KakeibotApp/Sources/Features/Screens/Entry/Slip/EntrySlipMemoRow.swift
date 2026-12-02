@@ -9,7 +9,6 @@ struct EntrySlipMemoRow: View {
     let isMemoActive: Bool
     let height: CGFloat
     let onMemo: () -> Void
-    let onOpenItems: () -> Void
     let onReceipt: (() -> Void)?
     let onVoice: (() -> Void)?
 
@@ -34,16 +33,6 @@ struct EntrySlipMemoRow: View {
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
-
-            if showsItems {
-                EntryItemButton(
-                    count: model.state.items.list.count,
-                    total: model.output.itemTotal,
-                    adjustment: model.output.itemAdjustment,
-                    onOpen: onOpenItems
-                )
-                .fixedSize()
-            }
 
             if let onReceipt {
                 quickButton("doc.text.viewfinder", action: onReceipt)
@@ -111,10 +100,6 @@ private extension EntrySlipMemoRow {
         }
 
         return model.state.fields.memo.isEmpty ? Palette.hint : Palette.subtext
-    }
-
-    var showsItems: Bool {
-        model.output.showsItems && !model.state.items.list.isEmpty
     }
 
     var receiptsLeft: Int? {
