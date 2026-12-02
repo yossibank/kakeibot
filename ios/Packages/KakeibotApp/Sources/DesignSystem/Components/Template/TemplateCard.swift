@@ -71,7 +71,11 @@ public extension TemplateCard where Name == TemplateCardTitle, Amount == Templat
         amount: Int?,
         size: TemplateCardSize = .regular
     ) {
-        self.init(icon: icon, detail: detail, size: size) {
+        self.init(
+            icon: icon,
+            detail: detail,
+            size: size
+        ) {
             TemplateCardTitle(name: name, size: size)
         } amount: {
             TemplateCardAmount(amount: amount, size: size)
