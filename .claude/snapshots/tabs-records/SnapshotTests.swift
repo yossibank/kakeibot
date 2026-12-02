@@ -214,6 +214,106 @@ struct SnapshotTests {
                 )
             }
         }
+
+        try await Self.writePlanned(today: today, now: now)
+    }
+}
+
+extension SnapshotTests {
+    static func writePlanned(
+        today: LocalDate,
+        now: Date
+    ) async throws {
+        let database = try await Self.database(today: today, now: now)
+        let probe = RecordsModel(
+            parts: ScreenParts(database: database, clock: .fixed(now)),
+            today: today
+        )
+        let probeTask = Task {
+            await probe.run()
+        }
+
+        try await Self.wait {
+            probe.input.list != nil && !probe.input.recurrings.isEmpty
+        }
+
+        let planned = probe.output.upcomingDates
+        let mixed = try #require(planned.first)
+        let plannedOnly = planned.first { $0 != mixed } ?? mixed
+        var free = today.adding(days: 1)
+
+        while planned.contains(free) {
+            free = free.adding(days: 1)
+        }
+
+        probeTask.cancel()
+
+        let options = try await database.entryOptions()
+        let wallet = try #require(options.wallets.first)
+        let category = try #require(options.expenseCategories.first)
+
+        try await database.saveEntries([
+            EntryDraft(
+                type: .expense,
+                amount: 3200,
+                date: mixed,
+                categoryId: category.id,
+                walletId: wallet.id,
+                memo: "歯医者の予約"
+            ),
+            EntryDraft(
+                type: .expense,
+                amount: 12800,
+                date: free,
+                categoryId: category.id,
+                walletId: wallet.id,
+                memo: "旅行のきっぷ"
+            )
+        ], at: now)
+
+        let model = RecordsModel(
+            parts: ScreenParts(database: database, clock: .fixed(now)),
+            today: today
+        )
+        let task = Task {
+            await model.run()
+        }
+
+        try await Self.wait {
+            model.input.list != nil && !model.input.recurrings.isEmpty && model.output
+                .day(on: free) != nil
+        }
+
+        for theme in [ThemePreset.white, .black, .rose] {
+            let variant = Variant(
+                name: theme.rawValue,
+                width: 393,
+                scheme: theme == .black ? .dark : .light,
+                textSize: .standard
+            )
+
+            let scenes: [(RecordsLayout, LocalDate, String, String)] = [
+                (.list, today, "list", "これからの日が並ぶ一覧"),
+                (.calendar, mixed, "calendar-mixed", "記録と予定のある日"),
+                (.calendar, plannedOnly, "calendar-only", "予定だけの日"),
+                (.calendar, free, "calendar-recorded", "先の日付の記録の日")
+            ]
+
+            for (layout, date, name, title) in scenes {
+                model.chooseLayout(layout)
+                model.state.fields.selectedDate = date
+
+                try Self.write(
+                    Self.recordsView(model).environment(\.palette, theme.palette),
+                    variant: variant,
+                    title: "記録 › \(title)",
+                    note: "テーマ \(Self.themeTitle(theme))",
+                    to: "records-planned-\(name)"
+                )
+            }
+        }
+
+        task.cancel()
     }
 }
 

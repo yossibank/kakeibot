@@ -2,8 +2,11 @@ import Core
 import SwiftUI
 
 public extension View {
-    func card(cornerRadius: CGFloat = 24) -> some View {
-        modifier(CardBackground(cornerRadius: cornerRadius))
+    func card(
+        cornerRadius: CGFloat = 24,
+        isDashed: Bool = false
+    ) -> some View {
+        modifier(CardBackground(cornerRadius: cornerRadius, isDashed: isDashed))
     }
 }
 
@@ -11,13 +14,17 @@ private struct CardBackground: ViewModifier {
     @Environment(\.themeStyle.corner) private var corner
 
     let cornerRadius: CGFloat
+    let isDashed: Bool
 
     func body(content: Content) -> some View {
         content
             .background(Palette.card, in: .rect(cornerRadius: corner.radius(cornerRadius)))
             .overlay {
                 RoundedRectangle(cornerRadius: corner.radius(cornerRadius))
-                    .strokeBorder(Palette.accent.opacity(.muted), lineWidth: 1)
+                    .strokeBorder(
+                        Palette.accent.opacity(isDashed ? .medium : .muted),
+                        style: isDashed ? .dashed : StrokeStyle(lineWidth: 1)
+                    )
             }
     }
 }
@@ -29,10 +36,10 @@ private struct CardBackground: ViewModifier {
             .frame(maxWidth: .infinity, minHeight: 120)
             .card()
 
-        Text("最近の記録")
+        Text("予定の固定費")
             .foregroundStyle(Palette.text)
             .frame(maxWidth: .infinity, minHeight: 80)
-            .card()
+            .card(isDashed: true)
     }
     .padding()
     .background(Palette.background)

@@ -33,6 +33,7 @@ extension RecordsView {
     var shownDayCard: some View {
         let date = model.output.shownDate
         let day = model.output.day(on: date)
+        let upcoming = model.output.upcomingRecurrings(on: date)
 
         return VStack(spacing: 0) {
             dayHeader(date, day: day)
@@ -47,11 +48,18 @@ extension RecordsView {
 
             adjustmentList(on: date)
 
-            let upcoming = model.output.upcomingRecurrings(on: date)
             let isEmptyDay = day == nil && model.input.list.isLoaded
 
             if !upcoming.isEmpty {
-                upcomingList(upcoming, on: date)
+                if day == nil {
+                    upcomingList(upcoming, on: date)
+                } else {
+                    upcomingList(upcoming, on: date)
+                        .padding(.top, 8)
+                        .overlay(alignment: .top) {
+                            plannedRule
+                        }
+                }
             } else if isEmptyDay {
                 Text("この日の記録はありません")
                     .textFont(.footnote)
@@ -60,36 +68,40 @@ extension RecordsView {
                     .padding(.bottom, 12)
             }
 
-            HStack(spacing: 0) {
-                dayButton("この日に記録する", systemImage: "plus") {
-                    onAddEntry(date)
-                }
-
-                if model.output.canMarkNoSpend(on: date) {
-                    let isMarked = model.input.noSpendDays.contains(date)
-                    let title = isMarked ? "支出なしの印を外す" : "支出なしの日にする"
-                    let image = isMarked ? "leaf.fill" : "leaf"
-
-                    Rectangle()
-                        .fill(Palette.hairline)
-                        .frame(width: 1, height: 24)
-
-                    dayButton(title, systemImage: image) {
-                        model.perform {
-                            await $0.toggleNoSpendDay(on: date)
-                        }
-                    }
-                }
-            }
-            .topHairline()
+            dayActions(on: date)
         }
         .padding(.horizontal, 16)
         .padding(.bottom, 4)
-        .card()
+        .card(isDashed: day == nil && !upcoming.isEmpty)
     }
 }
 
 private extension RecordsView {
+    func dayActions(on date: LocalDate) -> some View {
+        HStack(spacing: 0) {
+            dayButton("この日に記録する", systemImage: "plus") {
+                onAddEntry(date)
+            }
+
+            if model.output.canMarkNoSpend(on: date) {
+                let isMarked = model.input.noSpendDays.contains(date)
+                let title = isMarked ? "支出なしの印を外す" : "支出なしの日にする"
+                let image = isMarked ? "leaf.fill" : "leaf"
+
+                Rectangle()
+                    .fill(Palette.hairline)
+                    .frame(width: 1, height: 24)
+
+                dayButton(title, systemImage: image) {
+                    model.perform {
+                        await $0.toggleNoSpendDay(on: date)
+                    }
+                }
+            }
+        }
+        .topHairline()
+    }
+
     @ViewBuilder
     func calendarCell(
         _ date: LocalDate?,
@@ -100,9 +112,8 @@ private extension RecordsView {
             let day = model.output.day(on: date)
             let expense = day?.expenseTotal ?? 0
             let isNoSpend = model.input.noSpendDays.contains(date)
-            let hasUpcoming = expense == 0
-                && !isNoSpend
-                && !model.output.upcomingRecurrings(on: date).isEmpty
+            let isPlanned = !model.output.upcomingRecurrings(on: date).isEmpty
+            let hasUpcoming = expense == 0 && !isNoSpend && isPlanned
 
             RecordsCalendarTile(
                 day: date.day,
@@ -115,6 +126,7 @@ private extension RecordsView {
                 income: day?.incomeTotal ?? 0,
                 isNoSpend: isNoSpend,
                 hasUpcoming: hasUpcoming,
+                isPlanned: isPlanned,
                 heat: Self.heat(of: expense, peak: peak)
             ) {
                 model.state.fields.selectedDate = date

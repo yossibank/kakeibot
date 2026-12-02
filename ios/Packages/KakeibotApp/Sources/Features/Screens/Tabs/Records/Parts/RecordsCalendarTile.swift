@@ -15,6 +15,7 @@ struct RecordsCalendarTile: View {
     let income: Int
     let isNoSpend: Bool
     let hasUpcoming: Bool
+    let isPlanned: Bool
 
     var heat: Double = 0
 
@@ -53,6 +54,9 @@ private extension RecordsCalendarTile {
                 } else if isToday {
                     Circle()
                         .stroke(Palette.accent, lineWidth: 1)
+                } else if isPlanned {
+                    Circle()
+                        .stroke(Palette.accent.opacity(.medium), style: .dashed)
                 }
             }
             .overlay(alignment: .topTrailing) {
@@ -138,6 +142,7 @@ extension RecordsCalendarTile: Equatable {
             && lhs.income == rhs.income
             && lhs.isNoSpend == rhs.isNoSpend
             && lhs.hasUpcoming == rhs.hasUpcoming
+            && lhs.isPlanned == rhs.isPlanned
             && lhs.heat == rhs.heat
     }
 }
