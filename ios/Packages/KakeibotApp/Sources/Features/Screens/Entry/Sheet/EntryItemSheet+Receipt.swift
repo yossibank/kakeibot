@@ -32,6 +32,41 @@ extension EntryItemSheet {
                 .stroke(Palette.paperEdge, lineWidth: 1)
         }
     }
+
+    var writeInLine: some View {
+        Button {
+            startAdding()
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "plus")
+                    .sansFont(.caption, weight: .bold)
+                    .foregroundStyle(Palette.paper)
+                    .frame(width: Self.markSize, height: Self.markSize)
+                    .background(Palette.accent, in: .circle)
+
+                blankBar(width: Self.writeInNameWidth, color: Palette.accent.opacity(.soft))
+
+                EntryReceiptLeader()
+
+                blankBar(width: Self.blankAmountWidth, color: Palette.accent.opacity(.soft))
+            }
+            .padding(.vertical, 12)
+            .padding(.horizontal, 12)
+            .background {
+                RoundedRectangle(cornerRadius: corner.radius(8))
+                    .strokeBorder(Palette.outline, style: StrokeStyle(lineWidth: 1, dash: [5, 4]))
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, -12)
+        .padding(.top, 8)
+        .onGeometryChange(for: CGFloat.self) { proxy in
+            proxy.frame(in: .named(Self.receiptSpace)).maxY
+        } action: { bottom in
+            layout.writeInBottom = bottom
+        }
+    }
 }
 
 private extension EntryItemSheet {
@@ -76,27 +111,6 @@ private extension EntryItemSheet {
         .frame(maxWidth: .infinity)
     }
 
-    var receiptLines: some View {
-        VStack(spacing: 0) {
-            ForEach(items.output.lines) { line in
-                switch line {
-                case let .item(index, _, item):
-                    itemRow(item, at: index)
-                        .id(line.id)
-                        .transition(.move(edge: .top).combined(with: .opacity))
-
-                case .live:
-                    liveLine
-                        .id(line.id)
-                }
-            }
-
-            if !isInputting {
-                writeInLine
-            }
-        }
-    }
-
     var runningTotal: some View {
         VStack(spacing: 12) {
             EntryReceiptRule(style: .dashed)
@@ -121,41 +135,6 @@ private extension EntryItemSheet {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
             }
-        }
-    }
-
-    var writeInLine: some View {
-        Button {
-            startAdding()
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "plus")
-                    .sansFont(.caption, weight: .bold)
-                    .foregroundStyle(Palette.paper)
-                    .frame(width: Self.markSize, height: Self.markSize)
-                    .background(Palette.accent, in: .circle)
-
-                blankBar(width: Self.writeInNameWidth, color: Palette.accent.opacity(.soft))
-
-                EntryReceiptLeader()
-
-                blankBar(width: Self.blankAmountWidth, color: Palette.accent.opacity(.soft))
-            }
-            .padding(.vertical, 12)
-            .padding(.horizontal, 12)
-            .background {
-                RoundedRectangle(cornerRadius: corner.radius(8))
-                    .strokeBorder(Palette.outline, style: StrokeStyle(lineWidth: 1, dash: [5, 4]))
-            }
-            .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .padding(.horizontal, -12)
-        .padding(.top, 8)
-        .onGeometryChange(for: CGFloat.self) { proxy in
-            proxy.frame(in: .named(Self.receiptSpace)).maxY
-        } action: { bottom in
-            layout.writeInBottom = bottom
         }
     }
 

@@ -83,7 +83,6 @@ extension EntryItemSheet {
     static let fadeLength: CGFloat = 16
     static let strikeDuration = 0.2
     static let taxModeWidth: CGFloat = 136
-    static let taxRateWidth: CGFloat = 160
     static let receiptSpace = "receipt"
     static let stripHeight: CGFloat = 44
     static let defaultPadHeight: CGFloat = 300
@@ -93,12 +92,6 @@ extension EntryItemSheet {
     static let taxModeOptions: [CapsulePicker<Bool>.Option] = [
         .init("外税", value: false),
         .init("内税", value: true)
-    ]
-
-    static let taxRateOptions: [CapsulePicker<EntryItem.TaxRate?>.Option] = [
-        .init("税込", value: nil),
-        .init("8%", value: .reduced),
-        .init("10%", value: .standard)
     ]
 
     var draft: EntryItemModel.Draft {

@@ -108,8 +108,12 @@ public extension EntryItemModel.Output {
 
     var liveQuantityText: String {
         let draft = state.fields.draft
-        let unit = draft.unit.amount > 0 ? Yen.text(draft.unit.amount) : "¥—"
-        return "\(draft.quantityValue) × \(unit)"
+
+        guard draft.unit.amount > 0 else {
+            return "× \(draft.quantityValue)"
+        }
+
+        return "\(draft.quantityValue) × \(Yen.text(draft.unit.amount))"
     }
 
     var submitTitle: String {

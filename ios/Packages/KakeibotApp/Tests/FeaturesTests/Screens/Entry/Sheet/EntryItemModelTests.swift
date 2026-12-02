@@ -63,7 +63,7 @@ struct EntryItemModelTests {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
         items.state.fields.draft.name = " パン "
-        items.state.fields.draft.taxRate = .standard
+        items.setTaxRate(.standard)
         items.press(.digit(2))
         items.press(.doubleZero)
 
@@ -179,7 +179,7 @@ struct EntryItemModelTests {
         items.press(.digit(8))
         items.changeQuantity(by: 2)
 
-        #expect(unpriced == "1 × ¥—")
+        #expect(unpriced == "× 1")
         #expect(items.output.liveQuantityText == "3 × ¥138")
     }
 

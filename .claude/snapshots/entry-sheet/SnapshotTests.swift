@@ -217,8 +217,10 @@ private extension SnapshotTests {
 
     static let darkItemCases = [
         "entry-item-sheet", "entry-item-amount", "entry-item-cancelled", "entry-item-long",
-        "entry-item-empty", "entry-item-start"
+        "entry-item-empty", "entry-item-start", "entry-item-name", "entry-item-price"
     ]
+
+    static let roseItemCases = ["entry-item-name", "entry-item-amount"]
 
     static let frequentNames = ["牛乳", "卵", "食パン", "ヨーグルト", "バナナ", "納豆", "豚こま肉", "弁当", "ティッシュ"]
 
@@ -288,6 +290,14 @@ private extension SnapshotTests {
                 }
 
                 items.changeQuantity(by: 11)
+            },
+            Self.itemCase("entry-item-long-name", "① 長い品名") { model, items in
+                items.startAdding(in: model)
+                items.state.fields.draft.name = "北海道産の生乳だけで作った無糖のヨーグルト"
+            },
+            Self.itemCase("entry-item-price", "② 単価が空の時") { model, items in
+                items.startAdding(in: model)
+                items.choose("ヨーグルト")
             },
             Self.itemCase("entry-item-amount", "② 単価と数量") { model, items in
                 items.startAdding(in: model)
@@ -385,6 +395,17 @@ private extension SnapshotTests {
                     title: "記録の入力 › 品目のシート › \(title)",
                     variant: Self.label(Self.phone, isDark: true),
                     to: "\(name)-dark.png"
+                )
+            }
+
+            if Self.roseItemCases.contains(name) {
+                try Self.write(
+                    sheet
+                        .environment(\.palette, ThemePreset.rose.palette)
+                        .environment(\.colorScheme, .light),
+                    title: "記録の入力 › 品目のシート › \(title)",
+                    variant: "ローズ",
+                    to: "\(name)-rose.png"
                 )
             }
         }
