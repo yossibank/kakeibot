@@ -4,6 +4,12 @@ import FeatureModels
 import SwiftUI
 
 extension RecordsView {
+    var plannedRule: some View {
+        EntryRuleShape()
+            .stroke(Palette.accent.opacity(.medium), style: .dashed)
+            .frame(height: 1)
+    }
+
     func dayCard(_ day: EntryDay) -> some View {
         let rows = model.output.rows(for: day)
 
@@ -24,7 +30,9 @@ extension RecordsView {
                 if !upcoming.isEmpty {
                     upcomingList(upcoming, on: day.date)
                         .padding(.top, 8)
-                        .topHairline()
+                        .overlay(alignment: .top) {
+                            plannedRule
+                        }
                 }
             }
         }
@@ -106,7 +114,7 @@ extension RecordsView {
         }
         .padding(.horizontal, 16)
         .padding(.bottom, 4)
-        .card()
+        .card(isDashed: true)
     }
 
     @ViewBuilder
