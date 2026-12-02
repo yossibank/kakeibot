@@ -56,7 +56,7 @@ private extension RecordsCalendarTile {
                         .stroke(Palette.accent, lineWidth: 1)
                 } else if isPlanned {
                     Circle()
-                        .stroke(Palette.accent, style: .dashed)
+                        .stroke(Palette.accent.opacity(.medium), style: .dashed)
                 }
             }
             .overlay(alignment: .topTrailing) {
