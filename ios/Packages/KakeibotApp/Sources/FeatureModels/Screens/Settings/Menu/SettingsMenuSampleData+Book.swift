@@ -42,7 +42,14 @@ extension SettingsMenuSampleData.Book {
             throw SettingsMenuSampleData.SampleError.missingDefault("銀行")
         }
 
-        self.init(expense: expense, income: income, cash: cash, bank: bank, card: card, loan: loan)
+        self.init(
+            expense: expense,
+            income: income,
+            cash: cash,
+            bank: bank,
+            card: card,
+            loan: loan
+        )
     }
 
     func category(

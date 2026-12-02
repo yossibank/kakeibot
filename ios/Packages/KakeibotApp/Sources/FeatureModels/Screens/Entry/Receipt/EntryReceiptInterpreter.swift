@@ -172,7 +172,12 @@ private extension EntryReceiptInterpreter {
         var start = 0
 
         for page in pages {
-            guard let pageLabels = try? await Self.labels(of: page, from: start, in: makeSession())
+            guard
+                let pageLabels = try? await Self.labels(
+                    of: page,
+                    from: start,
+                    in: makeSession()
+                )
             else {
                 return nil
             }

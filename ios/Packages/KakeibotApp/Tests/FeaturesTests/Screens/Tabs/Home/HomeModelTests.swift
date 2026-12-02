@@ -171,7 +171,11 @@ extension HomeModelTests.Setup {
         let today = try #require(LocalDate("2026-10-12"))
 
         try database.insertDefaultsIfEmpty(at: Date())
-        self.init(database: database, today: today)
+
+        self.init(
+            database: database,
+            today: today
+        )
     }
 
     func saveRecurring(

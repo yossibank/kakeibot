@@ -18,14 +18,25 @@ public final class TemplateEditModel: ScreenPerforming {
         type: Entry.Kind,
         editing id: EntryTemplate.ID? = nil
     ) {
-        self.init(parts: parts, state: State(wait: parts.wait), type: type, editing: id)
+        self.init(
+            parts: parts,
+            state: State(wait: parts.wait),
+            type: type,
+            editing: id
+        )
     }
 
     public convenience init(
         parts: ScreenParts,
         draft: EntryTemplateDraft
     ) {
-        self.init(parts: parts, state: State(wait: parts.wait), type: draft.type, editing: nil)
+        self.init(
+            parts: parts,
+            state: State(wait: parts.wait),
+            type: draft.type,
+            editing: nil
+        )
+
         apply(draft)
     }
 

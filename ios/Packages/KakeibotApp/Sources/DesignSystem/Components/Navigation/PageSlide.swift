@@ -7,7 +7,10 @@ struct PageSlide: Equatable {
     var animation: Animation?
 
     init() {
-        self.init(offset: 0, opacity: 1)
+        self.init(
+            offset: 0,
+            opacity: 1
+        )
     }
 }
 

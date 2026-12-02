@@ -315,6 +315,10 @@ extension EntryWriteTests.Setup {
             memo: "ランチ"
         )
 
-        self.init(database: database, now: now, draft: draft)
+        self.init(
+            database: database,
+            now: now,
+            draft: draft
+        )
     }
 }

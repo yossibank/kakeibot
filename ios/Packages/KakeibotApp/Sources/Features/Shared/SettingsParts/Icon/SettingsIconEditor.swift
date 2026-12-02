@@ -4,11 +4,11 @@ import FeatureModels
 import SwiftUI
 
 struct SettingsIconEditor<Field: Hashable>: View {
-    @Bindable var model: SettingsIconEditorModel
-
     @Environment(\.themeStyle.displayFont) private var themeFont
     @Environment(\.themeStyle.textSize.scale) private var textScale
     @Environment(\.themeStyle.corner) private var corner
+
+    let model: SettingsIconEditorModel
 
     var focus: FocusState<Field?>.Binding
 

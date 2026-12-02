@@ -126,7 +126,12 @@ extension RecordResetWriteTests.Setup {
 
         try await base.database.startSharing(shared)
 
-        self.init(base: base, shared: shared, other: other, food: food)
+        self.init(
+            base: base,
+            shared: shared,
+            other: other,
+            food: food
+        )
     }
 
     func execute(_ sql: String) async throws {

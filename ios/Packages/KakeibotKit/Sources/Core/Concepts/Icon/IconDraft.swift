@@ -13,7 +13,10 @@ public struct IconDraft: Draft, Hashable, Sendable {
     }
 
     public init(_ icon: Icon) {
-        self.init(mark: icon.mark, color: icon.color)
+        self.init(
+            mark: icon.mark,
+            color: icon.color
+        )
     }
 }
 

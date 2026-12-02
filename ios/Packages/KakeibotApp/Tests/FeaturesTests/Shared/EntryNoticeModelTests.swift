@@ -344,7 +344,13 @@ extension EntryNoticeModelTests.Setup {
         )
 
         try database.insertDefaultsIfEmpty(at: Date())
-        self.init(database: database, date: date, clock: clock, notice: notice)
+
+        self.init(
+            database: database,
+            date: date,
+            clock: clock,
+            notice: notice
+        )
     }
 
     func entryModel(

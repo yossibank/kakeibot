@@ -49,7 +49,11 @@ private extension EntryItemTotal.Tax {
             ? Self.included(in: base, rate: rate.rawValue)
             : base * rate.rawValue / 100
 
-        self.init(rate: rate, base: base, amount: amount)
+        self.init(
+            rate: rate,
+            base: base,
+            amount: amount
+        )
     }
 
     static func included(

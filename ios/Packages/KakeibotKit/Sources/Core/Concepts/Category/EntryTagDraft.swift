@@ -13,7 +13,10 @@ public struct EntryTagDraft: Draft, Hashable, Sendable {
     }
 
     public init(_ tag: EntryTag) {
-        self.init(id: tag.id, name: tag.name)
+        self.init(
+            id: tag.id,
+            name: tag.name
+        )
     }
 }
 

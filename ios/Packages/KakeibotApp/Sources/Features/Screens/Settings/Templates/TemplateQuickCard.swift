@@ -4,8 +4,7 @@ import FeatureModels
 import SwiftUI
 
 struct TemplateQuickCard: View {
-    @Bindable var model: TemplateEditModel
-
+    let model: TemplateEditModel
     let onOpen: (TemplateEditSheet.Panel) -> Void
 
     var body: some View {

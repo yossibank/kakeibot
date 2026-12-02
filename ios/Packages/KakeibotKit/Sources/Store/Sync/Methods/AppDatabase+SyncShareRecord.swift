@@ -236,7 +236,10 @@ extension SyncRecord {
         let pairs = row.columnNames.map { ($0, SyncValue(row[$0])) }
         let values = Dictionary(uniqueKeysWithValues: pairs)
 
-        self.init(key: key, values: values)
+        self.init(
+            key: key,
+            values: values
+        )
     }
 
     func keeping(

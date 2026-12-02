@@ -41,7 +41,13 @@ extension BackupModelTests.Setup {
 
         try source.insertDefaultsIfEmpty(at: now)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        self.init(source: source, target: target, now: now, stash: stash)
+
+        self.init(
+            source: source,
+            target: target,
+            now: now,
+            stash: stash
+        )
     }
 
     static func date(_ text: String) -> Date? {

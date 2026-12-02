@@ -7,8 +7,7 @@ public struct ReviewView: View {
     @Environment(\.themeStyle.corner) var corner
     @Environment(\.openURL) var openURL
 
-    @Bindable private(set) var model: ReviewModel
-
+    let model: ReviewModel
     let onAddEntry: (LocalDate) -> Void
     let onOpenRecurrings: () -> Void
 

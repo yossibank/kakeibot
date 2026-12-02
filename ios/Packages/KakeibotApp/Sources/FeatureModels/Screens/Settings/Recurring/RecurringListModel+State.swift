@@ -15,7 +15,6 @@ public extension RecurringListModel {
     }
 
     typealias Presented = SettingsBoardShown<Recurring.ID, Destination>
-
     typealias Notices = SettingsBoardNotices<Recurring.ID>
 
     @MainActor

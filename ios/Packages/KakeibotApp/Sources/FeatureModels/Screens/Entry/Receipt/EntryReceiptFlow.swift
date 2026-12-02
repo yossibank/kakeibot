@@ -11,7 +11,10 @@ public final class EntryReceiptFlow: ScreenPerforming {
     let dependencies: Dependencies
 
     public convenience init() {
-        self.init(read: EntryReceiptReader.read, itemsDelay: Self.coverDismissDelay)
+        self.init(
+            read: EntryReceiptReader.read,
+            itemsDelay: Self.coverDismissDelay
+        )
     }
 
     init(

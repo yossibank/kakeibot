@@ -73,9 +73,7 @@ private extension ReceiptReading {
         end: Int,
         picker: inout LinePicker
     ) {
-        guard
-            let amount = picker.take(label.line, where: \.isItemLike)?.amount
-        else {
+        guard let amount = picker.take(label.line, where: \.isItemLike)?.amount else {
             return
         }
 

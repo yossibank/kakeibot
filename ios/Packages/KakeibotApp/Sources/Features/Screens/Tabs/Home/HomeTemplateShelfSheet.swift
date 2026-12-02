@@ -4,12 +4,11 @@ import FeatureModels
 import SwiftUI
 
 public struct HomeTemplateShelfSheet: View {
-    @Bindable private var model: HomeModel
-
     @FocusState private var isSearching: Bool
 
     @Environment(\.dismiss) private var dismiss
 
+    private let model: HomeModel
     private let parts: ScreenParts
     private let onUse: (EntryTemplate) -> Void
 
