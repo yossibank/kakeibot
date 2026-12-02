@@ -51,7 +51,6 @@ public extension SyncCloud {
 
     typealias Participants = @Sendable (Wallet.ID, String) async throws -> [SyncParticipant]
     typealias DeleteShare = @Sendable (Wallet.ID) async throws -> Void
-
     typealias LeaveShare = @Sendable (Wallet.ID, String) async throws -> Void
 }
 
