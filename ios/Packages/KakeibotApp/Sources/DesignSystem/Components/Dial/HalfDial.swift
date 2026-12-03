@@ -5,17 +5,20 @@ public struct HalfDial: View {
     let tint: Color
     let reserved: Double
     let pace: Double?
+    let steps: Int
 
     public init(
         progress: Double? = nil,
         tint: Color = Palette.accent,
         reserved: Double = 0,
-        pace: Double? = nil
+        pace: Double? = nil,
+        steps: Int = 30
     ) {
         self.progress = progress
         self.tint = tint
         self.reserved = reserved
         self.pace = pace
+        self.steps = max(steps, 1)
     }
 
     public var body: some View {
@@ -60,10 +63,26 @@ private extension HalfDial {
                     .shadow(color: tint.opacity(.muted), radius: 6, y: 2)
             }
 
-            HalfTicks(count: 30, step: 1, length: 6, inset: 20)
+            ticks(through: passedSteps)
+
+            ticks(from: passedSteps + 1)
+                .opacity(pace == nil ? 1 : Emphasis.muted.rawValue)
+        }
+    }
+
+    func ticks(
+        from first: Int = 0,
+        through last: Int? = nil
+    ) -> some View {
+        let range = first...max(last ?? steps, first)
+        let minor = (0...steps).filter(range.contains)
+        let major = majorSteps.filter(range.contains)
+
+        return ZStack {
+            HalfTicks(count: steps, indices: minor, length: 6, inset: 20)
                 .stroke(Palette.accent.opacity(.medium), lineWidth: 0.7)
 
-            HalfTicks(count: 30, step: 5, length: 12, inset: 20)
+            HalfTicks(count: steps, indices: major, length: 12, inset: 20)
                 .stroke(Palette.accent, lineWidth: 1.4)
         }
     }
@@ -90,6 +109,26 @@ private extension HalfDial {
 
     static var needle: CGFloat {
         10
+    }
+
+    static var majorEvery: Int {
+        5
+    }
+
+    var majorSteps: [Int] {
+        let inner = stride(from: 0, to: steps, by: Self.majorEvery).filter { step in
+            steps - step >= Self.majorEvery / 2 + 1
+        }
+
+        return inner + [steps]
+    }
+
+    var passedSteps: Int {
+        guard let pace else {
+            return steps
+        }
+
+        return Int((min(max(pace, 0), 1) * Double(steps)).rounded())
     }
 
     static func point(
@@ -127,7 +166,7 @@ extension HalfArc: Shape {
 
 private struct HalfTicks {
     let count: Int
-    let step: Int
+    let indices: [Int]
     let length: CGFloat
     let inset: CGFloat
 }
@@ -151,7 +190,7 @@ extension HalfTicks: Shape {
         let inner = outer - length
 
         return Path { path in
-            for index in stride(from: 0, through: count, by: step) {
+            for index in indices {
                 let angle = Double.pi + Double(index) / Double(count) * .pi
                 let start = Self.point(from: center, at: angle, radius: inner)
                 let end = Self.point(from: center, at: angle, radius: outer)
@@ -168,7 +207,7 @@ extension HalfTicks: Shape {
         HalfDial()
             .frame(width: 290)
 
-        HalfDial(progress: 0.4, pace: 0.6)
+        HalfDial(progress: 0.4, pace: 0.6, steps: 31)
             .frame(width: 290)
     }
     .padding()
