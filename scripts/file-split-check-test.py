@@ -11,6 +11,8 @@ MODEL = os.path.join(APP, "FeatureModels", "Screens", "Entry")
 VIEW = os.path.join(APP, "Features", "Screens", "Entry")
 DESIGN = os.path.join(APP, "DesignSystem", "Components")
 CORE = os.path.join(KIT, "Core", "Concepts", "Wallet")
+REVIEW = os.path.join(APP, "FeatureModels", "Screens", "Review")
+REVIEW_MODEL = {os.path.join(REVIEW, "Model", "ReviewModel.swift"): "final class ReviewModel {\n" + "    let value = 0\n" * 250 + "}\n"}
 STORE = os.path.join(KIT, "Store", "Writes", "Methods")
 TESTS = os.path.join("ios", "Packages", "KakeibotKit", "Tests", "CoreTests")
 KOTLIN = os.path.join("com", "yossibank", "kakeibot")
@@ -91,6 +93,34 @@ CASES = [
         {os.path.join(KT_MODEL, "EntryModelInput.kt"): kotlin("class EntryInput {", 10)},
         "error: EntryModelInput.kt に class EntryModelInput が無い",
     ),
+    (
+        "Model/ に置いた話題",
+        {**REVIEW_MODEL, os.path.join(REVIEW, "Model", "ReviewModel+Goal.swift"): source("extension ReviewModel {", 100)},
+        "error: モデルの話題のファイルは、Model/ の隣の Topics/ に置く",
+    ),
+    (
+        "Topics/ に置いた枠",
+        {**REVIEW_MODEL, os.path.join(REVIEW, "Topics", "ReviewModel+State.swift"): source("extension ReviewModel {", 100)},
+        "error: Topics/ には、モデルの話題のファイル",
+    ),
+    (
+        "ファイルと子フォルダが混ざる Swift のフォルダ",
+        {os.path.join(DESIGN, "Tag", "TagBadge.swift"): source("struct TagBadge: View {", 10)},
+        "error: 1 つのフォルダには、Swift のファイルか子フォルダのどちらかだけを置く",
+    ),
+    (
+        "ファイルと子フォルダが混ざる Kotlin のフォルダ",
+        {os.path.join(KT_VIEW, "parts", "EntryDeck.kt"): kotlin("fun EntryDeck() {", 10)},
+        "error: 1 つのフォルダには、Kotlin のファイルか子フォルダのどちらかだけを置く",
+    ),
+    (
+        "桁のそろわない数字",
+        {
+            os.path.join(CORE, "Wallet+V1_2.swift"): source("public extension Wallet {", 10),
+            os.path.join(CORE, "Wallet+V1_10.swift"): source("public extension Wallet {", 10),
+        },
+        "Wallet+V1_2.swift:1: error: ファイルの名前の数字は、桁をそろえる",
+    ),
 ]
 NOTICE_CASES = [
     (
@@ -152,6 +182,11 @@ NOTICE_CASES = [
         "本体に戻せる画面の区切り",
         {os.path.join(KT_VIEW, "EntrySheetHeader.kt"): kotlin("fun EntrySheetHeader() {", 20)},
         "notice: EntrySheet のファイルに戻せる",
+    ),
+    (
+        "Topics/ から隣の Model/ の本体に戻せる話題",
+        {**REVIEW_MODEL, os.path.join(REVIEW, "Topics", "ReviewModel+Goal.swift"): source("extension ReviewModel {", 20)},
+        "notice: 話題のファイルは ReviewModel に戻せる",
     ),
 ]
 

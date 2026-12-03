@@ -92,7 +92,7 @@ extension ReviewView {
     }
 
     func shareSheet(_ share: ReviewModel.Share) -> some View {
-        ReviewShareSheet(
+        ReviewSharesSheet(
             share: share,
             periodTitle: periodTitle,
             rows: model.output.rows(for: share)
