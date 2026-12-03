@@ -24,7 +24,7 @@ final class BehaviorCollector: SyntaxVisitor {
     }
 
     override func visit(_ node: ExtensionDeclSyntax) -> SyntaxVisitorContinueKind {
-        if let name = node.extendedType.unwrappedName, node.memberBlock.hasFunction {
+        if let name = node.extendedType.qualifiedName, node.memberBlock.hasFunction {
             functional.insert(name)
         }
 
@@ -41,35 +41,20 @@ extension BehaviorCollector {
 private extension BehaviorCollector {
     static let owners = ["Model", "Flow"]
 
-    static func owner(of node: Syntax) -> String? {
-        var parent = node.parent
-
-        while let current = parent {
-            if let extensionDecl = current.as(ExtensionDeclSyntax.self) {
-                return extensionDecl.extendedType.unwrappedName
-            }
-
-            if let named = current.asProtocol(NamedDeclSyntax.self), current.is(DeclSyntax.self) {
-                return named.name.text
-            }
-
-            parent = current.parent
-        }
-
-        return nil
-    }
-
     func collect(
         name: String,
         members: MemberBlockSyntax,
         node: Syntax
     ) {
-        if let owner = Self.owner(of: node), Self.owners.contains(where: owner.hasSuffix) {
-            nested.insert(name)
+        let owner = node.ownerName
+        let qualified = owner.map { "\($0).\(name)" } ?? name
+
+        if let owner, Self.owners.contains(where: owner.hasSuffix) {
+            nested.insert(qualified)
         }
 
         if members.hasFunction {
-            functional.insert(name)
+            functional.insert(qualified)
         }
     }
 }

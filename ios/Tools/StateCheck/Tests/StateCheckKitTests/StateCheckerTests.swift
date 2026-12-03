@@ -43,7 +43,48 @@ struct StateCheckerTests {
     }
 
     @Test
-    func モデルとAppModelのフォルダを見て行を出す() throws {
+    func ほかのモデルの同じ名前の型は振る舞いに数えない() {
+        let source = """
+        final class AssetsModel {
+            final class State {
+                public private(set) var cursor = Cursor()
+                public private(set) var other: RecordsModel.Cursor
+            }
+
+            enum Cursor {
+                case first
+            }
+        }
+
+        final class RecordsModel {
+            final class State {
+                public private(set) var cursor = Cursor()
+                public private(set) var made = RecordsModel.Cursor()
+            }
+
+            struct Cursor {
+                mutating func move() {}
+            }
+        }
+        """
+
+        let found = StateChecker.findings(in: source, path: "Model.swift")
+
+        #expect(found.map(\.line) == [3])
+        #expect(found.map(\.message) == [StateMessage.unknown])
+    }
+
+    @Test
+    func ファイルの無いフォルダは止める() {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let found = StateChecker(root: root.path).findings()
+
+        #expect(found.map(\.path) == StateChecker.folders)
+        #expect(Set(found.map(\.message)) == [StateMessage.empty])
+    }
+
+    @Test
+    func 見るフォルダを見て行を出す() throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let state = Self.source.replacingOccurrences(
             of: "//MEMBER",

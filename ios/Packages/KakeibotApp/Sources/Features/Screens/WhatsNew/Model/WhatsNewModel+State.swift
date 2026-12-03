@@ -17,13 +17,3 @@ extension WhatsNewModel {
         }
     }
 }
-
-extension WhatsNewModel.State {
-    func choose(_ version: String) {
-        guard version != fields.version else {
-            return
-        }
-
-        fields.version = version
-    }
-}

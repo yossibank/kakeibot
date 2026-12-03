@@ -131,12 +131,15 @@ def main():
     root = root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     errors = []
 
-    for folder in VIEW_FOLDERS:
-        for path, relative in swift_files(root, folder):
-            check_chains(path, relative, errors)
+    for folder in VIEW_FOLDERS + [MODEL_FOLDER]:
+        files = list(swift_files(root, folder))
+        check = check_tasks if folder == MODEL_FOLDER else check_chains
 
-    for path, relative in swift_files(root, MODEL_FOLDER):
-        check_tasks(path, relative, errors)
+        for path, relative in files:
+            check(path, relative, errors)
+
+        if not files:
+            errors.append(f"{folder}:1: error: 見るフォルダに Swift のファイルが無い（フォルダの定数を直す）")
 
     print("\n".join(errors))
     sys.exit(1 if errors else 0)

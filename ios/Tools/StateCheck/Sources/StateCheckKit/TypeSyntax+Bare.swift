@@ -37,6 +37,22 @@ extension TypeSyntax {
         return named?.name
     }
 
+    var ownerName: String? {
+        if let optional = self.as(OptionalTypeSyntax.self) {
+            return optional.wrappedType.ownerName
+        }
+
+        return self.as(MemberTypeSyntax.self)?.baseType.named?.name
+    }
+
+    var qualifiedName: String? {
+        guard let name = unwrappedName else {
+            return nil
+        }
+
+        return ownerName.map { "\($0).\(name)" } ?? name
+    }
+
     var identifierNames: [String] {
         tokens(viewMode: .sourceAccurate).compactMap { token in
             guard case let .identifier(text) = token.tokenKind,
