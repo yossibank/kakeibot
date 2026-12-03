@@ -1,20 +1,20 @@
 import Core
-import FeatureModels
 import Observation
 
 @MainActor
 @Observable
-final class WhatsNewModel {
-    let state: State
-    let input: Input
-    let output: Output
+public final class WhatsNewModel {
+    public let state: State
+    public let input: Input
+    public let output: Output
 
-    init(
+    public init(
         seenVersion: String?,
-        version: String
+        version: String,
+        versions: [String]
     ) {
         let state = State(version: version)
-        let input = Input(seenVersion: seenVersion)
+        let input = Input(seenVersion: seenVersion, versions: versions)
 
         self.state = state
         self.input = input
@@ -22,7 +22,7 @@ final class WhatsNewModel {
     }
 }
 
-extension WhatsNewModel {
+public extension WhatsNewModel {
     func choose(_ version: String) {
         guard version != state.fields.version else {
             return

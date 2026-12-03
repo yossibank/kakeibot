@@ -32,7 +32,8 @@ KakeibotApp/
 │   │   │   ├── Onboarding/
 │   │   │   ├── Pro/
 │   │   │   ├── Settings/
-│   │   │   └── Tabs/
+│   │   │   ├── Tabs/
+│   │   │   └── WhatsNew/
 │   │   └── Shared/
 │   │       ├── Bill/
 │   │       ├── DateChoice/
@@ -90,6 +91,7 @@ KakeibotApp/
 | `FeatureModels/Screens/Main/` | 入口の `MainView` のモデルと、レビューのお願い。画面は `AppFeature/Main/` にある |
 | `FeatureModels/Screens/Pro/` | Pro の購入のモデル |
 | `FeatureModels/Screens/Settings/Menu/` | 設定の入口のモデルと、確かめ用のテストデータ（`#if DEBUG`） |
+| `FeatureModels/Screens/WhatsNew/` | お知らせのシートのモデル。版の番号だけを受け取り、版の中身は `Features` にある |
 | `FeatureModels/Shared/Bill/` | これからの引き落としを月のページに分ける |
 | `FeatureModels/Shared/DateChoice/` | 休日のずらしの題 |
 | `FeatureModels/Shared/EntryList/` | 記録の一覧の検索と絞り込み、一覧の行に出す値、記録で選べるカテゴリ・タグ・アイコンと、口座の見出しの言葉 |

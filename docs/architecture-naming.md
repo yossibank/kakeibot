@@ -17,7 +17,7 @@
 | `Features/Shared/SettingsParts/` | ファイルの頭に `Settings` を付ける。Core の型の拡張（`<型>+<役割>`）は除く |
 | `AppWidget/Widgets/` | コントロールの `kind` の文字列は、フォルダを移しても変えない |
 | DesignSystem の題材のフォルダ | `Budget/`・`Date/`・`Entry/`・`Tag/`・`Template/` |
-| お知らせの版の中身 | `WhatsNew/Model/` の `WhatsNewRelease+V<版>.swift` に 1 版ずつ置く。版の `.` は `_` にする |
+| お知らせの版の中身 | `WhatsNew/Releases/` の `WhatsNewRelease+V<版>.swift` に 1 版ずつ置く。版の `.` は `_` にする |
 | お知らせの使い方のコマ | 1 つの機能のコマ（`WhatsNew<機能>Scene`）は `WhatsNew/Scenes/` に置く。コマを選ぶ `WhatsNewScene` は `Parts/` に残す |
 
 設定の画面をまとめる時は、次の領域に分ける。入口の `Menu/` は、まとめずに残す。
@@ -191,7 +191,7 @@ Android も同じ決まりで分ける。Kotlin は、ファイルの名前に `
 | 複数の画面の部品 | `Features/Shared/<役割>/` | |
 | OS の枠組みへの橋 | `AppFeature/Bridge/` の `<型>+<枠組み>` | `ProStore+StoreKit`・`SyncAccount+CloudKit` |
 
-お知らせのモデル（`WhatsNewModel`）だけは、`Features` の `WhatsNew/Model/` に置く。版の中身（`WhatsNewRelease`）が、使い方のコマの種類を持つからである。コマの種類（`WhatsNewScene.Kind`）は、画面の部品の中にある。
+お知らせの版の中身（`WhatsNewRelease`）は、`Features` に置く。使い方のコマの種類（`WhatsNewScene.Kind`）を持ち、その種類は画面の部品の中にあるからである。モデル（`WhatsNewModel`）は版の番号だけを受け取り、ほかのモデルと同じ `FeatureModels` に置く。
 
 同期は、層の間にもう 1 段を持つ。
 

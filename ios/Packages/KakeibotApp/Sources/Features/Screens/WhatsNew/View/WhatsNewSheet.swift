@@ -1,5 +1,6 @@
 import Core
 import DesignSystem
+import FeatureModels
 import SwiftUI
 
 public struct WhatsNewSheet: View {
@@ -16,7 +17,11 @@ public struct WhatsNewSheet: View {
         revealsSteps: Bool = true,
         onTry: @escaping (WhatsNewRelease.Action) -> Void
     ) {
-        let model = WhatsNewModel(seenVersion: seenVersion, version: version)
+        let model = WhatsNewModel(
+            seenVersion: seenVersion,
+            version: version,
+            versions: WhatsNewRelease.all.map(\.version)
+        )
 
         _model = State(initialValue: model)
 
@@ -32,7 +37,7 @@ public struct WhatsNewSheet: View {
 
             ScrollViewReader { proxy in
                 ScrollView {
-                    if let release = model.output.release {
+                    if let release {
                         section(release) { id in
                             withAnimation(.smooth) {
                                 proxy.scrollTo(id, anchor: .top)
@@ -97,7 +102,7 @@ private extension WhatsNewSheet {
                     .textFont(.subheadline, weight: isSelected ? .bold : .medium)
                     .monospacedDigit()
 
-                if model.output.isNew(release) {
+                if model.output.isNew(release.version) {
                     Circle()
                         .fill(isSelected ? Palette.backgroundTop : Palette.rose)
                         .frame(width: 8, height: 8)
@@ -189,6 +194,12 @@ private extension WhatsNewSheet {
             }
             .buttonStyle(.plain)
         }
+    }
+}
+
+private extension WhatsNewSheet {
+    var release: WhatsNewRelease? {
+        WhatsNewRelease.all.first { $0.version == model.output.version }
     }
 }
 
