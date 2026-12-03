@@ -53,6 +53,10 @@ public extension ReviewModel.Output {
         summary(in: period.range)
     }
 
+    var balanceTrend: ReviewBalanceTrend {
+        ReviewBalanceTrend(entries: entries, period: period)
+    }
+
     var previousSummary: ReviewSummary {
         summary(in: period.comparisonRange(today: input.today))
     }

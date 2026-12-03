@@ -111,27 +111,39 @@ private extension ReviewSharesCard {
                 IconBadge(share.icon, size: 26)
             }
 
-            labelName(share, percent: percent)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(spacing: 8) {
+                HStack(spacing: 12) {
+                    labelName(share, percent: percent)
+                        .frame(maxWidth: .infinity, alignment: .leading)
 
-            VStack(alignment: .trailing, spacing: 2) {
-                AmountText(share.amount, type: type, font: .size(.body))
-                    .fixedSize()
+                    labelAmount(share)
+                        .layoutPriority(1)
+                }
 
                 if let usage = share.usage {
-                    Text(ReviewText.budget(usage))
-                        .textFont(.caption2)
-                        .monospacedDigit()
-                        .foregroundStyle(usage.isOver ? Palette.rose : Palette.subtext)
-                        .lineLimit(1)
-                        .fixedSize()
+                    BudgetUsageBar(usage)
                 }
             }
-            .layoutPriority(1)
 
             DisclosureMark()
         }
         .contentShape(.rect)
+    }
+
+    func labelAmount(_ share: ReviewModel.Share) -> some View {
+        VStack(alignment: .trailing, spacing: 2) {
+            AmountText(share.amount, type: type, font: .size(.body))
+                .fixedSize()
+
+            if let usage = share.usage {
+                Text(ReviewText.budget(usage))
+                    .textFont(.caption2)
+                    .monospacedDigit()
+                    .foregroundStyle(usage.isOver ? Palette.rose : Palette.subtext)
+                    .lineLimit(1)
+                    .fixedSize()
+            }
+        }
     }
 
     func labelName(
@@ -154,21 +166,13 @@ private extension ReviewSharesCard {
                     .foregroundStyle(Palette.text)
                     .sharedTextScale()
 
-                if percent != nil || share.usage != nil {
-                    HStack(spacing: 8) {
-                        if let percent {
-                            Text(percent)
-                                .textFont(.caption)
-                                .monospacedDigit()
-                                .foregroundStyle(Palette.subtext)
-                                .lineLimit(1)
-                                .fixedSize()
-                        }
-
-                        if let usage = share.usage {
-                            BudgetUsageBar(usage)
-                        }
-                    }
+                if let percent {
+                    Text(percent)
+                        .textFont(.caption)
+                        .monospacedDigit()
+                        .foregroundStyle(Palette.subtext)
+                        .lineLimit(1)
+                        .fixedSize()
                 }
             }
         }

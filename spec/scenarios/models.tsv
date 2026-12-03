@@ -390,6 +390,7 @@ records.shows-only-days-in-month	RecordsModelTests/showsOnlyDaysInMonth	RecordsM
 records.keeps-month-when-observing-again	RecordsModelTests/keepsMonthWhenObservingAgain	RecordsModelTest/keepsMonthWhenObservingAgain	対応	
 records.shows-upcoming-recurring-on-future-days	RecordsModelTests/showsUpcomingRecurringOnFutureDays		未移植	これからの定期の記録を日に出す機能が、モデルと画面に無い
 records.lists-upcoming-days-among-recorded-days	RecordsModelTests/listsUpcomingDaysAmongRecordedDays		未移植	一覧に予定の日を混ぜる listDays と見出しが無い
+records.lists-upcoming-days-oldest-first-above-recorded-days	RecordsModelTests/listsUpcomingDaysOldestFirstAboveRecordedDays		未移植	一覧に予定の日を混ぜる listDays が、モデルと画面に無い
 records.hides-upcoming-recurrings-while-searching	RecordsModelTests/hidesUpcomingRecurringsWhileSearching		未移植	これからの定期の記録も検索も、モデルと画面に無い
 records.describes-rows-with-memo-and-wallet	RecordsModelTests/describesRowsWithMemoAndWallet	RecordsModelTest/describesRowsWithMemoAndWallet	対応	
 records.describes-fee-row-with-transfer-route	RecordsModelTests/describesFeeRowWithTransferRoute	RecordsModelTest/describesFeeRowWithTransferRoute	対応	

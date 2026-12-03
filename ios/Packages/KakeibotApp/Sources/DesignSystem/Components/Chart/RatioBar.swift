@@ -8,7 +8,7 @@ public struct RatioBar: View {
     public init(
         _ progress: Double,
         tint: Color,
-        height: CGFloat = 3
+        height: CGFloat = RatioBar.standardHeight
     ) {
         self.progress = progress
         self.tint = tint
@@ -23,7 +23,12 @@ public struct RatioBar: View {
 
                 Capsule()
                     .fill(tint)
-                    .frame(width: proxy.size.width * clamped)
+                    .overlay {
+                        Capsule()
+                            .fill(Self.sheen)
+                    }
+                    .frame(width: fillWidth(in: proxy.size.width))
+                    .shadow(color: tint.opacity(.muted), radius: 3, y: 1)
             }
         }
         .frame(height: height)
@@ -31,8 +36,24 @@ public struct RatioBar: View {
     }
 }
 
+public extension RatioBar {
+    static let standardHeight: CGFloat = 6
+
+    static var sheen: LinearGradient {
+        LinearGradient(
+            colors: [Color.white.opacity(.muted), Color.white.opacity(0)],
+            startPoint: .leading,
+            endPoint: .trailing
+        )
+    }
+}
+
 private extension RatioBar {
     var clamped: Double {
         min(max(progress, 0), 1)
+    }
+
+    func fillWidth(in width: CGFloat) -> CGFloat {
+        clamped > 0 ? max(width * clamped, height) : 0
     }
 }

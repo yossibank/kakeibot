@@ -123,7 +123,7 @@ private extension AssetsView {
                 .lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true)
 
-            RatioBar(progress, tint: Palette.accent, height: 6)
+            RatioBar(progress, tint: Palette.accent)
 
             HStack(alignment: .firstTextBaseline) {
                 Text("目標 \(Yen.text(goal.targetAmount))")

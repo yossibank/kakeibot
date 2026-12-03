@@ -37,7 +37,10 @@ public struct SearchField: View {
             .tint(Palette.accent)
             .submitLabel(.search)
             .focused(focus)
-            .onSubmit(onSubmit)
+            .onSubmit {
+                focus.wrappedValue = false
+                onSubmit()
+            }
 
             if !text.isEmpty {
                 Button {

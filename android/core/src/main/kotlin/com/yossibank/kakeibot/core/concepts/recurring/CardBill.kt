@@ -50,6 +50,13 @@ data class CardBill(
             val tomorrow = after.adding(days = 1)
             val paid = mutableMapOf<Identifier<Wallet>, Long>()
 
+            val plans = CardBillPlans(
+                recurrings = recurrings,
+                cards = cards,
+                entries = entries,
+                today = after,
+            )
+
             return recurrings
                 .filter { recurring ->
                     recurring.type == Entry.Kind.transfer && recurring.toWalletId in cards
@@ -69,7 +76,7 @@ data class CardBill(
                         through = date.adding(days = -1),
                     ) ?: 0L
 
-                    val before = recorded - (paid[source] ?: 0L)
+                    val before = recorded - (paid[source] ?: 0L) + plans.change(source, date)
 
                     val amount = recurring.amount(
                         paidOn = date,
@@ -107,5 +114,67 @@ data class CardBill(
 
             return dates
         }
+    }
+}
+
+private class CardBillPlans(
+    private val recurrings: List<Recurring>,
+    private val cards: Set<Identifier<Wallet>>,
+    private val entries: List<Entry>,
+    private val today: LocalDate,
+) {
+    private val recorded = entries.filter { it.recurringId != null }
+
+    fun change(
+        of: Identifier<Wallet>,
+        through: LocalDate,
+    ): Long = recurrings
+        .filterNot { isCardBill(it) }
+        .sumOf { recurring ->
+            recurring
+                .occurrences(
+                    from = today,
+                    through = through,
+                )
+                .filter { isPlanned(it, recurring) }
+                .sumOf { change(recurring, it.date, of, through) }
+        }
+
+    private fun isCardBill(recurring: Recurring): Boolean =
+        recurring.type == Entry.Kind.transfer && recurring.toWalletId in cards
+
+    private fun isPlanned(
+        occurrence: Recurring.Occurrence,
+        recurring: Recurring,
+    ): Boolean {
+        if (recurring.record(of = occurrence, entries = recorded) != null) {
+            return false
+        }
+
+        val isGenerated = recurring.generatedUntil?.let { occurrence.date <= it } ?: false
+
+        return occurrence.date > today || !isGenerated
+    }
+
+    private fun change(
+        recurring: Recurring,
+        date: LocalDate,
+        source: Identifier<Wallet>,
+        billDate: LocalDate,
+    ): Long {
+        val amount = recurring.amount(
+            paidOn = date,
+            entries = entries,
+        )
+
+        val isIncome = recurring.type == Entry.Kind.income
+        val receiver = if (isIncome) recurring.walletId else recurring.toWalletId
+
+        if (!isIncome && recurring.walletId == source) {
+            val fee = if (recurring.type == Entry.Kind.transfer) recurring.fee ?: 0 else 0
+            return -(amount + fee)
+        }
+
+        return if (receiver == source && date < billDate) amount else 0L
     }
 }
