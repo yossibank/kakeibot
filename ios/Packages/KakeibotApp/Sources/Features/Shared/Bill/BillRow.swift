@@ -246,23 +246,14 @@ private extension BillRow {
         VStack(spacing: 4) {
             PipBar(filled: Self.keptPips(of: bill), tint: balanceColor)
 
-            HStack(spacing: 4) {
+            HStack {
                 Text("残る")
-
-                Text(Yen.text(max(bill.balanceAfter, 0)))
-                    .foregroundStyle(Palette.subtext)
 
                 Spacer(minLength: 8)
 
                 Text("引き落とし")
-
-                Text(Yen.text(bill.amount))
-                    .foregroundStyle(Palette.subtext)
             }
             .textFont(size: .micro)
-            .monospacedDigit()
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
             .foregroundStyle(Palette.hint)
         }
     }

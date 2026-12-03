@@ -9,8 +9,9 @@ extension HomeView {
             dialGauge
 
             if let used = dialProgress,
-               let pace = dialPace {
-                HomeDialLegend(used: used, pace: pace, tint: dialTint)
+               dialPace != nil,
+               model.output.budgetUsage?.isOver == false {
+                HomeDialLegend(used: used, tint: dialTint)
             }
 
             dialLinks

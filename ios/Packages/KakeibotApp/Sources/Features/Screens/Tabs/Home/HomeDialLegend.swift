@@ -3,7 +3,6 @@ import SwiftUI
 
 struct HomeDialLegend: View {
     let used: Double
-    let pace: Double
     let tint: Color
 
     var body: some View {
@@ -14,7 +13,7 @@ struct HomeDialLegend: View {
                     .frame(width: 16, height: 4)
             }
 
-            item("今日の目安", ratio: pace) {
+            item("今日の目安") {
                 Capsule()
                     .fill(Palette.text)
                     .frame(width: 2, height: 12)
@@ -28,7 +27,7 @@ struct HomeDialLegend: View {
 private extension HomeDialLegend {
     func item(
         _ title: String,
-        ratio: Double,
+        ratio: Double? = nil,
         @ViewBuilder mark: () -> some View
     ) -> some View {
         HStack(spacing: 4) {
@@ -36,9 +35,11 @@ private extension HomeDialLegend {
 
             Text(title)
 
-            Text(Self.percent(ratio))
-                .monospacedDigit()
-                .foregroundStyle(Palette.accentStrong)
+            if let ratio {
+                Text(Self.percent(ratio))
+                    .monospacedDigit()
+                    .foregroundStyle(Palette.accentStrong)
+            }
         }
     }
 }
@@ -50,7 +51,7 @@ private extension HomeDialLegend {
 }
 
 #Preview {
-    HomeDialLegend(used: 0.52, pace: 0.6, tint: Palette.accent)
+    HomeDialLegend(used: 0.52, tint: Palette.accent)
         .padding()
         .background(Palette.background)
 }
