@@ -5,147 +5,117 @@ import SwiftUI
 
 extension AssetsView {
     var trendContent: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 16) {
             if model.output.showsNetWorth {
                 netWorthRow
             }
 
             AssetsBalanceChart(
-                totals: model.output.monthTotals.map(\.total),
-                netWorths: netWorths
-            )
-            .frame(height: 70)
-
-            if model.output.showsNetWorth {
-                trendLegend
-            }
-
-            HStack(spacing: 0) {
-                ForEach(model.output.monthTotals) { total in
-                    Text("\(total.month.month)月")
-                        .textFont(size: .micro)
-                        .foregroundStyle(monthColor(total.month))
-                        .frame(maxWidth: .infinity)
-                }
+                months: model.output.monthTotals,
+                showsNetWorth: model.output.showsNetWorth,
+                selected: model.output.trendIndex
+            ) { month in
+                model.state.fields.trendMonth = month
             }
         }
     }
 }
 
 private extension AssetsView {
-    var trendLegend: some View {
-        HStack(spacing: 16) {
-            legend("手元のお金", color: Palette.accent)
-            legend("純資産", color: AssetsBalanceChart.netWorthColor)
-        }
-        .frame(maxWidth: .infinity, alignment: .trailing)
-    }
-
-    var netWorthTitle: some View {
-        Text("純資産")
-            .textFont(.caption)
-            .foregroundStyle(Palette.text)
-            .fixedSize()
-    }
-
-    var netWorthNote: some View {
-        Text("投資と借入を含む")
-            .textFont(.caption2)
-            .foregroundStyle(Palette.hint)
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
-    }
-
-    var netWorthAmount: some View {
-        AmountText(
-            model.output.holdings.netWorth,
-            font: .size(.headline),
-            color: Palette.accentStrong
-        )
-        .lineLimit(1)
-        .minimumScaleFactor(0.5)
-    }
-
     var netWorthRow: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .firstTextBaseline) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        netWorthTitle
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text("純資産")
+                        .textFont(.caption)
+                        .foregroundStyle(Palette.text)
+                        .fixedSize()
 
-                        netWorthNote
-                    }
-
-                    Spacer(minLength: 8)
-
-                    netWorthAmount
+                    Text("投資と借入を含む")
+                        .textFont(.caption2)
+                        .foregroundStyle(Palette.hint)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 }
 
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        netWorthTitle
+                AmountText(
+                    model.output.holdings.netWorth,
+                    font: .size(.title, weight: .bold),
+                    color: Palette.accentStrong
+                )
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
 
-                        netWorthNote
-                    }
-
-                    netWorthAmount
+                if let netWorthChange {
+                    Text("先月末より \(Yen.text(netWorthChange, sign: .plus))")
+                        .textFont(.caption)
+                        .monospacedDigit()
+                        .foregroundStyle(Palette.accent)
                 }
             }
 
             if !model.output.owedSections.isEmpty {
-                VStack(spacing: 4) {
-                    SplitBar(
-                        model.output.sections.ownedShare,
-                        leading: Palette.accent,
-                        trailing: Palette.accent.opacity(.muted)
-                    )
-
-                    HStack {
-                        Text("資産 \(Yen.text(model.output.ownedSections.total))")
-
-                        Spacer(minLength: 8)
-
-                        Text("負債 \(Yen.text(-model.output.owedSections.total))")
-                    }
-                    .textFont(size: .micro)
-                    .monospacedDigit()
-                    .foregroundStyle(Palette.subtext)
-                }
+                netWorthShares
             }
         }
-        .padding(.vertical, 12)
-        .padding(.horizontal, 12)
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             Palette.lit.opacity(.faint),
             in: .rect(cornerRadius: corner.radius(16))
         )
     }
 
-    func legend(
+    var netWorthShares: some View {
+        VStack(spacing: 8) {
+            SplitBar(
+                model.output.sections.ownedShare,
+                leading: Palette.accent,
+                trailing: Palette.rose.opacity(.medium)
+            )
+
+            HStack {
+                share("資産", amount: model.output.ownedSections.total, color: Palette.accent)
+
+                Spacer(minLength: 8)
+
+                share(
+                    "負債",
+                    amount: -model.output.owedSections.total,
+                    color: Palette.rose.opacity(.medium)
+                )
+            }
+        }
+    }
+
+    func share(
         _ title: String,
+        amount: Int,
         color: Color
     ) -> some View {
-        HStack(spacing: 8) {
-            Path { path in
-                path.move(to: CGPoint(x: 0, y: 1))
-                path.addLine(to: CGPoint(x: 16, y: 1))
-            }
-            .stroke(color, lineWidth: 1.6)
-            .frame(width: 16, height: 2)
+        HStack(spacing: 4) {
+            Circle()
+                .fill(color)
+                .frame(width: 8, height: 8)
 
-            Text(title)
-                .textFont(size: .micro)
+            Text("\(title) \(Yen.text(amount))")
+                .textFont(.caption2)
+                .monospacedDigit()
                 .foregroundStyle(Palette.subtext)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
     }
 }
 
 private extension AssetsView {
-    var netWorths: [Int]? {
-        model.output.showsNetWorth ? model.output.monthTotals.map(\.netWorth) : nil
-    }
+    var netWorthChange: Int? {
+        let totals = model.output.monthTotals
 
-    func monthColor(_ month: YearMonth) -> Color {
-        month == model.output.currentMonth ? Palette.accent : Palette.hint
+        guard totals.count > 1 else {
+            return nil
+        }
+
+        return totals[totals.count - 1].netWorth - totals[totals.count - 2].netWorth
     }
 }

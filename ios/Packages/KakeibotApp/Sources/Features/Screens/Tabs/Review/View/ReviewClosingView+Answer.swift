@@ -126,12 +126,19 @@ private extension ReviewClosingView {
         let valueColor = isCurrent ? Palette.accent : Palette.subtext
 
         return HStack(spacing: 8) {
-            Text(title)
-                .textFont(.caption2)
-                .foregroundStyle(Palette.subtext)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-                .frame(width: 40, alignment: .leading)
+            ZStack(alignment: .leading) {
+                ForEach([previousName, name], id: \.self) { name in
+                    Text(name)
+                        .hidden()
+                }
+
+                Text(title)
+            }
+            .textFont(.caption2)
+            .foregroundStyle(Palette.subtext)
+            .lineLimit(1)
+            .fixedSize()
+            .frame(minWidth: 40, alignment: .leading)
 
             Capsule()
                 .fill(Palette.lit.opacity(.subtle))

@@ -226,17 +226,24 @@ private extension BillRow {
     }
 
     var balanceBar: some View {
-        GeometryReader { proxy in
-            ZStack(alignment: .leading) {
-                Capsule()
-                    .fill(Palette.lit.opacity(.soft))
+        VStack(spacing: 4) {
+            SplitBar(
+                1 - Self.share(of: bill),
+                leading: balanceColor,
+                trailing: balanceColor.opacity(.muted),
+                height: 6
+            )
 
-                Capsule()
-                    .fill(balanceColor)
-                    .frame(width: proxy.size.width * Self.share(of: bill))
+            HStack {
+                Text("残る")
+
+                Spacer(minLength: 8)
+
+                Text("引き落とし")
             }
+            .textFont(size: .micro)
+            .foregroundStyle(Palette.hint)
         }
-        .frame(height: 4)
     }
 
     func detailedTitle(showsStatus: Bool) -> some View {

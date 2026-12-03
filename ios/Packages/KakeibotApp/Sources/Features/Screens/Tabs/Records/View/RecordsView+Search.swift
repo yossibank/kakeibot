@@ -83,6 +83,7 @@ private extension RecordsView {
     }
 
     func selectRecent(_ word: String) {
+        isSearchFocused = false
         model.state.fields.searchText = word
         rememberSearch()
     }

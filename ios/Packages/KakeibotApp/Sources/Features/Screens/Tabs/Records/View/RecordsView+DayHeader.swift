@@ -232,21 +232,33 @@ private extension RecordsView {
     ) -> some View {
         HStack(spacing: 8) {
             if day.expenseTotal > 0 {
-                AmountText(
-                    day.expenseTotal,
-                    type: .expense,
-                    font: .style(.footnote),
-                    isCompact: isCompact
-                )
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text("支出")
+                        .textFont(size: .micro)
+                        .foregroundStyle(Palette.hint)
+
+                    AmountText(
+                        day.expenseTotal,
+                        type: .expense,
+                        font: .style(.footnote),
+                        isCompact: isCompact
+                    )
+                }
             }
 
             if day.incomeTotal > 0 {
-                AmountText(
-                    day.incomeTotal,
-                    type: .income,
-                    font: .style(.footnote),
-                    isCompact: isCompact
-                )
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text("収入")
+                        .textFont(size: .micro)
+                        .foregroundStyle(Palette.hint)
+
+                    AmountText(
+                        day.incomeTotal,
+                        type: .income,
+                        font: .style(.footnote),
+                        isCompact: isCompact
+                    )
+                }
             }
         }
     }

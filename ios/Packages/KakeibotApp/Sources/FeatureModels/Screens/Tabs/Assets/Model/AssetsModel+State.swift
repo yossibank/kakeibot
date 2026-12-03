@@ -45,6 +45,7 @@ public extension AssetsModel {
 
     struct Fields: ScreenEditable {
         public var billPage = 0
+        public var trendMonth: YearMonth?
     }
 
     struct Presented: ScreenEditable {

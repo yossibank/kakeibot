@@ -109,6 +109,10 @@ public extension AssetsModel.Output {
         input.summary.monthTotals
     }
 
+    var trendIndex: Int? {
+        monthTotals.firstIndex { $0.month == state.fields.trendMonth }
+    }
+
     var plans: [AssetsModel.Plan] {
         input.summary.plans
     }

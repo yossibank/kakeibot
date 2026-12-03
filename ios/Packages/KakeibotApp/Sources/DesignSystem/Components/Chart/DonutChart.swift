@@ -9,7 +9,7 @@ public struct DonutChart<ID: Hashable>: View {
 
     public init(
         _ slices: [Slice],
-        lineWidth: CGFloat = 18,
+        lineWidth: CGFloat = 22,
         onSelect: ((ID) -> Void)? = nil
     ) {
         self.slices = slices
@@ -21,7 +21,11 @@ public struct DonutChart<ID: Hashable>: View {
         GeometryReader { proxy in
             ZStack {
                 Circle()
-                    .stroke(Palette.line, lineWidth: lineWidth)
+                    .stroke(Palette.line.opacity(.medium), lineWidth: lineWidth)
+
+                Circle()
+                    .strokeBorder(Palette.hairline, lineWidth: 1)
+                    .padding(lineWidth / 2 + 8)
 
                 ForEach(segments) { segment in
                     let isHighlighted = segment.id == highlighted
@@ -29,8 +33,15 @@ public struct DonutChart<ID: Hashable>: View {
                     let glow = isHighlighted ? segment.color : .clear
 
                     Circle()
-                        .trim(from: segment.start, to: segment.end)
-                        .stroke(segment.color, lineWidth: width)
+                        .trim(
+                            from: segment.start,
+                            to: segment.end
+                        )
+                        .stroke(
+                            segment.color.gradient,
+                            style: StrokeStyle(lineWidth: width, lineCap: .butt)
+                        )
+                        .shadow(color: segment.color.opacity(.muted), radius: 4, y: 2)
                         .glow(glow.opacity(0.7), radius: 8)
                         .rotationEffect(.degrees(-90))
                 }
@@ -73,7 +84,7 @@ private extension DonutChart {
 
 private extension DonutChart {
     static var gap: CGFloat {
-        0.006
+        0.008
     }
 
     static var highlightDelay: Duration {
@@ -106,6 +117,14 @@ private extension DonutChart {
                 color: slice.color
             )
         }
+    }
+
+    static func cap(
+        of lineWidth: CGFloat,
+        in size: CGSize
+    ) -> CGFloat {
+        let radius = (min(size.width, size.height) - lineWidth) / 2
+        return radius > 0 ? lineWidth / 2 / (2 * .pi * radius) : 0
     }
 
     func select(

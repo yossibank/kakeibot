@@ -3,23 +3,34 @@ import SwiftUI
 public struct HalfDial: View {
     let progress: Double?
     let tint: Color
+    let reserved: Double
+    let pace: Double?
 
     public init(
         progress: Double? = nil,
-        tint: Color = Palette.accent
+        tint: Color = Palette.accent,
+        reserved: Double = 0,
+        pace: Double? = nil
     ) {
         self.progress = progress
         self.tint = tint
+        self.reserved = reserved
+        self.pace = pace
     }
 
     public var body: some View {
         ZStack {
             HalfArc(progress: 1)
-                .stroke(Palette.line, lineWidth: 2)
+                .stroke(Palette.line, style: StrokeStyle(lineWidth: Self.width, lineCap: .round))
 
             scale
         }
         .aspectRatio(2, contentMode: .fit)
+        .overlay {
+            if let pace {
+                paceMark(pace)
+            }
+        }
     }
 }
 
@@ -29,34 +40,87 @@ private extension HalfDial {
             if let progress {
                 let clamped = min(max(progress, 0), 1)
 
+                if reserved > 0 {
+                    HalfArc(progress: min(clamped + reserved, 1), start: clamped)
+                        .stroke(
+                            tint.opacity(.muted),
+                            style: StrokeStyle(lineWidth: Self.width, dash: [2, 3])
+                        )
+                }
+
                 HalfArc(progress: clamped)
-                    .stroke(tint, style: StrokeStyle(lineWidth: 2, lineCap: .round))
+                    .stroke(
+                        LinearGradient(
+                            colors: [tint.opacity(.medium), tint],
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        ),
+                        style: StrokeStyle(lineWidth: Self.width, lineCap: .round)
+                    )
+                    .shadow(color: tint.opacity(.muted), radius: 6, y: 2)
             }
 
-            HalfTicks(count: 30, step: 1, length: 6, inset: 10)
+            HalfTicks(count: 30, step: 1, length: 6, inset: 20)
                 .stroke(Palette.accent.opacity(.medium), lineWidth: 0.7)
 
-            HalfTicks(count: 30, step: 5, length: 13, inset: 10)
+            HalfTicks(count: 30, step: 5, length: 12, inset: 20)
                 .stroke(Palette.accent, lineWidth: 1.4)
         }
+    }
+
+    func paceMark(_ pace: Double) -> some View {
+        GeometryReader { proxy in
+            let angle = CGFloat.pi + CGFloat(min(max(pace, 0), 1)) * .pi
+            let center = CGPoint(x: proxy.size.width / 2, y: proxy.size.height)
+            let radius = min(proxy.size.width / 2, proxy.size.height) - Self.width / 2
+
+            Circle()
+                .fill(Palette.cardTop)
+                .frame(width: 12, height: 12)
+                .overlay {
+                    Circle()
+                        .strokeBorder(Palette.text, lineWidth: 2)
+                }
+                .position(
+                    x: center.x + cos(angle) * radius,
+                    y: center.y + sin(angle) * radius
+                )
+
+            Text("今日")
+                .textFont(size: .micro, weight: .bold)
+                .foregroundStyle(Palette.subtext)
+                .fixedSize()
+                .position(
+                    x: center.x + cos(angle) * (radius + 20),
+                    y: center.y + sin(angle) * (radius + 20)
+                )
+        }
+    }
+}
+
+private extension HalfDial {
+    static var width: CGFloat {
+        8
     }
 }
 
 private struct HalfArc {
     let progress: Double
+
+    var start: Double = 0
 }
 
 extension HalfArc: Shape {
     func path(in rect: CGRect) -> Path {
         let center = CGPoint(x: rect.midX, y: rect.maxY)
-        let radius = min(rect.width / 2, rect.height) - 1
+        let radius = min(rect.width / 2, rect.height) - 4
         let end = Angle.degrees(180 + 180 * progress)
 
         return Path { path in
             path.addArc(
                 center: center,
                 radius: radius,
-                startAngle: .degrees(180),
+                startAngle: .degrees(180 + 180 * start),
                 endAngle: end,
                 clockwise: false
             )

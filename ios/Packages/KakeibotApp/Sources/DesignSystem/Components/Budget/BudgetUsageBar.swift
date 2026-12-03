@@ -9,6 +9,38 @@ public struct BudgetUsageBar: View {
     }
 
     public var body: some View {
-        RatioBar(usage.progress, tint: usage.tint)
+        if usage.isOver, usage.spent > 0 {
+            over
+        } else {
+            RatioBar(usage.progress, tint: usage.tint)
+        }
+    }
+}
+
+private extension BudgetUsageBar {
+    var over: some View {
+        GeometryReader { proxy in
+            HStack(spacing: 2) {
+                Rectangle()
+                    .fill(Palette.accent)
+                    .overlay {
+                        Rectangle()
+                            .fill(RatioBar.sheen)
+                    }
+                    .frame(width: proxy.size.width * budgetRatio)
+
+                Rectangle()
+                    .fill(Palette.rose)
+            }
+            .clipShape(Capsule())
+            .shadow(color: Palette.rose.opacity(.muted), radius: 3, y: 1)
+        }
+        .frame(height: RatioBar.standardHeight)
+    }
+}
+
+private extension BudgetUsageBar {
+    var budgetRatio: Double {
+        Double(usage.budget) / Double(usage.spent)
     }
 }

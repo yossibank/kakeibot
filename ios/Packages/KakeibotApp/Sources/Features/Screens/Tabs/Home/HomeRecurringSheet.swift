@@ -76,7 +76,7 @@ private extension HomeRecurringSheet {
                 .minimumScaleFactor(0.5)
             }
 
-            RatioBar(model.output.paidRecurringRatio, tint: Palette.accent, height: 6)
+            RatioBar(model.output.paidRecurringRatio, tint: Palette.accent)
 
             HStack(spacing: 0) {
                 stat(

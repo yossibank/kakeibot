@@ -43,6 +43,13 @@ extension ReviewView {
                         amount: model.output.summary.expense.total,
                         type: .expense
                     )
+
+                    if !model.output.balanceTrend.points.isEmpty {
+                        ReviewBalanceTrendChart(
+                            trend: model.output.balanceTrend,
+                            unit: trendUnit
+                        )
+                    }
                 }
                 .padding(.top, 8)
             }
@@ -168,12 +175,16 @@ private extension ReviewView {
                     .minimumScaleFactor(0.5)
             }
 
-            RatioBar(balanceRatio(of: amount), tint: tint, height: 6)
+            RatioBar(balanceRatio(of: amount), tint: tint)
         }
     }
 }
 
 private extension ReviewView {
+    var trendUnit: String {
+        model.input.scale == .month ? "か月" : model.input.scale.unitName
+    }
+
     var hasRecurringRow: Bool {
         model.output.recurringTotal != nil
     }

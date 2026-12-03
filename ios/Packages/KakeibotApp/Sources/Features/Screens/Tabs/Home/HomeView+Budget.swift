@@ -21,7 +21,7 @@ extension HomeView {
 private extension HomeView {
     var dialGauge: some View {
         ZStack(alignment: .bottom) {
-            HalfDial(progress: dialProgress, tint: dialTint)
+            HalfDial(progress: dialProgress, tint: dialTint, reserved: dialReserved, pace: dialPace)
 
             VStack(spacing: 2) {
                 Text(dialTitle)
@@ -39,12 +39,23 @@ private extension HomeView {
             }
             .padding(.horizontal, 32)
         }
-        .frame(maxWidth: 290)
+        .frame(maxWidth: Self.dialWidth)
         .animation(.snappy, value: model.output.budgetUsage)
     }
 
     var dialLinks: some View {
         VStack(spacing: 4) {
+            if let free = freeAmount {
+                HStack(spacing: 4) {
+                    Text(free >= 0 ? "固定費を払うと残り" : "固定費を払うと不足")
+
+                    Text(Yen.text(abs(free)))
+                        .monospacedDigit()
+                }
+                .textFont(.caption, weight: .semibold)
+                .foregroundStyle(free >= 0 ? Palette.accentStrong : Palette.rose)
+            }
+
             budgetLink
 
             if hasRecurringRow {
@@ -111,6 +122,7 @@ private extension HomeView {
             .textFont(.caption2)
             .monospacedDigit()
             .foregroundStyle(Palette.subtext)
+            .frame(maxWidth: Self.dialWidth)
             .padding(.bottom, 12)
             .overlay(alignment: .bottom) {
                 RatioBar(model.output.paidRecurringRatio, tint: Palette.accent)
@@ -198,6 +210,7 @@ private extension HomeView {
 
 private extension HomeView {
     static let unknownAmount = "—"
+    static let dialWidth: CGFloat = 290
 
     static let recurringLinkTapOutsets = EdgeInsets(
         top: 2,
@@ -258,6 +271,40 @@ private extension HomeView {
 
     var statAmounts: [Int] {
         [model.output.todayExpense, model.output.middleAmount, model.output.monthIncome]
+    }
+
+    var freeAmount: Int? {
+        guard let usage = model.output.budgetUsage,
+              !usage.isOver,
+              !model.input.list.isFailed,
+              model.output.upcomingRecurringExpense > 0 else {
+            return nil
+        }
+
+        return usage.remaining - model.output.upcomingRecurringExpense
+    }
+
+    var dialReserved: Double {
+        guard let usage = model.output.budgetUsage,
+              usage.budget > 0,
+              freeAmount != nil else {
+            return 0
+        }
+
+        return Double(model.output.upcomingRecurringExpense) / Double(usage.budget)
+    }
+
+    var dialPace: Double? {
+        guard model.output.budgetUsage != nil,
+              !model.input.list.isFailed else {
+            return nil
+        }
+
+        let period = model.output.period
+        let length = period.lowerBound.days(until: period.upperBound) + 1
+        let passed = period.lowerBound.days(until: model.input.today) + 1
+
+        return Double(passed) / Double(length)
     }
 
     var dialTint: Color {
