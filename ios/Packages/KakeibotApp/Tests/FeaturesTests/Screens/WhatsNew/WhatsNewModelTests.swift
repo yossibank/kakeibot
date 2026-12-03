@@ -1,33 +1,34 @@
-@testable import Features
+import FeatureModels
 import Testing
 
 @MainActor
 struct WhatsNewModelTests {
     @Test
-    func showsChosenVersion() throws {
-        let oldest = try #require(WhatsNewRelease.all.last)
-        let model = WhatsNewModel(seenVersion: nil, version: WhatsNewRelease.latestVersion)
+    func showsChosenVersion() {
+        let model = WhatsNewModel(seenVersion: nil, version: "1.2.0", versions: Self.versions)
 
-        model.choose(oldest.version)
+        model.choose("1.1.0")
 
-        #expect(model.state.fields.version == oldest.version)
-        #expect(model.output.release?.version == oldest.version)
+        #expect(model.state.fields.version == "1.1.0")
+        #expect(model.output.version == "1.1.0")
     }
 
     @Test
     func showsLatestReleaseForUnknownVersion() {
-        let model = WhatsNewModel(seenVersion: nil, version: "0.0.0")
+        let model = WhatsNewModel(seenVersion: nil, version: "0.0.0", versions: Self.versions)
 
-        #expect(model.output.release?.version == WhatsNewRelease.all.first?.version)
+        #expect(model.output.version == "1.2.0")
     }
 
     @Test
-    func marksReleasesNewerThanSeenVersion() throws {
-        let latest = try #require(WhatsNewRelease.all.first)
-        let oldest = try #require(WhatsNewRelease.all.last)
-        let model = WhatsNewModel(seenVersion: oldest.version, version: latest.version)
+    func marksReleasesNewerThanSeenVersion() {
+        let model = WhatsNewModel(seenVersion: "1.1.0", version: "1.2.0", versions: Self.versions)
 
-        #expect(model.output.isNew(latest))
-        #expect(!model.output.isNew(oldest))
+        #expect(model.output.isNew("1.2.0"))
+        #expect(!model.output.isNew("1.1.0"))
     }
+}
+
+private extension WhatsNewModelTests {
+    static let versions = ["1.2.0", "1.1.0"]
 }

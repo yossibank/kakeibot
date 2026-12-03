@@ -4,8 +4,7 @@ import SwiftSyntax
 public struct StateChecker {
     public static let folders = [
         "ios/Packages/KakeibotApp/Sources/FeatureModels",
-        "ios/Packages/KakeibotApp/Sources/AppFeature",
-        "ios/Packages/KakeibotApp/Sources/Features/Screens/WhatsNew/Model"
+        "ios/Packages/KakeibotApp/Sources/AppFeature"
     ]
 
     public let root: String
