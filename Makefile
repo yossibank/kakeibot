@@ -99,14 +99,14 @@ verify: verify-docs
 	scripts/verify.sh kotlin-layout python3 -I $(CLAUDE_CONFIG)/dotclaude/hooks/kotlin-layout-check.py $$(git ls-files --cached --others --exclude-standard '*.kt')
 	scripts/verify.sh features-no-store sh -c '! grep -rnE "^(@testable )?import Store$$" ios/Packages/KakeibotApp/Sources/Features'
 	scripts/verify.sh app-feature-no-store sh -c '! grep -rlE "^(@testable )?import Store$$" ios/Packages/KakeibotApp/Sources/AppFeature | grep -vxE "ios/Packages/KakeibotApp/Sources/AppFeature/App/AppModel(\+(Input|Observation|State|Sync))?\.swift"'
-	scripts/verify.sh kit-test swift test --package-path ios/Packages/KakeibotKit
-	scripts/verify.sh --xcode $(XCODE_VERSION) app-build scripts/no-warnings.sh $(XCODEBUILD) $(ANY_SIMULATOR) build
-	scripts/verify.sh android-test $(GRADLE) :core:test :store:jvmTest :featuremodels:testDebugUnitTest
-	scripts/verify.sh android-build $(GRADLE) :app:assembleDebug
 	scripts/verify.sh state-check sh -c "python3 -I scripts/state-check.py && swift run --package-path ios/Tools/StateCheck state-check ."
 	scripts/verify.sh saver-check python3 -I scripts/saver-check.py
 	scripts/verify.sh boundary-check python3 -I scripts/boundary-check.py
 	scripts/verify.sh file-split-check python3 -I scripts/file-split-check.py
+	scripts/verify.sh kit-test swift test --package-path ios/Packages/KakeibotKit
+	scripts/verify.sh --xcode $(XCODE_VERSION) app-build scripts/no-warnings.sh $(XCODEBUILD) $(ANY_SIMULATOR) build
+	scripts/verify.sh android-test $(GRADLE) :core:test :store:jvmTest :featuremodels:testDebugUnitTest
+	scripts/verify.sh android-build $(GRADLE) :app:assembleDebug
 	@scripts/verify.sh --summary
 
 layout-report:
