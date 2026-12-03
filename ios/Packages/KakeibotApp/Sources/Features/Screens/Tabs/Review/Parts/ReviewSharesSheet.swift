@@ -3,7 +3,7 @@ import DesignSystem
 import FeatureModels
 import SwiftUI
 
-struct ReviewShareSheet: View {
+struct ReviewSharesSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     let share: ReviewModel.Share
@@ -60,7 +60,7 @@ struct ReviewShareSheet: View {
     }
 }
 
-private extension ReviewShareSheet {
+private extension ReviewSharesSheet {
     var summary: some View {
         HStack(spacing: 12) {
             badge

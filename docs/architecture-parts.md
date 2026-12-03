@@ -41,8 +41,8 @@
 | --- | --- | --- |
 | `ScreenOutcome` | 保存できた・消した、の結果を 1 つ持つ。等しさは通し番号で比べる | `FeatureModels/Shared/Model/` |
 | `EditFlow.Outcome` | 編集シートの結果。保存した値・非表示にしたか・消した物・閉じるかを持つ | `FeatureModels/Shared/Model/`・`featuremodels/shared/model/` |
-| `SettingsBoardNotices` | 設定の一覧の `notices` の枠。エラー（`error`）と消した物（`removed`）を持つ | `FeatureModels/Shared/SettingsParts/Board/` |
-| `SettingsBoardRemoved` | 設定の一覧で、非表示にした行と消した物の `UndoNotice`、まとめて消した結果を持つ。子の画面の結果は、モデルの `receive`・`receiveHidden` で受ける | `FeatureModels/Shared/SettingsParts/Board/` |
+| `SettingsBoardNotices` | 設定の一覧の `notices` の枠。エラー（`error`）と消した物（`removed`）を持つ | `FeatureModels/Shared/SettingsParts/Board/Parts/` |
+| `SettingsBoardRemoved` | 設定の一覧で、非表示にした行と消した物の `UndoNotice`、まとめて消した結果を持つ。子の画面の結果は、モデルの `receive`・`receiveHidden` で受ける | `FeatureModels/Shared/SettingsParts/Board/Parts/` |
 | `onOutcome` | 画面が `ScreenOutcome` の変化を受ける modifier | `Features/Shared/Model/` |
 | `MainOutcomeSignal` | `MainView` が結果を受ける、見えない画面。`MainView` の `body` は、結果の値を読まずに済む | `AppFeature/Main/` |
 
@@ -53,8 +53,8 @@
 | `SettingsBoardPage` | 設定の一覧の画面の全体で、`SettingsBoardSpec` を受け取り、モデルと監視を持つ。行き先と確認は、モデルの `presented` から読む | `Features/Shared/SettingsParts/Board/` |
 | `SettingsBoardLayout` | 一覧の並びの形。`tiles`（タイル）、`swipeCards`（幅を測って置く、横に払える行）、`swipeRows`（横に払える行） | `Features/Shared/SettingsParts/Board/` |
 | `SettingsConfirmation` | 行を非表示・削除する前の確認の文言。`SettingsBoardSpec` が返す | `Features/Shared/SettingsParts/Board/` |
-| `SettingsBoardDestination` | 新規と編集だけの行き先。`SettingsBoardMovingState` が使い、`SettingsBoardSpec` の既定の実装がある | `FeatureModels/Shared/SettingsParts/Board/` |
-| `SettingsBoardShown` | 一覧の画面が出している物。行き先・開いている行・確認（`SettingsBoardPrompt`）を持つ | `FeatureModels/Shared/SettingsParts/Board/` |
+| `SettingsBoardDestination` | 新規と編集だけの行き先。`SettingsBoardMovingState` が使い、`SettingsBoardSpec` の既定の実装がある | `FeatureModels/Shared/SettingsParts/Board/Parts/` |
+| `SettingsBoardShown` | 一覧の画面が出している物。行き先・開いている行・確認（`SettingsBoardPrompt`）を持つ | `FeatureModels/Shared/SettingsParts/Board/Parts/` |
 | `Shown` | 出している物（シート・確認・メニュー・パネル）を 1 つの値で持つ。Swift は確認に `shown[.delete]` で `Binding` を渡す | `FeatureModels/Shared/Model/`・`featuremodels/shared/model/` |
 | `ModelTask` | 保存などの実行中の印。`attempt` は実行中でも走らせ、二度押しは呼ぶ側が `isRunning` で止める | `FeatureModels/Shared/Model/`・`featuremodels/shared/model/` |
 | `ModelTask` の鍵 | どれを実行中かの印（iOS だけ）。`ModelTask<Work>()` で持ち、`attempt(鍵)`・`isRunning(鍵)` で使う | `FeatureModels/Shared/Model/` |

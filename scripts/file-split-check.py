@@ -30,6 +30,9 @@ KOTLIN_OWNER = re.compile(r"(?:Model|Flow)(?=[A-Z])")
 KOTLIN_VIEW = re.compile(r"^(?P<screen>\w+?(?:View|Sheet))(?P<section>[A-Z]\w*)$")
 KOTLIN_NESTED_FRAME = re.compile(r"^    (?:(?:public|internal|private|data|final|open)\s+)*class\s+(?P<frame>State|Input|Output)\b", re.M)
 KOTLIN_MODIFIERS = r"^(?:(?:public|internal|private|data|final|open|sealed|abstract|enum|value|inline|@\w+)\s+)*"
+MODEL_FOLDER = "Model"
+TOPIC_FOLDER = "Topics"
+DIGITS = re.compile(r"\d+")
 NESTED = re.compile(r"^\s{4}(?:@\w+(?:\([^)]*\))?\s+)*(?:(?:public|package|internal|fileprivate|private)\s+)?"
                     r"(?:(?:final|indirect)\s+)*(?:struct|class|enum|actor)\s+(?P<name>\w+)")
 
@@ -122,9 +125,83 @@ def merge_notice(path, base, sizes, message):
     return None
 
 
+def is_topic(path, name):
+    """モデルの + のファイルのうち、枠でも値の型でもない物か。"""
+    match = MODEL_FILE.match(name)
+
+    if not match or match.group("role") in MODEL_FRAMES | STATE_PARTS:
+        return False
+
+    return nested_types(path) != [match.group("role")]
+
+
+def topic_error(path, name):
+    """話題のファイルが Topics/ に、ほかのファイルが Topics/ の外にあるかを見る。"""
+    folder = os.path.basename(os.path.dirname(path))
+
+    if folder == MODEL_FOLDER and is_topic(path, name):
+        return f"モデルの話題のファイルは、{MODEL_FOLDER}/ の隣の {TOPIC_FOLDER}/ に置く"
+
+    if folder == TOPIC_FOLDER and not is_topic(path, name):
+        return f"{TOPIC_FOLDER}/ には、モデルの話題のファイル（<型>Model+<話題>）だけを置く"
+
+    return None
+
+
+def mixed_folders(paths):
+    """ファイルと子フォルダの両方を持つフォルダを返す。"""
+    holders = {os.path.dirname(path) for path in paths}
+    parents = set()
+
+    for holder in holders:
+        parent = os.path.dirname(holder)
+
+        while parent and parent not in parents:
+            parents.add(parent)
+            parent = os.path.dirname(parent)
+
+    return sorted(holders & parents)
+
+
+def uneven_digits(paths):
+    """数字のほかが同じ名前のうち、数字の桁がそろっていないファイルを返す。"""
+    groups = {}
+
+    for path in paths:
+        name = os.path.basename(path)
+        key = (os.path.dirname(path), DIGITS.sub("#", name))
+        groups.setdefault(key, []).append((tuple(len(run) for run in DIGITS.findall(name)), path))
+
+    found = []
+
+    for members in groups.values():
+        widest = max(lengths for lengths, _ in members)
+        found += [path for lengths, path in members if lengths != widest]
+
+    return sorted(found)
+
+
+def layout_errors(root, paths, kind):
+    errors = []
+
+    for folder in mixed_folders(paths):
+        relative = os.path.relpath(folder, root)
+        errors.append(f"{relative}:1: error: 1 つのフォルダには、{kind} のファイルか子フォルダのどちらかだけを置く")
+
+    for path in uneven_digits(paths):
+        relative = os.path.relpath(path, root)
+        errors.append(f"{relative}:1: error: ファイルの名前の数字は、桁をそろえる（V1_01_0 のように 0 で埋める）")
+
+    return errors
+
+
 def model_notice(path, model, role, sizes):
     """画面のモデルの + のファイルのうち、本体か +State に戻せる物を見る。"""
     folder = os.path.dirname(path)
+
+    if os.path.basename(folder) == TOPIC_FOLDER:
+        folder = os.path.join(os.path.dirname(folder), MODEL_FOLDER)
+
     body = os.path.join(folder, f"{model}.swift")
     state = os.path.join(folder, f"{model}+State.swift")
 
@@ -174,6 +251,9 @@ def check_swift(root):
         elif sizes[path] > NOTICE_LIMIT and module:
             notices.append(f"{relative}:1: notice: {NOTICE_LIMIT} 行を超えた（{sizes[path]} 行）。分けるか、小さくできないかを見る")
 
+        if message := topic_error(path, name):
+            errors.append(f"{relative}:1: error: {message}")
+
         if "+" not in name:
             continue
 
@@ -197,6 +277,9 @@ def check_swift(root):
 
         if message:
             notices.append(f"{relative}:1: notice: {message}")
+
+    sources = [path for path in files if module_of(os.path.relpath(path, root))]
+    errors += layout_errors(root, sources, "Swift")
 
     return errors, notices
 
@@ -331,6 +414,9 @@ def check_kotlin(root):
 
         if message:
             notices.append(f"{relative}:1: notice: {message}")
+
+    sources = [path for path in files if not is_test(os.path.relpath(path, root))]
+    errors += layout_errors(root, sources, "Kotlin")
 
     return errors, notices
 

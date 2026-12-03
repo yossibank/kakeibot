@@ -38,7 +38,7 @@ iOS の言語は Swift 6 で、ほかの技術は共通の形と同じである�
 | `scripts/state-check-test.py` | `state-check.py` を、仮の Kotlin の State と Input に通して確かめる | `make verify` |
 | `scripts/saver-check.py` | Android の `fields` を持つモデルを、`rememberSaveable` と `Saver` で作るか。決まりは [architecture-android-app](architecture-android-app.md) にある | `make verify` |
 | `scripts/saver-check-test.py` | `saver-check.py` を、仮のモデルと画面に通して確かめる | `make verify` |
-| `scripts/file-split-check.py` | Swift と Kotlin のファイルの大きさと分け方。`--report` で、止めない知らせも出す | `make verify`・`make layout-report` |
+| `scripts/file-split-check.py` | Swift と Kotlin のファイルの大きさと分け方、[一覧で並ぶ順](architecture-naming.md#一覧で並ぶ順)の決まり。`--report` で、止めない知らせも出す | `make verify`・`make layout-report` |
 | `scripts/file-split-check-test.py` | `file-split-check.py` を、仮のファイルに通して確かめる | `make verify` |
 | `scripts/no-warnings.sh` | アプリのビルドを包み、外のパッケージを除いた `warning:` で失敗にする。差分ビルドなので、組み直したファイルの警告だけを見る | `make verify` |
 | `scripts/xcode-version.sh` | 手元の Xcode が Makefile の `XCODE_VERSION` 以上か。足りない時、`make verify` は app-build を飛ばし、`make build` などは止まる | `make verify`・`make build`・`make test-build`・`make test`・`make test-model` |

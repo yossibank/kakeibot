@@ -51,6 +51,7 @@ Xcode と [Homebrew](https://brew.sh/) が要る。Android は [Android Studio](
 - 画面のモデルと `AppModel` の `State` の直下と `Input`
 - Android の入力を持つモデルの作り方
 - ファイルの大きさと、Swift の `+` のファイル・Kotlin の枠と話題のファイルの分け方
+- フォルダの中身（ファイルか子フォルダか）と、ファイルの名前の数字の桁
 - 画面が `state` を読む深さと、モデルの `Task` の持ち主
 - 依存
 - iOS の警告

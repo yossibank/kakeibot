@@ -17,7 +17,7 @@
 | `Features/Shared/SettingsParts/` | ファイルの頭に `Settings` を付ける。Core の型の拡張（`<型>+<役割>`）は除く |
 | `AppWidget/Widgets/` | コントロールの `kind` の文字列は、フォルダを移しても変えない |
 | DesignSystem の題材のフォルダ | `Budget/`・`Date/`・`Entry/`・`Tag/`・`Template/` |
-| お知らせの版の中身 | `WhatsNew/Releases/` の `WhatsNewRelease+V<版>.swift` に 1 版ずつ置く。版の `.` は `_` にする |
+| お知らせの版の中身 | `WhatsNew/Releases/` の `WhatsNewRelease+V<版>.swift` に 1 版ずつ置く。版の `.` は `_` にし、まん中の数は 2 桁にする（`V1_01_0`） |
 | お知らせの使い方のコマ | 1 つの機能のコマ（`WhatsNew<機能>Scene`）は `WhatsNew/Scenes/` に置く。コマを選ぶ `WhatsNewScene` は `Parts/` に残す |
 
 設定の画面をまとめる時は、次の領域に分ける。入口の `Menu/` は、まとめずに残す。
@@ -69,6 +69,7 @@
 | `+<話題>` | 本体か `+Output` が 300 行を超える時に分ける。話題の操作と出す値を一緒に置く |
 
 - `State` が型の別名だけのモデル（`ErrorNoticeState`）は、`+State` を作らない。
+- `Model/` に分けたモデルの話題のファイルは、隣の `Topics/` に置く。枠と値の型は `Model/` に残す。
 - `<型>ModelOutput+<話題>` のように、出す値だけを別の名前で分けない。
 - 画面は、役割の名前（`+Actions`・`+Sheets`・`+Rows`）で分けない。
 - `#if DEBUG` で包んだファイルは、分けずに置く。
@@ -83,6 +84,20 @@
 | 400 を超える | `make verify` が止める |
 
 知らせは `make layout-report` で見る。`+` のファイルを本体に戻しても 300 行に収まる時も、知らせる。
+
+### 一覧で並ぶ順
+
+Xcode と GitHub は、ファイルを名前の順に並べる。どちらで見ても同じ順になるように、次の決まりで置く。
+
+| 決まり | 理由 |
+| --- | --- |
+| 1 つのフォルダには、ファイルか子フォルダのどちらかだけを置く | GitHub は子フォルダを先に出し、ファイルと混ざると順が変わる |
+| ファイルの名前の数字は、桁をそろえる | 桁が違うと、GitHub では `V1_10_0` が `V1_1_0` の前に来る |
+| モデルの話題のファイルは `Topics/` に置く | 枠（`+State` など）が、話題の間に散らばらない |
+
+`make verify` の `file-split-check` が、この 3 つを止める。テストのフォルダは、1 つ目の決まりから除く。
+
+`+` のファイルは、GitHub では本体の前に並ぶ。記号の順で決まるので、そのままにする。
 
 ### Kotlin のファイル
 
@@ -102,6 +117,7 @@ Android も同じ決まりで分ける。Kotlin は、ファイルの名前に `
 | `EntrySheet+<区切り>.swift` | `EntrySheet<区切り>.kt` | 画面が 300 行を超える時だけ作る。`EntrySheetDeck.kt` が当たる |
 
 - モデルの中に、`State`・`Input`・`Output` を入れ子で書かない。小さいモデルも分ける。
+- `Topics/` は作らない。フォルダを分けるとパッケージが変わり、話題の拡張関数に `import` が要るからである。
 - 出す値だけを `EntryModelOutput<話題>.kt` に分けない。
 - 画面のファイルは、`Parts`・`Body`・`Layout`・`Rows` のような役割の名前で分けない。
 - 本体のファイルに一緒に置ける型は、本体の名前で始まる型だけである（`TemplateEditModelSaved`）。
