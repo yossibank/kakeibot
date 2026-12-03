@@ -112,24 +112,6 @@ public extension EntryItemModel.Output {
         !state.fields.draft.trimmedName.isEmpty
     }
 
-    var canFinish: Bool {
-        state.fields.draft.editing == nil && !canShowAmount
-    }
-
-    var stepTitle: String {
-        canFinish ? "完了" : "次へ"
-    }
-
-    var liveQuantityText: String {
-        let draft = state.fields.draft
-
-        guard draft.unit.amount > 0 else {
-            return "× \(draft.quantityValue)"
-        }
-
-        return "\(draft.quantityValue) × \(Yen.text(draft.unit.amount))"
-    }
-
     var submitTitle: String {
         state.fields.draft.editing == nil ? "追加" : "変更"
     }

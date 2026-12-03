@@ -47,6 +47,9 @@ struct EntryItemSheet: View {
             ) {
                 dismiss()
             }
+            .onDisappear {
+                items.keepReadyDraft(in: model)
+            }
             .task {
                 await items.showSwipeHint(in: model)
             }

@@ -107,7 +107,7 @@ KakeibotApp/
 | `FeatureModels/Shared/Stamp/` | スタンプを押した日の数え上げ |
 | `Features/Screens/Entry/` | 記録の入力シート |
 | `Features/Screens/Entry/Receipt/` | レシートを VisionKit で撮る画面と、読んでいる間のカード。品目のシートのレシートの部品（点線・値引の札） |
-| `Features/Screens/Entry/Sheet/` | 品目のシート（`EntryItemSheet`）。品名と金額を打つ入力台は `+Slip`、テンキーは `CompactKeypad` |
+| `Features/Screens/Entry/Sheet/` | 品目のシート（`EntryItemSheet`）。品名と金額を打つ入力台は `+Dock`、テンキーは `CompactKeypad` |
 | `Features/Screens/Entry/Slip/` | 入力シートの紙のカード（`EntrySlip`）と、その寸法と色、メモの行（`EntrySlipMemoRow`） |
 | `Features/Screens/Entry/Voice/` | 声の入力のカード・波形・終わるボタン・知らせ |
 | `Features/Screens/Onboarding/` | 最初の設定のチュートリアル |

@@ -97,11 +97,15 @@ public extension EntryItemModel {
             return false
         }
 
+        keepReadyDraft(in: entry)
+
+        return true
+    }
+
+    func keepReadyDraft(in entry: EntryModel) {
         if state.presented.isSlipOpen, state.fields.draft.canSubmit {
             submit(in: entry)
         }
-
-        return true
     }
 
     func toggleBreakdown() {
