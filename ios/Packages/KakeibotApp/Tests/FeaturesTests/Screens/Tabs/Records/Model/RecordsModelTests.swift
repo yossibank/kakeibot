@@ -143,6 +143,40 @@ struct RecordsModelTests {
     }
 
     @Test
+    func listsUpcomingDaysOldestFirstAboveRecordedDays() async throws {
+        let setup = try await Setup()
+        let options = try await setup.database.entryOptions()
+        let start = try #require(LocalDate("2026-09-01"))
+
+        for (day, memo) in [(27, "家賃"), (20, "保険")] {
+            let draft = RecurringDraft(
+                type: .expense,
+                amount: 5000,
+                categoryId: options.expenseCategories.first?.id,
+                walletId: options.wallets.first?.id,
+                memo: memo,
+                frequency: .monthly,
+                month: 1,
+                day: day,
+                startDate: start
+            )
+
+            _ = try await setup.database.saveRecurring(draft, today: setup.today, at: Date())
+        }
+
+        try await setup.save(.expense, amount: 980, on: "2026-10-12", memo: "ランチ")
+        try await setup.save(.expense, amount: 420, on: "2026-10-15", memo: "コーヒー")
+        let model = RecordsModel(parts: .system(setup.database), today: setup.today)
+
+        await model.load()
+
+        #expect(
+            model.output.listDays.map(\.date.description)
+                == ["2026-10-20", "2026-10-27", "2026-10-15", "2026-10-12"]
+        )
+    }
+
+    @Test
     func hidesUpcomingRecurringsWhileSearching() async throws {
         let setup = try await Setup()
         let options = try await setup.database.entryOptions()
