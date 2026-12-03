@@ -24,6 +24,10 @@ final class WhatsNewModel {
 
 extension WhatsNewModel {
     func choose(_ version: String) {
-        state.choose(version)
+        guard version != state.fields.version else {
+            return
+        }
+
+        state.fields.version = version
     }
 }

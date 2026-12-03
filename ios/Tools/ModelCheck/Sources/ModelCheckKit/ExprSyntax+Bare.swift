@@ -28,6 +28,10 @@ extension ExprSyntax {
     var calledName: String? {
         self.as(FunctionCallExprSyntax.self)?.calledExpression.typeName
     }
+
+    var calledOwner: String? {
+        self.as(FunctionCallExprSyntax.self)?.calledExpression.typeOwner
+    }
 }
 
 private extension ExprSyntax {
@@ -59,6 +63,20 @@ private extension ExprSyntax {
         }
 
         return nil
+    }
+
+    var typeOwner: String? {
+        if let generic = self.as(GenericSpecializationExprSyntax.self) {
+            return generic.expression.typeOwner
+        }
+
+        guard let member = self.as(MemberAccessExprSyntax.self) else {
+            return nil
+        }
+
+        let name = member.declName.baseName.text
+
+        return name.first?.isUppercase == true ? member.base?.typeName : member.base?.typeOwner
     }
 
     var createsBare: Bool {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Kotlin の State と Input を見る。Swift は ios/Tools/StateCheck が構文木で見る
+# Kotlin の State と Input を見る。Swift は ios/Tools/ModelCheck が構文木で見る
 import os
 import re
 import sys
@@ -176,11 +176,17 @@ def main():
     errors = []
 
     for folder in FOLDERS:
+        count = 0
+
         for directory, _, files in sorted(os.walk(os.path.join(root, folder))):
             for name in sorted(files):
                 if name.endswith(EXTENSION):
                     path = os.path.join(directory, name)
                     check(path, os.path.relpath(path, root), errors)
+                    count += 1
+
+        if count == 0:
+            errors.append(f"{folder}:1: error: 見るフォルダに Kotlin のファイルが無い（FOLDERS を直す）")
 
     print("\n".join(errors))
     sys.exit(1 if errors else 0)

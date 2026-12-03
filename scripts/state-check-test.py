@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Kotlin の state-check を確かめる。Swift の検査のテストは ios/Tools/StateCheck にある
+# Kotlin の state-check を確かめる。Swift の検査のテストは ios/Tools/ModelCheck にある
 import os
 import subprocess
 import sys

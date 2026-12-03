@@ -66,9 +66,9 @@ Xcode と [Homebrew](https://brew.sh/) が要る。Android は [Android Studio](
 
 知らせの決まりは、[ファイルの分け方](architecture-naming.md#-ファイルの分け方)にある。
 
-State の検査の Swift の側は、`ios/Tools/StateCheck` の Swift のパッケージである。swift-syntax で構文木を読み、デバッグのビルドで `swift run` する。
+モデルの検査の Swift の側は、`ios/Tools/ModelCheck` の Swift のパッケージである。swift-syntax で構文木を読み、デバッグのビルドで `swift run` する。
 
-初めのビルドは 80 秒ほどかかり、2 回目からは 5 秒ほどで終わる。Kotlin の側は、今までどおり `scripts/state-check.py` が見る。`<名前>ModelState`・`<名前>ModelInput` と、`EditFlow` の入れ子の `State` を読む。
+初めのビルドは 80 秒ほどかかり、2 回目からは 5 秒ほどで終わる。Kotlin の State と Input は、`scripts/state-check.py` が見る。`<名前>ModelState`・`<名前>ModelInput` と、`EditFlow` の入れ子の `State` を読む。
 
 `make snapshot` は claude-config の `ui-snapshot` を使う。セットは `.claude/snapshots/` の下の名前で、出力は `.build/snapshots/<セット>/` に出る。
 

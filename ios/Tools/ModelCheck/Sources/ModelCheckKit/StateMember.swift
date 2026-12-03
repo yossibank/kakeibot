@@ -25,6 +25,14 @@ extension StateMember {
         type?.unwrappedName ?? initial?.calledName
     }
 
+    var mainTypeOwner: String? {
+        if let type {
+            return type.ownerName
+        }
+
+        return initial?.calledOwner
+    }
+
     var isBare: Bool {
         if let type {
             return type.isBare

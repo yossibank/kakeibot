@@ -1,7 +1,7 @@
 import SwiftSyntax
 
 final class StateVisitor: SyntaxVisitor {
-    private(set) var findings: [StateFinding] = []
+    private(set) var findings: [CheckFinding] = []
 
     let path: String
     let converter: SourceLocationConverter
@@ -23,7 +23,8 @@ final class StateVisitor: SyntaxVisitor {
         let name = node.name.text
 
         if name == "State" || StateTypes.sharedStates.contains(name) {
-            members(of: node.memberBlock).forEach(checkState)
+            let owner = Syntax(node).ownerName
+            members(of: node.memberBlock).forEach { checkState($0, owner: owner) }
             checkFunctions(in: node.memberBlock, isPrivate: false)
         } else if name == "Input" {
             members(of: node.memberBlock).forEach(checkInput)
@@ -101,8 +102,11 @@ private extension StateVisitor {
         }
     }
 
-    func checkState(_ member: StateMember) {
-        if let message = stateMessage(for: member) {
+    func checkState(
+        _ member: StateMember,
+        owner: String?
+    ) {
+        if let message = stateMessage(for: member, owner: owner) {
             report(message, member: member)
         }
 
@@ -144,7 +148,7 @@ private extension StateVisitor {
         _ message: String,
         member: StateMember
     ) {
-        findings.append(StateFinding(
+        findings.append(CheckFinding(
             path: path,
             line: member.line,
             message: message,
@@ -158,10 +162,13 @@ private extension StateVisitor {
         at token: TokenSyntax
     ) {
         let line = token.startLocation(converter: converter).line
-        findings.append(StateFinding(path: path, line: line, message: message, name: name))
+        findings.append(CheckFinding(path: path, line: line, message: message, name: name))
     }
 
-    func stateMessage(for member: StateMember) -> String? {
+    func stateMessage(
+        for member: StateMember,
+        owner: String?
+    ) -> String? {
         let names = member.typeNames
 
         if member.name == "errorNotice" || !names.isDisjoint(with: StateTypes.notices) {
@@ -182,10 +189,13 @@ private extension StateVisitor {
             return StateMessage.bare
         }
 
-        return isAllowed(member) ? nil : StateMessage.unknown
+        return isAllowed(member, owner: owner) ? nil : StateMessage.unknown
     }
 
-    func isAllowed(_ member: StateMember) -> Bool {
+    func isAllowed(
+        _ member: StateMember,
+        owner: String?
+    ) -> Bool {
         guard let name = member.mainTypeName else {
             return false
         }
@@ -194,7 +204,9 @@ private extension StateVisitor {
             return frames.contains(name)
         }
 
-        return behaviors.contains(name) || StateTypes.sharedBehaviors.contains(name)
+        let qualified = (member.mainTypeOwner ?? owner).map { "\($0).\(name)" } ?? name
+
+        return behaviors.contains(qualified) || StateTypes.sharedBehaviors.contains(name)
     }
 }
 

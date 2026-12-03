@@ -1,11 +1,11 @@
 import Foundation
-import StateCheckKit
+import ModelCheckKit
 
 @main
-enum StateCheckCommand {
+enum ModelCheckCommand {
     static func main() {
         let root = CommandLine.arguments.dropFirst().first ?? "."
-        let findings = StateChecker(root: root).findings()
+        let findings = ModelChecker(root: root).findings()
 
         for finding in findings {
             print(finding.text)

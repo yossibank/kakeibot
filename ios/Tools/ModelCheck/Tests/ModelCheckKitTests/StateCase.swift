@@ -1,4 +1,4 @@
-import StateCheckKit
+import ModelCheckKit
 import Testing
 
 struct StateCase: Sendable, CustomTestStringConvertible {

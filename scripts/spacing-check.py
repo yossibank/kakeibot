@@ -33,8 +33,12 @@ def allowed(value):
 
 def main():
     errors = []
+    paths = list(sources())
 
-    for path in sources():
+    if not paths:
+        errors.append("ios/Packages:1: error: 見るフォルダに Swift のファイルが無い（PACKAGES を直す）")
+
+    for path in paths:
         with open(path, encoding="utf-8") as file:
             for line_number, line in enumerate(file, start=1):
                 for pattern in PATTERNS:
