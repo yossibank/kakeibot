@@ -41,6 +41,6 @@ private extension BudgetUsageBar {
 
 private extension BudgetUsageBar {
     var budgetRatio: Double {
-        Double(usage.budget) / Double(usage.spent)
+        max(Double(usage.budget), 0) / Double(usage.spent)
     }
 }
