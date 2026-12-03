@@ -17,6 +17,7 @@ struct ReviewBalanceTrendChart: View {
                 Spacer(minLength: 0)
 
                 legend("収入", color: Palette.accent)
+
                 legend("支出", color: Palette.accentStrong)
             }
 
@@ -52,12 +53,15 @@ private extension ReviewBalanceTrendChart {
     func column(_ point: ReviewBalanceTrend.Point) -> some View {
         let isCurrent = point == trend.points.last
         let tint = point.balance < 0 ? Palette.rose : Palette.subtext
+        let label = isCurrent && point.balance >= 0
+            ? Palette.accentStrong
+            : tint
 
         return VStack(spacing: 4) {
             Text(Yen.compactText(point.balance, sign: .plus))
                 .textFont(size: .micro, weight: isCurrent ? .bold : .regular)
                 .monospacedDigit()
-                .foregroundStyle(isCurrent && point.balance >= 0 ? Palette.accentStrong : tint)
+                .foregroundStyle(label)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
 
