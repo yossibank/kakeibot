@@ -9,10 +9,10 @@ public extension EntryItemModel {
 
     enum Overlay: Hashable, Sendable {
         case help
+        case discard
     }
 
-    enum Step: Int, CaseIterable, Hashable, Sendable {
-        case store
+    enum Step: Int, Hashable, Sendable {
         case name
         case amount
     }
@@ -68,6 +68,7 @@ public extension EntryItemModel {
     struct Presented: ScreenEditable {
         public var overlay = Shown<Overlay>()
         public var row = Shown<Int>()
+        public var isBreakdownOpen = false
 
         public internal(set) var isSlipOpen: Bool
         public internal(set) var step: Step = .name

@@ -19,10 +19,6 @@ extension EntryItemSheet {
                         .zIndex(1)
                 }
             }
-
-            if !isInputting {
-                writeInLine
-            }
         }
     }
 

@@ -215,9 +215,8 @@ entry-item.keeps-read-amount-until-price-changes	EntryItemModelTests/keepsReadAm
 entry-item.adds-item-from-draft	EntryItemModelTests/addsItemFromDraft	EntryItemModelTest/addsItemFromDraft	対応	
 entry-item.turns-discount-negative-and-halves-unit	EntryItemModelTests/turnsDiscountNegative	EntryItemModelTest/turnsDiscountNegativeAndHalvesUnit	違い	Android は品目のテンキーに半額を残し、単価を半分にできる
 entry-item.refuses-draft-without-name-or-price	EntryItemModelTests/refusesDraftWithoutNameOrPrice	EntryItemModelTest/refusesDraftWithoutNameOrPrice	対応	
-entry-item.asks-store-before-first-item	EntryItemModelTests/asksStoreBeforeFirstItem		未移植	Android の品目のシートは、店名の段を持たない
-entry-item.skips-store-once-receipt-has-store-or-items	EntryItemModelTests/skipsStoreOnceReceiptHasStoreOrItems		未移植	Android の品目のシートは、店名の段を持たない
-entry-item.returns-to-store-only-while-adding	EntryItemModelTests/returnsToStoreOnlyWhileAdding		未移植	Android の品目のシートは、店名の段を持たない
+entry-item.shows-breakdown-only-while-not-inputting	EntryItemModelTests/showsBreakdownOnlyWhileNotInputting		未移植	Android の品目のシートは、内訳を開閉しない
+entry-item.finish-adds-ready-draft-and-asks-before-dropping-unfinished-one	EntryItemModelTests/finishAddsReadyDraftAndAsksBeforeDroppingUnfinishedOne		未移植	Android の品目のシートは、上の列に「完了」を持たない
 entry-item.updates-edited-item	EntryItemModelTests/updatesEditedItem	EntryItemModelTest/updatesEditedItem	対応	
 entry-item.follows-edited-row-when-rows-are-removed-and-restored	EntryItemModelTests/followsEditedRowWhenRowsAreRemovedAndRestored	EntryItemModelTest/followsEditedRowWhenRowsAreRemovedAndRestored	対応	
 entry-item.leaves-cancelled-rows-out-of-lines-and-restores-after-next-add	EntryItemModelTests/leavesCancelledRowsOutOfLinesAndRestoresAfterNextAdd		未移植	Android は消した品目を下の知らせで出し、時間で消す
@@ -228,13 +227,12 @@ entry-item.strikes-one-row-until-it-is-removed	EntryItemModelTests/strikesOneRow
 entry-item.keeps-cancelled-rows-while-row-is-struck	EntryItemModelTests/keepsCancelledRowsWhileRowIsStruck		未移植	Android の品目の行は、消す前に線を引く動きを持たない
 entry-item.keeps-row-ids-of-other-rows-when-rows-are-removed-and-restored	EntryItemModelTests/keepsRowIdsOfOtherRowsWhenRowsAreRemovedAndRestored		未移植	Android の品目の行は、消した行を畳む動きのための行の id を持たない
 entry-item.leaves-items-alone-when-nothing-is-cancelled	EntryItemModelTests/leavesItemsAloneWhenNothingIsCancelled		未移植	Android は消した品目を下の知らせで出し、時間で消す
-entry-item.moves-between-name-and-amount-steps	EntryItemModelTests/movesBetweenNameAndAmountSteps		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
-entry-item.finishes-only-from-blank-new-row	EntryItemModelTests/finishesOnlyFromBlankNewRow		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
-entry-item.shows-quantity-and-unit-of-live-row	EntryItemModelTests/showsQuantityAndUnitOfLiveRow		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
-entry-item.starts-next-name-step-after-adding	EntryItemModelTests/startsNextNameStepAfterAdding		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
-entry-item.counts-draft-and-tax-in-live-total	EntryItemModelTests/countsDraftAndTaxInLiveTotal		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
-entry-item.matches-closed-total-when-tax-is-included	EntryItemModelTests/matchesClosedTotalWhenTaxIsIncluded		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
-entry-item.keeps-entered-amount-as-live-total-when-it-differs	EntryItemModelTests/keepsEnteredAmountAsLiveTotalWhenItDiffersFromItems		未移植	Android の品目のシートは、まだ 2 段の伝票と読み口を持たない
+entry-item.moves-between-name-and-amount-steps	EntryItemModelTests/movesBetweenNameAndAmountSteps		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
+entry-item.shows-amount-only-after-name	EntryItemModelTests/showsAmountOnlyAfterName		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
+entry-item.starts-next-name-step-after-adding	EntryItemModelTests/startsNextNameStepAfterAdding		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
+entry-item.counts-draft-and-tax-in-live-total	EntryItemModelTests/countsDraftAndTaxInLiveTotal		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
+entry-item.matches-closed-total-when-tax-is-included	EntryItemModelTests/matchesClosedTotalWhenTaxIsIncluded		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
+entry-item.keeps-entered-amount-as-live-total-when-it-differs	EntryItemModelTests/keepsEnteredAmountAsLiveTotalWhenItDiffersFromItems		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
 entry-item.sets-tax-rate-and-keeps-quantity-above-zero	EntryItemModelTests/setsTaxRateAndKeepsQuantityAboveZero		未移植	Android は数量の − ＋ が無い
 entry-item.marks-reduced-items-only-when-rates-are-mixed	EntryItemModelTests/marksReducedItemsOnlyWhenRatesAreMixed		未移植	Android は軽減税率の品目に、率の印を付ける
 entry-item.shows-swipe-hint-only-once	EntryItemModelTests/showsSwipeHintOnlyOnce		未移植	Android に、行を払う見本を一度だけ見せる動きが無い

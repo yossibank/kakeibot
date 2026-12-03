@@ -36,7 +36,7 @@ public extension EntryItemModel.Output {
                 : .item(index: index, key: rowKey(at: index), item: item)
         }
 
-        if isInputting, draft.editing == nil, !isStoring {
+        if isInputting, draft.editing == nil {
             lines.append(.live)
         }
 
@@ -94,38 +94,22 @@ public extension EntryItemModel.Output {
         state.presented.step == .name
     }
 
-    var isStoring: Bool {
-        state.presented.step == .store
+    var hasUnfinishedDraft: Bool {
+        let draft = state.fields.draft
+
+        guard isInputting, !draft.canSubmit else {
+            return false
+        }
+
+        return !draft.trimmedName.isEmpty || draft.unit.amount > 0
     }
 
-    var usesKeyboard: Bool {
-        state.presented.step != .amount
-    }
-
-    var needsStore: Bool {
-        items.isEmpty && entry.state.fields.store.trimmingCharacters(in: .whitespaces).isEmpty
+    var showsBreakdown: Bool {
+        !isInputting && (state.presented.isBreakdownOpen || entry.hasItemAdjustment)
     }
 
     var canShowAmount: Bool {
         !state.fields.draft.trimmedName.isEmpty
-    }
-
-    var canFinish: Bool {
-        state.fields.draft.editing == nil && !canShowAmount
-    }
-
-    var stepTitle: String {
-        canFinish ? "完了" : "次へ"
-    }
-
-    var liveQuantityText: String {
-        let draft = state.fields.draft
-
-        guard draft.unit.amount > 0 else {
-            return "× \(draft.quantityValue)"
-        }
-
-        return "\(draft.quantityValue) × \(Yen.text(draft.unit.amount))"
     }
 
     var submitTitle: String {

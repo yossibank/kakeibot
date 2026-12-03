@@ -10,13 +10,13 @@ public struct CompactKeypad: View {
 
     let accessories: [Keypad.Accessory]
     let keyHeight: CGFloat
-    let submit: Submit
+    let submit: Submit?
     let onKey: (AmountCalculator.Key) -> Void
 
     public init(
         accessories: [Keypad.Accessory],
         keyHeight: CGFloat = CompactKeypad.minKeyHeight,
-        submit: Submit,
+        submit: Submit? = nil,
         onKey: @escaping (AmountCalculator.Key) -> Void
     ) {
         self.accessories = accessories
@@ -103,7 +103,7 @@ private extension CompactKeypad {
             Image(systemName: "delete.left")
                 .sansFont(.headline, weight: .light)
                 .foregroundStyle(Palette.text)
-                .frame(maxWidth: .infinity, minHeight: keyHeight)
+                .frame(maxWidth: .infinity, minHeight: sideKeyHeight)
                 .overlay {
                     shape
                         .stroke(Palette.outline, lineWidth: 0.75)
@@ -118,43 +118,6 @@ private extension CompactKeypad {
                     onKey(.clear)
                 }
         )
-    }
-
-    var submitButton: some View {
-        Button {
-            submitCount += 1
-            submit.action()
-        } label: {
-            HStack(spacing: 4) {
-                Image(systemName: "arrow.up")
-                    .sansFont(.small, weight: .bold)
-
-                Text(submit.title)
-                    .textFont(.body, weight: .bold)
-            }
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
-            .foregroundStyle(submit.isEnabled ? Palette.backgroundBottom : Palette.hint)
-            .frame(maxWidth: .infinity, minHeight: submitHeight)
-            .background {
-                submitFace
-            }
-            .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .disabled(!submit.isEnabled)
-    }
-
-    @ViewBuilder
-    var submitFace: some View {
-        if submit.isEnabled {
-            shape
-                .fill(Palette.gold)
-                .glow(Palette.glow, radius: 10, y: 2)
-        } else {
-            shape
-                .strokeBorder(Palette.line, style: .dashed)
-        }
     }
 
     var digitGrid: some View {
@@ -177,7 +140,46 @@ private extension CompactKeypad {
                 accessoryButton(accessory)
             }
 
-            submitButton
+            if let submit {
+                submitButton(submit)
+            }
+        }
+    }
+
+    func submitButton(_ submit: Submit) -> some View {
+        Button {
+            submitCount += 1
+            submit.action()
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: "arrow.up")
+                    .sansFont(.small, weight: .bold)
+
+                Text(submit.title)
+                    .textFont(.body, weight: .bold)
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .foregroundStyle(submit.isEnabled ? Palette.backgroundBottom : Palette.hint)
+            .frame(maxWidth: .infinity, minHeight: submitHeight)
+            .background {
+                submitFace(isEnabled: submit.isEnabled)
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .disabled(!submit.isEnabled)
+    }
+
+    @ViewBuilder
+    func submitFace(isEnabled: Bool) -> some View {
+        if isEnabled {
+            shape
+                .fill(Palette.gold)
+                .glow(Palette.glow, radius: 10, y: 2)
+        } else {
+            shape
+                .strokeBorder(Palette.line, style: .dashed)
         }
     }
 
@@ -204,7 +206,7 @@ private extension CompactKeypad {
                 .foregroundStyle(accessory.isActive ? Palette.accentStrong : Palette.text)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
-                .frame(maxWidth: .infinity, minHeight: keyHeight)
+                .frame(maxWidth: .infinity, minHeight: sideKeyHeight)
                 .background(
                     accessory.isActive ? Palette.lit.opacity(.subtle) : Color.clear,
                     in: shape
@@ -235,6 +237,16 @@ private extension CompactKeypad {
 
     var shownAccessories: [Keypad.Accessory] {
         Array(accessories.prefix(Self.rows.count - 2))
+    }
+
+    var sideKeyHeight: CGFloat {
+        guard submit == nil else {
+            return keyHeight
+        }
+
+        let keys = CGFloat(shownAccessories.count + 1)
+
+        return (Self.height(keyHeight: keyHeight) - Self.rowSpacing * (keys - 1)) / keys
     }
 
     var submitHeight: CGFloat {

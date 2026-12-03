@@ -23,10 +23,6 @@ public final class EntryItemModel {
         self.state = state
         self.output = Output(state: state, entry: entry)
         self.wait = wait
-
-        if isSlipOpen, output.needsStore {
-            state.presented.step = .store
-        }
     }
 }
 
@@ -51,11 +47,6 @@ public extension EntryItemModel {
     func startAdding(in entry: EntryModel) {
         state.presented.row.closeAll()
         reset(for: entry)
-
-        if output.needsStore {
-            state.presented.step = .store
-        }
-
         state.presented.isSlipOpen = true
     }
 
@@ -100,12 +91,25 @@ public extension EntryItemModel {
         state.presented.keyboardRound += 1
     }
 
-    func showStore() {
-        guard state.fields.draft.editing == nil else {
-            return
+    func finish(in entry: EntryModel) -> Bool {
+        guard !output.hasUnfinishedDraft else {
+            state.presented.overlay.show(.discard)
+            return false
         }
 
-        state.presented.step = .store
+        keepReadyDraft(in: entry)
+
+        return true
+    }
+
+    func keepReadyDraft(in entry: EntryModel) {
+        if state.presented.isSlipOpen, state.fields.draft.canSubmit {
+            submit(in: entry)
+        }
+    }
+
+    func toggleBreakdown() {
+        state.presented.isBreakdownOpen.toggle()
     }
 
     func close() {
