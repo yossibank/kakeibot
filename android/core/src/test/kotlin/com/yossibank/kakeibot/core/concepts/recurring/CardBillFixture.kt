@@ -53,6 +53,31 @@ internal object CardBillFixture {
         )
     }
 
+    fun plan(
+        type: Entry.Kind,
+        wallet: Identifier<Wallet>,
+        amount: Int,
+        day: Int,
+        to: Identifier<Wallet>? = null,
+        fee: Int? = null,
+    ): Recurring {
+        val now = Instant.ofEpochSecond(1_791_000_000)
+
+        return Recurring(
+            type = type,
+            amount = amount,
+            categoryId = null,
+            walletId = wallet,
+            toWalletId = to,
+            frequency = Recurring.Frequency.monthly,
+            day = day,
+            fee = fee,
+            startDate = date("2026-01-01"),
+            createdAt = now,
+            updatedAt = now,
+        )
+    }
+
     fun entry(
         type: Entry.Kind,
         amount: Int,

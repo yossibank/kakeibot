@@ -49,6 +49,7 @@ public extension CardBill {
         let cardIds = wallets.filter { $0.kind == .card }.map(\.id)
         let cards = Set(cardIds)
         let tomorrow = today.adding(days: 1)
+        let plans = Plans(recurrings: recurrings, cards: cards, entries: entries, today: today)
         var paid: [Wallet.ID: Int] = [:]
 
         return recurrings
@@ -71,7 +72,8 @@ public extension CardBill {
                     through: date.adding(days: -1)
                 ) ?? 0
 
-                let before = recorded - paid[source, default: 0]
+                let planned = plans.change(of: source, through: date)
+                let before = recorded - paid[source, default: 0] + planned
                 let amount = recurring.amount(paidOn: date, entries: entries)
                 let closing = recurring.billingPeriod(paidOn: date)?.upperBound
                 let isOpen = closing.map { today <= $0 } ?? false
@@ -117,5 +119,70 @@ private extension CardBill {
         }
 
         return dates
+    }
+}
+
+private struct Plans {
+    let recurrings: [Recurring]
+    let cards: Set<Wallet.ID>
+    let entries: [Entry]
+    let today: LocalDate
+}
+
+extension Plans {
+    func change(
+        of source: Wallet.ID,
+        through billDate: LocalDate
+    ) -> Int {
+        let recorded = entries.filter { $0.recurringId != nil }
+
+        return recurrings
+            .filter { !isCardBill($0) }
+            .flatMap { recurring in
+                recurring
+                    .occurrences(from: today, through: billDate)
+                    .filter { isPlanned($0, of: recurring, in: recorded) }
+                    .map { change(of: recurring, on: $0.date, source: source, billDate: billDate) }
+            }
+            .reduce(0, +)
+    }
+}
+
+private extension Plans {
+    func isCardBill(_ recurring: Recurring) -> Bool {
+        recurring.type == .transfer && recurring.toWalletId.map(cards.contains) == true
+    }
+
+    func isPlanned(
+        _ occurrence: Recurring.Occurrence,
+        of recurring: Recurring,
+        in recorded: [Entry]
+    ) -> Bool {
+        guard recurring.record(of: occurrence, in: recorded) == nil else {
+            return false
+        }
+
+        let isGenerated = recurring.generatedUntil.map { occurrence.date <= $0 } ?? false
+
+        return occurrence.date > today || !isGenerated
+    }
+
+    func change(
+        of recurring: Recurring,
+        on date: LocalDate,
+        source: Wallet.ID,
+        billDate: LocalDate
+    ) -> Int {
+        let amount = recurring.amount(paidOn: date, entries: entries)
+        let receiver = recurring.type == .income ? recurring.walletId : recurring.toWalletId
+
+        if recurring.type != .income, recurring.walletId == source {
+            let fee = recurring.type == .transfer ? recurring.fee ?? 0 : 0
+            return -(amount + fee)
+        }
+
+        return receiver == source && date < billDate
+            ? amount
+            : 0
     }
 }
