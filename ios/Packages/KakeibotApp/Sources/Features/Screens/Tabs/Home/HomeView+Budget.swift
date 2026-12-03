@@ -8,12 +8,6 @@ extension HomeView {
         VStack(spacing: 16) {
             dialGauge
 
-            if let used = dialProgress,
-               dialPace != nil,
-               model.output.budgetUsage?.isOver == false {
-                HomeDialLegend(used: used, tint: dialTint)
-            }
-
             dialLinks
 
             dialStats
@@ -27,7 +21,13 @@ extension HomeView {
 private extension HomeView {
     var dialGauge: some View {
         ZStack(alignment: .bottom) {
-            HalfDial(progress: dialProgress, tint: dialTint, reserved: dialReserved, pace: dialPace)
+            HalfDial(
+                progress: dialProgress,
+                tint: dialTint,
+                reserved: dialReserved,
+                pace: dialPace,
+                steps: dialDays
+            )
 
             VStack(spacing: 2) {
                 Text(dialTitle)
@@ -307,10 +307,14 @@ private extension HomeView {
         }
 
         let period = model.output.period
-        let length = period.lowerBound.days(until: period.upperBound) + 1
         let passed = period.lowerBound.days(until: model.input.today) + 1
 
-        return Double(passed) / Double(length)
+        return Double(passed) / Double(dialDays)
+    }
+
+    var dialDays: Int {
+        let period = model.output.period
+        return period.lowerBound.days(until: period.upperBound) + 1
     }
 
     var dialTint: Color {
