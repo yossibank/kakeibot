@@ -132,12 +132,19 @@ private extension ReviewView {
                 .tracking(2)
                 .foregroundStyle(Palette.accent)
 
-            Text(bannerTitle)
-                .displayFont(style: .subheadline, weight: .bold)
-                .foregroundStyle(Palette.text)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-                .contentTransition(periodTextTransition)
+            ViewThatFits(in: .horizontal) {
+                ForEach(bannerTitles, id: \.self) { title in
+                    Text(title)
+                        .lineLimit(1)
+                }
+
+                Text(bannerTitles.last ?? "")
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
+            .displayFont(style: .subheadline, weight: .bold)
+            .foregroundStyle(Palette.text)
+            .contentTransition(periodTextTransition)
         }
     }
 
@@ -209,14 +216,15 @@ private extension ReviewView {
             : "締めのレポート"
     }
 
-    var bannerTitle: String {
+    var bannerTitles: [String] {
         if model.output.hasNewReport {
-            return "\(model.output.period.previous.displayName)のレポートが届きました"
+            let name = model.output.period.previous.displayName
+            return ["\(name)のレポートが届きました", "\(name)の分が届きました", "\(name)の分"]
         }
 
         return model.output.isCurrentPeriod
-            ? "\(analysisName)の途中経過を見る"
-            : "\(analysisName)のレポートを見る"
+            ? ["\(analysisName)の途中経過を見る", "\(analysisName)の途中経過"]
+            : ["\(analysisName)のレポートを見る", "\(analysisName)のレポート"]
     }
 
     var analysisName: String {
