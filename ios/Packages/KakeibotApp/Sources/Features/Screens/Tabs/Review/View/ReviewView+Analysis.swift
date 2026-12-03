@@ -133,12 +133,13 @@ private extension ReviewView {
                 .foregroundStyle(Palette.accent)
 
             ViewThatFits(in: .horizontal) {
-                ForEach(bannerTitles, id: \.self) { title in
-                    Text(title)
-                        .lineLimit(1)
-                }
+                Text(bannerTitles.long)
+                    .lineLimit(1)
 
-                Text(bannerTitles.last ?? "")
+                Text(bannerTitles.short)
+                    .lineLimit(1)
+
+                Text(bannerTitles.shortest)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
@@ -216,15 +217,16 @@ private extension ReviewView {
             : "締めのレポート"
     }
 
-    var bannerTitles: [String] {
+    var bannerTitles: (long: String, short: String, shortest: String) {
         if model.output.hasNewReport {
             let name = model.output.period.previous.displayName
-            return ["\(name)のレポートが届きました", "\(name)の分が届きました", "\(name)の分"]
+            return ("\(name)のレポートが届きました", "\(name)の分が届きました", "\(name)の分")
         }
 
-        return model.output.isCurrentPeriod
-            ? ["\(analysisName)の途中経過を見る", "\(analysisName)の途中経過"]
-            : ["\(analysisName)のレポートを見る", "\(analysisName)のレポート"]
+        let topic = model.output.isCurrentPeriod ? "途中経過" : "レポート"
+        let short = "\(analysisName)の\(topic)"
+
+        return ("\(short)を見る", short, short)
     }
 
     var analysisName: String {
