@@ -61,7 +61,12 @@ def main():
     root = sys.argv[sys.argv.index("--root") + 1] if "--root" in sys.argv else None
     root = root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     models = holding(root)
-    errors = []
+
+    errors = [
+        f"{folder}:1: error: 見るフォルダに Kotlin のファイルが無い（フォルダの定数を直す）"
+        for folder in (MODELS, SCREENS)
+        if next(kotlin_files(root, folder), None) is None
+    ]
 
     if models:
         call = re.compile(r"(?<![\w.])(?P<name>" + "|".join(sorted(models)) + r")\(")

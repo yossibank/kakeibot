@@ -339,6 +339,10 @@ def main():
     root = sys.argv[sys.argv.index("--root") + 1] if "--root" in sys.argv else None
     root = root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     errors, notices = check(root)
+
+    for folder, files in ((PACKAGES, swift_files(root)), (ANDROID, kotlin_files(root))):
+        if next(files, None) is None:
+            errors.append(f"{folder}:1: error: 見るフォルダにファイルが無い（フォルダの定数を直す）")
     report = "--report" in sys.argv
     lines = errors + (notices if report else [])
 
