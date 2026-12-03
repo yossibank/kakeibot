@@ -41,6 +41,12 @@ struct EntryItemSheet: View {
                 }
             }
             .presentationDragIndicator(.visible)
+            .confirmsDiscard(
+                when: items.output.hasUnfinishedDraft,
+                isPresented: Bindable(items.state).presented.overlay[.discard]
+            ) {
+                dismiss()
+            }
             .task {
                 await items.showSwipeHint(in: model)
             }
@@ -60,8 +66,7 @@ extension EntryItemSheet {
         var safeHeight: CGFloat = 0
         var fullHeight: CGFloat = 0
         var keyboardHeight: CGFloat?
-        var viewportHeight: CGFloat = 0
-        var writeInBottom: CGFloat = 0
+        var linesHeight: CGFloat?
     }
 
     enum Field: Hashable {
@@ -74,14 +79,14 @@ extension EntryItemSheet {
     static let discountIndent: CGFloat = 12
     static let markSize: CGFloat = 22
     static let countSize: CGFloat = 20
-    static let fadeLength: CGFloat = 16
     static let strikeDuration = 0.2
     static let taxModeWidth: CGFloat = 136
-    nonisolated static let receiptSpace = "receipt"
-    static let stripHeight: CGFloat = 44
+    static let slotHeight: CGFloat = 52
+    static let contextHeight: CGFloat = 36
     static let defaultPadHeight: CGFloat = 300
     static let padBottom: CGFloat = 8
     static let minPadHeight = CompactKeypad.minHeight + padBottom
+    static let weekdayMarks = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
 
     static let taxModeOptions: [CapsulePicker<Bool>.Option] = [
         .init("外税", value: false),
@@ -108,10 +113,6 @@ extension EntryItemSheet {
         layout.fullHeight - layout.safeHeight
     }
 
-    var isWriteInHidden: Bool {
-        layout.viewportHeight > 0 && layout.writeInBottom > layout.viewportHeight
-    }
-
     var padHeight: CGFloat {
         layout.keyboardHeight ?? Self.defaultPadHeight
     }
@@ -122,7 +123,9 @@ extension EntryItemSheet {
 
     var dateText: String {
         let date = model.state.payment.date
-        return "\(date.year)/\(PeriodText.weekdayDate(date))"
+        let index = Weekday.allCases.firstIndex(of: date.weekday) ?? 0
+        let weekday = Self.weekdayMarks[index]
+        return "\(date.year) . \(date.month) . \(date.day)  \(weekday)"
     }
 
     init(
@@ -150,7 +153,12 @@ private extension EntryItemSheet {
         VStack(spacing: 0) {
             header
 
-            receiptScroll
+            receipt
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 12)
+
+            Spacer(minLength: 0)
 
             if isInputting {
                 slip
@@ -163,13 +171,13 @@ private extension EntryItemSheet {
             Backdrop()
                 .ignoresSafeArea()
                 .onTapGesture {
-                    focus = nil
+                    leaveInput()
                 }
         }
     }
 
     var header: some View {
-        HStack {
+        HStack(spacing: 8) {
             RingButton(systemImage: "questionmark") {
                 withAnimation(.snappy) {
                     items.state.presented.overlay.show(.help)
@@ -182,19 +190,34 @@ private extension EntryItemSheet {
                 undoButton
                     .transition(.scale.combined(with: .opacity))
             }
+
+            doneButton
         }
         .overlay {
-            VStack(spacing: 2) {
-                SheetTitle("品目")
-
-                if showsStoreLink {
-                    storeLink
-                        .transition(.opacity)
-                }
-            }
+            SheetTitle("品目")
         }
         .padding(.horizontal, 20)
         .padding(.top, 20)
+    }
+
+    var doneButton: some View {
+        Button {
+            if items.finish(in: model) {
+                dismiss()
+            }
+        } label: {
+            Text("完了")
+                .textFont(.body, weight: .bold)
+                .foregroundStyle(Palette.accent)
+                .padding(.horizontal, 16)
+                .frame(minHeight: 40)
+                .overlay {
+                    Capsule()
+                        .strokeBorder(Palette.outline, lineWidth: 1)
+                }
+                .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
     }
 
     var undoButton: some View {
@@ -211,32 +234,6 @@ private extension EntryItemSheet {
                 .background(Palette.rose, in: .capsule)
                 .offset(x: 4, y: -4)
                 .allowsHitTesting(false)
-        }
-    }
-
-    var receiptScroll: some View {
-        ScrollViewReader { proxy in
-            ScrollView {
-                receipt
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 16)
-                    .coordinateSpace(.named(Self.receiptSpace))
-            }
-            .onGeometryChange(for: CGFloat.self) { proxy in
-                proxy.size.height
-            } action: { height in
-                layout.viewportHeight = height
-            }
-            .defaultScrollAnchor(isInputting ? .bottom : .top)
-            .scrollBounceBehavior(.basedOnSize)
-            .scrollIndicators(.hidden)
-            .scrollDismissesKeyboard(isInputting ? .never : .interactively)
-            .edgeFade(Self.fadeLength, edges: isInputting ? .top : .all)
-            .onOutcome(items.state.outcome) { target in
-                withAnimation(.snappy) {
-                    proxy.scrollTo(items.output.lineId(of: target))
-                }
-            }
         }
     }
 }

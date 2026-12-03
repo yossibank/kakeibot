@@ -4,7 +4,7 @@ import FeatureModels
 import SwiftUI
 
 extension EntryItemSheet {
-    var summary: some View {
+    var breakdown: some View {
         VStack(spacing: 12) {
             EntryReceiptRule(style: .dashed)
 
@@ -27,59 +27,18 @@ extension EntryItemSheet {
                 }
             }
 
-            EntryReceiptRule(style: .double)
-
-            receiptTotal
-
-            if !items.output.isEmpty {
-                receiptCount
-            }
-        }
-    }
-}
-
-private extension EntryItemSheet {
-    var receiptTotal: some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text("合計")
-                .textFont(.subheadline, weight: .semibold)
-                .foregroundStyle(Palette.text)
-
-            Spacer()
-
-            AmountText(
-                model.output.amount,
-                font: .size(.title, weight: .bold),
-                color: Palette.accentStrong
-            )
-            .lineLimit(1)
-            .minimumScaleFactor(0.5)
-        }
-    }
-
-    var receiptCount: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("お買上点数")
-                    .textFont(.caption)
-                    .foregroundStyle(Palette.subtext)
-
-                Spacer()
-
-                Text("\(model.output.itemCount)点")
-                    .textFont(.caption)
-                    .monospacedDigit()
-                    .foregroundStyle(Palette.subtext)
-            }
-
             if items.output.marksReduced {
                 Text("※ は軽減税率（8%）の品目")
                     .textFont(.caption2)
                     .foregroundStyle(Palette.subtext)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
+        .transition(.opacity)
     }
+}
 
+private extension EntryItemSheet {
     var adjustmentLine: some View {
         HStack(spacing: 8) {
             Text("差額")

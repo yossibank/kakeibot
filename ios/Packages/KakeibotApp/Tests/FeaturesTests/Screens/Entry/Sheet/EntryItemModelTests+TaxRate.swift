@@ -99,4 +99,40 @@ extension EntryItemModelTests {
         #expect(edited == .standard)
         #expect(items.state.fields.draft.taxRate == .standard)
     }
+
+    @Test
+    func showsBreakdownOnlyWhileNotInputting() async throws {
+        let entry = try await EntryModelTests.newModel()
+        let items = entry.newItemModel()
+        entry.addItem(name: "牛乳", amount: 200)
+
+        let closed = items.output.showsBreakdown
+        items.toggleBreakdown()
+        let opened = items.output.showsBreakdown
+        items.startAdding(in: entry)
+
+        #expect(!closed)
+        #expect(opened)
+        #expect(!items.output.showsBreakdown)
+    }
+
+    @Test
+    func finishAddsReadyDraftAndAsksBeforeDroppingUnfinishedOne() async throws {
+        let entry = try await EntryModelTests.newModel()
+        let items = entry.newItemModel()
+
+        items.startAdding(in: entry)
+        let blank = items.finish(in: entry)
+        items.state.fields.draft.name = "パン"
+        let unfinished = items.finish(in: entry)
+        let asks = items.state.presented.overlay.isShowing(.discard)
+        items.press(.digit(9))
+        let ready = items.finish(in: entry)
+
+        #expect(blank)
+        #expect(!unfinished)
+        #expect(asks)
+        #expect(ready)
+        #expect(entry.state.items.list.map(\.name) == ["パン"])
+    }
 }

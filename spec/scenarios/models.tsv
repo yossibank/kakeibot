@@ -215,9 +215,8 @@ entry-item.keeps-read-amount-until-price-changes	EntryItemModelTests/keepsReadAm
 entry-item.adds-item-from-draft	EntryItemModelTests/addsItemFromDraft	EntryItemModelTest/addsItemFromDraft	対応	
 entry-item.turns-discount-negative-and-halves-unit	EntryItemModelTests/turnsDiscountNegative	EntryItemModelTest/turnsDiscountNegativeAndHalvesUnit	違い	Android は品目のテンキーに半額を残し、単価を半分にできる
 entry-item.refuses-draft-without-name-or-price	EntryItemModelTests/refusesDraftWithoutNameOrPrice	EntryItemModelTest/refusesDraftWithoutNameOrPrice	対応	
-entry-item.asks-store-before-first-item	EntryItemModelTests/asksStoreBeforeFirstItem		未移植	Android の品目のシートは、店名の段を持たない
-entry-item.skips-store-once-receipt-has-store-or-items	EntryItemModelTests/skipsStoreOnceReceiptHasStoreOrItems		未移植	Android の品目のシートは、店名の段を持たない
-entry-item.returns-to-store-only-while-adding	EntryItemModelTests/returnsToStoreOnlyWhileAdding		未移植	Android の品目のシートは、店名の段を持たない
+entry-item.shows-breakdown-only-while-not-inputting	EntryItemModelTests/showsBreakdownOnlyWhileNotInputting		未移植	Android の品目のシートは、内訳を開閉しない
+entry-item.finish-adds-ready-draft-and-asks-before-dropping-unfinished-one	EntryItemModelTests/finishAddsReadyDraftAndAsksBeforeDroppingUnfinishedOne		未移植	Android の品目のシートは、上の列に「完了」を持たない
 entry-item.updates-edited-item	EntryItemModelTests/updatesEditedItem	EntryItemModelTest/updatesEditedItem	対応	
 entry-item.follows-edited-row-when-rows-are-removed-and-restored	EntryItemModelTests/followsEditedRowWhenRowsAreRemovedAndRestored	EntryItemModelTest/followsEditedRowWhenRowsAreRemovedAndRestored	対応	
 entry-item.leaves-cancelled-rows-out-of-lines-and-restores-after-next-add	EntryItemModelTests/leavesCancelledRowsOutOfLinesAndRestoresAfterNextAdd		未移植	Android は消した品目を下の知らせで出し、時間で消す
