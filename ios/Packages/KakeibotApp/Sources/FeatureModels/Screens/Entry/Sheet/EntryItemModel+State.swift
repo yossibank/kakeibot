@@ -11,7 +11,8 @@ public extension EntryItemModel {
         case help
     }
 
-    enum Step: Hashable, Sendable {
+    enum Step: Int, CaseIterable, Hashable, Sendable {
+        case store
         case name
         case amount
     }
@@ -72,6 +73,7 @@ public extension EntryItemModel {
         public internal(set) var step: Step = .name
         public internal(set) var cancelled: [EntryModel.RemovedItem] = []
         public internal(set) var struckRow: Int?
+        public internal(set) var keyboardRound = 0
 
         var rowKeys: [Int]
         var nextRowKey: Int

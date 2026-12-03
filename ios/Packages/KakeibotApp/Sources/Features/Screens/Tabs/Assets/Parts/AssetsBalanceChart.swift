@@ -87,24 +87,7 @@ private extension AssetsBalanceChart {
     }
 
     var monthLabels: some View {
-        HStack(spacing: 0) {
-            ForEach(months.indices, id: \.self) { index in
-                let isShown = index == shownIndex
-
-                Text("\(months[index].month.month)月")
-                    .textFont(size: .micro, weight: isShown ? .bold : .regular)
-                    .foregroundStyle(isShown ? Palette.accentStrong : Palette.hint)
-                    .lineLimit(1)
-                    .fixedSize()
-                    .padding(.horizontal, 4)
-                    .padding(.vertical, 2)
-                    .background(
-                        Palette.lit.opacity(.subtle).opacity(isShown ? 1 : 0),
-                        in: Capsule()
-                    )
-                    .frame(maxWidth: .infinity)
-            }
-        }
+        AssetsBalanceMonthLine(months: months.map(\.month.month), shown: shownIndex)
     }
 
     var columns: some View {

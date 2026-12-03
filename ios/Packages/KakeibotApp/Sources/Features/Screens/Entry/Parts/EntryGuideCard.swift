@@ -146,7 +146,7 @@ extension EntryGuideCard.Guide {
             .init(
                 systemImage: "plus",
                 title: "追加",
-                detail: "点線の行を押し、品名を打って「次へ」。単価を打って「追加」します。終える時は「完了」、行をやめる時は ✕ を押します。"
+                detail: "点線の行を押し、品名を打って「次へ」。単価を打って「追加」します。1 件目は先に店名を聞き、とばせます。終える時は「完了」、行をやめる時は ✕ を押します。"
             ),
             .init(
                 systemImage: "hand.tap",

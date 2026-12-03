@@ -8,6 +8,12 @@ extension HomeView {
         VStack(spacing: 16) {
             dialGauge
 
+            if let used = dialProgress,
+               dialPace != nil,
+               model.output.budgetUsage?.isOver == false {
+                HomeDialLegend(used: used, tint: dialTint)
+            }
+
             dialLinks
 
             dialStats

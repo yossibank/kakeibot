@@ -106,6 +106,18 @@ struct BillTextTests {
         let share = BillRow<EmptyView>.share(of: bill)
         #expect(share == expected)
     }
+
+    @Test(arguments: [
+        (3200, 312_000, 9),
+        (84000, 196_000, 6),
+        (98000, 101_000, 1),
+        (50800, 49600, 0),
+        (50800, 0, 0)
+    ])
+    func keepsAtLeastOnePipOnEachSide(amount: Int, before: Int, expected: Int) throws {
+        let bill = try Self.bill(amount: amount, balanceBefore: before)
+        #expect(BillRow<EmptyView>.keptPips(of: bill) == expected)
+    }
 }
 
 private extension BillTextTests {

@@ -36,7 +36,7 @@ public extension EntryItemModel.Output {
                 : .item(index: index, key: rowKey(at: index), item: item)
         }
 
-        if isInputting, draft.editing == nil {
+        if isInputting, draft.editing == nil, !isStoring {
             lines.append(.live)
         }
 
@@ -92,6 +92,18 @@ public extension EntryItemModel.Output {
 
     var isNaming: Bool {
         state.presented.step == .name
+    }
+
+    var isStoring: Bool {
+        state.presented.step == .store
+    }
+
+    var usesKeyboard: Bool {
+        state.presented.step != .amount
+    }
+
+    var needsStore: Bool {
+        items.isEmpty && entry.state.fields.store.trimmingCharacters(in: .whitespaces).isEmpty
     }
 
     var canShowAmount: Bool {

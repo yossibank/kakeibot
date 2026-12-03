@@ -6,8 +6,6 @@ import SwiftUI
 extension EntryItemSheet {
     var liveLine: some View {
         HStack(spacing: 12) {
-            cancelMark
-
             VStack(spacing: 4) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
@@ -89,20 +87,6 @@ private extension EntryItemSheet {
         .alignmentGuide(.firstTextBaseline) { dimensions in
             dimensions[.bottom] + 3
         }
-    }
-
-    var cancelMark: some View {
-        Button {
-            closeSlip()
-        } label: {
-            Image(systemName: "xmark")
-                .sansFont(.micro, weight: .bold)
-                .foregroundStyle(Palette.accentStrong)
-                .frame(width: Self.markSize, height: Self.markSize)
-                .background(Palette.lit.opacity(.soft), in: .circle)
-                .tapArea(12)
-        }
-        .buttonStyle(.plain)
     }
 
     var taxChoice: some View {

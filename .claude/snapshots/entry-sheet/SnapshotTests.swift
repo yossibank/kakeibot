@@ -254,9 +254,18 @@ private extension SnapshotTests {
 
         emptyModel.state.fields.memo = "スーパー山田"
 
+        let firstModel = try await Self.model(.expense, digits: [])
+        let firstItems = firstModel.newItemModel()
+
+        firstItems.startAdding(in: firstModel)
+
         let sheets: [(String, String, EntryModel, EntryItemModel)] = try await [
             Self.itemCase("entry-item-sheet", "品目あり") { _, _ in },
             ("entry-item-empty", "品目なし", emptyModel, emptyModel.newItemModel()),
+            ("entry-item-first", "⓪ 1 件目を足す時の店名", firstModel, firstItems),
+            Self.itemCase("entry-item-no-keyboard", "① キーボードが出ていない時") { model, items in
+                items.startAdding(in: model)
+            },
             Self.itemCase("entry-item-name", "① 品名") { model, items in
                 model.input.recentItemNames = ["ヨーグルト", "ヨーグルトドリンク", "牛乳"]
                 items.startAdding(in: model)
@@ -377,7 +386,8 @@ private extension SnapshotTests {
         ]
 
         for (name, title, model, items) in sheets {
-            let hasKeyboard = items.output.isInputting && items.output.isNaming
+            let hasKeyboard = items.output.isInputting && items.output.usesKeyboard
+                && name != "entry-item-no-keyboard"
 
             let sheet = EntryItemSheet(model: model, items: items)
                 .environment(\.snapshotWriteInHidden, name == "entry-item-many")

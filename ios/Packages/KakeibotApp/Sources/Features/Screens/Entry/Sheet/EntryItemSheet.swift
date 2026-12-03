@@ -44,18 +44,12 @@ struct EntryItemSheet: View {
             .task {
                 await items.showSwipeHint(in: model)
             }
-            .onAppear {
-                followStep()
-            }
-            .onChange(of: items.state.presented.step) {
-                followStep()
-            }
-            .onChange(of: items.state.presented.isSlipOpen) {
+            .task(id: focusKey) {
                 followStep()
             }
             .onChange(of: coveredHeight) { _, height in
                 if height >= Self.minPadHeight {
-                    layout.keyboardHeight = height
+                    layout.keyboardHeight = max(layout.keyboardHeight ?? 0, height)
                 }
             }
     }
@@ -100,6 +94,14 @@ extension EntryItemSheet {
 
     var isInputting: Bool {
         items.output.isInputting
+    }
+
+    var focusKey: [Int] {
+        [
+            items.state.presented.step.rawValue,
+            isInputting ? 1 : 0,
+            items.state.presented.keyboardRound
+        ]
     }
 
     var coveredHeight: CGFloat {
@@ -182,7 +184,14 @@ private extension EntryItemSheet {
             }
         }
         .overlay {
-            SheetTitle("品目")
+            VStack(spacing: 2) {
+                SheetTitle("品目")
+
+                if showsStoreLink {
+                    storeLink
+                        .transition(.opacity)
+                }
+            }
         }
         .padding(.horizontal, 20)
         .padding(.top, 20)
@@ -228,16 +237,6 @@ private extension EntryItemSheet {
                     proxy.scrollTo(items.output.lineId(of: target))
                 }
             }
-        }
-    }
-}
-
-private extension EntryItemSheet {
-    func followStep() {
-        if isInputting, items.output.isNaming {
-            focus = .name
-        } else if focus == .name {
-            focus = nil
         }
     }
 }
