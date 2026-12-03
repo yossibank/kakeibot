@@ -45,7 +45,7 @@
 | Kotlin | どの枠も `private set` か `val` にし、画面が書く値は State の関数か `Shown` の関数を通す |
 | 読む深さ | `model.state` の先は 3 段まで読む。深い値は `output.iconColor`・`state.sheet` のような読み口に置く |
 | 子のモデル | 画面の中で名前を付けて読む（`budget.output.totalAmount`） |
-| 守らせ方 | `Features` と `AppFeature` は別のモジュールなので、`internal` の物に触るとビルドで止まる。読む深さは、`make verify` の boundary-check が止める |
+| 守らせ方 | `Features` と `AppFeature` は別のモジュールなので、`internal` の物に触るとビルドで止まる。読む深さは、`make verify` の model-check が止める |
 
 ## 🖥️ モデルから画面へ結果を返す
 

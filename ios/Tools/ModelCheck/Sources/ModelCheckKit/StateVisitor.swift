@@ -1,7 +1,7 @@
 import SwiftSyntax
 
 final class StateVisitor: SyntaxVisitor {
-    private(set) var findings: [StateFinding] = []
+    private(set) var findings: [CheckFinding] = []
 
     let path: String
     let converter: SourceLocationConverter
@@ -148,7 +148,7 @@ private extension StateVisitor {
         _ message: String,
         member: StateMember
     ) {
-        findings.append(StateFinding(
+        findings.append(CheckFinding(
             path: path,
             line: member.line,
             message: message,
@@ -162,7 +162,7 @@ private extension StateVisitor {
         at token: TokenSyntax
     ) {
         let line = token.startLocation(converter: converter).line
-        findings.append(StateFinding(path: path, line: line, message: message, name: name))
+        findings.append(CheckFinding(path: path, line: line, message: message, name: name))
     }
 
     func stateMessage(

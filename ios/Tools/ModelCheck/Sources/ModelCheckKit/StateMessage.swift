@@ -10,7 +10,5 @@ public enum StateMessage {
     public static let function = "State に関数を置かない。値を変える処理は、モデルの関数に置く"
     public static let handle = "動いている Task と Job は Input に置かない（モデルの Runtime へ）"
     public static let mark = "実行中の印と、走らせ直すための印は Input に置かない（task の鍵か、State の値の型へ）"
-    public static let empty = "見るフォルダに Swift のファイルが無い（StateChecker.folders を直す）"
-    public static let unreadable = "ファイルを読めない"
     public static let ignored = "@ObservationIgnored の値は Input に置かない（外から来ない値は Runtime か State の値の型へ）"
 }

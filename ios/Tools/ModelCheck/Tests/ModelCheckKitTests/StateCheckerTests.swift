@@ -1,5 +1,5 @@
 import Foundation
-import StateCheckKit
+import ModelCheckKit
 import Testing
 
 struct StateCheckerTests {
@@ -80,7 +80,7 @@ struct StateCheckerTests {
         let found = StateChecker(root: root.path).findings()
 
         #expect(found.map(\.path) == StateChecker.folders)
-        #expect(Set(found.map(\.message)) == [StateMessage.empty])
+        #expect(Set(found.map(\.message)) == [CheckMessage.empty])
     }
 
     @Test
@@ -220,7 +220,7 @@ private extension StateCheckerTests {
     func findings(
         state: String = "",
         input: String = ""
-    ) -> [StateFinding] {
+    ) -> [CheckFinding] {
         let source = Self.source
             .replacingOccurrences(of: "//MEMBER", with: state)
             .replacingOccurrences(of: "//INPUT", with: input)
@@ -229,7 +229,7 @@ private extension StateCheckerTests {
     }
 
     func expectOne(
-        _ found: [StateFinding],
+        _ found: [CheckFinding],
         _ check: StateCase
     ) {
         #expect(found.map(\.message) == [check.message], "\(check.name)")

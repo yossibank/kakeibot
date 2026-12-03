@@ -3,14 +3,14 @@
 import PackageDescription
 
 let package = Package(
-    name: "StateCheck",
+    name: "ModelCheck",
     platforms: [
         .macOS(.v15)
     ],
     products: [
         .executable(
-            name: "state-check",
-            targets: ["StateCheck"]
+            name: "model-check",
+            targets: ["ModelCheck"]
         )
     ],
     dependencies: [
@@ -21,7 +21,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "StateCheckKit",
+            name: "ModelCheckKit",
             dependencies: [
                 .product(
                     name: "SwiftParser",
@@ -34,12 +34,12 @@ let package = Package(
             ]
         ),
         .executableTarget(
-            name: "StateCheck",
-            dependencies: ["StateCheckKit"]
+            name: "ModelCheck",
+            dependencies: ["ModelCheckKit"]
         ),
         .testTarget(
-            name: "StateCheckKitTests",
-            dependencies: ["StateCheckKit"]
+            name: "ModelCheckKitTests",
+            dependencies: ["ModelCheckKit"]
         )
     ]
 )

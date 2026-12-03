@@ -74,9 +74,11 @@ iOS だけ。実行中の印と、どれを実行中かを別の値で持たな�
 
 値の型には、モデル抜きのテストを書く。
 
-`make verify` の state-check が、直下の物と書ける `var` を見る。iOS は、枠と振る舞いを持つ値の型のほかを止める。Core の型（`Entry.Kind`）や、関数の無い enum も止める。
+`make verify` が、直下の物と書ける `var` を見る。iOS は model-check、Android は state-check の段である。
 
-state-check の中身は、[architecture](architecture.md#確かめるスクリプト) にある。
+iOS は、枠と振る舞いを持つ値の型のほかを止める。Core の型（`Entry.Kind`）や、関数の無い enum も止める。
+
+検査の中身は、[architecture](architecture.md#確かめるスクリプト) にある。
 
 作る時に決まる値（テンプレートの種類）は `input`、画面で選ぶ値（入力の種類・口座の種類）は `fields` に置く。
 
@@ -132,7 +134,7 @@ ID の型（`…ID`・`Identifier<…>`）も裸の値として扱う。その O
 - 値の型（`PendingDay`）の `mutating func` は、モデルの関数から呼ぶ。
 - `presented` の `Shown` の `show`・`close` は、画面が直に呼んでよい。
 
-`make verify` の state-check が、`State` の関数を止める。
+`make verify` の model-check が、`State` の関数を止める。
 
 Android の入力の下書きの `data class`（`EntryForm` など）は、`fields.form` に持つ。下書きの外の印（固定費の休日の扱いを人が選んだか）も、`fields` に並べる。
 
@@ -157,7 +159,7 @@ Android の入力の下書きの `data class`（`EntryForm` など）は、`fiel
 | 一度だけ頼むための印 | 書いてもらった振り返りの文（振り返り） | 振る舞いを持つ値の型（`CommentRequests`） |
 | 動いている `Task`・`Job` と、認識の部品 | 黙るのを待つ `Task`・声の認識・資産のまとめを作り直す `Task` | モデルの `Runtime`。iOS は `let runtime`、Android は `private val runtime` で持つ |
 
-`make verify` の state-check が、`Input` の直下を見る。`Task`・`Job` と、実行中の印に見える `Bool` を止める。
+`make verify` の model-check と state-check が、`Input` の直下を見る。`Task`・`Job` と、実行中の印に見える `Bool` を止める。
 
 iOS は、`@ObservationIgnored` を付けた値も止める。外から来ない値は、`Runtime` か `State` の値の型に置く。
 
@@ -171,7 +173,7 @@ iOS のモデルで `Task` を作る時は、次のどれかにする。持ち�
 | その場で `await` する | バックアップの `await Task.detached` | 待つ人が止まれば一緒に終わる |
 | `Task` を返す関数 | `perform`・`ScreenWait.after`・`EditFlow` の `save`・`delete` | 受け取った人が持つ。書き込みは画面を閉じても終える |
 
-`make verify` の boundary-check が、モデルの `Task` を見る。上の形に当たらない物は、スクリプトの許す一覧に置く。
+`make verify` の model-check が、モデルの `Task` を見る。上の形に当たらない物は、`BoundaryChecker` の許す一覧に置く。
 
 一覧にあるのは、主のスレッドへ渡すだけの物である。監視の回の取り消し（`ObservationRound`）と、声の大きさ（`EntryVoiceListener`）が当たる。
 

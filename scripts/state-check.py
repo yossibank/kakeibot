@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Kotlin の State と Input を見る。Swift は ios/Tools/StateCheck が構文木で見る
+# Kotlin の State と Input を見る。Swift は ios/Tools/ModelCheck が構文木で見る
 import os
 import re
 import sys
