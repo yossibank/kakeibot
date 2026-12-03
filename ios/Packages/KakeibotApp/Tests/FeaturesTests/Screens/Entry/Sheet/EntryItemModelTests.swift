@@ -129,6 +129,7 @@ struct EntryItemModelTests {
     @Test
     func movesBetweenNameAndAmountSteps() async throws {
         let entry = try await EntryModelTests.newModel()
+        entry.state.fields.store = "スーパー"
         let items = entry.newItemModel()
 
         items.startAdding(in: entry)

@@ -29,31 +29,31 @@ extension EntryItemSheet {
 
     var slip: some View {
         VStack(spacing: 0) {
-            Group {
-                if items.output.isNaming {
-                    nameStrip
-                } else {
-                    amountStrip
+            if draft.editing == nil {
+                stepRail
+                    .padding(.top, 8)
+            }
+
+            HStack(spacing: 8) {
+                closeMark
+
+                switch items.state.presented.step {
+                case .store: storeStrip
+                case .name: nameStrip
+                case .amount: amountStrip
                 }
             }
             .frame(height: Self.stripHeight)
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
 
-            CompactKeypad(
-                accessories: accessories,
-                keyHeight: CompactKeypad.keyHeight(filling: padHeight - Self.padBottom),
-                submit: CompactKeypad.Submit(
-                    items.output.submitTitle,
-                    isEnabled: items.output.canSubmit
-                ) {
-                    submit()
+            Group {
+                if items.output.usesKeyboard {
+                    keyboardCall
+                } else {
+                    keypad
                 }
-            ) { key in
-                items.press(key)
             }
-            .disabled(items.output.isNaming)
-            .opacity(items.output.isNaming ? Emphasis.muted.rawValue : 1)
             .padding(.horizontal, 16)
             .frame(height: padHeight, alignment: .top)
         }
@@ -126,6 +126,21 @@ extension EntryItemSheet {
 }
 
 private extension EntryItemSheet {
+    var keypad: some View {
+        CompactKeypad(
+            accessories: accessories,
+            keyHeight: CompactKeypad.keyHeight(filling: padHeight - Self.padBottom),
+            submit: CompactKeypad.Submit(
+                items.output.submitTitle,
+                isEnabled: items.output.canSubmit
+            ) {
+                submit()
+            }
+        ) { key in
+            items.press(key)
+        }
+    }
+
     var addButton: some View {
         Button {
             startAdding()

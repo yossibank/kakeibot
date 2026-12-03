@@ -74,26 +74,11 @@ private extension HalfDial {
             let center = CGPoint(x: proxy.size.width / 2, y: proxy.size.height)
             let radius = min(proxy.size.width / 2, proxy.size.height) - Self.width / 2
 
-            Circle()
-                .fill(Palette.cardTop)
-                .frame(width: 12, height: 12)
-                .overlay {
-                    Circle()
-                        .strokeBorder(Palette.text, lineWidth: 2)
-                }
-                .position(
-                    x: center.x + cos(angle) * radius,
-                    y: center.y + sin(angle) * radius
-                )
-
-            Text("今日")
-                .textFont(size: .micro, weight: .bold)
-                .foregroundStyle(Palette.subtext)
-                .fixedSize()
-                .position(
-                    x: center.x + cos(angle) * (radius + 20),
-                    y: center.y + sin(angle) * (radius + 20)
-                )
+            Path { path in
+                path.move(to: Self.point(from: center, at: angle, radius: radius - Self.needle))
+                path.addLine(to: Self.point(from: center, at: angle, radius: radius + Self.needle))
+            }
+            .stroke(Palette.text, style: StrokeStyle(lineWidth: 2, lineCap: .round))
         }
     }
 }
@@ -101,6 +86,18 @@ private extension HalfDial {
 private extension HalfDial {
     static var width: CGFloat {
         8
+    }
+
+    static var needle: CGFloat {
+        10
+    }
+
+    static func point(
+        from center: CGPoint,
+        at angle: CGFloat,
+        radius: CGFloat
+    ) -> CGPoint {
+        CGPoint(x: center.x + cos(angle) * radius, y: center.y + sin(angle) * radius)
     }
 }
 
@@ -171,7 +168,7 @@ extension HalfTicks: Shape {
         HalfDial()
             .frame(width: 290)
 
-        HalfDial(progress: 0.4)
+        HalfDial(progress: 0.4, pace: 0.6)
             .frame(width: 290)
     }
     .padding()

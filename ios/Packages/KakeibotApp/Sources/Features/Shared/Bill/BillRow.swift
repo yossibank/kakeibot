@@ -65,6 +65,10 @@ extension BillRow where Moves == EmptyView {
 }
 
 extension BillRow {
+    nonisolated static var pipCount: Int {
+        10
+    }
+
     nonisolated static func share(of bill: CardBill) -> Double {
         guard bill.balanceBefore > 0 else {
             return 1
@@ -73,6 +77,19 @@ extension BillRow {
         let share = Double(bill.amount) / Double(bill.balanceBefore)
 
         return min(share, 1)
+    }
+
+    nonisolated static func keptPips(of bill: CardBill) -> Int {
+        let share = share(of: bill)
+
+        guard share < 1 else {
+            return 0
+        }
+
+        let rounded = Int((share * Double(pipCount)).rounded())
+        let taken = min(max(rounded, bill.amount > 0 ? 1 : 0), pipCount - 1)
+
+        return pipCount - taken
     }
 }
 
@@ -227,21 +244,25 @@ private extension BillRow {
 
     var balanceBar: some View {
         VStack(spacing: 4) {
-            SplitBar(
-                1 - Self.share(of: bill),
-                leading: balanceColor,
-                trailing: balanceColor.opacity(.muted),
-                height: 6
-            )
+            PipBar(filled: Self.keptPips(of: bill), tint: balanceColor)
 
-            HStack {
+            HStack(spacing: 4) {
                 Text("残る")
+
+                Text(Yen.text(max(bill.balanceAfter, 0)))
+                    .foregroundStyle(Palette.subtext)
 
                 Spacer(minLength: 8)
 
                 Text("引き落とし")
+
+                Text(Yen.text(bill.amount))
+                    .foregroundStyle(Palette.subtext)
             }
             .textFont(size: .micro)
+            .monospacedDigit()
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
             .foregroundStyle(Palette.hint)
         }
     }

@@ -6,7 +6,7 @@ import SwiftUI
 extension EntryItemSheet {
     var receipt: some View {
         VStack(spacing: 12) {
-            if !isInputting {
+            if !isInputting || items.output.isStoring {
                 receiptHeader
 
                 EntryReceiptRule(style: .dashed)
@@ -14,10 +14,10 @@ extension EntryItemSheet {
 
             receiptLines
 
-            if isInputting {
-                runningTotal
-            } else {
+            if !isInputting {
                 summary
+            } else if !items.output.isStoring {
+                runningTotal
             }
         }
         .padding(.horizontal, 20)
@@ -81,8 +81,13 @@ private extension EntryItemSheet {
             .foregroundStyle(Palette.text)
             .multilineTextAlignment(.center)
             .tint(Palette.accent)
-            .submitLabel(.done)
+            .submitLabel(items.output.isStoring ? .next : .done)
             .focused($focus, equals: .store)
+            .onSubmit {
+                if items.output.isStoring {
+                    showName()
+                }
+            }
             .padding(.vertical, 4)
             .padding(.horizontal, Self.storeInset)
             .overlay(alignment: .trailing) {
