@@ -55,10 +55,10 @@ extension ProFeature {
         ProFeature(
             art: .fonts,
             systemImage: "textformat",
-            name: "4 つの字体",
+            name: "8 つの字体",
             headline: "金額の表情を、字体で変える",
             points: [
-                "丸ゴシック・手書き・ドット・ポップから選べます",
+                "手書きや教科書、太明朝など 8 つから選べます",
                 "金額と見出しの字体が変わります",
                 "明朝とゴシックは、無料のまま使えます"
             ]
