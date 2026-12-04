@@ -67,7 +67,7 @@ private extension HalfDial {
                 range: 0..<max(passed - 1, 0),
                 length: scale.tick
             )
-            .stroke(Palette.accentStrong, style: StrokeStyle(lineWidth: 1.8, lineCap: .round))
+            .stroke(Palette.accent, style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
 
             if passed > 0 {
                 HalfTicks(
@@ -76,11 +76,7 @@ private extension HalfDial {
                     range: (passed - 1)..<passed,
                     length: scale.todayTick
                 )
-                .stroke(
-                    Palette.accentStrong,
-                    style: StrokeStyle(lineWidth: 2.5, lineCap: .round)
-                )
-                .shadow(color: Palette.glow, radius: 4)
+                .stroke(Palette.accentStrong, style: StrokeStyle(lineWidth: 2, lineCap: .round))
             }
         } else {
             HalfTicks(inset: scale.tickInset, count: days, range: 0..<days, length: scale.tick)
@@ -115,12 +111,7 @@ private extension HalfDial {
 
         if spent > 0 {
             arc(to: spent)
-                .stroke(tint, style: stroke)
-                .overlay {
-                    arc(to: spent)
-                        .stroke(Self.sheen(to: spent), style: stroke)
-                }
-                .shadow(color: tint.opacity(.muted), radius: 3, y: 1)
+                .stroke(fill(to: spent), style: stroke)
         }
     }
 }
@@ -132,9 +123,9 @@ private extension HalfDial {
         StrokeStyle(lineWidth: scale.width, lineCap: .round)
     }
 
-    static func sheen(to progress: Double) -> AngularGradient {
+    func fill(to progress: Double) -> AngularGradient {
         AngularGradient(
-            colors: [Color.white.opacity(.muted), Color.white.opacity(0)],
+            colors: [tint.opacity(.medium), tint.opacity(.strong)],
             center: .bottom,
             startAngle: .degrees(180),
             endAngle: .degrees(180 + 180 * max(progress, 0.01))
@@ -148,7 +139,7 @@ private extension HalfDial {
 
 extension HalfDial.Scale {
     var width: CGFloat {
-        self == .regular ? 10 : 7
+        self == .regular ? 8 : 6
     }
 
     var tick: CGFloat {

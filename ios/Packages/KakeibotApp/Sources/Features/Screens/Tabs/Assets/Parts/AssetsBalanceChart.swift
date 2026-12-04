@@ -190,6 +190,7 @@ private extension AssetsBalanceChart {
 
             AmountText(amount, font: .size(.small), color: Palette.text)
                 .lineLimit(1)
+                .frame(maxWidth: .infinity, alignment: .trailing)
         }
     }
 
