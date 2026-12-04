@@ -23,7 +23,12 @@ extension EntryItemSheet {
     }
 
     func refocus() {
-        guard items.output.isNaming, focus != .name else {
+        guard items.output.isNaming else {
+            showName()
+            return
+        }
+
+        guard focus != .name else {
             return
         }
 
