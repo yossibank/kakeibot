@@ -28,6 +28,7 @@ extension RecordsView {
             }
         }
         .padding(.horizontal, 16)
+        .frame(maxWidth: .infinity)
         .card(isDashed: true)
     }
 }
@@ -37,44 +38,58 @@ private extension RecordsView {
         _ plan: RecordsModel.UpcomingPlan,
         isOpen: Bool
     ) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 12) {
-                HStack(spacing: 8) {
-                    Image(systemName: "repeat")
-                        .sansFont(.small, weight: .medium)
-                        .foregroundStyle(Palette.accent)
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) {
+                        planTitle(plan)
 
-                    Text("予定の固定費")
-                        .textFont(.subheadline, weight: .semibold)
-                        .foregroundStyle(Palette.text)
-                        .fixedSize()
+                        Spacer(minLength: 8)
 
-                    Text("\(plan.count) 件")
-                        .textFont(.caption2, weight: .semibold)
-                        .monospacedDigit()
-                        .foregroundStyle(Palette.accentStrong)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 2)
-                        .background(Palette.lit.opacity(.subtle), in: .capsule)
-                        .fixedSize()
+                        planTotals(plan)
+                    }
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        planTitle(plan)
+
+                        planTotals(plan)
+                    }
                 }
 
-                Spacer(minLength: 8)
-
-                planTotals(plan)
-
-                Image(systemName: isOpen ? "chevron.up" : "chevron.down")
-                    .sansFont(.small, weight: .semibold)
-                    .foregroundStyle(Palette.accent)
+                Text(nextText(of: plan))
+                    .textFont(.caption2)
+                    .foregroundStyle(Palette.subtext)
+                    .lineLimit(1)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
 
-            Text(nextText(of: plan))
-                .textFont(.caption2)
-                .foregroundStyle(Palette.subtext)
-                .lineLimit(1)
+            Image(systemName: isOpen ? "chevron.up" : "chevron.down")
+                .sansFont(.small, weight: .semibold)
+                .foregroundStyle(Palette.accent)
         }
         .padding(.vertical, 12)
         .contentShape(.rect)
+    }
+
+    func planTitle(_ plan: RecordsModel.UpcomingPlan) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: "repeat")
+                .sansFont(.small, weight: .medium)
+                .foregroundStyle(Palette.accent)
+
+            Text("予定の固定費")
+                .textFont(.subheadline, weight: .semibold)
+                .foregroundStyle(Palette.text)
+
+            Text("\(plan.count) 件")
+                .textFont(.caption2, weight: .semibold)
+                .monospacedDigit()
+                .foregroundStyle(Palette.accentStrong)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 2)
+                .background(Palette.lit.opacity(.subtle), in: .capsule)
+        }
+        .fixedSize()
     }
 
     func planTotals(_ plan: RecordsModel.UpcomingPlan) -> some View {
@@ -88,8 +103,7 @@ private extension RecordsView {
             }
         }
         .lineLimit(1)
-        .minimumScaleFactor(0.8)
-        .layoutPriority(1)
+        .fixedSize()
     }
 
     func planTotal(

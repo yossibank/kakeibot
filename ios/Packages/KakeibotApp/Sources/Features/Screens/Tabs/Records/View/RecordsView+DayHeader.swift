@@ -95,18 +95,33 @@ private extension RecordsView {
             }
 
             if holiday != nil || hasTotals {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    if let holiday {
-                        holidayText(holiday)
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        if let holiday {
+                            holidayText(holiday)
+                                .fixedSize()
+                        }
+
+                        Spacer(minLength: 8)
+
+                        if let day, hasTotals {
+                            dayTotals(day)
+                                .fixedSize()
+                        }
                     }
 
-                    Spacer(minLength: 8)
+                    VStack(alignment: .leading, spacing: 4) {
+                        if let holiday {
+                            holidayText(holiday)
+                                .fixedSize()
+                        }
 
-                    if let day {
-                        dayTotals(day)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-                            .layoutPriority(1)
+                        if let day, hasTotals {
+                            dayTotals(day)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                                .frame(maxWidth: .infinity, alignment: .trailing)
+                        }
                     }
                 }
             }
