@@ -163,7 +163,10 @@ public extension SettingsIconEditorModel {
                 .balloon, .camera, .photo, .paint, .art, .theater, .book, .news,
                 .magazine, .puzzle, .dice, .star, .trophy, .notes, .piano,
                 .books, .fireworks, .dance, .crown, .laurel, .giftbox,
-                .cinema, .livemusic
+                .cinema, .livemusic,
+                .clap, .magic, .rainbow, .burst, .peace, .wave, .fossil, .atom, .tornado,
+                .arcade, .dpad, .joystick, .handheld, .spade, .heart, .die, .boardgame, .cube,
+                .vr, .scope, .archery, .versus, .jigsaw
             ]
         ),
         GlyphSection(
@@ -195,7 +198,8 @@ public extension SettingsIconEditorModel {
                 .baby, .toy, .family, .parent, .friends, .person, .pet, .dog,
                 .cat, .bird, .rabbit, .tortoise, .school, .plant, .tree,
                 .flower, .couple, .group, .backpack, .pencil, .stationery,
-                .desk, .lizard, .insect, .ladybug, .study, .scholarship
+                .desk, .lizard, .insect, .ladybug, .study, .scholarship,
+                .child, .carseat, .abc, .bedtime, .play
             ]
         ),
         GlyphSection(
