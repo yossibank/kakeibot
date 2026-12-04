@@ -140,6 +140,19 @@ struct RecordsModelTests {
         let captions = model.output.listCaptions(in: model.output.listDays)
 
         #expect(model.output.listDays.map { captions[$0.date] } == ["これから", "これまで"])
+
+        let plan = try #require(model.output.upcomingPlan)
+
+        #expect(plan.days.map(\.date.description) == ["2026-10-27"])
+        #expect(plan.count == 1)
+        #expect(plan.expense == 78000)
+        #expect(plan.income == 0)
+        #expect(plan.transferCount == 0)
+        #expect(!model.state.presented.isUpcomingOpen)
+
+        model.toggleUpcoming()
+
+        #expect(model.state.presented.isUpcomingOpen)
     }
 
     @Test

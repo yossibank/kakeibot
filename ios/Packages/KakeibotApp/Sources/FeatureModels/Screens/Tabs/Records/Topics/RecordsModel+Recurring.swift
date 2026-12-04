@@ -7,9 +7,41 @@ public extension RecordsModel {
         public let date: LocalDate
         public let day: EntryDay?
     }
+
+    struct UpcomingPlan: Equatable {
+        public let days: [Day]
+        public let expense: Int
+        public let income: Int
+        public let transferCount: Int
+    }
+}
+
+public extension RecordsModel {
+    func toggleUpcoming() {
+        state.presented.isUpcomingOpen.toggle()
+    }
+}
+
+public extension RecordsModel.UpcomingPlan {
+    struct Day: Identifiable, Equatable {
+        public let date: LocalDate
+        public let recurrings: [Recurring]
+    }
 }
 
 public extension RecordsModel.ListDay {
+    var id: LocalDate {
+        date
+    }
+}
+
+public extension RecordsModel.UpcomingPlan {
+    var count: Int {
+        days.reduce(0) { $0 + $1.recurrings.count }
+    }
+}
+
+public extension RecordsModel.UpcomingPlan.Day {
     var id: LocalDate {
         date
     }
@@ -51,6 +83,41 @@ public extension RecordsModel.Output {
         }
 
         return Set(dates).sorted()
+    }
+
+    var upcomingPlan: RecordsModel.UpcomingPlan? {
+        let days = listDays
+            .filter { $0.day == nil }
+            .map { RecordsModel.UpcomingPlan.Day(
+                date: $0.date,
+                recurrings: listRecurrings(on: $0.date)
+            ) }
+            .filter { !$0.recurrings.isEmpty }
+
+        guard !days.isEmpty else {
+            return nil
+        }
+
+        var expense = 0
+        var income = 0
+        var transferCount = 0
+
+        for day in days {
+            for recurring in day.recurrings {
+                switch recurring.type {
+                case .expense: expense += amount(of: recurring, on: day.date)
+                case .income: income += amount(of: recurring, on: day.date)
+                case .transfer: transferCount += 1
+                }
+            }
+        }
+
+        return RecordsModel.UpcomingPlan(
+            days: days,
+            expense: expense,
+            income: income,
+            transferCount: transferCount
+        )
     }
 
     func listCaptions(in days: [RecordsModel.ListDay]) -> [LocalDate: String] {

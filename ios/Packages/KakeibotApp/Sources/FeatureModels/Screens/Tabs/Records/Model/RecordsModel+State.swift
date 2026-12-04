@@ -57,6 +57,7 @@ public extension RecordsModel {
         public var adding = Shown<Adding>()
 
         public internal(set) var openItemIds: Set<Entry.ID> = []
+        public internal(set) var isUpcomingOpen = false
         public internal(set) var pendingDeleteIDs: [Entry.ID] = []
     }
 
