@@ -16,17 +16,14 @@ public extension View {
     }
 }
 
-struct FloatingInputLayer<Card: View>: ViewModifier {
-    @State private var frame: CGRect = .zero
-    @State private var keyboardTop: CGFloat?
+private struct FloatingInputLayer<Card: View>: ViewModifier {
+    @State private var lift: CGFloat = 0
 
     let isPresented: Bool
     let onDismiss: () -> Void
     let card: Card
 
     func body(content: Content) -> some View {
-        let lift = keyboardTop.map { Self.lift(for: frame, keyboardTop: $0) } ?? 0
-
         ZStack {
             content
 
@@ -45,24 +42,12 @@ struct FloatingInputLayer<Card: View>: ViewModifier {
                     .zIndex(1)
             }
         }
-        .onGeometryChange(for: CGRect.self) { proxy in
-            proxy.frame(in: .global)
-        } action: { frame in
-            self.frame = frame
+        .onKeyboardOverlap { overlap in
+            withAnimation(Self.keyboardMotion) {
+                lift = overlap
+            }
         }
         .ignoresSafeArea(.keyboard)
-        .onReceive(NotificationCenter.default.publisher(for: Self.keyboardChange)) { note in
-            follow(note)
-        }
-    }
-}
-
-extension FloatingInputLayer {
-    nonisolated static func lift(
-        for layer: CGRect,
-        keyboardTop: CGFloat
-    ) -> CGFloat {
-        max(0, layer.maxY - keyboardTop)
     }
 }
 
@@ -80,22 +65,5 @@ private extension FloatingInputLayer {
 
     static var keyboardMotion: Animation {
         .interpolatingSpring(mass: 3, stiffness: 1000, damping: 500)
-    }
-
-    static var keyboardChange: Notification.Name {
-        UIResponder.keyboardWillChangeFrameNotification
-    }
-
-    func follow(_ note: Notification) {
-        let info = note.userInfo
-        let end = info?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect
-
-        guard let end else {
-            return
-        }
-
-        withAnimation(Self.keyboardMotion) {
-            keyboardTop = end.minY
-        }
     }
 }
