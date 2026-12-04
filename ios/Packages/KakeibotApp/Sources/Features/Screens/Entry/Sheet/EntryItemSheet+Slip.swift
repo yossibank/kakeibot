@@ -10,7 +10,7 @@ extension EntryItemSheet {
         }
         .padding(.horizontal, 20)
         .padding(.top, 8)
-        .padding(.bottom, 8 + bottomInset)
+        .padding(.bottom, 8)
     }
 
     var slip: some View {
@@ -21,13 +21,17 @@ extension EntryItemSheet {
                 Color.clear
 
                 if !items.output.isNaming {
-                    keypad
+                    VStack(spacing: Self.priceGap) {
+                        priceRow
+
+                        keypad
+                    }
                 } else if focus != .name {
                     keyboardCall
                 }
             }
             .padding(.horizontal, 16)
-            .frame(height: padHeight)
+            .frame(height: items.output.isNaming ? padHeight : amountPadHeight)
         }
         .background {
             UnevenRoundedRectangle(

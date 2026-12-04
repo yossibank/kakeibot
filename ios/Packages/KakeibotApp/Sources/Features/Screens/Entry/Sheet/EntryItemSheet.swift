@@ -16,71 +16,49 @@ struct EntryItemSheet: View {
     @Environment(\.themeStyle.corner) var corner
 
     var body: some View {
-        Color.clear
-            .onGeometryChange(for: CGFloat.self) { proxy in
-                proxy.size.height
-            } action: { height in
-                layout.safeHeight = height
-            }
-            .onGeometryChange(for: CGFloat.self) { proxy in
-                proxy.safeAreaInsets.bottom
-            } action: { inset in
-                layout.bottomInset = min(layout.bottomInset ?? inset, inset)
-            }
-            .background {
-                Color.clear
-                    .ignoresSafeArea(.keyboard)
-                    .ignoresSafeArea(.container, edges: .bottom)
-                    .onGeometryChange(for: CGFloat.self) { proxy in
-                        proxy.size.height
-                    } action: { height in
-                        layout.fullHeight = height
-                    }
-            }
-            .overlay {
-                content
-                    .ignoresSafeArea(.keyboard)
-                    .ignoresSafeArea(.container, edges: .bottom)
-            }
-            .overlay {
-                if items.state.presented.overlay.isShowing(.help) {
-                    EntryGuideCard(guide: .items) {
-                        withAnimation(.snappy) {
-                            items.state.presented.overlay.close(.help)
-                        }
+        FloatingInputReader { _ in
+            content
+        }
+        .onKeyboardOverlap { height in
+            layout.overlap = height
+        }
+        .overlay {
+            if items.state.presented.overlay.isShowing(.help) {
+                EntryGuideCard(guide: .items) {
+                    withAnimation(.snappy) {
+                        items.state.presented.overlay.close(.help)
                     }
                 }
             }
-            .presentationDragIndicator(.visible)
-            .confirmsDiscard(
-                when: items.output.hasUnfinishedDraft,
-                isPresented: Bindable(items.state).presented.overlay[.discard]
-            ) {
-                dismiss()
+        }
+        .presentationDragIndicator(.visible)
+        .confirmsDiscard(
+            when: items.output.hasUnfinishedDraft,
+            isPresented: Bindable(items.state).presented.overlay[.discard]
+        ) {
+            dismiss()
+        }
+        .onDisappear {
+            items.keepReadyDraft(in: model)
+        }
+        .task {
+            await items.showSwipeHint(in: model)
+        }
+        .task(id: focusKey) {
+            followStep()
+        }
+        .onChange(of: layout.overlap) { _, height in
+            if height >= Self.minPadHeight {
+                layout.keyboardHeight = height
             }
-            .onDisappear {
-                items.keepReadyDraft(in: model)
-            }
-            .task {
-                await items.showSwipeHint(in: model)
-            }
-            .task(id: focusKey) {
-                followStep()
-            }
-            .onChange(of: coveredHeight) { _, height in
-                if height >= Self.minPadHeight {
-                    layout.keyboardHeight = max(layout.keyboardHeight ?? 0, height)
-                }
-            }
+        }
     }
 }
 
 extension EntryItemSheet {
     struct Layout {
-        var safeHeight: CGFloat = 0
-        var fullHeight: CGFloat = 0
+        var overlap: CGFloat = 0
         var keyboardHeight: CGFloat?
-        var bottomInset: CGFloat?
     }
 
     enum Field: Hashable {
@@ -95,8 +73,10 @@ extension EntryItemSheet {
     static let countSize: CGFloat = 20
     static let strikeDuration = 0.2
     static let taxModeWidth: CGFloat = 136
-    static let slotHeight: CGFloat = 52
+    static let slotHeight: CGFloat = 56
     static let contextHeight: CGFloat = 36
+    static let priceHeight: CGFloat = 44
+    static let priceGap: CGFloat = 8
     static let defaultPadHeight: CGFloat = 300
     static let padBottom: CGFloat = 8
     static let minPadHeight = CompactKeypad.minHeight + padBottom
@@ -122,16 +102,21 @@ extension EntryItemSheet {
         ]
     }
 
-    var coveredHeight: CGFloat {
-        layout.fullHeight - layout.safeHeight
-    }
-
-    var bottomInset: CGFloat {
-        layout.bottomInset ?? 0
-    }
-
     var padHeight: CGFloat {
-        layout.keyboardHeight ?? Self.defaultPadHeight + bottomInset
+        guard layout.overlap < Self.minPadHeight else {
+            return layout.overlap
+        }
+
+        return layout.keyboardHeight ?? Self.defaultPadHeight
+    }
+
+    var amountPadHeight: CGFloat {
+        let needed = Self.priceHeight + Self.priceGap + Self.minPadHeight
+        return max(padHeight, needed)
+    }
+
+    var doneShape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: corner.radius(12))
     }
 
     var receiptShape: EntryReceiptShape {
@@ -240,16 +225,32 @@ private extension EntryItemSheet {
                 dismiss()
             }
         } label: {
-            Text("完了")
-                .textFont(.body, weight: .bold)
-                .foregroundStyle(Palette.accent)
-                .padding(.horizontal, 16)
-                .frame(minHeight: 40)
-                .overlay {
-                    Capsule()
-                        .strokeBorder(Palette.outline, lineWidth: 1)
-                }
-                .contentShape(.capsule)
+            HStack(spacing: 4) {
+                Image(systemName: "checkmark")
+                    .sansFont(.micro, weight: .bold)
+
+                Text("完了")
+                    .textFont(.subheadline, weight: .bold)
+                    .tracking(2)
+            }
+            .foregroundStyle(Palette.accentStrong)
+            .padding(.horizontal, 12)
+            .frame(minHeight: 40)
+            .background(Palette.card, in: doneShape)
+            .overlay {
+                doneShape
+                    .fill(Palette.lit.opacity(.subtle))
+            }
+            .overlay {
+                doneShape
+                    .strokeBorder(Palette.outline, lineWidth: 0.75)
+            }
+            .overlay {
+                doneShape
+                    .inset(by: 2.5)
+                    .strokeBorder(Palette.hairline, lineWidth: 0.75)
+            }
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
     }
