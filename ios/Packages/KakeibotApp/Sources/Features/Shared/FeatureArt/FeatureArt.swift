@@ -261,9 +261,9 @@ private extension FeatureArt {
     static let themeWidth: CGFloat = 92
 
     static let fontSamples = [
+        FontSample(font: .rounded, title: "丸ゴシック"),
         FontSample(font: .handwriting, title: "手書き"),
-        FontSample(font: .textbook, title: "教科書"),
-        FontSample(font: .boldMincho, title: "太明朝"),
+        FontSample(font: .dot, title: "ドット"),
         FontSample(font: .pop, title: "ポップ")
     ]
 }
