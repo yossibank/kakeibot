@@ -61,11 +61,10 @@ public extension RecordsModel.Output {
                 RecordsModel.ListDay(date: date, day: nil)
             }
 
-        let all = recorded + planned
-        let future = all.filter { $0.date > input.today }.sorted { $0.date < $1.date }
-        let past = all.filter { $0.date <= input.today }.sorted { $0.date > $1.date }
+        let futureRecorded = recorded.filter { $0.date > input.today }.sorted { $0.date < $1.date }
+        let past = recorded.filter { $0.date <= input.today }.sorted { $0.date > $1.date }
 
-        return future + past
+        return planned + futureRecorded + past
     }
 
     var upcomingDates: [LocalDate] {
