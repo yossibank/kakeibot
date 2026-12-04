@@ -147,6 +147,24 @@ struct EntryItemModelTests {
     }
 
     @Test
+    func remembersBlankNameSubmissionUntilTaken() async throws {
+        let entry = try await EntryModelTests.newModel()
+        let items = entry.newItemModel()
+
+        items.startAdding(in: entry)
+        items.submitName()
+        let blank = items.takeNameSubmission()
+        let taken = items.takeNameSubmission()
+        items.state.fields.draft.name = "パン"
+        items.submitName()
+
+        #expect(blank)
+        #expect(!taken)
+        #expect(items.state.presented.step == .amount)
+        #expect(!items.takeNameSubmission())
+    }
+
+    @Test
     func showsAmountOnlyAfterName() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()

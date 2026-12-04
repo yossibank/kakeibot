@@ -13,13 +13,36 @@ extension EntryItemSheet {
     }
 
     func followKeyboard(from old: CGFloat, to height: CGFloat) {
-        let isClosedWhileNaming = old >= Self.minPadHeight && items.output.isNaming
-
-        if height >= Self.minPadHeight {
+        guard height < Self.minPadHeight else {
             layout.keyboardHeight = height
-        } else if isClosedWhileNaming {
+            return
+        }
+
+        if old >= Self.minPadHeight {
+            items.noteKeyboardClosed()
+        }
+    }
+
+    func settleClosedKeyboard() {
+        let isSubmitted = items.takeNameSubmission()
+        let isClosed = items.state.presented.closedRound > 0 && layout.overlap < Self.minPadHeight
+
+        guard isClosed, isInputting, items.output.isNaming else {
+            return
+        }
+
+        if items.output.canShowAmount {
+            showAmount()
+        } else if isSubmitted {
+            recallKeyboard()
+        } else {
             leaveInput()
         }
+    }
+
+    func recallKeyboard() {
+        focus = nil
+        items.callKeyboard()
     }
 
     func refocus() {
