@@ -30,6 +30,7 @@ extension RecordsView {
 
             let days = model.output.listDays
             let captions = model.output.listCaptions(in: days)
+            let plan = model.output.upcomingPlan
 
             ForEach(days) { item in
                 if selection == nil,
@@ -40,8 +41,8 @@ extension RecordsView {
                 if let day = item.day {
                     dayCard(day)
                         .id(DayCardID(date: item.date, isSelecting: selection != nil))
-                } else if selection == nil {
-                    upcomingCard(on: item.date)
+                } else if let plan = upcomingPlan(startingOn: item.date, in: plan) {
+                    upcomingPlanCard(plan)
                 }
             }
 
@@ -113,6 +114,17 @@ extension RecordsView {
                 moveToCurrentMonth(with: slide)
             }
         )
+    }
+
+    func upcomingPlan(
+        startingOn date: LocalDate,
+        in plan: RecordsModel.UpcomingPlan?
+    ) -> RecordsModel.UpcomingPlan? {
+        guard selection == nil, plan?.days.first?.date == date else {
+            return nil
+        }
+
+        return plan
     }
 
     func moveMonth(

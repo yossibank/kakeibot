@@ -106,17 +106,6 @@ extension RecordsView {
             .padding(.top, 4)
     }
 
-    func upcomingCard(on date: LocalDate) -> some View {
-        VStack(spacing: 0) {
-            dayHeader(date, day: nil)
-
-            upcomingList(model.output.listRecurrings(on: date), on: date)
-        }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 4)
-        .card(isDashed: true)
-    }
-
     @ViewBuilder
     func recordRow(_ row: EntryRowItem) -> some View {
         if let selection {

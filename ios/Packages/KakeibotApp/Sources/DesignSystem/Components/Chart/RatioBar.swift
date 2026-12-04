@@ -22,7 +22,7 @@ public struct RatioBar: View {
                     .fill(Palette.line)
 
                 Capsule()
-                    .fill(fill)
+                    .fill(Self.fill(of: tint))
                     .frame(width: fillWidth(in: proxy.size.width))
             }
         }
@@ -41,17 +41,17 @@ public extension RatioBar {
             endPoint: .trailing
         )
     }
-}
 
-private extension RatioBar {
-    var fill: LinearGradient {
+    static func fill(of tint: Color) -> LinearGradient {
         LinearGradient(
             colors: [tint.opacity(.medium), tint.opacity(.strong)],
             startPoint: .leading,
             endPoint: .trailing
         )
     }
+}
 
+private extension RatioBar {
     var clamped: Double {
         min(max(progress, 0), 1)
     }

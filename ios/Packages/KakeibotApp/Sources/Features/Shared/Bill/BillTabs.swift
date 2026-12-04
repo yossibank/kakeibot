@@ -33,8 +33,8 @@ private extension BillTabs {
         isSelected: Bool
     ) -> some View {
         let shape = RoundedRectangle(cornerRadius: corner.radius(16), style: .continuous)
-        let label = isSelected ? Palette.backgroundBottom : Palette.text
-        let note = isSelected ? Palette.backgroundBottom.opacity(.strong) : Palette.subtext
+        let label = isSelected ? Palette.accentStrong : Palette.text
+        let note = isSelected ? Palette.accent : Palette.subtext
 
         return VStack(alignment: .leading, spacing: 2) {
             Text(BillText.page(page.month))
@@ -61,8 +61,11 @@ private extension BillTabs {
         .background {
             if isSelected {
                 shape
-                    .fill(Self.selectedFace)
-                    .glow(Palette.glow.opacity(.muted), radius: 8, y: 4)
+                    .fill(Palette.lit.opacity(.soft))
+                    .overlay {
+                        shape
+                            .strokeBorder(Palette.gold, lineWidth: 1)
+                    }
             } else {
                 shape
                     .fill(Palette.panel)
@@ -73,15 +76,5 @@ private extension BillTabs {
             }
         }
         .contentShape(shape)
-    }
-}
-
-private extension BillTabs {
-    static var selectedFace: LinearGradient {
-        LinearGradient(
-            colors: [Palette.goldFace, Palette.goldShade],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
     }
 }

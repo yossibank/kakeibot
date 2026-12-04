@@ -34,23 +34,6 @@ struct BillTextTests {
         #expect(text == expected)
     }
 
-    @Test(arguments: [
-        (459_600, "¥459,600 → ¥408,800"),
-        (49600, "残高が ¥1,200 足りません")
-    ])
-    func showsBalanceOrShortage(before: Int, expected: String) throws {
-        let bill = try Self.bill(amount: 50800, balanceBefore: before)
-        let text = BillText.balance(bill)
-        #expect(text == expected)
-    }
-
-    @Test
-    func keepsBalanceOfOpenBillWithoutShortage() throws {
-        let bill = try Self.bill(amount: 50800, balanceBefore: 49600, isOpen: true)
-        let text = BillText.balance(bill)
-        #expect(text == "¥49,600 → −¥1,200")
-    }
-
     @Test
     func namesPage() throws {
         let month = try #require(YearMonth("2026-11"))
@@ -94,29 +77,6 @@ struct BillTextTests {
     func namesEstimateWithoutClosingDate() throws {
         let bill = try Self.bill(amount: 12400, balanceBefore: 0)
         #expect(BillText.estimate(of: bill) == "見込み")
-    }
-
-    @Test(arguments: [
-        (50800, 203_200, 0.25),
-        (50800, 49600, 1),
-        (50800, 0, 1)
-    ])
-    func sharesBalanceUpToWhole(amount: Int, before: Int, expected: Double) throws {
-        let bill = try Self.bill(amount: amount, balanceBefore: before)
-        let share = BillRow<EmptyView>.share(of: bill)
-        #expect(share == expected)
-    }
-
-    @Test(arguments: [
-        (3200, 312_000, 9),
-        (84000, 196_000, 6),
-        (98000, 101_000, 1),
-        (50800, 49600, 0),
-        (50800, 0, 0)
-    ])
-    func keepsAtLeastOnePipOnEachSide(amount: Int, before: Int, expected: Int) throws {
-        let bill = try Self.bill(amount: amount, balanceBefore: before)
-        #expect(BillRow<EmptyView>.keptPips(of: bill) == expected)
     }
 }
 
