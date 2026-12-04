@@ -129,7 +129,7 @@ extension WidgetGuideStage {
 
     var remainingDial: some View {
         ZStack(alignment: .bottom) {
-            HalfDial(progress: 0.62)
+            HalfDial(progress: 0.62, scale: .compact)
 
             AmountText(
                 FeatureArtSample.remaining,

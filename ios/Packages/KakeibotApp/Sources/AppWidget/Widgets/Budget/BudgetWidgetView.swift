@@ -169,7 +169,8 @@ private extension BudgetWidgetView {
         return ZStack(alignment: .bottom) {
             HalfDial(
                 progress: usage?.progress,
-                tint: usage?.tint ?? Palette.accent
+                tint: usage?.tint ?? Palette.accent,
+                scale: .compact
             )
 
             Text(amount(of: summary))

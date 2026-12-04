@@ -65,7 +65,7 @@ private extension WhatsNewCarryoverScene {
                 .foregroundStyle(Palette.subtext)
 
             ZStack(alignment: .bottom) {
-                HalfDial(progress: 0.84)
+                HalfDial(progress: 0.84, scale: .compact)
 
                 AmountText(
                     FeatureArtSample.carryover,

@@ -25,7 +25,9 @@ private extension HomeView {
                 progress: dialProgress,
                 tint: dialTint,
                 reserved: dialReserved,
-                pace: dialPace
+                reservedTint: dialReservedTint,
+                days: dialDays,
+                passedDays: dialPassedDays
             )
 
             VStack(spacing: 2) {
@@ -299,17 +301,27 @@ private extension HomeView {
         return Double(model.output.upcomingRecurringExpense) / Double(usage.budget)
     }
 
-    var dialPace: Double? {
+    var dialReservedTint: Color? {
+        guard let free = freeAmount,
+              free < 0 else {
+            return nil
+        }
+
+        return Palette.rose
+    }
+
+    var dialDays: Int {
+        let period = model.output.period
+        return period.lowerBound.days(until: period.upperBound) + 1
+    }
+
+    var dialPassedDays: Int? {
         guard model.output.budgetUsage != nil,
               !model.input.list.isFailed else {
             return nil
         }
 
-        let period = model.output.period
-        let length = period.lowerBound.days(until: period.upperBound) + 1
-        let passed = period.lowerBound.days(until: model.input.today) + 1
-
-        return Double(passed) / Double(length)
+        return model.output.period.lowerBound.days(until: model.input.today) + 1
     }
 
     var dialTint: Color {
