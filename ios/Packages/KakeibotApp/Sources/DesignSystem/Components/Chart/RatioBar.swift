@@ -22,13 +22,8 @@ public struct RatioBar: View {
                     .fill(Palette.line)
 
                 Capsule()
-                    .fill(tint)
-                    .overlay {
-                        Capsule()
-                            .fill(Self.sheen)
-                    }
+                    .fill(fill)
                     .frame(width: fillWidth(in: proxy.size.width))
-                    .shadow(color: tint.opacity(.muted), radius: 3, y: 1)
             }
         }
         .frame(height: height)
@@ -49,6 +44,14 @@ public extension RatioBar {
 }
 
 private extension RatioBar {
+    var fill: LinearGradient {
+        LinearGradient(
+            colors: [tint.opacity(.medium), tint.opacity(.strong)],
+            startPoint: .leading,
+            endPoint: .trailing
+        )
+    }
+
     var clamped: Double {
         min(max(progress, 0), 1)
     }
