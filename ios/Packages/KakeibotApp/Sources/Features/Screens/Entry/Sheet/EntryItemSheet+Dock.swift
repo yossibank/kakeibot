@@ -356,7 +356,6 @@ extension EntryItemSheet {
 
 private extension EntryItemSheet {
     static let taxRates: [EntryItem.TaxRate?] = [nil, .reduced, .standard]
-
     static let goWidth: CGFloat = 72
 
     static var slotWash: LinearGradient {
