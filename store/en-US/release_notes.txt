@@ -1,9 +1,9 @@
-・Four new fonts: textbook, bold Mincho, bold Gothic and kana Mincho. Handwriting and these four download when you choose them.
-・More icons for food, gadgets, health and money.
-・Light theme colors are easier on the eyes.
-・The entry sheet now shows what to enter above the keypad.
-・Memo suggestions narrow as you type and match kanji memos by their reading.
-・Calendar amounts stay on fixed lines, even with many digits.
-・Custom themes have more colors to choose from.
-・The contact form now fills in your device model.
-・Fixed an issue where records could fail to come back after undoing a delete or syncing.
+・Receipt items are rebuilt: type each name and amount in one input bar above the keyboard.
+・The receipt stays still while you add items, so you can check the total and count as you go.
+・Upcoming recurring costs now sit together in one card you can open and close in the records list.
+・Planned recurring costs that are not recorded yet have a dashed outline.
+・The home dial's ticks show the days in the period and where today falls.
+・The review now includes income and spending for the latest period.
+・Charts and bars use calmer colors.
+・The detailed card bill view now reads like a ledger.
+・Fixed an issue where card bill amounts left out planned recurring costs.
