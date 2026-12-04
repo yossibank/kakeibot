@@ -242,7 +242,7 @@ private extension BillRow {
                     color: isShort ? Palette.rose : Palette.accentStrong
                 )
                 .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .minimumScaleFactor(0.8)
             }
         }
         .padding(.top, 4)
