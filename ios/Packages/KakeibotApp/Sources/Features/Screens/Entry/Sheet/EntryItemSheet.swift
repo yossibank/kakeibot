@@ -47,10 +47,8 @@ struct EntryItemSheet: View {
         .task(id: focusKey) {
             followStep()
         }
-        .onChange(of: layout.overlap) { _, height in
-            if height >= Self.minPadHeight {
-                layout.keyboardHeight = height
-            }
+        .onChange(of: layout.overlap) { old, height in
+            followKeyboard(from: old, to: height)
         }
     }
 }
@@ -113,6 +111,10 @@ extension EntryItemSheet {
     var amountPadHeight: CGFloat {
         let needed = Self.priceHeight + Self.priceGap + Self.minPadHeight
         return max(padHeight, needed)
+    }
+
+    var slotShape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: corner.radius(12))
     }
 
     var doneShape: RoundedRectangle {
