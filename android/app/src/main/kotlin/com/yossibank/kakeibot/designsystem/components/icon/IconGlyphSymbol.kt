@@ -349,4 +349,32 @@ val Icon.Glyph.symbol: Int
         Icon.Glyph.meditation -> R.drawable.ic_glyph_meditation
         Icon.Glyph.stretch -> R.drawable.ic_glyph_stretch
         Icon.Glyph.sleep -> R.drawable.ic_glyph_sleep
+        Icon.Glyph.child -> R.drawable.ic_glyph_child
+        Icon.Glyph.carseat -> R.drawable.ic_glyph_carseat
+        Icon.Glyph.abc -> R.drawable.ic_glyph_abc
+        Icon.Glyph.bedtime -> R.drawable.ic_glyph_bedtime
+        Icon.Glyph.play -> R.drawable.ic_glyph_play
+        Icon.Glyph.clap -> R.drawable.ic_glyph_clap
+        Icon.Glyph.magic -> R.drawable.ic_glyph_magic
+        Icon.Glyph.rainbow -> R.drawable.ic_glyph_rainbow
+        Icon.Glyph.burst -> R.drawable.ic_glyph_burst
+        Icon.Glyph.peace -> R.drawable.ic_glyph_peace
+        Icon.Glyph.wave -> R.drawable.ic_glyph_wave
+        Icon.Glyph.fossil -> R.drawable.ic_glyph_fossil
+        Icon.Glyph.atom -> R.drawable.ic_glyph_atom
+        Icon.Glyph.tornado -> R.drawable.ic_glyph_tornado
+        Icon.Glyph.arcade -> R.drawable.ic_glyph_arcade
+        Icon.Glyph.dpad -> R.drawable.ic_glyph_dpad
+        Icon.Glyph.joystick -> R.drawable.ic_glyph_joystick
+        Icon.Glyph.handheld -> R.drawable.ic_glyph_handheld
+        Icon.Glyph.spade -> R.drawable.ic_glyph_spade
+        Icon.Glyph.heart -> R.drawable.ic_glyph_heart
+        Icon.Glyph.die -> R.drawable.ic_glyph_die
+        Icon.Glyph.boardgame -> R.drawable.ic_glyph_boardgame
+        Icon.Glyph.cube -> R.drawable.ic_glyph_cube
+        Icon.Glyph.vr -> R.drawable.ic_glyph_vr
+        Icon.Glyph.scope -> R.drawable.ic_glyph_scope
+        Icon.Glyph.archery -> R.drawable.ic_glyph_archery
+        Icon.Glyph.versus -> R.drawable.ic_glyph_versus
+        Icon.Glyph.jigsaw -> R.drawable.ic_glyph_jigsaw
     }

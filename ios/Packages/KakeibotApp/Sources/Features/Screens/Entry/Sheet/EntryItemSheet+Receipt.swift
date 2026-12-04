@@ -8,7 +8,7 @@ extension EntryItemSheet {
         VStack(spacing: 12) {
             storeHeader
 
-            linesScroll
+            receiptLines
 
             if items.output.showsBreakdown {
                 breakdown
@@ -17,11 +17,6 @@ extension EntryItemSheet {
             EntryReceiptRule(style: .double)
 
             totalLine
-
-            if !isInputting {
-                barcode
-                    .padding(.top, 8)
-            }
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 24)
@@ -74,8 +69,8 @@ private extension EntryItemSheet {
                 hairline
 
                 Text(dateText)
-                    .sansFont(.caption, weight: .medium)
-                    .tracking(2)
+                    .textFont(.caption, weight: .medium)
+                    .tracking(1)
                     .monospacedDigit()
                     .foregroundStyle(Palette.accent)
                     .fixedSize()
@@ -89,32 +84,6 @@ private extension EntryItemSheet {
         Rectangle()
             .fill(Palette.outline)
             .frame(height: 1)
-    }
-
-    var linesScroll: some View {
-        ScrollViewReader { proxy in
-            ScrollView {
-                receiptLines
-                    .padding(.horizontal, Self.linesInset)
-                    .padding(.vertical, 8)
-                    .onGeometryChange(for: CGFloat.self) { proxy in
-                        proxy.size.height
-                    } action: { height in
-                        layout.linesHeight = height
-                    }
-            }
-            .frame(maxHeight: layout.linesHeight)
-            .padding(.horizontal, -Self.linesInset)
-            .defaultScrollAnchor(isInputting ? .bottom : .top)
-            .scrollBounceBehavior(.basedOnSize)
-            .scrollIndicators(.hidden)
-            .scrollDismissesKeyboard(isInputting ? .never : .interactively)
-            .onOutcome(items.state.outcome) { target in
-                withAnimation(.snappy) {
-                    proxy.scrollTo(items.output.lineId(of: target))
-                }
-            }
-        }
     }
 
     var totalLine: some View {
@@ -169,32 +138,8 @@ private extension EntryItemSheet {
         }
         .buttonStyle(.plain)
     }
-
-    var barcode: some View {
-        VStack(spacing: 4) {
-            HStack(alignment: .bottom, spacing: 2) {
-                ForEach(Array(Self.bars.enumerated()), id: \.offset) { _, width in
-                    Rectangle()
-                        .fill(Palette.text.opacity(.medium))
-                        .frame(width: width, height: 24)
-                }
-            }
-
-            Text("THANK YOU")
-                .sansFont(.micro, weight: .medium)
-                .tracking(4)
-                .foregroundStyle(Palette.subtext)
-        }
-        .frame(maxWidth: .infinity)
-    }
 }
 
 private extension EntryItemSheet {
     static let storeInset: CGFloat = 36
-    static let linesInset: CGFloat = 12
-
-    static let bars: [CGFloat] = [
-        2, 1, 3, 1, 1, 2, 4, 1, 2, 1, 3, 2, 1, 1, 4, 2, 1,
-        3, 1, 2, 2, 1, 4, 1, 3, 1, 2, 1, 1, 3, 2, 4, 1, 2
-    ]
 }

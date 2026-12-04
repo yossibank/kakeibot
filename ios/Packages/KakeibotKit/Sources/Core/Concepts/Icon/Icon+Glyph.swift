@@ -342,6 +342,34 @@ public extension Icon {
         case meditation
         case stretch
         case sleep
+        case child
+        case carseat
+        case abc
+        case bedtime
+        case play
+        case clap
+        case magic
+        case rainbow
+        case burst
+        case peace
+        case wave
+        case fossil
+        case atom
+        case tornado
+        case arcade
+        case dpad
+        case joystick
+        case handheld
+        case spade
+        case heart
+        case die
+        case boardgame
+        case cube
+        case vr
+        case scope
+        case archery
+        case versus
+        case jigsaw
 
         public init(known rawValue: String) {
             self = Self(rawValue: rawValue) ?? .other

@@ -39,14 +39,6 @@ extension EntryItemSheet {
         .padding(.horizontal, 16)
         .padding(.top, 16)
         .padding(.bottom, 8)
-        .background {
-            UnevenRoundedRectangle(
-                topLeadingRadius: corner.radius(24),
-                topTrailingRadius: corner.radius(24)
-            )
-            .fill(Palette.paper)
-            .shadow(color: Palette.shadow.opacity(0.5), radius: 14, y: -3)
-        }
         .overlay(alignment: .top) {
             Capsule()
                 .fill(Palette.gold)
@@ -250,7 +242,7 @@ extension EntryItemSheet {
                     items.toggleDiscount()
                 }
             ],
-            keyHeight: CompactKeypad.keyHeight(filling: padHeight - Self.padBottom)
+            keyHeight: CompactKeypad.keyHeight(filling: padHeight - Self.padBottom - bottomInset)
         ) { key in
             items.press(key)
         }

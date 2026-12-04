@@ -4,7 +4,7 @@ public struct ReviewBalanceTrend: Hashable, Sendable {
     public init(
         entries: [Entry],
         period: ReviewPeriod,
-        count: Int = 6
+        count: Int = 5
     ) {
         let all = (0..<count).reversed().map { offset in
             let target = period.adding(-offset)

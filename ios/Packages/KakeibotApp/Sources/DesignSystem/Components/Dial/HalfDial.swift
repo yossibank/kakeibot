@@ -4,152 +4,176 @@ public struct HalfDial: View {
     let progress: Double?
     let tint: Color
     let reserved: Double
-    let pace: Double?
-    let steps: Int
+    let reservedTint: Color?
+    let days: Int
+    let passedDays: Int?
+    let scale: Scale
 
     public init(
         progress: Double? = nil,
         tint: Color = Palette.accent,
         reserved: Double = 0,
-        pace: Double? = nil,
-        steps: Int = 30
+        reservedTint: Color? = nil,
+        days: Int = 30,
+        passedDays: Int? = nil,
+        scale: Scale = .regular
     ) {
         self.progress = progress
         self.tint = tint
         self.reserved = reserved
-        self.pace = pace
-        self.steps = max(steps, 1)
+        self.reservedTint = reservedTint
+        self.days = max(days, 1)
+        self.passedDays = passedDays
+        self.scale = scale
     }
 
     public var body: some View {
         ZStack {
-            HalfArc(progress: 1)
-                .stroke(Palette.line, style: StrokeStyle(lineWidth: Self.width, lineCap: .round))
+            arc(to: 1)
+                .stroke(Palette.line, style: stroke)
 
-            scale
+            if let progress {
+                arcs(spent: min(max(progress, 0), 1))
+            }
+
+            ticks
         }
         .aspectRatio(2, contentMode: .fit)
-        .overlay {
-            if let pace {
-                paceMark(pace)
-            }
-        }
+    }
+}
+
+public extension HalfDial {
+    enum Scale: Sendable {
+        case regular
+        case compact
     }
 }
 
 private extension HalfDial {
-    var scale: some View {
-        ZStack {
-            if let progress {
-                let clamped = min(max(progress, 0), 1)
+    @ViewBuilder
+    var ticks: some View {
+        if let passedDays {
+            let passed = min(max(passedDays, 0), days)
 
-                if reserved > 0 {
-                    HalfArc(progress: min(clamped + reserved, 1), start: clamped)
+            HalfTicks(inset: scale.tickInset, count: days, range: passed..<days, length: scale.tick)
+                .stroke(
+                    Palette.accent.opacity(.soft),
+                    style: StrokeStyle(lineWidth: 1.2, lineCap: .round)
+                )
+
+            HalfTicks(
+                inset: scale.tickInset,
+                count: days,
+                range: 0..<max(passed - 1, 0),
+                length: scale.tick
+            )
+            .stroke(Palette.accentStrong, style: StrokeStyle(lineWidth: 1.8, lineCap: .round))
+
+            if passed > 0 {
+                HalfTicks(
+                    inset: scale.tickInset,
+                    count: days,
+                    range: (passed - 1)..<passed,
+                    length: scale.todayTick
+                )
+                .stroke(
+                    Palette.accentStrong,
+                    style: StrokeStyle(lineWidth: 2.5, lineCap: .round)
+                )
+                .shadow(color: Palette.glow, radius: 4)
+            }
+        } else {
+            HalfTicks(inset: scale.tickInset, count: days, range: 0..<days, length: scale.tick)
+                .stroke(
+                    Palette.accent.opacity(.medium),
+                    style: StrokeStyle(lineWidth: 1.2, lineCap: .round)
+                )
+        }
+    }
+
+    @ViewBuilder
+    func arcs(spent: Double) -> some View {
+        if reserved > 0 {
+            ZStack {
+                arc(from: spent, to: min(spent + reserved, 1))
+                    .stroke((reservedTint ?? tint).opacity(.muted), style: stroke)
+
+                if spent > 0 {
+                    arc(to: spent)
                         .stroke(
-                            tint.opacity(.muted),
-                            style: StrokeStyle(lineWidth: Self.width, dash: [2, 3])
+                            Color.black,
+                            style: StrokeStyle(
+                                lineWidth: scale.width + Self.gap * 2,
+                                lineCap: .round
+                            )
                         )
+                        .blendMode(.destinationOut)
                 }
-
-                HalfArc(progress: clamped)
-                    .stroke(
-                        LinearGradient(
-                            colors: [tint.opacity(.medium), tint],
-                            startPoint: .leading,
-                            endPoint: .trailing
-                        ),
-                        style: StrokeStyle(lineWidth: Self.width, lineCap: .round)
-                    )
-                    .shadow(color: tint.opacity(.muted), radius: 6, y: 2)
             }
-
-            ticks(through: passedSteps)
-
-            ticks(from: passedSteps + 1)
-                .opacity(pace == nil ? 1 : Emphasis.muted.rawValue)
+            .compositingGroup()
         }
-    }
 
-    func ticks(
-        from first: Int = 0,
-        through last: Int? = nil
-    ) -> some View {
-        let range = first...max(last ?? steps, first)
-        let minor = (0...steps).filter(range.contains)
-        let major = majorSteps.filter(range.contains)
-
-        return ZStack {
-            HalfTicks(count: steps, indices: minor, length: 6, inset: 20)
-                .stroke(Palette.accent.opacity(.medium), lineWidth: 0.7)
-
-            HalfTicks(count: steps, indices: major, length: 12, inset: 20)
-                .stroke(Palette.accent, lineWidth: 1.4)
-        }
-    }
-
-    func paceMark(_ pace: Double) -> some View {
-        GeometryReader { proxy in
-            let angle = CGFloat.pi + CGFloat(min(max(pace, 0), 1)) * .pi
-            let center = CGPoint(x: proxy.size.width / 2, y: proxy.size.height)
-            let radius = min(proxy.size.width / 2, proxy.size.height) - Self.width / 2
-
-            Path { path in
-                path.move(to: Self.point(from: center, at: angle, radius: radius - Self.needle))
-                path.addLine(to: Self.point(from: center, at: angle, radius: radius + Self.needle))
-            }
-            .stroke(Palette.text, style: StrokeStyle(lineWidth: 2, lineCap: .round))
+        if spent > 0 {
+            arc(to: spent)
+                .stroke(tint, style: stroke)
+                .overlay {
+                    arc(to: spent)
+                        .stroke(Self.sheen(to: spent), style: stroke)
+                }
+                .shadow(color: tint.opacity(.muted), radius: 3, y: 1)
         }
     }
 }
 
 private extension HalfDial {
-    static var width: CGFloat {
-        8
+    static let gap: CGFloat = 2
+
+    var stroke: StrokeStyle {
+        StrokeStyle(lineWidth: scale.width, lineCap: .round)
     }
 
-    static var needle: CGFloat {
-        10
+    static func sheen(to progress: Double) -> AngularGradient {
+        AngularGradient(
+            colors: [Color.white.opacity(.muted), Color.white.opacity(0)],
+            center: .bottom,
+            startAngle: .degrees(180),
+            endAngle: .degrees(180 + 180 * max(progress, 0.01))
+        )
     }
 
-    static var majorEvery: Int {
-        5
+    func arc(from start: Double = 0, to end: Double) -> HalfArc {
+        HalfArc(progress: end, start: start, inset: scale.width / 2)
+    }
+}
+
+extension HalfDial.Scale {
+    var width: CGFloat {
+        self == .regular ? 10 : 7
     }
 
-    var majorSteps: [Int] {
-        let inner = stride(from: 0, to: steps, by: Self.majorEvery).filter { step in
-            steps - step >= Self.majorEvery / 2 + 1
-        }
-
-        return inner + [steps]
+    var tick: CGFloat {
+        self == .regular ? 7 : 4
     }
 
-    var passedSteps: Int {
-        guard let pace else {
-            return steps
-        }
-
-        return Int((min(max(pace, 0), 1) * Double(steps)).rounded())
+    var todayTick: CGFloat {
+        self == .regular ? 13 : 8
     }
 
-    static func point(
-        from center: CGPoint,
-        at angle: CGFloat,
-        radius: CGFloat
-    ) -> CGPoint {
-        CGPoint(x: center.x + cos(angle) * radius, y: center.y + sin(angle) * radius)
+    var tickInset: CGFloat {
+        self == .regular ? 24 : 16
     }
 }
 
 private struct HalfArc {
     let progress: Double
-
-    var start: Double = 0
+    let start: Double
+    let inset: CGFloat
 }
 
 extension HalfArc: Shape {
     func path(in rect: CGRect) -> Path {
         let center = CGPoint(x: rect.midX, y: rect.maxY)
-        let radius = min(rect.width / 2, rect.height) - 4
+        let radius = min(rect.width / 2, rect.height) - inset
         let end = Angle.degrees(180 + 180 * progress)
 
         return Path { path in
@@ -165,10 +189,10 @@ extension HalfArc: Shape {
 }
 
 private struct HalfTicks {
-    let count: Int
-    let indices: [Int]
-    let length: CGFloat
     let inset: CGFloat
+    let count: Int
+    let range: Range<Int>
+    let length: CGFloat
 }
 
 extension HalfTicks {
@@ -190,8 +214,8 @@ extension HalfTicks: Shape {
         let inner = outer - length
 
         return Path { path in
-            for index in indices {
-                let angle = Double.pi + Double(index) / Double(count) * .pi
+            for index in range {
+                let angle = Double.pi + (Double(index) + 0.5) / Double(count) * .pi
                 let start = Self.point(from: center, at: angle, radius: inner)
                 let end = Self.point(from: center, at: angle, radius: outer)
 
@@ -207,7 +231,7 @@ extension HalfTicks: Shape {
         HalfDial()
             .frame(width: 290)
 
-        HalfDial(progress: 0.4, pace: 0.6, steps: 31)
+        HalfDial(progress: 0.4, reserved: 0.2, days: 31, passedDays: 18)
             .frame(width: 290)
     }
     .padding()

@@ -41,7 +41,7 @@ public extension EnvironmentValues {
 """
 helper.write_text(text, encoding="utf-8")
 
-sheet = sources / "Features" / "Screens" / "Entry" / "Sheet" / "EntryItemSheet+Receipt.swift"
+sheet = sources / "Features" / "Screens" / "Entry" / "Sheet" / "EntryItemSheet.swift"
 text = sheet.read_text(encoding="utf-8")
 text, count = re.subn(r"\.defaultScrollAnchor\(([^\n]+)\)\n", r".environment(\\.snapshotScrollAnchor, \1)\n", text)
 assert count == 1
