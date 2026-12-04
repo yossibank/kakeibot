@@ -197,11 +197,14 @@ private extension BillRow {
     var balanceBlock: some View {
         VStack(spacing: 4) {
             HStack(alignment: .firstTextBaseline) {
-                Text(BillText.outlook(of: source))
-                    .textFont(.caption2, weight: .semibold)
-                    .tracking(1)
-                    .foregroundStyle(Palette.accent)
-                    .lineLimit(1)
+                ViewThatFits(in: .horizontal) {
+                    Text(BillText.outlook(of: source))
+                    Text(BillText.outlook)
+                }
+                .textFont(.caption2, weight: .semibold)
+                .tracking(1)
+                .foregroundStyle(Palette.accent)
+                .lineLimit(1)
 
                 Spacer(minLength: 8)
 
@@ -229,6 +232,7 @@ private extension BillRow {
                 Text(isShort ? "不足" : "引き落とし後")
                     .textFont(.caption, weight: .semibold)
                     .foregroundStyle(isShort ? Palette.rose : Palette.text)
+                    .fixedSize()
 
                 Spacer(minLength: 8)
 
@@ -238,7 +242,7 @@ private extension BillRow {
                     color: isShort ? Palette.rose : Palette.accentStrong
                 )
                 .lineLimit(1)
-                .fixedSize()
+                .minimumScaleFactor(0.7)
             }
         }
         .padding(.top, 4)

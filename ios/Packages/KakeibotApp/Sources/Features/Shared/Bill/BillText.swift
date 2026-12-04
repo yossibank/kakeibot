@@ -5,6 +5,7 @@ import FeatureModels
 enum BillText {
     static let estimate = "見込み"
     static let settled = "確定"
+    static let outlook = "残高の見込み"
 
     static func days(
         until date: LocalDate,
@@ -22,7 +23,7 @@ enum BillText {
     }
 
     static func outlook(of name: String?) -> String {
-        "\(name ?? "口座")の残高の見込み"
+        "\(name ?? "口座")の\(outlook)"
     }
 
     static func source(_ name: String?) -> String {
