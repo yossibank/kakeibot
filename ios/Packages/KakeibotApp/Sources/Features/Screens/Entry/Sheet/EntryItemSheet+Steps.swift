@@ -28,10 +28,6 @@ extension EntryItemSheet {
             return
         }
 
-        guard focus != .name else {
-            return
-        }
-
-        items.callKeyboard()
+        focus = .name
     }
 }

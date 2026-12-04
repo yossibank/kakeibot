@@ -87,10 +87,6 @@ public extension EntryItemModel {
         state.presented.step = .name
     }
 
-    func callKeyboard() {
-        state.presented.keyboardRound += 1
-    }
-
     func finish(in entry: EntryModel) -> Bool {
         guard !output.hasUnfinishedDraft else {
             state.presented.overlay.show(.discard)
