@@ -6,7 +6,7 @@ public extension View {
     }
 }
 
-private struct KeyboardOverlapReader: ViewModifier {
+struct KeyboardOverlapReader: ViewModifier {
     @State private var frame: CGRect = .zero
     @State private var keyboardTop: CGFloat?
 
@@ -28,17 +28,22 @@ private struct KeyboardOverlapReader: ViewModifier {
     }
 }
 
+extension KeyboardOverlapReader {
+    nonisolated static func overlap(
+        for frame: CGRect,
+        keyboardTop: CGFloat
+    ) -> CGFloat {
+        max(0, frame.maxY - keyboardTop)
+    }
+}
+
 private extension KeyboardOverlapReader {
     static var keyboardChange: Notification.Name {
         UIResponder.keyboardWillChangeFrameNotification
     }
 
     var overlap: CGFloat {
-        guard let keyboardTop else {
-            return 0
-        }
-
-        return max(0, frame.maxY - keyboardTop)
+        keyboardTop.map { Self.overlap(for: frame, keyboardTop: $0) } ?? 0
     }
 
     func follow(_ note: Notification) {
