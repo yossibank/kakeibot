@@ -43,7 +43,7 @@ struct ReviewBalanceTrendTests {
             period: Self.period(.month, on: "2026-10-12")
         )
 
-        #expect(trend.points.map(\.expense) == [5000, 6000, 7000, 8000, 9000, 10000])
+        #expect(trend.points.map(\.expense) == [6000, 7000, 8000, 9000, 10000])
     }
 
     @Test

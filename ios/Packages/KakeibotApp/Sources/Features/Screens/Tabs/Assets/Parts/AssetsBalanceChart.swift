@@ -57,10 +57,6 @@ private extension AssetsBalanceChart {
                 : []
 
             ZStack {
-                if points.indices.contains(shownIndex) {
-                    band(at: points[shownIndex], in: proxy.size)
-                }
-
                 grid(in: proxy.size)
 
                 lines(points, netWorthPoints: netWorthPoints, in: proxy.size)
@@ -104,20 +100,6 @@ private extension AssetsBalanceChart {
                 .buttonStyle(.plain)
             }
         }
-    }
-
-    func band(
-        at point: CGPoint,
-        in size: CGSize
-    ) -> some View {
-        LinearGradient(
-            colors: [Palette.lit.opacity(.soft), Palette.lit.opacity(0)],
-            startPoint: .top,
-            endPoint: .bottom
-        )
-        .frame(width: step(in: size))
-        .clipShape(.rect(cornerRadius: 12))
-        .position(x: point.x, y: size.height / 2)
     }
 
     func lines(

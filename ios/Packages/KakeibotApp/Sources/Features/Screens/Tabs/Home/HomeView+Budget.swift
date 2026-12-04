@@ -25,8 +25,7 @@ private extension HomeView {
                 progress: dialProgress,
                 tint: dialTint,
                 reserved: dialReserved,
-                pace: dialPace,
-                steps: dialDays
+                pace: dialPace
             )
 
             VStack(spacing: 2) {
@@ -307,14 +306,10 @@ private extension HomeView {
         }
 
         let period = model.output.period
+        let length = period.lowerBound.days(until: period.upperBound) + 1
         let passed = period.lowerBound.days(until: model.input.today) + 1
 
-        return Double(passed) / Double(dialDays)
-    }
-
-    var dialDays: Int {
-        let period = model.output.period
-        return period.lowerBound.days(until: period.upperBound) + 1
+        return Double(passed) / Double(length)
     }
 
     var dialTint: Color {
