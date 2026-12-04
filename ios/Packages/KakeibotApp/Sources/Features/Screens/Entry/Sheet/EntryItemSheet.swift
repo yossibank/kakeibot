@@ -214,6 +214,8 @@ private extension EntryItemSheet {
         ScrollViewReader { proxy in
             ScrollView {
                 receipt
+                    .contentShape(Rectangle())
+                    .onTapGesture {}
                     .padding(.horizontal, 20)
                     .padding(.vertical, 16)
             }
