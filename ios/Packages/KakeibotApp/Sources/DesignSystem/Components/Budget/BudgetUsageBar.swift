@@ -22,18 +22,13 @@ private extension BudgetUsageBar {
         GeometryReader { proxy in
             HStack(spacing: 2) {
                 Rectangle()
-                    .fill(Palette.accent)
-                    .overlay {
-                        Rectangle()
-                            .fill(RatioBar.sheen)
-                    }
+                    .fill(RatioBar.fill(of: Palette.accent))
                     .frame(width: proxy.size.width * budgetRatio)
 
                 Rectangle()
-                    .fill(Palette.rose)
+                    .fill(RatioBar.fill(of: Palette.rose))
             }
             .clipShape(Capsule())
-            .shadow(color: Palette.rose.opacity(.muted), radius: 3, y: 1)
         }
         .frame(height: RatioBar.standardHeight)
     }

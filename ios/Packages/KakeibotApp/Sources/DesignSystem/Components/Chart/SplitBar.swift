@@ -10,7 +10,7 @@ public struct SplitBar: View {
         _ ratio: Double,
         leading: Color,
         trailing: Color,
-        height: CGFloat = 8
+        height: CGFloat = RatioBar.standardHeight
     ) {
         self.ratio = ratio
         self.leading = leading
@@ -23,7 +23,7 @@ public struct SplitBar: View {
             HStack(spacing: Self.gap) {
                 if clamped > 0 {
                     Capsule()
-                        .fill(leading)
+                        .fill(RatioBar.fill(of: leading))
                         .frame(width: width(in: proxy.size.width))
                 }
 

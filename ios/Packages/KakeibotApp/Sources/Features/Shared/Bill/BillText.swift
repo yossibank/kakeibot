@@ -57,15 +57,4 @@ enum BillText {
 
         return "\(estimate) · \(closing.monthDayText) 締め"
     }
-
-    static func balance(_ bill: CardBill) -> String {
-        guard bill.shortage == 0 || bill.isOpen else {
-            return shortage(bill.shortage)
-        }
-
-        let before = Yen.text(bill.balanceBefore)
-        let after = Yen.text(bill.balanceAfter)
-
-        return "\(before) → \(after)"
-    }
 }

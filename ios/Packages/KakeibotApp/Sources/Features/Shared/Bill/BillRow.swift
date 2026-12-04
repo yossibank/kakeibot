@@ -64,35 +64,6 @@ extension BillRow where Moves == EmptyView {
     }
 }
 
-extension BillRow {
-    nonisolated static var pipCount: Int {
-        10
-    }
-
-    nonisolated static func share(of bill: CardBill) -> Double {
-        guard bill.balanceBefore > 0 else {
-            return 1
-        }
-
-        let share = Double(bill.amount) / Double(bill.balanceBefore)
-
-        return min(share, 1)
-    }
-
-    nonisolated static func keptPips(of bill: CardBill) -> Int {
-        let share = share(of: bill)
-
-        guard share < 1 else {
-            return 0
-        }
-
-        let rounded = Int((share * Double(pipCount)).rounded())
-        let taken = min(max(rounded, bill.amount > 0 ? 1 : 0), pipCount - 1)
-
-        return pipCount - taken
-    }
-}
-
 private extension BillRow {
     var compact: some View {
         HStack(spacing: 12) {
@@ -161,26 +132,7 @@ private extension BillRow {
                     }
                 }
 
-                balanceBar
-
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text(BillText.source(source))
-                            .sharedTextScale()
-
-                        Spacer(minLength: 8)
-
-                        Text(daysText)
-                            .foregroundStyle(Palette.accent)
-                    }
-
-                    Text(BillText.balance(bill))
-                        .monospacedDigit()
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                }
-                .textFont(.caption2)
-                .foregroundStyle(balanceColor)
+                balanceBlock
             }
         }
         .padding(12)
@@ -242,19 +194,83 @@ private extension BillRow {
             .minimumScaleFactor(0.8)
     }
 
-    var balanceBar: some View {
+    var balanceBlock: some View {
         VStack(spacing: 4) {
-            PipBar(filled: Self.keptPips(of: bill), tint: balanceColor)
-
-            HStack {
-                Text("残る")
+            HStack(alignment: .firstTextBaseline) {
+                Text(BillText.source(source))
+                    .textFont(.caption2, weight: .semibold)
+                    .tracking(1)
+                    .foregroundStyle(Palette.accent)
+                    .lineLimit(1)
 
                 Spacer(minLength: 8)
 
-                Text("引き落とし")
+                Text(daysText)
+                    .textFont(.caption2, weight: .semibold)
+                    .foregroundStyle(balanceColor)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 2)
+                    .background(Palette.lit.opacity(.subtle), in: .capsule)
+                    .fixedSize()
             }
-            .textFont(size: .micro)
-            .foregroundStyle(Palette.hint)
+
+            VStack(spacing: 4) {
+                ledgerLine("今の残高", amount: bill.balanceBefore)
+                ledgerLine("引き落とし", amount: -bill.amount)
+            }
+
+            VStack(spacing: 2) {
+                ledgerRule
+                ledgerRule
+            }
+            .padding(.vertical, 2)
+
+            HStack(alignment: .firstTextBaseline) {
+                Text(isShort ? "不足" : "残る")
+                    .textFont(.caption, weight: .semibold)
+                    .foregroundStyle(isShort ? Palette.rose : Palette.text)
+
+                Spacer(minLength: 8)
+
+                AmountText(
+                    isShort ? bill.shortage : bill.balanceAfter,
+                    font: .style(.subheadline, weight: .bold),
+                    color: isShort ? Palette.rose : Palette.accentStrong
+                )
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            }
+        }
+        .padding(.top, 4)
+    }
+
+    var ledgerRule: some View {
+        Rectangle()
+            .fill(Palette.outline)
+            .frame(height: 0.75)
+    }
+
+    func ledgerLine(
+        _ title: String,
+        amount: Int
+    ) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text(title)
+                .textFont(.caption2)
+                .foregroundStyle(Palette.subtext)
+                .fixedSize()
+
+            Line()
+                .stroke(
+                    Palette.outline,
+                    style: StrokeStyle(lineWidth: 1, lineCap: .round, dash: [1, 4])
+                )
+                .frame(height: 1)
+                .alignmentGuide(.firstTextBaseline) { $0.height + 3 }
+
+            AmountText(amount, font: .style(.caption), color: Palette.text)
+                .lineLimit(1)
+                .fixedSize()
         }
     }
 
@@ -298,5 +314,14 @@ private extension BillRow {
 
     var daysText: String {
         BillText.days(until: bill.date, today: today)
+    }
+}
+
+private struct Line: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path { path in
+            path.move(to: CGPoint(x: rect.minX, y: rect.midY))
+            path.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
+        }
     }
 }

@@ -9,7 +9,7 @@ public struct DonutChart<ID: Hashable>: View {
 
     public init(
         _ slices: [Slice],
-        lineWidth: CGFloat = 22,
+        lineWidth: CGFloat = 16,
         onSelect: ((ID) -> Void)? = nil
     ) {
         self.slices = slices
@@ -38,10 +38,9 @@ public struct DonutChart<ID: Hashable>: View {
                             to: segment.end
                         )
                         .stroke(
-                            segment.color.gradient,
+                            segment.color.opacity(.strong),
                             style: StrokeStyle(lineWidth: width, lineCap: .butt)
                         )
-                        .shadow(color: segment.color.opacity(.muted), radius: 4, y: 2)
                         .glow(glow.opacity(0.7), radius: 8)
                         .rotationEffect(.degrees(-90))
                 }
