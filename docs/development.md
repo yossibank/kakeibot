@@ -127,3 +127,5 @@ App Store に送る前に、TestFlight のビルドを実機に入れて、キ�
 
 > [!IMPORTANT]
 > シミュレーターで入力の画面を確かめる時は、画面のキーボードを出す。DeviceHub の「Device → Keyboard」を開く。「Toggle Software Keyboard」を押す。
+>
+> 文字を送る操作（`axe type` や Mac のキーボードでの入力）をすると、画面のキーボードは引っ込む。文字は、画面のキーを座標で押して入れる。引っ込んだ時は、端末を起動し直す。

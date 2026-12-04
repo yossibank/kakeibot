@@ -93,11 +93,7 @@ extension EntryItemSheet {
     }
 
     var focusKey: [Int] {
-        [
-            items.state.presented.step.rawValue,
-            isInputting ? 1 : 0,
-            items.state.presented.keyboardRound
-        ]
+        [items.state.presented.step.rawValue, isInputting ? 1 : 0]
     }
 
     var padHeight: CGFloat {
@@ -204,7 +200,8 @@ private extension EntryItemSheet {
                     .contentShape(Rectangle())
                     .onTapGesture {}
                     .padding(.horizontal, 20)
-                    .padding(.vertical, 16)
+                    .padding(.top, 24)
+                    .padding(.bottom, 16)
             }
             .defaultScrollAnchor(isInputting ? .bottom : .top)
             .scrollBounceBehavior(.basedOnSize)

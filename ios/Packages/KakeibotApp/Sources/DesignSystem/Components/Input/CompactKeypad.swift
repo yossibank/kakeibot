@@ -104,9 +104,10 @@ private extension CompactKeypad {
                 .sansFont(.headline, weight: .light)
                 .foregroundStyle(Palette.text)
                 .frame(maxWidth: .infinity, minHeight: sideKeyHeight)
+                .background(Palette.faint, in: shape)
                 .overlay {
                     shape
-                        .stroke(Palette.outline, lineWidth: 0.75)
+                        .strokeBorder(Palette.hairline, lineWidth: 1)
                 }
                 .contentShape(.rect)
         }
@@ -208,14 +209,14 @@ private extension CompactKeypad {
                 .minimumScaleFactor(0.8)
                 .frame(maxWidth: .infinity, minHeight: sideKeyHeight)
                 .background(
-                    accessory.isActive ? Palette.lit.opacity(.subtle) : Color.clear,
+                    accessory.isActive ? Palette.lit.opacity(.soft) : Palette.faint,
                     in: shape
                 )
                 .overlay {
                     shape
-                        .stroke(
-                            accessory.isActive ? Palette.accent : Palette.outline,
-                            lineWidth: 0.75
+                        .strokeBorder(
+                            accessory.isActive ? Palette.accent : Palette.hairline,
+                            lineWidth: 1
                         )
                 }
                 .contentShape(.rect)
