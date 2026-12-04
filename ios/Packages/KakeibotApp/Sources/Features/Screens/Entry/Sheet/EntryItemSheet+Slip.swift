@@ -26,8 +26,6 @@ extension EntryItemSheet {
 
                         keypad
                     }
-                } else if focus != .name {
-                    keyboardCall
                 }
             }
             .padding(.horizontal, 16)

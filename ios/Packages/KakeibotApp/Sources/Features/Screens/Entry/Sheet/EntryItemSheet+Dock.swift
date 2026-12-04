@@ -37,7 +37,7 @@ extension EntryItemSheet {
         }
         .padding(.horizontal, 16)
         .padding(.top, 16)
-        .padding(.bottom, 8)
+        .padding(.bottom, 16)
         .overlay(alignment: .top) {
             Capsule()
                 .fill(Palette.gold)
@@ -52,9 +52,9 @@ extension EntryItemSheet {
                 TextField(
                     "品名",
                     text: Bindable(items.state).fields.draft.name,
-                    prompt: Text("品名を入れる").foregroundStyle(Palette.hint)
+                    prompt: Text("品名を入れる").fontWeight(.regular).foregroundStyle(Palette.hint)
                 )
-                .textFont(.body, weight: .bold)
+                .textFont(.subheadline, weight: .bold)
                 .foregroundStyle(Palette.text)
                 .tint(Palette.accent)
                 .submitLabel(.next)
@@ -64,7 +64,7 @@ extension EntryItemSheet {
                 }
             } else {
                 Text(draft.trimmedName)
-                    .textFont(.body, weight: .bold)
+                    .textFont(.subheadline, weight: .bold)
                     .foregroundStyle(draft.isDiscount ? Palette.rose : Palette.text)
                     .lineLimit(1)
             }
@@ -80,7 +80,7 @@ extension EntryItemSheet {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     AmountText(
                         draft.unit.amount,
-                        font: .style(.headline, weight: .bold),
+                        font: .style(.subheadline, weight: .bold),
                         color: draft.isDiscount ? Palette.rose : Palette.text
                     )
                     .contentTransition(.numericText())
@@ -117,7 +117,7 @@ extension EntryItemSheet {
             }
         } label: {
             VStack(spacing: 4) {
-                Image(systemName: isNaming ? "arrow.right" : "plus")
+                Image(systemName: goSymbol)
                     .sansFont(.small, weight: .bold)
                     .frame(width: 24, height: 24)
                     .background(
@@ -178,97 +178,6 @@ extension EntryItemSheet {
         .scrollIndicators(.hidden)
         .frame(maxWidth: .infinity, alignment: .leading)
         .sideFade(edges: .trailing)
-    }
-
-    var priceRow: some View {
-        HStack(spacing: 8) {
-            taxChoice
-
-            Spacer(minLength: 0)
-
-            quantityStepper
-
-            if let editing = draft.editing {
-                RingButton(systemImage: "trash", style: .destructive, size: .small) {
-                    remove(editing.index)
-                }
-            }
-        }
-        .frame(height: Self.priceHeight)
-    }
-
-    var taxChoice: some View {
-        HStack(spacing: 2) {
-            ForEach(Self.taxRates, id: \.self) { rate in
-                let isSelected = rate == draft.taxRate
-
-                Button {
-                    items.setTaxRate(rate)
-                } label: {
-                    Text(Self.taxTitle(of: rate))
-                        .textFont(.caption, weight: .medium)
-                        .monospacedDigit()
-                        .foregroundStyle(isSelected ? Palette.accentStrong : Palette.subtext)
-                        .padding(.horizontal, 16)
-                        .frame(height: Self.priceHeight - 8)
-                        .background {
-                            if isSelected {
-                                innerShape
-                                    .fill(Palette.lit.opacity(.soft))
-                                    .overlay {
-                                        innerShape
-                                            .strokeBorder(
-                                                Palette.accent.opacity(.muted),
-                                                lineWidth: 0.75
-                                            )
-                                    }
-                            }
-                        }
-                        .contentShape(.rect)
-                }
-                .buttonStyle(.plain)
-            }
-        }
-        .padding(4)
-        .background(Palette.faint, in: slotShape)
-        .overlay {
-            slotShape
-                .strokeBorder(Palette.hairline, lineWidth: 1)
-        }
-    }
-
-    var quantityStepper: some View {
-        HStack(spacing: 0) {
-            stepButton("minus", step: -1, isEnabled: draft.quantityValue > 1)
-
-            Button {
-                items.select(.quantity)
-            } label: {
-                Text("\(draft.quantityValue)")
-                    .displayFont(style: .subheadline, weight: .bold)
-                    .monospacedDigit()
-                    .foregroundStyle(draft.target == .quantity
-                        ? Palette.accentStrong
-                        : Palette
-                            .text)
-                    .frame(minWidth: 32, minHeight: Self.priceHeight)
-                    .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-
-            stepButton("plus", step: 1, isEnabled: true)
-        }
-        .background(
-            draft.target == .quantity ? Palette.lit.opacity(.subtle) : Palette.faint,
-            in: slotShape
-        )
-        .overlay {
-            slotShape
-                .strokeBorder(
-                    draft.target == .quantity ? Palette.accent : Palette.hairline,
-                    lineWidth: 1
-                )
-        }
     }
 
     var keypad: some View {
@@ -334,28 +243,9 @@ extension EntryItemSheet {
         .contentShape(.rect)
         .animation(.snappy, value: isActive)
     }
-
-    func stepButton(
-        _ systemImage: String,
-        step: Int,
-        isEnabled: Bool
-    ) -> some View {
-        Button {
-            items.changeQuantity(by: step)
-        } label: {
-            Image(systemName: systemImage)
-                .sansFont(.small, weight: .semibold)
-                .foregroundStyle(isEnabled ? Palette.text : Palette.hint)
-                .frame(width: 40, height: Self.priceHeight)
-                .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .disabled(!isEnabled)
-    }
 }
 
 private extension EntryItemSheet {
-    static let taxRates: [EntryItem.TaxRate?] = [nil, .reduced, .standard]
     static let goWidth: CGFloat = 72
 
     static var slotWash: LinearGradient {
@@ -366,31 +256,23 @@ private extension EntryItemSheet {
         )
     }
 
-    var trackShape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(16))
+    var goSymbol: String {
+        if items.output.isNaming {
+            return "arrow.right"
+        }
+
+        return draft.editing == nil ? "plus" : "checkmark"
     }
 
-    var innerShape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(8))
+    var trackShape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: corner.radius(16))
     }
 
     var keypadHeight: CGFloat {
         amountPadHeight - Self.padBottom - Self.priceHeight - Self.priceGap
     }
 
-    var slotShape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(12))
-    }
-
     var suggestions: [String] {
         model.output.itemNameSuggestions(for: draft.name)
-    }
-
-    static func taxTitle(of rate: EntryItem.TaxRate?) -> String {
-        switch rate {
-        case nil: "税込"
-        case .reduced: "8%"
-        case .standard: "10%"
-        }
     }
 }
