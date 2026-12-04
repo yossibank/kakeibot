@@ -9,23 +9,34 @@ extension EntryItemSheet {
             startAdding()
         }
         .padding(.horizontal, 20)
-        .padding(.vertical, 8)
+        .padding(.top, 8)
+        .padding(.bottom, 8 + bottomInset)
     }
 
     var slip: some View {
         VStack(spacing: 0) {
             dock
 
-            Group {
-                if items.output.isNaming {
-                    keyboardCall
-                } else {
+            ZStack(alignment: .top) {
+                Color.clear
+
+                if !items.output.isNaming {
                     keypad
+                } else if focus != .name {
+                    keyboardCall
                 }
             }
             .padding(.horizontal, 16)
-            .frame(height: padHeight, alignment: .top)
-            .background(Palette.paper)
+            .frame(height: padHeight)
+        }
+        .background {
+            UnevenRoundedRectangle(
+                topLeadingRadius: corner.radius(24),
+                topTrailingRadius: corner.radius(24)
+            )
+            .fill(Palette.paper)
+            .shadow(color: Palette.shadow.opacity(0.5), radius: 14, y: -3)
+            .ignoresSafeArea(edges: .bottom)
         }
     }
 

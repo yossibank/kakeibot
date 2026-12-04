@@ -22,14 +22,25 @@ struct EntryItemSheet: View {
             } action: { height in
                 layout.safeHeight = height
             }
-            .overlay {
-                content
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                proxy.safeAreaInsets.bottom
+            } action: { inset in
+                layout.bottomInset = min(layout.bottomInset ?? inset, inset)
+            }
+            .background {
+                Color.clear
+                    .ignoresSafeArea(.keyboard)
+                    .ignoresSafeArea(.container, edges: .bottom)
                     .onGeometryChange(for: CGFloat.self) { proxy in
                         proxy.size.height
                     } action: { height in
                         layout.fullHeight = height
                     }
+            }
+            .overlay {
+                content
                     .ignoresSafeArea(.keyboard)
+                    .ignoresSafeArea(.container, edges: .bottom)
             }
             .overlay {
                 if items.state.presented.overlay.isShowing(.help) {
@@ -69,7 +80,7 @@ extension EntryItemSheet {
         var safeHeight: CGFloat = 0
         var fullHeight: CGFloat = 0
         var keyboardHeight: CGFloat?
-        var linesHeight: CGFloat?
+        var bottomInset: CGFloat?
     }
 
     enum Field: Hashable {
@@ -89,7 +100,6 @@ extension EntryItemSheet {
     static let defaultPadHeight: CGFloat = 300
     static let padBottom: CGFloat = 8
     static let minPadHeight = CompactKeypad.minHeight + padBottom
-    static let weekdayMarks = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
 
     static let taxModeOptions: [CapsulePicker<Bool>.Option] = [
         .init("外税", value: false),
@@ -116,8 +126,12 @@ extension EntryItemSheet {
         layout.fullHeight - layout.safeHeight
     }
 
+    var bottomInset: CGFloat {
+        layout.bottomInset ?? 0
+    }
+
     var padHeight: CGFloat {
-        layout.keyboardHeight ?? Self.defaultPadHeight
+        layout.keyboardHeight ?? Self.defaultPadHeight + bottomInset
     }
 
     var receiptShape: EntryReceiptShape {
@@ -126,9 +140,7 @@ extension EntryItemSheet {
 
     var dateText: String {
         let date = model.state.payment.date
-        let index = Weekday.allCases.firstIndex(of: date.weekday) ?? 0
-        let weekday = Self.weekdayMarks[index]
-        return "\(date.year) . \(date.month) . \(date.day)  \(weekday)"
+        return "\(date.year)/\(PeriodText.weekdayDate(date))"
     }
 
     init(
@@ -156,12 +168,7 @@ private extension EntryItemSheet {
         VStack(spacing: 0) {
             header
 
-            receipt
-                .padding(.horizontal, 20)
-                .padding(.top, 16)
-                .padding(.bottom, 12)
-
-            Spacer(minLength: 0)
+            receiptScroll
 
             if isInputting {
                 slip
@@ -201,6 +208,28 @@ private extension EntryItemSheet {
         }
         .padding(.horizontal, 20)
         .padding(.top, 20)
+    }
+
+    var receiptScroll: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                receipt
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 16)
+            }
+            .defaultScrollAnchor(isInputting ? .bottom : .top)
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden)
+            .scrollDismissesKeyboard(isInputting ? .never : .interactively)
+            .onTapGesture {
+                leaveInput()
+            }
+            .onOutcome(items.state.outcome) { target in
+                withAnimation(.snappy) {
+                    proxy.scrollTo(items.output.lineId(of: target))
+                }
+            }
+        }
     }
 
     var doneButton: some View {
