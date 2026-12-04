@@ -722,34 +722,23 @@ private extension StoreBanner {
 
 private extension StoreBanner {
     var header: some View {
-        VStack(spacing: 14) {
-            HStack(spacing: 16) {
-                Text("記録から振り返りまで、これひとつ。")
-                    .font(.display(size: 28, weight: .bold, in: .mincho))
-                    .foregroundStyle(StoreInk.title)
+        HStack(alignment: .top, spacing: -8) {
+            ForEach(
+                Array(zip(Self.headerLabels, shots).enumerated()),
+                id: \.offset
+            ) { index, item in
+                VStack(spacing: 8) {
+                    Text(item.0)
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(StoreInk.accent)
+                        .fixedSize()
 
-                StoreHeadline(lines: [], lead: .adFree, scale: 0.8)
-            }
-            .fixedSize()
-
-            HStack(alignment: .top, spacing: -8) {
-                ForEach(
-                    Array(zip(Self.headerLabels, shots).enumerated()),
-                    id: \.offset
-                ) { index, item in
-                    VStack(spacing: 8) {
-                        Text(item.0)
-                            .font(.system(size: 12, weight: .bold))
-                            .foregroundStyle(StoreInk.accent)
-                            .fixedSize()
-
-                        phone(item.1, width: 118)
-                    }
-                    .offset(y: index.isMultiple(of: 2) ? 0 : 16)
+                    phone(item.1, width: 118)
                 }
+                .offset(y: index.isMultiple(of: 2) ? 0 : 16)
             }
         }
-        .padding(.top, 22)
+        .padding(.top, 24)
         .frame(width: Self.designWidth, alignment: .top)
         .frame(maxHeight: .infinity, alignment: .top)
     }
