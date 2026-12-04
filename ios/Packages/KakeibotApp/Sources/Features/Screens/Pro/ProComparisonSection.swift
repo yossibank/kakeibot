@@ -103,7 +103,7 @@ private extension ProComparisonSection {
         Row(title: "端末間の同期", free: .no, pro: .yes),
         Row(title: "家族との共有", free: .text("招待されたら"), pro: .yes),
         Row(title: "テーマを作る", free: .no, pro: .yes),
-        Row(title: "4 つの字体", free: .no, pro: .yes)
+        Row(title: "8 つの字体", free: .no, pro: .yes)
     ]
 }
 
