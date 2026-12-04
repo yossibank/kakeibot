@@ -71,14 +71,6 @@ private extension WhatsNewItemsScene {
             .foregroundStyle(Palette.text)
         }
         .padding(8)
-        .background {
-            EntryReceiptShape(tooth: 6, hasTopEdge: true, hasBottomEdge: false)
-                .fill(Palette.paper)
-        }
-        .overlay {
-            EntryReceiptShape(tooth: 6, hasTopEdge: true, hasBottomEdge: false)
-                .stroke(Palette.paperEdge, lineWidth: 1)
-        }
-        .padding(.horizontal, 4)
+        .whatsNewPaper()
     }
 }
