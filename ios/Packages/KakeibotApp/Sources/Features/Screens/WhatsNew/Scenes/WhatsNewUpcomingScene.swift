@@ -19,6 +19,20 @@ struct WhatsNewUpcomingScene: View {
 
         case .captions:
             captions
+
+        case .card:
+            planCard(isOpen: false)
+                .whatsNewTapped()
+
+        case .opened:
+            planCard(isOpen: true)
+
+        case .today:
+            VStack(spacing: 8) {
+                planCard(isOpen: false)
+
+                today
+            }
         }
     }
 }
@@ -28,6 +42,9 @@ extension WhatsNewUpcomingScene {
         case captions
         case day
         case open
+        case card
+        case opened
+        case today
     }
 }
 
@@ -69,6 +86,67 @@ private extension WhatsNewUpcomingScene {
         }
         .padding(8)
         .card(cornerRadius: 12)
+        .padding(.horizontal, 4)
+    }
+
+    var today: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            dayTitle("17日", weekday: "（火）", isToday: true)
+
+            HStack(spacing: 4) {
+                Text("ランチ")
+                    .foregroundStyle(Palette.text)
+
+                Spacer(minLength: 4)
+
+                AmountText(850, type: .expense, font: .size(.caption, weight: .medium))
+            }
+            .textFont(size: .caption)
+            .frame(height: 24)
+        }
+        .padding(8)
+        .card(cornerRadius: 12)
+        .padding(.horizontal, 4)
+    }
+
+    func planCard(isOpen: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 4) {
+                Image(systemName: "repeat")
+                    .foregroundStyle(Palette.accent)
+
+                Text("予定の固定費")
+                    .textFont(size: .caption, weight: .semibold)
+                    .foregroundStyle(Palette.text)
+                    .fixedSize()
+
+                Spacer(minLength: 0)
+
+                Image(systemName: isOpen ? "chevron.up" : "chevron.down")
+                    .foregroundStyle(Palette.accent)
+            }
+            .textFont(size: .micro, weight: .semibold)
+
+            if isOpen {
+                ForEach(Self.recurrings, id: \.name) { recurring in
+                    Hairline(thickness: 1)
+
+                    row(recurring)
+                }
+            } else {
+                HStack(spacing: 4) {
+                    Text("\(Self.recurrings.count) 件")
+                        .textFont(size: .micro, weight: .semibold)
+                        .foregroundStyle(Palette.accentStrong)
+
+                    Spacer(minLength: 4)
+
+                    AmountText(Self.total, type: .expense, font: .size(.caption, weight: .bold))
+                }
+            }
+        }
+        .padding(8)
+        .card(cornerRadius: 12, isDashed: true)
         .padding(.horizontal, 4)
     }
 
@@ -144,4 +222,10 @@ private extension WhatsNewUpcomingScene {
         Recurring(name: "家賃", amount: 85000),
         Recurring(name: "スマホ", amount: 3000)
     ]
+
+    static var total: Int {
+        recurrings.reduce(0) {
+            $0 + $1.amount
+        }
+    }
 }

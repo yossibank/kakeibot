@@ -42,6 +42,7 @@ extension WhatsNewScene {
         case analysis(WhatsNewAnalysisScene.Step)
         case review(WhatsNewReviewScene.Step)
         case font(WhatsNewFontScene.Step)
+        case dock(WhatsNewDockScene.Step)
     }
 }
 
@@ -69,6 +70,7 @@ private extension WhatsNewScene {
         case let .analysis(step): WhatsNewAnalysisScene(step: step)
         case let .review(step): WhatsNewReviewScene(step: step)
         case let .font(step): WhatsNewFontScene(step: step)
+        case let .dock(step): WhatsNewDockScene(step: step)
         }
     }
 }
@@ -78,6 +80,18 @@ private extension WhatsNewScene {
 }
 
 extension View {
+    func whatsNewPaper() -> some View {
+        background {
+            EntryReceiptShape(tooth: 6, hasTopEdge: true, hasBottomEdge: false)
+                .fill(Palette.paper)
+        }
+        .overlay {
+            EntryReceiptShape(tooth: 6, hasTopEdge: true, hasBottomEdge: false)
+                .stroke(Palette.paperEdge, lineWidth: 1)
+        }
+        .padding(.horizontal, 4)
+    }
+
     func whatsNewTapped() -> some View {
         allowsHitTesting(false)
             .overlay(alignment: .bottomTrailing) {
