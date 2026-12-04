@@ -13,11 +13,12 @@ extension EntryItemSheet {
                 .foregroundStyle(Palette.accentStrong)
                 .padding(.horizontal, 24)
                 .frame(minHeight: 48)
+                .background(Palette.card, in: .rect(cornerRadius: corner.radius(12)))
                 .overlay {
-                    Capsule()
-                        .strokeBorder(Palette.outline, lineWidth: 1)
+                    RoundedRectangle(cornerRadius: corner.radius(12))
+                        .strokeBorder(Palette.accent.opacity(.medium), lineWidth: 1)
                 }
-                .contentShape(.capsule)
+                .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .padding(.top, 24)

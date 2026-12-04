@@ -6,14 +6,17 @@ import SwiftUI
 extension EntryItemSheet {
     var dock: some View {
         VStack(spacing: 8) {
-            HStack(spacing: 12) {
+            if items.output.isNaming, !suggestions.isEmpty {
+                suggestionRow
+                    .frame(height: Self.contextHeight)
+                    .transition(.opacity)
+            }
+
+            HStack(spacing: 8) {
                 HStack(spacing: 0) {
                     nameSlot
 
-                    Image(systemName: "chevron.compact.right")
-                        .sansFont(.body, weight: .light)
-                        .foregroundStyle(Palette.outline)
-                        .frame(width: 16)
+                    seam
 
                     amountSlot
                 }
@@ -21,20 +24,16 @@ extension EntryItemSheet {
                 .background(Palette.faint, in: trackShape)
                 .overlay {
                     trackShape
-                        .strokeBorder(Palette.hairline, lineWidth: 1)
+                        .strokeBorder(Palette.outline, lineWidth: 0.75)
+                }
+                .overlay {
+                    trackShape
+                        .inset(by: 2.5)
+                        .strokeBorder(Palette.hairline, lineWidth: 0.75)
                 }
 
                 goButton
             }
-
-            Group {
-                if items.output.isNaming {
-                    suggestionRow
-                } else {
-                    priceRow
-                }
-            }
-            .frame(height: Self.contextHeight)
         }
         .padding(.horizontal, 16)
         .padding(.top, 16)
@@ -55,7 +54,7 @@ extension EntryItemSheet {
                     text: Bindable(items.state).fields.draft.name,
                     prompt: Text("品名を入れる").foregroundStyle(Palette.hint)
                 )
-                .textFont(.subheadline, weight: .bold)
+                .textFont(.body, weight: .bold)
                 .foregroundStyle(Palette.text)
                 .tint(Palette.accent)
                 .submitLabel(.next)
@@ -65,7 +64,7 @@ extension EntryItemSheet {
                 }
             } else {
                 Text(draft.trimmedName)
-                    .textFont(.subheadline, weight: .bold)
+                    .textFont(.body, weight: .bold)
                     .foregroundStyle(draft.isDiscount ? Palette.rose : Palette.text)
                     .lineLimit(1)
             }
@@ -81,7 +80,7 @@ extension EntryItemSheet {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     AmountText(
                         draft.unit.amount,
-                        font: .style(.subheadline, weight: .bold),
+                        font: .style(.headline, weight: .bold),
                         color: draft.isDiscount ? Palette.rose : Palette.text
                     )
                     .contentTransition(.numericText())
@@ -117,19 +116,49 @@ extension EntryItemSheet {
                 submit()
             }
         } label: {
-            HStack(spacing: 4) {
-                Text(isNaming ? "次へ" : items.output.submitTitle)
-                    .textFont(.subheadline, weight: .bold)
-
-                Image(systemName: isNaming ? "arrow.right" : "arrow.up")
+            VStack(spacing: 4) {
+                Image(systemName: isNaming ? "arrow.right" : "plus")
                     .sansFont(.small, weight: .bold)
+                    .frame(width: 24, height: 24)
+                    .background(
+                        Color.black.opacity(isEnabled ? Emphasis.subtle.rawValue : 0),
+                        in: .circle
+                    )
+                    .overlay {
+                        Circle()
+                            .strokeBorder(Color.white.opacity(isEnabled
+                                    ? Emphasis.muted.rawValue
+                                    : 0), lineWidth: 0.75)
+                    }
+
+                Text(isNaming ? "次へ" : items.output.submitTitle)
+                    .textFont(.caption, weight: .bold)
+                    .tracking(2)
             }
-            .padding(.horizontal, 20)
+            .frame(width: Self.goWidth)
             .frame(minHeight: Self.slotHeight + 8)
-            .goldBackground()
+            .goldBackground(in: trackShape)
+            .overlay {
+                trackShape
+                    .inset(by: 3)
+                    .strokeBorder(
+                        Color.white.opacity(isEnabled ? Emphasis.muted.rawValue : 0),
+                        lineWidth: 0.75
+                    )
+            }
         }
         .buttonStyle(.plain)
         .disabled(!isEnabled)
+    }
+
+    var seam: some View {
+        Path { path in
+            path.move(to: CGPoint(x: 0.5, y: 0))
+            path.addLine(to: CGPoint(x: 0.5, y: Self.slotHeight - 16))
+        }
+        .stroke(Palette.outline, style: StrokeStyle(lineWidth: 1, lineCap: .round, dash: [1, 4]))
+        .frame(width: 1, height: Self.slotHeight - 16)
+        .padding(.horizontal, 4)
     }
 
     var suggestionRow: some View {
@@ -165,6 +194,7 @@ extension EntryItemSheet {
                 }
             }
         }
+        .frame(height: Self.priceHeight)
     }
 
     var taxChoice: some View {
@@ -179,23 +209,31 @@ extension EntryItemSheet {
                         .textFont(.caption, weight: .medium)
                         .monospacedDigit()
                         .foregroundStyle(isSelected ? Palette.accentStrong : Palette.subtext)
-                        .padding(.horizontal, 12)
-                        .frame(height: Self.contextHeight - 8)
+                        .padding(.horizontal, 16)
+                        .frame(height: Self.priceHeight - 8)
                         .background {
                             if isSelected {
-                                Capsule()
+                                innerShape
                                     .fill(Palette.lit.opacity(.soft))
+                                    .overlay {
+                                        innerShape
+                                            .strokeBorder(
+                                                Palette.accent.opacity(.muted),
+                                                lineWidth: 0.75
+                                            )
+                                    }
                             }
                         }
-                        .contentShape(.capsule)
+                        .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
             }
         }
-        .padding(2)
+        .padding(4)
+        .background(Palette.faint, in: slotShape)
         .overlay {
-            Capsule()
-                .strokeBorder(Palette.outline, lineWidth: 0.75)
+            slotShape
+                .strokeBorder(Palette.hairline, lineWidth: 1)
         }
     }
 
@@ -213,24 +251,22 @@ extension EntryItemSheet {
                         ? Palette.accentStrong
                         : Palette
                             .text)
-                    .frame(minWidth: 28, minHeight: Self.contextHeight - 4)
+                    .frame(minWidth: 32, minHeight: Self.priceHeight)
                     .contentShape(.rect)
             }
             .buttonStyle(.plain)
 
             stepButton("plus", step: 1, isEnabled: true)
         }
-        .background {
-            if draft.target == .quantity {
-                Capsule()
-                    .fill(Palette.lit.opacity(.subtle))
-            }
-        }
+        .background(
+            draft.target == .quantity ? Palette.lit.opacity(.subtle) : Palette.faint,
+            in: slotShape
+        )
         .overlay {
-            Capsule()
+            slotShape
                 .strokeBorder(
-                    draft.target == .quantity ? Palette.accent : Palette.outline,
-                    lineWidth: 0.75
+                    draft.target == .quantity ? Palette.accent : Palette.hairline,
+                    lineWidth: 1
                 )
         }
     }
@@ -242,7 +278,7 @@ extension EntryItemSheet {
                     items.toggleDiscount()
                 }
             ],
-            keyHeight: CompactKeypad.keyHeight(filling: padHeight - Self.padBottom - bottomInset)
+            keyHeight: CompactKeypad.keyHeight(filling: keypadHeight)
         ) { key in
             items.press(key)
         }
@@ -257,9 +293,9 @@ extension EntryItemSheet {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
                 Text("\(number)")
-                    .sansFont(.micro, weight: .bold)
+                    .displayFont(style: .caption2, weight: .bold)
                     .foregroundStyle(isActive ? Palette.backgroundBottom : Palette.subtext)
-                    .frame(width: 16, height: 16)
+                    .frame(width: 18, height: 18)
                     .background {
                         if isActive {
                             Circle()
@@ -272,7 +308,7 @@ extension EntryItemSheet {
 
                 Text(title)
                     .textFont(.caption2, weight: .semibold)
-                    .tracking(1)
+                    .tracking(3)
                     .foregroundStyle(isActive ? Palette.accent : Palette.subtext)
             }
 
@@ -284,6 +320,10 @@ extension EntryItemSheet {
             if isActive {
                 slotShape
                     .fill(Palette.card)
+                    .overlay {
+                        slotShape
+                            .fill(Self.slotWash)
+                    }
                     .overlay {
                         slotShape
                             .strokeBorder(Palette.gold, lineWidth: 1)
@@ -306,7 +346,7 @@ extension EntryItemSheet {
             Image(systemName: systemImage)
                 .sansFont(.small, weight: .semibold)
                 .foregroundStyle(isEnabled ? Palette.text : Palette.hint)
-                .frame(width: 32, height: Self.contextHeight - 4)
+                .frame(width: 40, height: Self.priceHeight)
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -317,8 +357,26 @@ extension EntryItemSheet {
 private extension EntryItemSheet {
     static let taxRates: [EntryItem.TaxRate?] = [nil, .reduced, .standard]
 
+    static let goWidth: CGFloat = 72
+
+    static var slotWash: LinearGradient {
+        LinearGradient(
+            colors: [Palette.lit.opacity(.soft), Palette.lit.opacity(0)],
+            startPoint: .top,
+            endPoint: .bottom
+        )
+    }
+
     var trackShape: RoundedRectangle {
         RoundedRectangle(cornerRadius: corner.radius(16))
+    }
+
+    var innerShape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: corner.radius(8))
+    }
+
+    var keypadHeight: CGFloat {
+        amountPadHeight - Self.padBottom - Self.priceHeight - Self.priceGap
     }
 
     var slotShape: RoundedRectangle {

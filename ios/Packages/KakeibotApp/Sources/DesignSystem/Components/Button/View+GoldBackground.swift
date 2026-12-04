@@ -2,12 +2,18 @@ import SwiftUI
 
 public extension View {
     func goldBackground() -> some View {
-        modifier(GoldBackground())
+        goldBackground(in: Capsule())
+    }
+
+    func goldBackground(in shape: some InsettableShape) -> some View {
+        modifier(GoldBackground(shape: shape))
     }
 }
 
-private struct GoldBackground: ViewModifier {
+private struct GoldBackground<Outline: InsettableShape>: ViewModifier {
     @Environment(\.isEnabled) private var isEnabled
+
+    let shape: Outline
 
     func body(content: Content) -> some View {
         content
@@ -16,10 +22,10 @@ private struct GoldBackground: ViewModifier {
                 face
             }
             .overlay {
-                Capsule()
+                shape
                     .strokeBorder(rim, lineWidth: 1)
             }
-            .contentShape(Capsule())
+            .contentShape(shape)
             .glow(glow, radius: 14, y: 6)
     }
 }
@@ -28,14 +34,14 @@ private extension GoldBackground {
     @ViewBuilder
     var face: some View {
         if isEnabled {
-            Capsule()
+            shape
                 .fill(Self.gold)
                 .overlay {
-                    Capsule()
+                    shape
                         .fill(Self.sheen)
                 }
         } else {
-            Capsule()
+            shape
                 .fill(Palette.card)
         }
     }
