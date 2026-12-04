@@ -60,7 +60,9 @@ extension EntryItemSheet {
                 .submitLabel(.next)
                 .focused($focus, equals: .name)
                 .onSubmit {
-                    showAmount()
+                    withAnimation(.snappy) {
+                        items.submitName()
+                    }
                 }
             } else {
                 Text(draft.trimmedName)
@@ -222,6 +224,7 @@ extension EntryItemSheet {
             }
 
             value()
+                .frame(height: Self.slotValueHeight, alignment: .leading)
         }
         .padding(.horizontal, 12)
         .frame(maxWidth: .infinity, minHeight: Self.slotHeight, alignment: .leading)
@@ -237,7 +240,7 @@ extension EntryItemSheet {
                         slotShape
                             .strokeBorder(Palette.gold, lineWidth: 1)
                     }
-                    .glow(Palette.glow, radius: 8, y: 2)
+                    .glow(Palette.glow.opacity(.subtle), radius: 4, y: 1)
             }
         }
         .contentShape(.rect)

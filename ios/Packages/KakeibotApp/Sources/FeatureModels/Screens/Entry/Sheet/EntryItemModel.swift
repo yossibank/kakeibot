@@ -64,12 +64,33 @@ public extension EntryItemModel {
         state.presented.isSlipOpen = true
     }
 
+    func callKeyboard() {
+        state.presented.keyboardRound += 1
+    }
+
+    func noteKeyboardClosed() {
+        state.presented.closedRound += 1
+    }
+
+    func submitName() {
+        state.presented.isNameSubmitted = true
+        showAmount()
+    }
+
+    func takeNameSubmission() -> Bool {
+        let isSubmitted = state.presented.isNameSubmitted
+        state.presented.isNameSubmitted = false
+        return isSubmitted
+    }
+
     func showAmount() {
         let draft = state.fields.draft
 
         guard !draft.trimmedName.isEmpty else {
             return
         }
+
+        state.presented.isNameSubmitted = false
 
         if draft.followsSavedTaxRate {
             let rate = output.entry.itemTaxRate(

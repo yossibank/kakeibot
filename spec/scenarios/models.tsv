@@ -229,6 +229,7 @@ entry-item.keeps-row-ids-of-other-rows-when-rows-are-removed-and-restored	EntryI
 entry-item.leaves-items-alone-when-nothing-is-cancelled	EntryItemModelTests/leavesItemsAloneWhenNothingIsCancelled		未移植	Android は消した品目を下の知らせで出し、時間で消す
 entry-item.moves-between-name-and-amount-steps	EntryItemModelTests/movesBetweenNameAndAmountSteps		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
 entry-item.shows-amount-only-after-name	EntryItemModelTests/showsAmountOnlyAfterName		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
+entry-item.remembers-blank-name-submission-until-taken	EntryItemModelTests/remembersBlankNameSubmissionUntilTaken		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
 entry-item.starts-next-name-step-after-adding	EntryItemModelTests/startsNextNameStepAfterAdding		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
 entry-item.counts-draft-and-tax-in-live-total	EntryItemModelTests/countsDraftAndTaxInLiveTotal		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
 entry-item.matches-closed-total-when-tax-is-included	EntryItemModelTests/matchesClosedTotalWhenTaxIsIncluded		未移植	Android の品目のシートは、まだ入力台と読み口を持たない

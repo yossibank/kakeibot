@@ -197,7 +197,7 @@ private extension BillRow {
     var balanceBlock: some View {
         VStack(spacing: 4) {
             HStack(alignment: .firstTextBaseline) {
-                Text(BillText.source(source))
+                Text(BillText.outlook(of: source))
                     .textFont(.caption2, weight: .semibold)
                     .tracking(1)
                     .foregroundStyle(Palette.accent)
@@ -215,7 +215,7 @@ private extension BillRow {
             }
 
             VStack(spacing: 4) {
-                ledgerLine("今の残高", amount: bill.balanceBefore)
+                ledgerLine("引き落とし前", amount: bill.balanceBefore)
                 ledgerLine("引き落とし", amount: -bill.amount)
             }
 
@@ -226,7 +226,7 @@ private extension BillRow {
             .padding(.vertical, 2)
 
             HStack(alignment: .firstTextBaseline) {
-                Text(isShort ? "不足" : "残る")
+                Text(isShort ? "不足" : "引き落とし後")
                     .textFont(.caption, weight: .semibold)
                     .foregroundStyle(isShort ? Palette.rose : Palette.text)
 
@@ -234,11 +234,11 @@ private extension BillRow {
 
                 AmountText(
                     isShort ? bill.shortage : bill.balanceAfter,
-                    font: .style(.subheadline, weight: .bold),
+                    font: .style(.headline, weight: .bold),
                     color: isShort ? Palette.rose : Palette.accentStrong
                 )
                 .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .fixedSize()
             }
         }
         .padding(.top, 4)

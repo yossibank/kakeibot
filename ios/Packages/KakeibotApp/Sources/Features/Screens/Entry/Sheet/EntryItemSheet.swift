@@ -47,6 +47,9 @@ struct EntryItemSheet: View {
         .task(id: focusKey) {
             followStep()
         }
+        .task(id: items.state.presented.closedRound) {
+            settleClosedKeyboard()
+        }
         .onChange(of: layout.overlap) { old, height in
             followKeyboard(from: old, to: height)
         }
@@ -73,6 +76,7 @@ extension EntryItemSheet {
     static let taxModeWidth: CGFloat = 136
     static let slotHeight: CGFloat = 56
     static let contextHeight: CGFloat = 36
+    static let slotValueHeight: CGFloat = 22
     static let priceHeight: CGFloat = 44
     static let priceGap: CGFloat = 8
     static let defaultPadHeight: CGFloat = 300
@@ -93,7 +97,11 @@ extension EntryItemSheet {
     }
 
     var focusKey: [Int] {
-        [items.state.presented.step.rawValue, isInputting ? 1 : 0]
+        [
+            items.state.presented.step.rawValue,
+            isInputting ? 1 : 0,
+            items.state.presented.keyboardRound
+        ]
     }
 
     var padHeight: CGFloat {
@@ -198,12 +206,15 @@ private extension EntryItemSheet {
             ScrollView {
                 receipt
                     .contentShape(Rectangle())
-                    .onTapGesture {}
+                    .onTapGesture {
+                        leaveInput()
+                    }
                     .padding(.horizontal, 20)
                     .padding(.top, 24)
                     .padding(.bottom, 16)
             }
             .defaultScrollAnchor(isInputting ? .bottom : .top)
+            .defaultScrollAnchor(.top, for: .alignment)
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(isInputting ? .never : .interactively)

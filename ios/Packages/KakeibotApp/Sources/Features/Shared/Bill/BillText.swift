@@ -21,6 +21,10 @@ enum BillText {
         "残高が \(Yen.text(amount)) 足りません"
     }
 
+    static func outlook(of name: String?) -> String {
+        "\(name ?? "口座")の残高の見込み"
+    }
+
     static func source(_ name: String?) -> String {
         "\(name ?? "口座")から"
     }

@@ -61,7 +61,7 @@ private extension EntryItemSheet {
             liveShape
                 .strokeBorder(Palette.gold, lineWidth: 1)
         }
-        .glow(Palette.glow, radius: 6)
+        .glow(Palette.glow.opacity(.muted), radius: 4)
     }
 
     @ViewBuilder

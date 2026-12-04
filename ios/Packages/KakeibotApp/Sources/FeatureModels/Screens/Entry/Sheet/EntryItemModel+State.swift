@@ -70,6 +70,9 @@ public extension EntryItemModel {
         public var row = Shown<Int>()
         public var isBreakdownOpen = false
 
+        public internal(set) var isNameSubmitted = false
+        public internal(set) var keyboardRound = 0
+        public internal(set) var closedRound = 0
         public internal(set) var isSlipOpen: Bool
         public internal(set) var step: Step = .name
         public internal(set) var cancelled: [EntryModel.RemovedItem] = []
