@@ -57,6 +57,32 @@ extension EntryRowItem {
     ) -> EntryRowItem {
         EntryRowItem(entry, in: list, dayLabel: entry.date.monthDayText)
     }
+
+    static func memoFirst(
+        _ entry: Entry,
+        in list: EntryList
+    ) -> EntryRowItem {
+        let row = EntryRowItem(entry, in: list)
+
+        guard let memo = row.memo else {
+            return row
+        }
+
+        return EntryRowItem(
+            id: row.id,
+            icon: row.icon,
+            title: memo,
+            tag: row.tag,
+            detail: [row.title, row.detail].rowDetail,
+            route: row.route,
+            memo: nil,
+            amount: row.amount,
+            type: row.type,
+            isRecurring: row.isRecurring,
+            items: row.items,
+            taxIncluded: row.taxIncluded
+        )
+    }
 }
 
 private extension EntryRowItem {
