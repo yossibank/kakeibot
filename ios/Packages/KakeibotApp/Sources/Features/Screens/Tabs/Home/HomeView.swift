@@ -167,25 +167,35 @@ private extension HomeView {
                     }
                 )
             } else {
-                ForEach(model.output.recentRows) { row in
-                    SwipeRow(id: row.id, openId: Bindable(model.state).presented.row.item) {
-                        onOpenEntry(row.id)
-                    } onAction: {
-                        onDeleteEntry(row.id)
-                    } content: {
-                        EntryRow(
-                            icon: row.icon,
-                            title: row.title,
-                            tag: row.tag,
-                            detail: row.detail,
-                            route: row.route.map(EntryRow.Route.init),
-                            memo: row.memo,
-                            amount: row.amount,
-                            type: row.type,
-                            isRecurring: row.isRecurring
-                        )
+                ForEach(model.output.recentDays) { day in
+                    Text(day.title)
+                        .textFont(.caption, weight: .semibold)
+                        .monospacedDigit()
+                        .foregroundStyle(Palette.subtext)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.top, 12)
+                        .padding(.bottom, 4)
+
+                    ForEach(day.rows) { row in
+                        SwipeRow(id: row.id, openId: Bindable(model.state).presented.row.item) {
+                            onOpenEntry(row.id)
+                        } onAction: {
+                            onDeleteEntry(row.id)
+                        } content: {
+                            EntryRow(
+                                icon: row.icon,
+                                title: row.title,
+                                tag: row.tag,
+                                detail: row.detail,
+                                route: row.route.map(EntryRow.Route.init),
+                                memo: row.memo,
+                                amount: row.amount,
+                                type: row.type,
+                                isRecurring: row.isRecurring
+                            )
+                        }
+                        .topHairline()
                     }
-                    .topHairline()
                 }
             }
         }

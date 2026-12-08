@@ -147,14 +147,29 @@ struct HomeModelTests {
 
         await model.load()
         let rows = model.output.recentRows
+        let days = model.output.recentDays
 
         #expect(rows.count == HomeModel.recentLimit)
         #expect(rows.map(\.amount) == [100, 101, 102, 103, 104])
-        #expect(rows.first?.title == "食費")
-        #expect(rows.first?.detail == "今日・財布")
-        #expect(rows[1].detail == "昨日・財布")
-        #expect(rows[2].detail == "10/10・財布")
-        #expect(rows.first?.memo == "メモ0")
+        #expect(rows.first?.title == "メモ0")
+        #expect(rows.first?.detail == "食費・財布")
+        #expect(rows.first?.memo == nil)
+        #expect(days.map(\.title) == ["今日 10/12", "昨日 10/11", "10/10", "10/9", "10/8"])
+    }
+
+    @Test
+    func keepsCategoryAsTitleOfRecentEntryWithoutMemo() async throws {
+        let setup = try await Setup()
+
+        try await setup.save(.expense, amount: 100, daysAgo: 0)
+
+        let model = HomeModel(parts: .system(setup.database), today: setup.today)
+
+        await model.load()
+        let row = try #require(model.output.recentRows.first)
+
+        #expect(row.title == "食費")
+        #expect(row.detail == "財布")
     }
 }
 

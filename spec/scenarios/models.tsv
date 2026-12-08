@@ -304,7 +304,8 @@ home.sums-upcoming-recurring-expense	HomeModelTests/sumsUpcomingRecurringExpense
 home.marks-and-records-missing-recurring	HomeModelTests/marksAndRecordsMissingRecurring		未移植	ホームに固定費の欄と、抜けた固定費を記録する関数が無い
 home.shows-remaining-budget-of-period	HomeModelTests/showsRemainingBudgetOfPeriod	HomeModelTest/showsRemainingBudgetOfPeriod	対応	
 home.swaps-middle-figure-by-budget	HomeModelTests/swapsMiddleFigureByBudget	HomeModelTest/swapsMiddleFigureByBudget	対応	
-home.lists-recent-entries-newest-first	HomeModelTests/listsRecentEntriesNewestFirst	HomeModelTest/listsRecentEntriesNewestFirst	対応	
+home.lists-recent-entries-newest-first	HomeModelTests/listsRecentEntriesNewestFirst	HomeModelTest/listsRecentEntriesNewestFirst	違い	Android は最近の記録の題がカテゴリのままで、日の見出しで区切らない
+home.keeps-category-as-title-of-recent-entry-without-memo	HomeModelTests/keepsCategoryAsTitleOfRecentEntryWithoutMemo		未確認	Android の最近の記録はいつもカテゴリを題にするが、メモの無い行のテストが無い
 home.shows-notice-when-list-fails		HomeModelTest/showsNoticeWhenListFails	Androidのみ	iOS は共通の observe の失敗だけを確かめ、ホームの文は確かめていない
 home.shows-no-notice-while-list-arrives		HomeModelTest/showsNoNoticeWhileListArrives	Androidのみ	一覧が届く間は知らせが空であることは、iOS にテストが無い
 home.marks-list-failure-until-retried		HomeModelTest/marksListFailureUntilRetried	Androidのみ	iOS は Loadable を共通の observe で確かめ、やり直しは MainView が持つ

@@ -15,7 +15,7 @@ extension ScreenFlowTests {
         await tabs.wait { $0.amounts.allSatisfy { $0 == [1200] } }
 
         #expect(tabs.home.output.todayExpense == 1200)
-        #expect(tabs.home.output.recentRows.first?.detail?.contains("今日") == true)
+        #expect(tabs.home.output.recentDays.first?.title.hasPrefix("今日") == true)
 
         try await setup.passDay(to: tomorrow, in: tabs)
         await tabs.wait { $0.assets.output.today == tomorrow }
@@ -23,7 +23,7 @@ extension ScreenFlowTests {
 
         #expect(tabs.home.output.todayExpense == 0)
         #expect(tabs.home.output.yesterdayExpense == 1200)
-        #expect(tabs.home.output.recentRows.first?.detail?.contains("昨日") == true)
+        #expect(tabs.home.output.recentDays.first?.title.hasPrefix("昨日") == true)
         #expect(tabs.records.output.shownDate == tomorrow)
         #expect(tabs.review.output.total == 1200)
         #expect(tabs.assets.output.total == -1200)
@@ -48,7 +48,7 @@ extension ScreenFlowTests {
         #expect(tabs.assets.output.total == 5000)
         #expect(tabs.balance(of: setup.bank) == 5000)
         #expect(tabs.assets.output.plans.isEmpty)
-        #expect(tabs.home.output.recentRows.first?.detail?.contains("今日") == true)
+        #expect(tabs.home.output.recentDays.first?.title.hasPrefix("今日") == true)
     }
 
     @Test

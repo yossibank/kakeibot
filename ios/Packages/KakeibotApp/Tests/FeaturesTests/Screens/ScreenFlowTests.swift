@@ -18,7 +18,7 @@ struct ScreenFlowTests {
 
         #expect(tabs.home.output.todayExpense == 1200)
         #expect(tabs.home.output.monthExpense == 1200)
-        #expect(tabs.home.output.recentRows.map(\.memo) == ["ランチ"])
+        #expect(tabs.home.output.recentRows.map(\.title) == ["ランチ"])
         #expect(tabs.records.output.days.map(\.date) == [setup.today])
         #expect(tabs.records.output.expenseTotal == 1200)
         #expect(tabs.review.output.total == 1200)
@@ -89,7 +89,7 @@ struct ScreenFlowTests {
         await tabs.wait { $0.entryIDs.allSatisfy { $0 == [recorded.entry.id] } }
         tabs.close()
 
-        #expect(tabs.home.output.recentRows.map(\.memo) == ["ランチ"])
+        #expect(tabs.home.output.recentRows.map(\.title) == ["ランチ"])
         #expect(tabs.home.output.todayExpense == 1200)
         #expect(tabs.records.output.expenseTotal == 1200)
         #expect(tabs.review.output.total == 1200)

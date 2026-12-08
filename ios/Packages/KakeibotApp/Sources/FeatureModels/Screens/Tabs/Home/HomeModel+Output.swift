@@ -50,28 +50,32 @@ public extension HomeModel.Output {
         input.list.isLoaded && recentRows.isEmpty
     }
 
-    var recentRows: [EntryRowItem] {
+    var recentDays: [HomeRecentDay] {
         guard let list = input.list.value else {
             return []
         }
 
-        var rows: [EntryRowItem] = []
+        var days: [HomeRecentDay] = []
+        var count = 0
 
-        for day in list.days {
-            let label = dayLabel(for: day.date)
+        for day in list.days where count < HomeModel.recentLimit {
+            let rows = day.entries
+                .prefix(HomeModel.recentLimit - count)
+                .map { EntryRowItem.memoFirst($0, in: list) }
 
-            for entry in day.entries {
-                guard rows.count < HomeModel.recentLimit else {
-                    return rows
-                }
-
-                let row = EntryRowItem(entry, in: list, dayLabel: label)
-
-                rows.append(row)
+            guard !rows.isEmpty else {
+                continue
             }
+
+            count += rows.count
+            days.append(HomeRecentDay(date: day.date, title: dayTitle(for: day.date), rows: rows))
         }
 
-        return rows
+        return days
+    }
+
+    var recentRows: [EntryRowItem] {
+        recentDays.flatMap(\.rows)
     }
 
     var homeLayout: HomeLayout {
@@ -228,10 +232,10 @@ private extension HomeModel.Output {
         }
     }
 
-    func dayLabel(for date: LocalDate) -> String {
+    func dayTitle(for date: LocalDate) -> String {
         switch date {
-        case input.today: "今日"
-        case input.today.adding(days: -1): "昨日"
+        case input.today: "今日 \(date.monthDayText)"
+        case input.today.adding(days: -1): "昨日 \(date.monthDayText)"
         default: date.monthDayText
         }
     }
