@@ -225,6 +225,6 @@ private extension AssetsAdjustmentSheet {
     static let blankHeight: CGFloat = 10
 
     var differenceColor: Color {
-        model.output.difference < 0 ? Palette.rose : Palette.accent
+        Palette.signed(model.output.difference, otherwise: Palette.accent)
     }
 }

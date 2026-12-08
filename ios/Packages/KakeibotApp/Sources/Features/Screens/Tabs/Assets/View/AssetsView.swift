@@ -125,7 +125,7 @@ private extension AssetsView {
                 AmountText(
                     model.output.total,
                     font: .size(.largeTitle, weight: .bold),
-                    color: Palette.accentStrong
+                    color: Palette.signed(model.output.total)
                 )
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
@@ -133,7 +133,7 @@ private extension AssetsView {
                 Text(changeText)
                     .textFont(.caption)
                     .monospacedDigit()
-                    .foregroundStyle(Palette.accent)
+                    .foregroundStyle(changeColor)
             }
 
             Text(breakdownText)
@@ -203,6 +203,10 @@ private extension AssetsView {
         let change = model.output.changeFromLastMonth
         let sign = change > 0 ? "+" : ""
         return "先月末より \(sign)\(Yen.text(change))"
+    }
+
+    var changeColor: Color {
+        Palette.signed(model.output.changeFromLastMonth, otherwise: Palette.accent)
     }
 
     func addWallet(_ kind: Wallet.Kind) {

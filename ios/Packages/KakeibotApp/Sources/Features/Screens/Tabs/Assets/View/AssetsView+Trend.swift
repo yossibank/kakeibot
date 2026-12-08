@@ -41,7 +41,7 @@ private extension AssetsView {
                 AmountText(
                     model.output.holdings.netWorth,
                     font: .size(.title, weight: .bold),
-                    color: Palette.accentStrong
+                    color: Palette.signed(model.output.holdings.netWorth)
                 )
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
@@ -50,7 +50,7 @@ private extension AssetsView {
                     Text("先月末より \(Yen.text(netWorthChange, sign: .plus))")
                         .textFont(.caption)
                         .monospacedDigit()
-                        .foregroundStyle(Palette.accent)
+                        .foregroundStyle(Palette.signed(netWorthChange, otherwise: Palette.accent))
                 }
             }
 

@@ -128,7 +128,7 @@ private extension AssetsOutlookSheet {
             AmountText(
                 model.output.outlook.total,
                 font: .size(.headline, weight: .bold),
-                color: model.output.outlook.total < 0 ? Palette.rose : Palette.accentStrong
+                color: Palette.signed(model.output.outlook.total)
             )
             .lineLimit(1)
             .minimumScaleFactor(0.5)
@@ -228,7 +228,7 @@ private extension AssetsOutlookSheet {
                 Text("残り \(Yen.text(balance))")
                     .textFont(.caption2)
                     .monospacedDigit()
-                    .foregroundStyle(balance < 0 ? Palette.rose : Palette.subtext)
+                    .foregroundStyle(Palette.signed(balance, otherwise: Palette.subtext))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }

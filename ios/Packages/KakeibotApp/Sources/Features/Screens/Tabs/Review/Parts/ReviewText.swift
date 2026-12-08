@@ -39,7 +39,7 @@ enum ReviewText {
             return Palette.accent
         }
 
-        return amount < 0 ? Palette.rose : Palette.accentStrong
+        return Palette.signed(amount)
     }
 }
 

@@ -90,6 +90,13 @@ public enum Palette {
         )
     }
 
+    public static func signed(
+        _ amount: Int,
+        otherwise color: Color = accentStrong
+    ) -> Color {
+        amount < 0 ? rose : color
+    }
+
     public static func background(of palette: ThemePalette) -> LinearGradient {
         LinearGradient(
             colors: [

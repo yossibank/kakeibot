@@ -60,7 +60,7 @@ private extension HomeView {
                         .monospacedDigit()
                 }
                 .textFont(.caption, weight: .semibold)
-                .foregroundStyle(free >= 0 ? Palette.accentStrong : Palette.rose)
+                .foregroundStyle(Palette.signed(free))
             }
 
             budgetLink

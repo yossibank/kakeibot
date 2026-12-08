@@ -35,7 +35,9 @@ extension EntryItemSheet {
         let isSuspect = model.output.suspectItemIndices.contains(index)
         let isAdded = items.output.isAdded(index)
         let isStruck = items.output.isStruck(index)
-        let amountColor = isSuspect ? Palette.amber : item.amount < 0 ? Palette.rose : Palette.text
+        let amountColor = isSuspect
+            ? Palette.amber
+            : Palette.signed(item.amount, otherwise: Palette.text)
 
         return SwipeRow(
             id: index,

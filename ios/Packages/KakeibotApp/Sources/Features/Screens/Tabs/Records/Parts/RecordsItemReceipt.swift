@@ -93,7 +93,7 @@ private extension RecordsItemReceipt {
         style: Font.TextStyle,
         fitsName: Bool
     ) -> some View {
-        let color = item.amount < 0 ? Palette.rose : Palette.text
+        let color = Palette.signed(item.amount, otherwise: Palette.text)
 
         return HStack(alignment: .firstTextBaseline, spacing: 4) {
             Text(item.name)
