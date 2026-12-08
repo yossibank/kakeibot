@@ -18,7 +18,7 @@ extension Wallet.Kind.Role {
         case .loan: Palette.text
 
         case .onHand, .investment:
-            balance < 0 ? Palette.rose : Palette.accentStrong
+            Palette.signed(balance)
         }
     }
 }

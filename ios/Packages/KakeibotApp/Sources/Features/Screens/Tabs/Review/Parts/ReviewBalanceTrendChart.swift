@@ -33,7 +33,7 @@ struct ReviewBalanceTrendChart: View {
                 Spacer(minLength: 8)
 
                 Text("平均 \(Yen.text(trend.average, sign: .plus))")
-                    .foregroundStyle(trend.average < 0 ? Palette.rose : Palette.accent)
+                    .foregroundStyle(Palette.signed(trend.average, otherwise: Palette.accent))
             }
             .textFont(.caption2)
             .monospacedDigit()
@@ -52,7 +52,7 @@ struct ReviewBalanceTrendChart: View {
 private extension ReviewBalanceTrendChart {
     func column(_ point: ReviewBalanceTrend.Point) -> some View {
         let isCurrent = point == trend.points.last
-        let tint = point.balance < 0 ? Palette.rose : Palette.subtext
+        let tint = Palette.signed(point.balance, otherwise: Palette.subtext)
         let label = isCurrent && point.balance >= 0
             ? Palette.accentStrong
             : tint

@@ -248,14 +248,30 @@ private extension AssetsBalanceChart {
     }
 
     func grid(in size: CGSize) -> some View {
-        Path { path in
-            for ratio in [0, 0.5, 1] {
-                let y = Self.inset + (size.height - Self.inset * 2) * ratio
-                path.move(to: CGPoint(x: 0, y: y))
-                path.addLine(to: CGPoint(x: size.width, y: y))
+        ZStack {
+            Path { path in
+                for ratio in [0, 0.5, 1] {
+                    let y = Self.inset + (size.height - Self.inset * 2) * ratio
+                    path.move(to: CGPoint(x: 0, y: y))
+                    path.addLine(to: CGPoint(x: size.width, y: y))
+                }
+            }
+            .stroke(Palette.line, style: StrokeStyle(lineWidth: 1, dash: [2, 4]))
+
+            if let zero = zeroY(in: size) {
+                Path { path in
+                    path.move(to: CGPoint(x: 0, y: zero))
+                    path.addLine(to: CGPoint(x: size.width, y: zero))
+                }
+                .stroke(Palette.rose.opacity(.medium), lineWidth: 1)
+
+                Text("0")
+                    .textFont(.caption2)
+                    .monospacedDigit()
+                    .foregroundStyle(Palette.rose)
+                    .position(x: 8, y: zero - 8)
             }
         }
-        .stroke(Palette.line, style: StrokeStyle(lineWidth: 1, dash: [2, 4]))
     }
 }
 
@@ -341,6 +357,22 @@ private extension AssetsBalanceChart {
                 control2: CGPoint(x: middle, y: to.y)
             )
         }
+    }
+
+    func zeroY(in size: CGSize) -> CGFloat? {
+        let low = values.min() ?? 0
+        let high = values.max() ?? 0
+
+        guard
+            low < 0,
+            high > 0
+        else {
+            return nil
+        }
+
+        let ratio = CGFloat(-low) / CGFloat(high - low)
+
+        return Self.inset + (size.height - Self.inset * 2) * (1 - ratio)
     }
 
     func points(
