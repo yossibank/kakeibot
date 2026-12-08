@@ -113,7 +113,7 @@ private extension CompactKeypad {
         }
         .buttonStyle(.plain)
         .simultaneousGesture(
-            LongPressGesture(minimumDuration: Self.clearPressDuration)
+            LongPressGesture(minimumDuration: Keypad.clearPressDuration)
                 .onEnded { _ in
                     clearCount += 1
                     onKey(.clear)
@@ -188,7 +188,7 @@ private extension CompactKeypad {
         Button {
             press(key)
         } label: {
-            Text(Self.title(of: key))
+            Text(Keypad.digitTitle(of: key))
                 .displayFont(style: .title2)
                 .foregroundStyle(Palette.text)
                 .frame(maxWidth: .infinity, minHeight: keyHeight)
@@ -226,7 +226,6 @@ private extension CompactKeypad {
 }
 
 private extension CompactKeypad {
-    static let clearPressDuration = 0.5
     static let digitColumns = 3
 
     static let rows: [[AmountCalculator.Key]] = [
@@ -263,15 +262,6 @@ private extension CompactKeypad {
         switch key {
         case .digit, .delete: true
         default: false
-        }
-    }
-
-    static func title(of key: AmountCalculator.Key) -> String {
-        switch key {
-        case let .digit(value): String(value)
-        case .doubleZero: "00"
-        case .tripleZero: "000"
-        default: ""
         }
     }
 
