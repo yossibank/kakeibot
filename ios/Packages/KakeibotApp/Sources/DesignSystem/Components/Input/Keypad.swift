@@ -82,8 +82,19 @@ public extension Keypad {
 }
 
 extension Keypad {
+    static let clearPressDuration = 0.5
+
     var showsDone: Bool {
         onDone != nil && !calculator.hasOperation
+    }
+
+    static func digitTitle(of key: AmountCalculator.Key) -> String {
+        switch key {
+        case let .digit(value): String(value)
+        case .doubleZero: "00"
+        case .tripleZero: "000"
+        default: ""
+        }
     }
 
     nonisolated static func key(typed characters: String) -> AmountCalculator.Key? {
@@ -172,14 +183,8 @@ private extension Keypad {
         isActive: Bool
     ) -> some View {
         switch key {
-        case let .digit(value):
-            digitText(String(value))
-
-        case .doubleZero:
-            digitText("00")
-
-        case .tripleZero:
-            digitText("000")
+        case .digit, .doubleZero, .tripleZero:
+            digitText(Self.digitTitle(of: key))
 
         case .delete:
             Image(systemName: "delete.left")
@@ -250,8 +255,6 @@ private extension Keypad {
         "*": .multiply,
         "/": .divide
     ]
-
-    static let clearPressDuration = 0.5
 
     static let rows: [[AmountCalculator.Key]] = [
         [.delete, .tax(.reduced), .tax(.standard), .operation(.divide)],
