@@ -27,7 +27,7 @@ extension EntrySheet {
 
     var dateDeck: some View {
         VStack(spacing: Self.dateSpacing) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 ForEach(Self.quickDays, id: \.offset) { quickDay in
                     let date = today.adding(days: quickDay.offset)
 

@@ -11,8 +11,8 @@ struct AssetsEntrySheet: View {
 
     var body: some View {
         FittedSheet {
-            VStack(alignment: .leading, spacing: 20) {
-                VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xl) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text(content.title)
                         .textFont(.subheadline, weight: .semibold)
                         .foregroundStyle(Palette.subtext)
@@ -67,9 +67,9 @@ extension AssetsEntrySheet {
 
 private extension AssetsEntrySheet {
     func groupView(_ group: Group) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             if let title = group.title {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                     Text(title)
                         .textFont(.headline)
                         .foregroundStyle(Palette.text)
@@ -96,7 +96,7 @@ private extension AssetsEntrySheet {
     }
 
     func sectionView(_ section: Section) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             sectionHeader(section)
 
             VStack(spacing: 0) {
@@ -125,14 +125,14 @@ private extension AssetsEntrySheet {
                     }
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .card()
             .sharesTextScale(id: section.rows)
         }
     }
 
     func sectionHeader(_ section: Section) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             if let bill = section.bill {
                 BillMark(isOpen: bill.isOpen)
             }
@@ -160,7 +160,7 @@ private extension AssetsEntrySheet {
                 .minimumScaleFactor(0.8)
             }
         }
-        .padding(.bottom, 4)
+        .padding(.bottom, Spacing.xs)
     }
 }
 

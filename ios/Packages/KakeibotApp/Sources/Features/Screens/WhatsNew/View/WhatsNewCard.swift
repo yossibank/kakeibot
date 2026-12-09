@@ -21,7 +21,7 @@ struct WhatsNewCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.l) {
             header
 
             steps
@@ -38,7 +38,7 @@ struct WhatsNewCard: View {
                 }
             }
         }
-        .padding(16)
+        .padding(Spacing.l)
         .card()
         .task {
             await revealSteps()
@@ -66,7 +66,7 @@ private extension WhatsNewCard {
 
 private extension WhatsNewCard {
     var header: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             Image(systemName: feature.systemImage)
                 .sansFont(.small, weight: .medium)
                 .foregroundStyle(Palette.accent)
@@ -97,7 +97,7 @@ private extension WhatsNewCard {
     }
 
     var wideSteps: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             HStack(spacing: Self.gap) {
                 ForEach(indexedSteps, id: \.offset) { index, step in
                     if index > 0 {
@@ -135,9 +135,9 @@ private extension WhatsNewCard {
     }
 
     var listSteps: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             ForEach(indexedSteps, id: \.offset) { index, step in
-                HStack(spacing: 12) {
+                HStack(spacing: Spacing.m) {
                     WhatsNewScene(kind: step.scene)
                         .frame(width: Self.listSceneWidth)
 
@@ -151,14 +151,14 @@ private extension WhatsNewCard {
     }
 
     var details: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             Text(feature.lead)
                 .textFont(.subheadline, weight: .semibold)
                 .foregroundStyle(Palette.text)
                 .fixedSize(horizontal: false, vertical: true)
 
             ForEach(feature.points, id: \.self) { point in
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                     Image(systemName: "checkmark.circle.fill")
                         .foregroundStyle(Palette.accent)
 
@@ -170,7 +170,7 @@ private extension WhatsNewCard {
             }
 
             if let note = feature.note {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                     Image(systemName: "sparkles")
                         .foregroundStyle(Palette.accent)
 
@@ -179,7 +179,7 @@ private extension WhatsNewCard {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .textFont(.caption)
-                .padding(.top, 4)
+                .padding(.top, Spacing.xs)
             }
         }
     }
@@ -196,7 +196,7 @@ private extension WhatsNewCard {
         _ step: WhatsNewRelease.Step,
         number: Int
     ) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 4) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
             Text("\(number)")
                 .textFont(.caption2, weight: .bold)
                 .monospacedDigit()

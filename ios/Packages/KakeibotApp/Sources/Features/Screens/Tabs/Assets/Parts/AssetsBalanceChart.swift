@@ -12,10 +12,10 @@ struct AssetsBalanceChart: View {
     let onSelect: (YearMonth?) -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             header
 
-            VStack(spacing: 8) {
+            VStack(spacing: Spacing.s) {
                 plot
                     .frame(height: Self.plotHeight)
 
@@ -30,7 +30,7 @@ struct AssetsBalanceChart: View {
 
 private extension AssetsBalanceChart {
     var header: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.m) {
             if let change = changeText {
                 Text(change)
                     .textFont(.caption2)
@@ -159,7 +159,7 @@ private extension AssetsBalanceChart {
     }
 
     func bubbleCard(_ month: AssetsModel.MonthTotal) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text(title(of: month))
                 .textFont(size: .micro, weight: .bold)
                 .foregroundStyle(Palette.accent)
@@ -170,8 +170,8 @@ private extension AssetsBalanceChart {
                 bubbleRow(month.netWorth, color: Self.netWorthColor, isDotted: true)
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        .padding(.horizontal, Spacing.m)
+        .padding(.vertical, Spacing.s)
         .background(Palette.cardTop, in: .rect(cornerRadius: 12))
         .overlay {
             RoundedRectangle(cornerRadius: 12)
@@ -185,7 +185,7 @@ private extension AssetsBalanceChart {
         color: Color,
         isDotted: Bool
     ) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             swatch(color: color, isDotted: isDotted)
 
             AmountText(amount, font: .size(.small), color: Palette.text)
@@ -199,7 +199,7 @@ private extension AssetsBalanceChart {
         color: Color,
         isDotted: Bool
     ) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             swatch(color: color, isDotted: isDotted)
 
             Text(title)

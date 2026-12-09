@@ -25,13 +25,13 @@ extension WhatsNewWidgetScene {
 
 private extension WhatsNewWidgetScene {
     var widget: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("すぐ記録")
                 .textFont(size: .micro)
                 .tracking(1)
                 .foregroundStyle(Palette.accent)
 
-            Grid(horizontalSpacing: 4, verticalSpacing: 4) {
+            Grid(horizontalSpacing: Spacing.xs, verticalSpacing: Spacing.xs) {
                 GridRow {
                     tile(Self.tiles[0])
                     tile(Self.tiles[1])
@@ -43,13 +43,13 @@ private extension WhatsNewWidgetScene {
                 }
             }
         }
-        .padding(8)
+        .padding(Spacing.s)
         .card(cornerRadius: 16)
-        .padding(.horizontal, 2)
+        .padding(.horizontal, Spacing.xxs)
     }
 
     var receipt: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             Text("すぐ記録")
                 .textFont(size: .caption)
                 .tracking(1)
@@ -58,20 +58,20 @@ private extension WhatsNewWidgetScene {
             Label("レシート", systemImage: "doc.text.viewfinder")
                 .textFont(size: .caption, weight: .medium)
                 .foregroundStyle(Palette.accent)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
+                .padding(.horizontal, Spacing.m)
+                .padding(.vertical, Spacing.s)
                 .overlay {
                     Capsule()
                         .strokeBorder(Palette.accent.opacity(.medium), lineWidth: 1)
                 }
                 .whatsNewTapped()
         }
-        .padding(12)
+        .padding(Spacing.m)
         .card(cornerRadius: 16)
     }
 
     func tile(_ tile: WidgetGuideStage.Tile) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             IconTile(WidgetGuideStage.icon(tile.glyph, color: tile.color), size: 20)
 
             Text(tile.name)
@@ -82,7 +82,7 @@ private extension WhatsNewWidgetScene {
 
             Spacer(minLength: 0)
         }
-        .padding(4)
+        .padding(Spacing.xs)
         .frame(height: 40)
         .templateCardBackground(cornerRadius: 8, shadowRadius: 2)
     }

@@ -66,12 +66,12 @@ extension BillRow where Moves == EmptyView {
 
 private extension BillRow {
     var compact: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             FlipDate(bill.date, isCompact: true)
 
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 8) {
-                    VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: Spacing.s) {
+                    VStack(alignment: .leading, spacing: Spacing.xs) {
                         titleText
 
                         sourceLine
@@ -86,8 +86,8 @@ private extension BillRow {
                     amountAndStatus
                 }
 
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
+                    HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                         titleText
 
                         Spacer(minLength: 0)
@@ -105,17 +105,17 @@ private extension BillRow {
                 }
             }
         }
-        .padding(.vertical, 12)
+        .padding(.vertical, Spacing.m)
         .contentShape(.rect)
     }
 
     var detailed: some View {
-        HStack(alignment: .top, spacing: 16) {
+        HStack(alignment: .top, spacing: Spacing.l) {
             FlipDate(bill.date)
 
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Spacing.s) {
                 ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                         detailedTitle(showsStatus: false)
 
                         Spacer(minLength: 0)
@@ -123,7 +123,7 @@ private extension BillRow {
                         amountAndStatus
                     }
 
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                         detailedTitle(showsStatus: true)
 
                         Spacer(minLength: 0)
@@ -135,7 +135,7 @@ private extension BillRow {
                 balanceBlock
             }
         }
-        .padding(12)
+        .padding(Spacing.m)
         .background(
             Palette.lit.opacity(.faint),
             in: .rect(cornerRadius: corner.radius(20))
@@ -151,7 +151,7 @@ private extension BillRow {
     }
 
     var sourceLine: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 4) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
             Text(BillText.source(source))
                 .foregroundStyle(Palette.subtext)
                 .lineLimit(1)
@@ -167,7 +167,7 @@ private extension BillRow {
     }
 
     var amountAndStatus: some View {
-        VStack(alignment: .trailing, spacing: 4) {
+        VStack(alignment: .trailing, spacing: Spacing.xs) {
             amountText
 
             BillStatus(bill: bill, today: today)
@@ -195,7 +195,7 @@ private extension BillRow {
     }
 
     var balanceBlock: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             HStack(alignment: .firstTextBaseline) {
                 ViewThatFits(in: .horizontal) {
                     Text(BillText.outlook(of: source))
@@ -211,22 +211,22 @@ private extension BillRow {
                 Text(daysText)
                     .textFont(.caption2, weight: .semibold)
                     .foregroundStyle(balanceColor)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 2)
+                    .padding(.horizontal, Spacing.s)
+                    .padding(.vertical, Spacing.xxs)
                     .background(Palette.lit.opacity(.subtle), in: .capsule)
                     .fixedSize()
             }
 
-            VStack(spacing: 4) {
+            VStack(spacing: Spacing.xs) {
                 ledgerLine("引き落とし前", amount: bill.balanceBefore)
                 ledgerLine("引き落とし", amount: -bill.amount)
             }
 
-            VStack(spacing: 2) {
+            VStack(spacing: Spacing.xxs) {
                 ledgerRule
                 ledgerRule
             }
-            .padding(.vertical, 2)
+            .padding(.vertical, Spacing.xxs)
 
             HStack(alignment: .firstTextBaseline) {
                 Text(isShort ? "不足" : "引き落とし後")
@@ -245,7 +245,7 @@ private extension BillRow {
                 .minimumScaleFactor(0.8)
             }
         }
-        .padding(.top, 4)
+        .padding(.top, Spacing.xs)
     }
 
     var ledgerRule: some View {
@@ -258,7 +258,7 @@ private extension BillRow {
         _ title: String,
         amount: Int
     ) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             Text(title)
                 .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
@@ -279,7 +279,7 @@ private extension BillRow {
     }
 
     func detailedTitle(showsStatus: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(title)
                 .textFont(.subheadline)
                 .foregroundStyle(Palette.text)
@@ -299,7 +299,7 @@ private extension BillRow {
 
             if showsStatus {
                 BillStatus(bill: bill, today: today)
-                    .padding(.top, 2)
+                    .padding(.top, Spacing.xxs)
             }
 
             moves

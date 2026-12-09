@@ -6,7 +6,7 @@ struct SettingsEmptyNote: View {
     let text: String
 
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             Image(systemName: systemImage)
                 .sansFont(.title, weight: .ultraLight)
                 .foregroundStyle(Palette.accent)

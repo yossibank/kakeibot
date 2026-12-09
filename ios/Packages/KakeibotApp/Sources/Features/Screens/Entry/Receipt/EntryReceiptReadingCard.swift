@@ -7,12 +7,12 @@ struct EntryReceiptReadingCard: View {
             Scrim(.modal)
                 .ignoresSafeArea()
 
-            VStack(spacing: 16) {
+            VStack(spacing: Spacing.l) {
                 EntryReceiptArt(kind: .reading)
 
                 EntryReceiptRule(style: .dashed)
 
-                VStack(spacing: 4) {
+                VStack(spacing: Spacing.xs) {
                     SheetTitle("レシートを読んでいます")
 
                     Text("品目・合計・日付・店名を探しています")

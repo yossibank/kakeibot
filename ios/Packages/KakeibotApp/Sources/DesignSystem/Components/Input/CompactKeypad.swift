@@ -26,7 +26,7 @@ public struct CompactKeypad: View {
     }
 
     public var body: some View {
-        Grid(horizontalSpacing: 8, verticalSpacing: 0) {
+        Grid(horizontalSpacing: Spacing.s, verticalSpacing: 0) {
             GridRow {
                 ForEach(0...Self.digitColumns, id: \.self) { _ in
                     Color.clear
@@ -122,7 +122,7 @@ private extension CompactKeypad {
     }
 
     var digitGrid: some View {
-        Grid(horizontalSpacing: 8, verticalSpacing: Self.rowSpacing) {
+        Grid(horizontalSpacing: Spacing.s, verticalSpacing: Self.rowSpacing) {
             ForEach(Array(Self.rows.enumerated()), id: \.offset) { _, keys in
                 GridRow {
                     ForEach(keys, id: \.self) { key in
@@ -152,7 +152,7 @@ private extension CompactKeypad {
             submitCount += 1
             submit.action()
         } label: {
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Image(systemName: "arrow.up")
                     .sansFont(.small, weight: .bold)
 

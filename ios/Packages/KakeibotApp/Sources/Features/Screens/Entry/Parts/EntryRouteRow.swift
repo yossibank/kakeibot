@@ -11,7 +11,7 @@ struct EntryRouteRow: View {
         let routes = model.output.frequentRoutes
 
         ScrollView(.horizontal) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 ForEach(routes, id: \.self) { route in
                     button(route)
                 }
@@ -34,7 +34,7 @@ private extension EntryRouteRow {
         return ChipButton(isSelected: isApplied) {
             onUse(route)
         } content: {
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Text(source)
                     .sharedTextScale()
 

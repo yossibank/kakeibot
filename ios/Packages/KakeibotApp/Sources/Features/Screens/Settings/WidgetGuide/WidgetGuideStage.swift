@@ -13,7 +13,7 @@ struct WidgetGuideStage: View {
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .padding(12)
+        .padding(Spacing.m)
         .background(wallpaper, in: .rect(cornerRadius: 28))
         .overlay {
             RoundedRectangle(cornerRadius: 28)
@@ -96,7 +96,7 @@ extension WidgetGuideStage {
                     controlButton(symbol)
                 }
 
-                VStack(spacing: 4) {
+                VStack(spacing: Spacing.xs) {
                     Image(systemName: "square.and.pencil")
                         .font(.system(size: 22, weight: .semibold))
                         .foregroundStyle(Self.night)
@@ -117,7 +117,7 @@ extension WidgetGuideStage {
     }
 
     var lockScreen: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             Label(
                 "今月あと \(Yen.text(FeatureArtSample.remaining))",
                 systemImage: "yensign.circle"
@@ -130,12 +130,12 @@ extension WidgetGuideStage {
                 .font(.system(size: 76, weight: .semibold, design: .rounded))
                 .monospacedDigit()
 
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 lockCircle
 
                 lockRectangle
             }
-            .padding(.top, 4)
+            .padding(.top, Spacing.xs)
         }
         .foregroundStyle(.white)
     }
@@ -159,7 +159,7 @@ extension WidgetGuideStage {
                     .monospacedDigit()
             }
         }
-        .padding(4)
+        .padding(Spacing.xs)
         .frame(width: 72, height: 72)
         .background(.white.opacity(0.14), in: Circle())
     }
@@ -186,7 +186,7 @@ extension WidgetGuideStage {
                 .monospacedDigit()
                 .opacity(0.7)
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Spacing.m)
         .frame(width: 176, height: 72)
         .background(.white.opacity(0.14), in: .rect(cornerRadius: 16))
     }
@@ -234,7 +234,7 @@ private extension WidgetGuideStage {
     }
 
     func controlButton(_ symbol: String) -> some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             Image(systemName: symbol)
                 .font(.system(size: 20))
                 .foregroundStyle(.white.opacity(0.85))

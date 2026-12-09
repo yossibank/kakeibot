@@ -8,14 +8,14 @@ extension ThemeListView {
         let isCurrent = model.input.current == .system
         let titleColor = isCurrent ? Palette.accentStrong : Palette.subtext
 
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: Spacing.m) {
             SettingsSectionTitle("自動")
 
-            LazyVGrid(columns: Self.columns, spacing: 20) {
+            LazyVGrid(columns: Self.columns, spacing: Spacing.xl) {
                 Button {
                     select(.system)
                 } label: {
-                    VStack(spacing: 8) {
+                    VStack(spacing: Spacing.s) {
                         framed(systemPreview, isCurrent: isCurrent)
 
                         Text(ThemeChoice.systemTitle)

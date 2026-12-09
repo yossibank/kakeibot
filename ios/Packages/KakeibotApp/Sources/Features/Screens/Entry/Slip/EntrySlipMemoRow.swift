@@ -13,9 +13,9 @@ struct EntrySlipMemoRow: View {
     let onVoice: (() -> Void)?
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             Button(action: onMemo) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                     Image(systemName: "pencil")
                         .textFont(.caption, weight: .semibold)
 
@@ -47,8 +47,8 @@ struct EntrySlipMemoRow: View {
                 quickButton("mic", action: onVoice)
             }
         }
-        .padding(.leading, 16)
-        .padding(.trailing, 12)
+        .padding(.leading, Spacing.l)
+        .padding(.trailing, Spacing.m)
         .frame(height: height)
     }
 }

@@ -46,14 +46,14 @@ public struct SettingsMenuSheet: View {
 
     public var body: some View {
         NavigationStack {
-            VStack(spacing: 16) {
+            VStack(spacing: Spacing.l) {
                 SettingsBackHeader("設定")
                     .environment(\.isSettingsSheetRoot, true)
 
                 sections
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 16)
+            .padding(.horizontal, Spacing.xl)
+            .padding(.top, Spacing.l)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .backdrop()
             .toolbar(.hidden, for: .navigationBar)
@@ -106,21 +106,21 @@ extension SettingsMenuSheet {
         _ title: String,
         @ViewBuilder rows: () -> some View
     ) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             sectionTitle(title)
 
             VStack(spacing: 0) {
                 rows()
             }
             .buttonStyle(.plain)
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .card()
         }
     }
 
     func sectionTitle(_ title: String) -> some View {
         SectionTitle(title)
-            .padding(.leading, 8)
+            .padding(.leading, Spacing.s)
     }
 
     func pickerRow(
@@ -170,7 +170,7 @@ extension SettingsMenuSheet {
 private extension SettingsMenuSheet {
     var sections: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: Spacing.l) {
                 recordSection
 
                 budgetSection
@@ -194,9 +194,9 @@ private extension SettingsMenuSheet {
                 #endif
 
                 versionText
-                    .padding(.top, 8)
+                    .padding(.top, Spacing.s)
             }
-            .padding(.bottom, 24)
+            .padding(.bottom, Spacing.xxl)
         }
         .scrollIndicators(.hidden)
     }

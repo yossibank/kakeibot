@@ -23,7 +23,7 @@ struct SettingsZoneCard: View {
 
         VStack(spacing: 0) {
             ZStack {
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.s) {
                     Image(systemName: label.systemImage)
 
                     Text(label.title)

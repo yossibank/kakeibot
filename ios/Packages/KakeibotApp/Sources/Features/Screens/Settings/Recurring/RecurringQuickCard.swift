@@ -55,7 +55,7 @@ private extension RecurringQuickCard {
             selected: model.state.fields.categoryId,
             columns: 5,
             rows: 2,
-            spacing: 4
+            spacing: Spacing.xs
         ) { category in
             SettingsCategoryTile(
                 category: category,
@@ -68,13 +68,13 @@ private extension RecurringQuickCard {
     }
 
     var walletGrid: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             SettingsPagedGrid(
                 items: model.output.wallets,
                 selected: model.state.fields.walletId,
                 columns: 2,
                 rows: 3,
-                spacing: 8
+                spacing: Spacing.s
             ) { wallet in
                 SettingsWalletTile(
                     wallet: wallet,
@@ -100,7 +100,7 @@ private extension RecurringQuickCard {
             selected: model.state.fields.toWalletId,
             columns: 2,
             rows: 3,
-            spacing: 8
+            spacing: Spacing.s
         ) { wallet in
             SettingsWalletTile(
                 wallet: wallet,
@@ -113,7 +113,7 @@ private extension RecurringQuickCard {
     }
 
     var schedule: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             scheduleHeader
 
             if model.state.fields.schedule.isOpen {
@@ -135,7 +135,7 @@ private extension RecurringQuickCard {
 
                 Spacer(minLength: 8)
 
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     Text(RecurringText.schedule(
                         model.state.fields.schedule.frequency,
                         month: model.state.fields.schedule.month,
@@ -151,7 +151,7 @@ private extension RecurringQuickCard {
                         .rotationEffect(.degrees(model.state.fields.schedule.isOpen ? 180 : 0))
                 }
                 .foregroundStyle(Palette.accentStrong)
-                .padding(.trailing, 8)
+                .padding(.trailing, Spacing.s)
             }
             .frame(minHeight: 44)
             .contentShape(.rect)
@@ -160,14 +160,14 @@ private extension RecurringQuickCard {
     }
 
     var scheduleChooser: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             CapsulePicker(
                 selection: Bindable(model.state).fields.schedule.frequency,
                 options: Self.frequencyOptions
             )
 
             if model.state.fields.schedule.frequency == .yearly {
-                LazyVGrid(columns: Self.monthColumns, spacing: 8) {
+                LazyVGrid(columns: Self.monthColumns, spacing: Spacing.s) {
                     ForEach(1...12, id: \.self) { month in
                         SettingsChoice(
                             "\(month) 月",
@@ -197,7 +197,7 @@ private extension RecurringQuickCard {
     static let monthColumns = Array(
         repeating: GridItem(
             .flexible(),
-            spacing: 8
+            spacing: Spacing.s
         ),
         count: 4
     )

@@ -15,9 +15,14 @@ struct SettingsSwitch: View {
         GoldSwitch(
             isOn: binding,
             systemImage: systemImage,
-            insets: EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16)
+            insets: EdgeInsets(
+                top: Spacing.s,
+                leading: Spacing.l,
+                bottom: Spacing.s,
+                trailing: Spacing.l
+            )
         ) {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(title)
                     .textFont(.subheadline)
                     .foregroundStyle(Palette.text)

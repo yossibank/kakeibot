@@ -37,12 +37,12 @@ private extension QuickRecordWidgetView {
         _ tile: QuickRecordWidgetSummary.Tile,
         padding: CGFloat
     ) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             IconTile(tile.icon, size: iconSize)
                 .foregroundStyle(Palette.accentStrong)
 
             ViewThatFits(in: .vertical) {
-                tileText(tile, spacing: 4)
+                tileText(tile, spacing: Spacing.xs)
                 tileText(tile, spacing: 1)
             }
 
@@ -58,7 +58,7 @@ private extension QuickRecordWidgetView {
                     .background(Palette.accent, in: Circle())
             }
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Spacing.s)
         .padding(.vertical, padding / 2)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .templateCardBackground(cornerRadius: Self.tileRadius, shadowRadius: 4)

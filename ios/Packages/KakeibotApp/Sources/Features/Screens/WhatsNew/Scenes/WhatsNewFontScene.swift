@@ -28,13 +28,13 @@ extension WhatsNewFontScene {
 
 private extension WhatsNewFontScene {
     var grid: some View {
-        VStack(spacing: 8) {
-            HStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
+            HStack(spacing: Spacing.s) {
                 tile(.mincho)
                 tile(.gothic)
             }
 
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 tile(.boldMincho)
                 tile(.textbook)
             }
@@ -45,7 +45,7 @@ private extension WhatsNewFontScene {
         let isChosen = font == chosen
         let border = isChosen ? Palette.accent : Palette.hairline
 
-        return VStack(spacing: 4) {
+        return VStack(spacing: Spacing.xs) {
             sample(font)
                 .frame(height: 20)
 

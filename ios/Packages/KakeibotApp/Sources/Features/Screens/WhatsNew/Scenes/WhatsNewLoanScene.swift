@@ -30,7 +30,7 @@ extension WhatsNewLoanScene {
 
 private extension WhatsNewLoanScene {
     var countRow: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             Image(systemName: "number")
                 .foregroundStyle(Palette.accent)
 
@@ -43,14 +43,14 @@ private extension WhatsNewLoanScene {
                 .foregroundStyle(Palette.subtext)
         }
         .textFont(size: .caption, weight: .semibold)
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Spacing.m)
         .frame(height: 40)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var finalAmount: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             Text("\(Self.count) 回")
                 .displayFont(.headline, weight: .bold)
                 .foregroundStyle(Palette.accentStrong)
@@ -70,15 +70,15 @@ private extension WhatsNewLoanScene {
             .textFont(size: .caption, weight: .semibold)
         }
         .monospacedDigit()
-        .padding(12)
+        .padding(Spacing.m)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var total: some View {
         let sum = Self.amount * (Self.count - 1) + Self.lastAmount
 
-        return VStack(alignment: .leading, spacing: 4) {
+        return VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("返す総額")
                 .textFont(size: .caption)
                 .foregroundStyle(Palette.subtext)
@@ -91,9 +91,9 @@ private extension WhatsNewLoanScene {
         }
         .monospacedDigit()
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(12)
+        .padding(Spacing.m)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 }
 

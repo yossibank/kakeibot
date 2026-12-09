@@ -31,17 +31,17 @@ extension WhatsNewWalletScene {
 
 private extension WhatsNewWalletScene {
     var kinds: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             Text("手持ち")
                 .textFont(size: .micro, weight: .bold)
                 .foregroundStyle(Palette.hint)
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text("後で払う・返す")
                     .textFont(size: .micro, weight: .bold)
                     .foregroundStyle(Palette.text)
 
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     ForEach(Self.debtKinds, id: \.self) { kind in
                         kindChip(kind)
                     }
@@ -52,14 +52,14 @@ private extension WhatsNewWalletScene {
                 .textFont(size: .micro, weight: .bold)
                 .foregroundStyle(Palette.hint)
         }
-        .padding(8)
+        .padding(Spacing.s)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var walletRow: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Image(systemName: "creditcard")
                 .foregroundStyle(Palette.accent)
 
@@ -78,7 +78,7 @@ private extension WhatsNewWalletScene {
     var addRow: some View {
         let shape = RoundedRectangle(cornerRadius: 4)
 
-        return HStack(spacing: 4) {
+        return HStack(spacing: Spacing.xs) {
             shape
                 .fill(Palette.faint)
                 .overlay {
@@ -92,7 +92,7 @@ private extension WhatsNewWalletScene {
                 }
                 .frame(width: 20, height: 20)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("新しい口座を追加")
                     .textFont(size: .micro, weight: .semibold)
                     .foregroundStyle(Palette.accentStrong)
@@ -125,7 +125,7 @@ private extension WhatsNewWalletScene {
     }
 
     func debtCard(isMade: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             Text("負債")
                 .textFont(size: .micro, weight: .semibold)
                 .tracking(1)
@@ -137,9 +137,9 @@ private extension WhatsNewWalletScene {
 
             addRow
         }
-        .padding(8)
+        .padding(Spacing.s)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 }
 

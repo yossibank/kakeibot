@@ -14,7 +14,7 @@ struct SettingsPreviewNote: View {
     }
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             if let dot {
                 Circle()
                     .fill(dot)

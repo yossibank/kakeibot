@@ -32,7 +32,7 @@ extension WhatsNewPadScene {
 
 private extension WhatsNewPadScene {
     var sidebar: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Capsule()
                 .fill(Palette.accent.opacity(.medium))
                 .frame(width: 16, height: 4)
@@ -49,8 +49,8 @@ private extension WhatsNewPadScene {
     }
 
     var home: some View {
-        HStack(alignment: .top, spacing: 4) {
-            VStack(spacing: 4) {
+        HStack(alignment: .top, spacing: Spacing.xs) {
+            VStack(spacing: Spacing.xs) {
                 block(height: 44) {
                     Circle()
                         .trim(from: 0.1, to: 0.65)
@@ -64,7 +64,7 @@ private extension WhatsNewPadScene {
                 }
             }
 
-            VStack(spacing: 4) {
+            VStack(spacing: Spacing.xs) {
                 block(height: 26) {
                     lines(2)
                 }
@@ -77,8 +77,8 @@ private extension WhatsNewPadScene {
     }
 
     var review: some View {
-        HStack(alignment: .top, spacing: 4) {
-            VStack(spacing: 4) {
+        HStack(alignment: .top, spacing: Spacing.xs) {
+            VStack(spacing: Spacing.xs) {
                 block(height: 30) {
                     lines(2)
                 }
@@ -103,8 +103,8 @@ private extension WhatsNewPadScene {
     }
 
     var keyboard: some View {
-        VStack(spacing: 8) {
-            HStack(spacing: 4) {
+        VStack(spacing: Spacing.s) {
+            HStack(spacing: Spacing.xs) {
                 Text("金額")
                     .textFont(size: .micro, weight: .semibold)
                     .foregroundStyle(Palette.subtext)
@@ -113,11 +113,11 @@ private extension WhatsNewPadScene {
 
                 AmountText(1280, font: .size(.headline, weight: .bold), color: Palette.accentStrong)
             }
-            .padding(.horizontal, 8)
+            .padding(.horizontal, Spacing.s)
             .frame(height: 36)
             .card(cornerRadius: 12)
 
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 ForEach(Self.keys, id: \.self) { key in
                     Text(key)
                         .textFont(size: .caption, weight: .semibold)
@@ -135,16 +135,16 @@ private extension WhatsNewPadScene {
                 .font(.system(size: 22))
                 .foregroundStyle(Palette.accent)
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     func tablet(@ViewBuilder _ content: () -> some View) -> some View {
-        HStack(alignment: .top, spacing: 4) {
+        HStack(alignment: .top, spacing: Spacing.xs) {
             sidebar
 
             content()
         }
-        .padding(8)
+        .padding(Spacing.s)
         .frame(width: 128, height: 92)
         .background(Palette.card, in: .rect(cornerRadius: 8))
         .overlay {
@@ -164,7 +164,7 @@ private extension WhatsNewPadScene {
     }
 
     func lines(_ count: Int) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             ForEach(0..<count, id: \.self) { index in
                 let width: CGFloat = index.isMultiple(of: 2) ? 28 : 20
 

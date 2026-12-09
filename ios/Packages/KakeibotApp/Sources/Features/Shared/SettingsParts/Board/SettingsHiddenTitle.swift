@@ -10,14 +10,14 @@ struct SettingsHiddenTitle: View {
     var onDeleteAll: (() -> Void)?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 Button {
                     withAnimation(.snappy) {
                         fold.setClosed(!fold.isClosed)
                     }
                 } label: {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                         Image(systemName: "chevron.right")
                             .sansFont(.caption, weight: .semibold)
                             .foregroundStyle(Palette.accent)

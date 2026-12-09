@@ -37,7 +37,7 @@ public struct SetupList: View {
 
 private extension SetupList {
     func row(_ item: SetupItem) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             Image(systemName: item.systemImage)
                 .sansFont(.body, weight: .light)
                 .foregroundStyle(Palette.accent)

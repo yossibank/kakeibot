@@ -24,7 +24,7 @@ struct PeriodStepper: View {
                     .minimumScaleFactor(0.8)
                     .contentTransition(transition)
 
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     if let subtitle {
                         Text(subtitle)
                             .textFont(size: .caption)

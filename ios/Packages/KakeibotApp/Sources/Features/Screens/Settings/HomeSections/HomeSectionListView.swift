@@ -31,7 +31,7 @@ public struct HomeSectionListView: View {
 
             ScrollView {
                 board
-                    .padding(.vertical, 8)
+                    .padding(.vertical, Spacing.s)
             }
             .scrollIndicators(.hidden)
             .scrollDisabled(model.state.presented.dragging != nil)
@@ -73,7 +73,7 @@ private extension HomeSectionListView {
                                slots[index - 1].section != nil,
                                model.state.presented.dragging?.section != section {
                                 Hairline()
-                                    .padding(.horizontal, 16)
+                                    .padding(.horizontal, Spacing.l)
                             }
                         }
                         .offset(y: offset(of: section))
@@ -108,7 +108,7 @@ private extension HomeSectionListView {
         let title = isEmpty ? "ここに置くと非表示にできます" : "非表示のもの（\(hiddenCount)）"
         let alignment: Alignment = isEmpty ? .center : .leading
 
-        return HStack(spacing: 8) {
+        return HStack(spacing: Spacing.s) {
             Image(systemName: "eye.slash")
 
             Text(title)
@@ -117,7 +117,7 @@ private extension HomeSectionListView {
         .foregroundStyle(Palette.subtext)
         .lineLimit(1)
         .minimumScaleFactor(0.8)
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.l)
         .padding(.top, Self.zoneGap)
         .frame(maxWidth: .infinity, alignment: alignment)
         .frame(height: Self.rowHeight)
@@ -129,7 +129,7 @@ private extension HomeSectionListView {
         let isDragging = model.state.presented.dragging?.section == section
         let scale = isDragging ? Self.liftScale : 1
 
-        return HStack(spacing: 12) {
+        return HStack(spacing: Spacing.m) {
             HomeSectionPreview(section: section)
                 .opacity(opacity)
 
@@ -146,7 +146,7 @@ private extension HomeSectionListView {
                 .sansFont(.body)
                 .foregroundStyle(Palette.hint)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.l)
         .frame(height: Self.rowHeight)
         .background {
             if isDragging {

@@ -51,13 +51,13 @@ public struct FlipDate: View {
                 .stroke(ring, lineWidth: width)
         }
         .overlay(alignment: .top) {
-            HStack(spacing: 20) {
+            HStack(spacing: Spacing.xl) {
                 binding
                 binding
             }
             .offset(y: -4)
         }
-        .padding(.top, 4)
+        .padding(.top, Spacing.xs)
     }
 }
 
@@ -74,7 +74,7 @@ private extension FlipDate {
 }
 
 #Preview {
-    HStack(spacing: 12) {
+    HStack(spacing: Spacing.m) {
         if let date = LocalDate("2026-10-27") {
             FlipDate(date)
 

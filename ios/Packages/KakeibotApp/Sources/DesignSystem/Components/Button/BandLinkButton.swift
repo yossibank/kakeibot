@@ -25,8 +25,8 @@ public struct BandLinkButton: View {
                 DisclosureMark(.band)
             }
             .foregroundStyle(Palette.accent)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.horizontal, Spacing.l)
+            .padding(.vertical, Spacing.m)
             .background(Palette.lit.opacity(.faint), in: .rect(cornerRadius: 16))
             .contentShape(.rect)
         }

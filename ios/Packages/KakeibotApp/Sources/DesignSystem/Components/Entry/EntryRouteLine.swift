@@ -13,7 +13,7 @@ public struct EntryRouteLine: View {
     }
 
     public var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Circle()
                 .strokeBorder(Palette.subtext, lineWidth: 1)
                 .frame(width: 7, height: 7)

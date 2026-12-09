@@ -9,7 +9,7 @@ struct AssetsBillList: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(bills, id: \.self) { bill in
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.s) {
                     mark(of: bill)
 
                     ViewThatFits(in: .horizontal) {
@@ -17,12 +17,12 @@ struct AssetsBillList: View {
 
                         line(of: bill, status: Self.shortStatus(of: bill))
 
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: Spacing.xxs) {
                             line(of: bill, status: nil)
 
                             statusText(Self.shortStatus(of: bill), of: bill)
                         }
-                        .padding(.vertical, 4)
+                        .padding(.vertical, Spacing.xs)
                     }
                 }
                 .lineLimit(1)
@@ -56,7 +56,7 @@ private extension AssetsBillList {
         of bill: CardBill,
         status: String?
     ) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             ZStack(alignment: .leading) {
                 Text(Self.widestDate)
                     .hidden()

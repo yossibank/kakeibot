@@ -191,7 +191,7 @@ extension SettingsMenuSheet {
             }
         }
         .buttonStyle(.plain)
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.l)
         .card()
     }
 

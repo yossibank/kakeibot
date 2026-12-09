@@ -45,7 +45,7 @@ private extension DisclosureMark {
 }
 
 #Preview {
-    VStack(spacing: 16) {
+    VStack(spacing: Spacing.l) {
         DisclosureMark()
         DisclosureMark(.link)
         DisclosureMark(.strongLink)

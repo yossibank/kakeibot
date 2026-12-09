@@ -95,7 +95,7 @@ extension ThemeListView {
     static let space = "themes"
 
     static let columns = Array(
-        repeating: GridItem(.flexible(), spacing: 12),
+        repeating: GridItem(.flexible(), spacing: Spacing.m),
         count: 3
     )
 
@@ -148,7 +148,7 @@ private extension ThemeListView {
 
                     systemSection
                 }
-                .padding(.vertical, 8)
+                .padding(.vertical, Spacing.s)
             }
             .contentMargins(.horizontal, SettingsSpacing.side, for: .scrollContent)
             .padding(.horizontal, -SettingsSpacing.side)
@@ -164,14 +164,14 @@ private extension ThemeListView {
         }
         .padding(.horizontal, SettingsSpacing.side)
         .padding(.top, SettingsSpacing.top)
-        .padding(.bottom, 8)
+        .padding(.bottom, Spacing.s)
     }
 
     var customSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             SettingsSectionTitle("つくったテーマ")
 
-            LazyVGrid(columns: Self.columns, spacing: 20) {
+            LazyVGrid(columns: Self.columns, spacing: Spacing.xl) {
                 ForEach(model.input.customThemes) { theme in
                     tile(
                         .custom(theme.id),
@@ -193,10 +193,10 @@ private extension ThemeListView {
             preset.palette.isLight == isLight
         }
 
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: Spacing.m) {
             SettingsSectionTitle(title)
 
-            LazyVGrid(columns: Self.columns, spacing: 20) {
+            LazyVGrid(columns: Self.columns, spacing: Spacing.xl) {
                 ForEach(presets, id: \.self) { preset in
                     tile(
                         .preset(preset),

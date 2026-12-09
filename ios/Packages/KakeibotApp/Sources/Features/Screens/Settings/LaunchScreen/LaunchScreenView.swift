@@ -28,7 +28,7 @@ public struct LaunchScreenView: View {
                 VStack(spacing: SettingsSpacing.section) {
                     LaunchScreenPreview(selection: model.input.screen)
 
-                    VStack(spacing: 12) {
+                    VStack(spacing: Spacing.m) {
                         ForEach(LaunchScreen.allCases, id: \.self) { screen in
                             LaunchScreenOption(
                                 screen.title,
@@ -43,7 +43,7 @@ public struct LaunchScreenView: View {
                         }
                     }
                 }
-                .padding(.vertical, 8)
+                .padding(.vertical, Spacing.s)
             }
             .scrollIndicators(.hidden)
         }

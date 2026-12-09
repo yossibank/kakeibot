@@ -36,7 +36,7 @@ struct SettingsField<Field: Hashable>: View {
     }
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             TextField(
                 prompt,
                 text: $text,
@@ -65,8 +65,8 @@ struct SettingsField<Field: Hashable>: View {
             .buttonStyle(.plain)
             .opacity(badgeOpacity)
         }
-        .padding(.leading, 16)
-        .padding(.trailing, 4)
+        .padding(.leading, Spacing.l)
+        .padding(.trailing, Spacing.xs)
         .frame(height: 46)
         .background(Palette.field, in: .rect(cornerRadius: corner.radius(16)))
         .overlay {

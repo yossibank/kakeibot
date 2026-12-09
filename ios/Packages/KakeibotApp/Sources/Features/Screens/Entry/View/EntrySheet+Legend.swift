@@ -23,7 +23,7 @@ extension EntrySheet {
                 .foregroundStyle(Palette.accent)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
-                .padding(.horizontal, 2)
+                .padding(.horizontal, Spacing.xxs)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }

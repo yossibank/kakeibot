@@ -12,7 +12,7 @@ struct SettingsWalletTile: View {
         let color = isSelected ? Palette.accentStrong : Palette.subtext
 
         Button(action: action) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 IconImage(icon, size: 13)
 
                 Text(wallet.name)
@@ -21,7 +21,7 @@ struct SettingsWalletTile: View {
                     .minimumScaleFactor(0.7)
             }
             .foregroundStyle(color)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Spacing.m)
             .frame(maxWidth: .infinity, minHeight: 40)
             .background(SettingsTileStyle.fill(isSelected: isSelected), in: Capsule())
             .overlay {

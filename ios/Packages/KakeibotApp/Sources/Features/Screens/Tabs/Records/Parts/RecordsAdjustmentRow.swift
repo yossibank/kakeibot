@@ -9,13 +9,13 @@ struct RecordsAdjustmentRow: View {
     let row: RecordsModel.AdjustmentRow
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             Image(systemName: Self.systemImage)
                 .sansFont(.small, weight: .light)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 21, height: 21)
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(Self.title)
                     .textFont(.subheadline)
                     .foregroundStyle(Palette.text)

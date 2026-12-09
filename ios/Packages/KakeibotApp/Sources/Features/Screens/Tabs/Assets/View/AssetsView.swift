@@ -32,10 +32,10 @@ public struct AssetsView: View {
 
     public var body: some View {
         ScrollView {
-            VStack(spacing: 12) {
+            VStack(spacing: Spacing.m) {
                 header
 
-                TwoColumnStack(spacing: 12) {
+                TwoColumnStack(spacing: Spacing.m) {
                     totalCard
 
                     trendCard
@@ -51,12 +51,12 @@ public struct AssetsView: View {
                         .layoutColumn(.trailing)
 
                     rewardCard
-                        .padding(.top, 12)
+                        .padding(.top, Spacing.m)
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 8)
-            .padding(.bottom, 24)
+            .padding(.horizontal, Spacing.l)
+            .padding(.top, Spacing.s)
+            .padding(.bottom, Spacing.xxl)
         }
         .errorBanner(model.state.notices.error)
         .sheet(item: Bindable(model.state).presented.sheet.item, onDismiss: openPending) { sheet in
@@ -83,8 +83,8 @@ private extension AssetsView {
 
             totalContent
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 16)
+        .padding(.horizontal, Spacing.l)
+        .padding(.bottom, Spacing.l)
         .card()
     }
 
@@ -94,8 +94,8 @@ private extension AssetsView {
 
             trendContent
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 16)
+        .padding(.horizontal, Spacing.l)
+        .padding(.bottom, Spacing.l)
         .card()
     }
 
@@ -120,8 +120,8 @@ private extension AssetsView {
     }
 
     var totalContent: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 AmountText(
                     model.output.total,
                     font: .size(.largeTitle, weight: .bold),

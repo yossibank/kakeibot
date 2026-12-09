@@ -71,8 +71,8 @@ private extension SettingsRowList {
         return Button {
             onOpen(item.panel)
         } label: {
-            VStack(alignment: .trailing, spacing: 2) {
-                HStack(spacing: 12) {
+            VStack(alignment: .trailing, spacing: Spacing.xxs) {
+                HStack(spacing: Spacing.m) {
                     Image(systemName: item.systemImage)
                         .sansFont(.small)
                         .foregroundStyle(Palette.accent)
@@ -110,8 +110,8 @@ private extension SettingsRowList {
                         .padding(.trailing, Self.markWidth + 12)
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.horizontal, Spacing.l)
+            .padding(.vertical, Spacing.m)
             .frame(minHeight: 52)
             .contentShape(.rect)
         }

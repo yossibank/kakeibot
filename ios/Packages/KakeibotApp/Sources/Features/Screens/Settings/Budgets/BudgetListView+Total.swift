@@ -8,8 +8,8 @@ extension BudgetListView {
         Button {
             openDrawer(.total)
         } label: {
-            VStack(spacing: 8) {
-                VStack(spacing: 4) {
+            VStack(spacing: Spacing.s) {
+                VStack(spacing: Spacing.xs) {
                     Text("月全体")
                         .textFont(.caption2)
                         .tracking(3)
@@ -29,8 +29,8 @@ extension BudgetListView {
 
                 if let usage = model.output.usage(for: nil) {
                     usageLine(usage)
-                        .padding(.horizontal, 24)
-                        .padding(.top, 4)
+                        .padding(.horizontal, Spacing.xxl)
+                        .padding(.top, Spacing.xs)
                 }
 
                 if model.output.recurringExpense > 0 {
@@ -40,12 +40,12 @@ extension BudgetListView {
                         .foregroundStyle(Palette.accent)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
-                        .padding(.horizontal, 16)
-                        .padding(.top, 4)
+                        .padding(.horizontal, Spacing.l)
+                        .padding(.top, Spacing.xs)
                 }
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 20)
+            .padding(.vertical, Spacing.xl)
             .card()
             .contentShape(.rect)
             .animation(.snappy, value: model.input.carryoverFrom)
@@ -57,7 +57,7 @@ extension BudgetListView {
     var carryoverLine: some View {
         if model.output.isCarryoverOn,
            let usage = model.output.usage(for: nil) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 Text(usage.carryoverText)
                     .textFont(.caption)
                     .monospacedDigit()
@@ -73,13 +73,13 @@ extension BudgetListView {
                     }
                     .textFont(.caption2, weight: .semibold)
                     .foregroundStyle(Palette.accentStrong)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
+                    .padding(.horizontal, Spacing.s)
+                    .padding(.vertical, Spacing.xs)
                     .background(Palette.panel, in: .capsule)
                     .buttonStyle(.plain)
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .transition(.move(edge: .top).combined(with: .opacity))
         }
     }

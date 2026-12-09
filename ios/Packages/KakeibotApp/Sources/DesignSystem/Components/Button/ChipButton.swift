@@ -174,14 +174,14 @@ private extension ChipButton.Size {
 }
 
 #Preview {
-    VStack(spacing: 16) {
-        HStack(spacing: 8) {
+    VStack(spacing: Spacing.l) {
+        HStack(spacing: Spacing.s) {
             ChipButton("なし", isSelected: true) {}
             ChipButton("¥110") {}
             ChipButton("今の入力を保存", systemImage: "plus", outline: .dashed) {}
         }
 
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             ChipButton("今日", isSelected: true, size: .large) {}
             ChipButton("昨日", size: .large) {}
         }

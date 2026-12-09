@@ -8,8 +8,8 @@ struct ReviewBalanceTrendChart: View {
     let unit: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.m) {
                 Text("\(trend.points.count) \(unit)の収支")
                     .textFont(.caption, weight: .bold)
                     .foregroundStyle(Palette.accent)
@@ -39,12 +39,12 @@ struct ReviewBalanceTrendChart: View {
             .monospacedDigit()
             .foregroundStyle(Palette.subtext)
         }
-        .padding(.top, 16)
+        .padding(.top, Spacing.l)
         .overlay(alignment: .top) {
             Rectangle()
                 .fill(Palette.hairline)
                 .frame(height: 1)
-                .padding(.top, 4)
+                .padding(.top, Spacing.xs)
         }
     }
 }
@@ -57,7 +57,7 @@ private extension ReviewBalanceTrendChart {
             ? Palette.accentStrong
             : tint
 
-        return VStack(spacing: 4) {
+        return VStack(spacing: Spacing.xs) {
             Text(Yen.compactText(point.balance, sign: .plus))
                 .textFont(size: .micro, weight: isCurrent ? .bold : .regular)
                 .monospacedDigit()
@@ -65,7 +65,7 @@ private extension ReviewBalanceTrendChart {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
 
-            HStack(alignment: .bottom, spacing: 4) {
+            HStack(alignment: .bottom, spacing: Spacing.xs) {
                 bar(point.income, color: Palette.accent)
                 bar(point.expense, color: Palette.accentStrong)
             }
@@ -77,8 +77,8 @@ private extension ReviewBalanceTrendChart {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
         }
-        .padding(.horizontal, 4)
-        .padding(.vertical, 8)
+        .padding(.horizontal, Spacing.xs)
+        .padding(.vertical, Spacing.s)
         .frame(maxWidth: .infinity)
         .background(
             Palette.lit.opacity(.subtle).opacity(isCurrent ? 1 : 0),
@@ -105,7 +105,7 @@ private extension ReviewBalanceTrendChart {
         _ title: String,
         color: Color
     ) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Circle()
                 .fill(color)
                 .frame(width: 8, height: 8)

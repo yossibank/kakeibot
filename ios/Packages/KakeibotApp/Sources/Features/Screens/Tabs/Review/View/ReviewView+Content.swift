@@ -5,8 +5,8 @@ import SwiftUI
 
 extension ReviewView {
     var content: some View {
-        TwoColumnStack(spacing: 12) {
-            HStack(spacing: 8) {
+        TwoColumnStack(spacing: Spacing.m) {
+            HStack(spacing: Spacing.s) {
                 ForEach(ReviewKind.allCases, id: \.self) { kind in
                     kindTile(kind)
                 }
@@ -100,7 +100,7 @@ private extension ReviewView {
                     onAddEntry(recordDate)
                 }
             )
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .card()
             .layoutColumn(.trailing)
         } else {
@@ -140,8 +140,8 @@ private extension ReviewView {
         return Button {
             select(kind)
         } label: {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                HStack(spacing: Spacing.xs) {
                     ViewThatFits(in: .horizontal) {
                         Text(tileTitle(of: kind))
                             .fixedSize()
@@ -167,8 +167,8 @@ private extension ReviewView {
                     .minimumScaleFactor(0.5)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 12)
+            .padding(.horizontal, Spacing.m)
+            .padding(.vertical, Spacing.m)
             .background(
                 fill,
                 in: RoundedRectangle(cornerRadius: corner.radius(16))

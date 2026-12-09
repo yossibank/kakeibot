@@ -22,15 +22,15 @@ extension RecordsFilterSheet {
     }
 
     func tagGroup(_ group: TagGroup) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            HStack(spacing: Spacing.s) {
                 IconBadge(group.icon, size: 22)
 
                 Text(group.category.name)
                     .textFont(.caption)
                     .foregroundStyle(Palette.subtext)
             }
-            .padding(.leading, 8)
+            .padding(.leading, Spacing.s)
 
             TagRows(group.tags, selection: filter.tagIds) { id in
                 withAnimation(.snappy) {

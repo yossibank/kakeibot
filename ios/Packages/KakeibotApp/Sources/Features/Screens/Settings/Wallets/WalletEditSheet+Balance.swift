@@ -34,7 +34,7 @@ extension WalletEditSheet {
 
     var balanceField: some View {
         SettingsFormSection("最初の残高") {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 signButton(isNegative: false)
                 signButton(isNegative: true)
             }
@@ -42,7 +42,7 @@ extension WalletEditSheet {
             Button {
                 openAmount()
             } label: {
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.s) {
                     Text(model.output.balanceText)
                         .displayFont(.headline)
                         .monospacedDigit()
@@ -54,8 +54,8 @@ extension WalletEditSheet {
 
                     EditBadge()
                 }
-                .padding(.leading, 16)
-                .padding(.trailing, 12)
+                .padding(.leading, Spacing.l)
+                .padding(.trailing, Spacing.m)
                 .frame(height: 46)
                 .background(Palette.field, in: .rect(cornerRadius: corner.radius(16)))
                 .overlay {
@@ -113,7 +113,7 @@ extension WalletEditSheet {
             SettingsDrawer(title, showsDone: false) {
                 onDone()
             } content: {
-                VStack(spacing: 12) {
+                VStack(spacing: Spacing.m) {
                     SettingsKeypadAmount(amount ?? calculator.amount)
 
                     Keypad(calculator: calculator) {
@@ -144,8 +144,8 @@ extension WalletEditSheet {
                 model.setNegative(isNegative)
             }
         } label: {
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                HStack(spacing: Spacing.xs) {
                     Image(systemName: isNegative ? "minus.circle.fill" : "plus.circle.fill")
                         .sansFont(.small)
 
@@ -161,8 +161,8 @@ extension WalletEditSheet {
             .minimumScaleFactor(0.8)
             .frame(maxWidth: .infinity, alignment: .leading)
             .foregroundStyle(color)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
+            .padding(.horizontal, Spacing.m)
+            .padding(.vertical, Spacing.s)
             .frame(maxWidth: .infinity, minHeight: 52)
             .background(fill, in: shape)
             .overlay {

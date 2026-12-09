@@ -27,7 +27,7 @@ struct ThemeStyleBackdrop: View {
 
 private extension ThemeStyleBackdrop {
     var card: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             Capsule()
                 .fill(Palette.accent.opacity(.medium))
                 .frame(width: 32, height: 4)
@@ -40,10 +40,10 @@ private extension ThemeStyleBackdrop {
                 .fill(Palette.subtext.opacity(.muted))
                 .frame(width: 40, height: 4)
         }
-        .padding(12)
+        .padding(Spacing.m)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Spacing.m)
     }
 }
 

@@ -60,7 +60,7 @@ public struct SyncView: View {
 
 private extension SyncView {
     var content: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Spacing.l) {
             SettingsBackHeader("同期と共有", hint: hint)
 
             SyncIntroCard(hint: hint)
@@ -69,7 +69,7 @@ private extension SyncView {
         }
         .padding(.horizontal, SettingsSpacing.side)
         .padding(.top, SettingsSpacing.top)
-        .padding(.bottom, 8)
+        .padding(.bottom, Spacing.s)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .errorBanner(model.state.notices.error)
         .backdrop()
@@ -92,9 +92,9 @@ private extension SyncView {
     var sections: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.s) {
                     VStack(spacing: 0) {
-                        HStack(spacing: 12) {
+                        HStack(spacing: Spacing.m) {
                             Text("同期する")
                                 .textFont(.subheadline)
                                 .foregroundStyle(Palette.text)
@@ -113,7 +113,7 @@ private extension SyncView {
                                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                         }
                     }
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, Spacing.l)
                     .card()
 
                     SettingsNote(model.output.footnote)
@@ -127,7 +127,7 @@ private extension SyncView {
                     joinedSection
                 }
             }
-            .padding(.vertical, 8)
+            .padding(.vertical, Spacing.s)
         }
         .scrollIndicators(.hidden)
     }

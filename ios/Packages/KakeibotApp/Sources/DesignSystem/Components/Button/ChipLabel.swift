@@ -5,7 +5,7 @@ public struct ChipLabel: View {
     let systemImage: String?
 
     public var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             if let systemImage {
                 Image(systemName: systemImage)
             }

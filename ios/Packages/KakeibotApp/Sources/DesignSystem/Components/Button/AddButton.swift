@@ -17,7 +17,7 @@ public struct AddButton: View {
 
     public var body: some View {
         Button(action: action) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 Label(title, systemImage: "plus")
 
                 if isLocked {
@@ -39,7 +39,7 @@ public struct AddButton: View {
 }
 
 #Preview {
-    VStack(spacing: 12) {
+    VStack(spacing: Spacing.m) {
         AddButton("口座を追加") {}
         AddButton("テーマを追加", isLocked: true) {}
     }

@@ -25,7 +25,7 @@ struct SettingsEditHeader: View {
 
             Spacer()
 
-            VStack(spacing: 4) {
+            VStack(spacing: Spacing.xs) {
                 SheetTitle(title, wraps: false)
 
                 if let subtitle {

@@ -5,7 +5,7 @@ struct LoadFailedPlaceholder: View {
     let onRetry: () -> Void
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             Text("読めませんでした")
                 .textFont(.footnote)
                 .foregroundStyle(Palette.subtext)
@@ -16,7 +16,7 @@ struct LoadFailedPlaceholder: View {
                 .frame(minHeight: 44)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 16)
+        .padding(.vertical, Spacing.l)
     }
 }
 

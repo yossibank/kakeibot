@@ -37,7 +37,7 @@ public struct AppIconListView: View {
                     section("ライト", isLight: true)
                     section("ダーク", isLight: false)
                 }
-                .padding(.vertical, 8)
+                .padding(.vertical, Spacing.s)
             }
             .scrollIndicators(.hidden)
         }
@@ -51,10 +51,10 @@ private extension AppIconListView {
         _ title: String,
         isLight: Bool
     ) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             SettingsSectionTitle(title)
 
-            LazyVGrid(columns: Self.columns, spacing: 20) {
+            LazyVGrid(columns: Self.columns, spacing: Spacing.xl) {
                 ForEach(choices(isLight: isLight), id: \.self) { choice in
                     AppIconTile(
                         choice: choice,
@@ -75,7 +75,7 @@ private extension AppIconListView {
     static let columns = Array(
         repeating: GridItem(
             .flexible(),
-            spacing: 12
+            spacing: Spacing.m
         ),
         count: 3
     )

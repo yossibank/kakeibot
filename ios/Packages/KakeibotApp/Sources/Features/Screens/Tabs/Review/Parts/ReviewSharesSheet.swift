@@ -12,7 +12,7 @@ struct ReviewSharesSheet: View {
     let onOpen: (Entry.ID) -> Void
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Spacing.l) {
             SheetHeader {
                 dismiss()
             } title: {
@@ -46,14 +46,14 @@ struct ReviewSharesSheet: View {
                         .topHairline()
                     }
                 }
-                .padding(.horizontal, 16)
+                .padding(.horizontal, Spacing.l)
                 .card()
                 .sharesTextScale(id: rows)
             }
             .scrollIndicators(.hidden)
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 20)
+        .padding(.horizontal, Spacing.xl)
+        .padding(.top, Spacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .backdrop()
         .presentationSizing(.tallForm)
@@ -62,7 +62,7 @@ struct ReviewSharesSheet: View {
 
 private extension ReviewSharesSheet {
     var summary: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             badge
 
             Text(share.name)
@@ -77,7 +77,7 @@ private extension ReviewSharesSheet {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     @ViewBuilder

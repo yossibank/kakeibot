@@ -11,7 +11,7 @@ struct EntryCategoryFace: View {
     let isLifted: Bool
 
     var body: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             IconImage(icon, size: isLit ? 19 : 17)
 
             Text(category.name)

@@ -29,7 +29,7 @@ public struct TemplateRowCard: View {
         HStack(spacing: fit.gap) {
             IconTile(icon, size: TemplateBadge.Size.regular.diameter)
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 TemplateCardTitle(name: name, size: .regular)
                     .lineLimit(fit.nameLines)
                     .minimumScaleFactor(fit.nameScale)
@@ -126,7 +126,7 @@ private extension TemplateRowCard.Fit {
 }
 
 #Preview {
-    VStack(spacing: 12) {
+    VStack(spacing: Spacing.m) {
         TemplateRowCard(icon: nil, name: "ランチ", detail: "食費・財布", amount: 980)
         TemplateRowCard(icon: nil, name: "駅前のカフェでモーニング", detail: "食費・財布", amount: 650)
         TemplateRowCard(icon: nil, name: "定期", detail: "交通・銀行", amount: nil)

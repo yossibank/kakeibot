@@ -31,13 +31,13 @@ extension WhatsNewMonthStartScene {
 
 private extension WhatsNewMonthStartScene {
     var day: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             Text("月の始まり")
                 .textFont(size: .micro, weight: .semibold)
                 .tracking(1)
                 .foregroundStyle(Palette.accent)
 
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 ForEach(23...27, id: \.self) { day in
                     let isSelected = day == 25
 
@@ -54,14 +54,14 @@ private extension WhatsNewMonthStartScene {
                 .textFont(size: .caption)
                 .foregroundStyle(Palette.subtext)
         }
-        .padding(.vertical, 12)
+        .padding(.vertical, Spacing.m)
         .frame(maxWidth: .infinity)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var shift: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("土日・祝日のとき")
                 .textFont(size: .micro, weight: .semibold)
                 .foregroundStyle(Palette.accent)
@@ -81,16 +81,16 @@ private extension WhatsNewMonthStartScene {
                     }
             }
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Spacing.m)
     }
 
     var period: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             Text("11月の始まり")
                 .textFont(size: .caption)
                 .foregroundStyle(Palette.subtext)
 
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Text("25日(日)")
                     .strikethrough()
                     .foregroundStyle(Palette.hint)
@@ -107,8 +107,8 @@ private extension WhatsNewMonthStartScene {
             Text("10/23〜11/24")
                 .displayFont(.body, weight: .bold)
                 .foregroundStyle(Palette.accentStrong)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 2)
+                .padding(.horizontal, Spacing.s)
+                .padding(.vertical, Spacing.xxs)
                 .background(Palette.lit.opacity(.subtle), in: .capsule)
         }
         .monospacedDigit()

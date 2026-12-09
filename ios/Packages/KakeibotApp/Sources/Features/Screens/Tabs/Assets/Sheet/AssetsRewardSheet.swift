@@ -10,11 +10,11 @@ struct AssetsRewardSheet: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 16) {
+            VStack(spacing: Spacing.l) {
                 header
 
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 24) {
+                    VStack(alignment: .leading, spacing: Spacing.xxl) {
                         balanceCard
 
                         guideSection
@@ -29,12 +29,12 @@ struct AssetsRewardSheet: View {
 
                         historySection
                     }
-                    .padding(.bottom, 24)
+                    .padding(.bottom, Spacing.xxl)
                 }
                 .scrollIndicators(.hidden)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 20)
+            .padding(.horizontal, Spacing.xl)
+            .padding(.top, Spacing.xl)
             .backdrop()
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(isPresented: isEditingRules) {
@@ -68,7 +68,7 @@ private extension AssetsRewardSheet {
     }
 
     var balanceCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             HStack(alignment: .firstTextBaseline) {
                 AmountText(
                     model.output.rewardBalance,
@@ -88,7 +88,7 @@ private extension AssetsRewardSheet {
             if let goal = model.output.rewardGoal {
                 nearestGoal(goal)
             } else {
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("我慢できた日に決めた額を貯めていきます")
                         .textFont(.caption)
                         .foregroundStyle(Palette.subtext)
@@ -99,19 +99,19 @@ private extension AssetsRewardSheet {
                 }
             }
         }
-        .padding(20)
+        .padding(Spacing.xl)
         .card()
     }
 
     var guideSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             if isSetUp {
                 Button {
                     withAnimation(.snappy) {
                         model.toggleGuide()
                     }
                 } label: {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.s) {
                         SectionTitle("使い方")
 
                         Image(systemName: "chevron.down")
@@ -136,7 +136,7 @@ private extension AssetsRewardSheet {
 
     var guideCard: some View {
         VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Spacing.m) {
                 guideStep(
                     1,
                     title: "ごほうびの決まりを作る",
@@ -155,13 +155,13 @@ private extension AssetsRewardSheet {
                     note: nil
                 )
             }
-            .padding(16)
+            .padding(Spacing.l)
             .card()
         }
     }
 
     var ruleSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             HStack {
                 SectionTitle("ごほうびの決まり")
 
@@ -177,12 +177,12 @@ private extension AssetsRewardSheet {
                     model.state.presented.rewardChild.show(.rules)
                 }
             } else {
-                VStack(spacing: 12) {
+                VStack(spacing: Spacing.m) {
                     ForEach(model.output.rewardRules, id: \.id) { rule in
                         ruleRow(rule)
                     }
                 }
-                .padding(16)
+                .padding(Spacing.l)
                 .card()
                 .sharesTextScale(id: model.output.rewardRules.map(\.name))
             }
@@ -195,7 +195,7 @@ private extension AssetsRewardSheet {
         let percent = model.output.percent(to: goal)
         let note = remaining > 0 ? "あと \(Yen.text(remaining))" : "届きました"
 
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: Spacing.s) {
             HStack(alignment: .firstTextBaseline) {
                 Text("\(goal.name) まで")
                     .textFont(.caption)
@@ -210,7 +210,7 @@ private extension AssetsRewardSheet {
                     .foregroundStyle(Palette.accent)
             }
 
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 RatioBar(progress, tint: Palette.accent, height: 8)
 
                 Text("\(percent)%")
@@ -227,7 +227,7 @@ private extension AssetsRewardSheet {
         title: String,
         note: String?
     ) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.m) {
             Text("\(number)")
                 .textFont(.caption, weight: .semibold)
                 .monospacedDigit()
@@ -235,7 +235,7 @@ private extension AssetsRewardSheet {
                 .frame(width: 22, height: 22)
                 .background(Palette.lit.opacity(.subtle), in: Circle())
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(title)
                     .textFont(.footnote)
                     .foregroundStyle(Palette.text)
@@ -251,7 +251,7 @@ private extension AssetsRewardSheet {
     }
 
     func ruleRow(_ rule: RewardRule) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             IconBadge(model.output.rewardIcon(for: rule), size: 36)
 
             Text(rule.name)

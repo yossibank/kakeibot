@@ -22,7 +22,7 @@ public struct CardHeader<Accessory: View>: View {
     }
 
     public var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             if let systemImage {
                 Image(systemName: systemImage)
                     .sansFont(.small, weight: .semibold)
@@ -90,13 +90,13 @@ private extension CardHeader {
 }
 
 #Preview {
-    VStack(spacing: 16) {
+    VStack(spacing: Spacing.l) {
         CardHeader("最近の記録")
         CardHeader("これからの引き落とし", note: "合計 ¥32,000")
         CardHeader("資産", systemImage: "yensign", note: "3 口座")
         CardHeader("あと 2 つで準備がそろいます") {}
     }
-    .padding(.horizontal, 16)
+    .padding(.horizontal, Spacing.l)
     .card()
     .padding()
     .background(Palette.background)

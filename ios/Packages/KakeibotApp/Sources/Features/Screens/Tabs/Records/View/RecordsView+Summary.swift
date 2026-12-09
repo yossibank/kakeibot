@@ -6,13 +6,13 @@ import SwiftUI
 extension RecordsView {
     var summary: some View {
         totals(expense: model.output.expenseTotal, income: model.output.incomeTotal)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.horizontal, Spacing.l)
+            .padding(.vertical, Spacing.m)
             .card()
     }
 
     func searchSummary(_ summary: RecordsModel.SearchSummary) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             HStack {
                 Text("\(summary.count) 件")
                     .textFont(.subheadline)
@@ -31,8 +31,8 @@ extension RecordsView {
 
             totals(expense: summary.expenseTotal, income: summary.incomeTotal)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.horizontal, Spacing.l)
+        .padding(.vertical, Spacing.m)
         .card()
     }
 }
@@ -49,7 +49,7 @@ private extension RecordsView {
         expense: Int,
         income: Int
     ) -> some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             ViewThatFits(in: .horizontal) {
                 totalsRow(expense: expense, income: income, isStacked: false)
                 totalsRow(expense: expense, income: income, isStacked: true)
@@ -86,7 +86,7 @@ private extension RecordsView {
         income: Int,
         isStacked: Bool
     ) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             total("支出", amount: expense, type: .expense, isStacked: isStacked)
 
             totalDivider
@@ -103,8 +103,8 @@ private extension RecordsView {
         isStacked: Bool
     ) -> some View {
         let layout = isStacked
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xxs))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.s))
 
         return layout {
             Text(title)

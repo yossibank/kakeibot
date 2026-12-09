@@ -5,15 +5,15 @@ import SwiftUI
 
 extension HomeView {
     var dialCard: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Spacing.l) {
             dialGauge
 
             dialLinks
 
             dialStats
         }
-        .padding(16)
-        .padding(.top, 4)
+        .padding(Spacing.l)
+        .padding(.top, Spacing.xs)
         .card()
     }
 }
@@ -30,7 +30,7 @@ private extension HomeView {
                 passedDays: dialPassedDays
             )
 
-            VStack(spacing: 2) {
+            VStack(spacing: Spacing.xxs) {
                 Text(dialTitle)
                     .textFont(size: .caption)
                     .tracking(4)
@@ -51,9 +51,9 @@ private extension HomeView {
     }
 
     var dialLinks: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             if let free = freeAmount {
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     Text(free >= 0 ? "固定費を払うと残り" : "固定費を払うと不足")
 
                     Text(Yen.text(abs(free)))
@@ -74,7 +74,7 @@ private extension HomeView {
     @ViewBuilder
     var budgetLink: some View {
         if let usage = model.output.budgetUsage {
-            VStack(spacing: 4) {
+            VStack(spacing: Spacing.xs) {
                 if !model.input.list.isFailed,
                    let warning = usage.warningText {
                     Text(warning)
@@ -85,7 +85,7 @@ private extension HomeView {
                 Button {
                     onOpenSetup(.budget)
                 } label: {
-                    HStack(spacing: 4) {
+                    HStack(spacing: Spacing.xs) {
                         Text(usage.budgetText)
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
@@ -95,7 +95,7 @@ private extension HomeView {
                     .textFont(.caption)
                     .monospacedDigit()
                     .foregroundStyle(Palette.subtext)
-                    .padding(.vertical, 4)
+                    .padding(.vertical, Spacing.xs)
                     .tapArea(budgetLinkTapOutsets)
                 }
                 .buttonStyle(.plain)
@@ -104,7 +104,7 @@ private extension HomeView {
             Button {
                 onOpenSetup(.budget)
             } label: {
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     Text("予算を決めると、あといくら使えるかが出ます")
 
                     DisclosureMark(.link)
@@ -130,11 +130,11 @@ private extension HomeView {
             .monospacedDigit()
             .foregroundStyle(Palette.subtext)
             .frame(maxWidth: Self.dialWidth)
-            .padding(.bottom, 12)
+            .padding(.bottom, Spacing.m)
             .overlay(alignment: .bottom) {
                 RatioBar(model.output.paidRecurringRatio, tint: Palette.accent)
             }
-            .padding(.vertical, 4)
+            .padding(.vertical, Spacing.xs)
             .tapArea(Self.recurringLinkTapOutsets)
         }
         .buttonStyle(.plain)
@@ -165,7 +165,7 @@ private extension HomeView {
             )
         }
         .sharesTextScale(id: statAmounts)
-        .padding(.top, 12)
+        .padding(.top, Spacing.m)
         .overlay(alignment: .top) {
             Rectangle()
                 .fill(Palette.accent.opacity(.soft))
@@ -180,7 +180,7 @@ private extension HomeView {
     }
 
     func recurringLabel(_ text: String) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Label(text, systemImage: "repeat")
                 .lineLimit(1)
 
@@ -193,7 +193,7 @@ private extension HomeView {
         amount: Int,
         type: Entry.Kind
     ) -> some View {
-        VStack(spacing: 2) {
+        VStack(spacing: Spacing.xxs) {
             Text(title)
                 .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
@@ -210,7 +210,7 @@ private extension HomeView {
             .sharedTextScale(floor: 0.5)
             .minimumScaleFactor(0.5)
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
         .frame(maxWidth: .infinity)
     }
 }

@@ -5,7 +5,7 @@ import SwiftUI
 
 extension WidgetGuideStage {
     var budget: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: Spacing.l) {
             budgetRest
 
             VStack(alignment: .leading, spacing: 0) {
@@ -30,9 +30,9 @@ extension WidgetGuideStage {
                 Rectangle()
                     .fill(Palette.line)
                     .frame(height: 1)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, Spacing.s)
 
-                VStack(spacing: 4) {
+                VStack(spacing: Spacing.xs) {
                     row("今週の支出", amount: FeatureArtSample.weekExpense)
                     row("今月の支出", amount: FeatureArtSample.monthExpense)
                     row("家賃 11/27", amount: 85000)
@@ -42,13 +42,13 @@ extension WidgetGuideStage {
             }
             .frame(maxWidth: .infinity)
         }
-        .padding(16)
+        .padding(Spacing.l)
         .frame(height: Self.widgetHeight)
         .card(cornerRadius: Self.widgetRadius)
     }
 
     var budgetSmall: some View {
-        HStack(spacing: 20) {
+        HStack(spacing: Spacing.xl) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .firstTextBaseline) {
                     Text("今月あといくら")
@@ -86,7 +86,7 @@ extension WidgetGuideStage {
                     )
                 }
             }
-            .padding(12)
+            .padding(Spacing.m)
             .frame(width: Self.widgetHeight, height: Self.widgetHeight)
             .card(cornerRadius: Self.widgetRadius)
 
@@ -138,7 +138,7 @@ extension WidgetGuideStage {
             )
             .lineLimit(1)
             .minimumScaleFactor(0.5)
-            .padding(.horizontal, 20)
+            .padding(.horizontal, Spacing.xl)
         }
     }
 }

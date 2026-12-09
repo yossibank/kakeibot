@@ -23,14 +23,14 @@ extension WalletEditSheet {
     static let kindColumns = Array(
         repeating: GridItem(
             .flexible(),
-            spacing: 8
+            spacing: Spacing.s
         ),
         count: 3
     )
 
     var kindChooser: some View {
         SettingsFormSection("種類", value: model.state.fields.kind.title) {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Spacing.m) {
                 ForEach(KindGroup.allCases, id: \.self) { group in
                     kindGroup(group)
                 }
@@ -39,8 +39,8 @@ extension WalletEditSheet {
     }
 
     func kindGroup(_ group: KindGroup) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 Text(group.title)
                     .textFont(.caption, weight: .bold)
                     .foregroundStyle(Palette.text)
@@ -51,9 +51,9 @@ extension WalletEditSheet {
             }
             .lineLimit(1)
             .minimumScaleFactor(0.8)
-            .padding(.leading, 8)
+            .padding(.leading, Spacing.s)
 
-            LazyVGrid(columns: Self.kindColumns, spacing: 8) {
+            LazyVGrid(columns: Self.kindColumns, spacing: Spacing.s) {
                 ForEach(group.kinds, id: \.self) { kind in
                     kindButton(kind)
                 }

@@ -32,7 +32,7 @@ public struct Keypad: View {
     public var body: some View {
         let rows = Array((showsTax ? Self.rows : Self.plainRows).enumerated())
 
-        Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+        Grid(horizontalSpacing: Spacing.s, verticalSpacing: Spacing.s) {
             ForEach(rows, id: \.offset) { _, row in
                 GridRow {
                     ForEach(row, id: \.self) { key in

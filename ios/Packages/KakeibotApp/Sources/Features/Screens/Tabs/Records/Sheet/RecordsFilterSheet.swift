@@ -10,7 +10,7 @@ struct RecordsFilterSheet: View {
     let model: RecordsModel
 
     var body: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: Spacing.xl) {
             header
 
             CapsulePicker(selection: Bindable(model.state).fields.filterTab, options: tabOptions)
@@ -23,19 +23,19 @@ struct RecordsFilterSheet: View {
             } else {
                 ScrollView {
                     if tab == .tag {
-                        VStack(alignment: .leading, spacing: 16) {
+                        VStack(alignment: .leading, spacing: Spacing.l) {
                             ForEach(tagGroups) { group in
                                 tagGroup(group)
                             }
                         }
-                        .padding(.vertical, 4)
+                        .padding(.vertical, Spacing.xs)
                     } else {
-                        LazyVGrid(columns: Self.columns, spacing: 12) {
+                        LazyVGrid(columns: Self.columns, spacing: Spacing.m) {
                             ForEach(items(in: tab)) { item in
                                 choice(item)
                             }
                         }
-                        .padding(.vertical, 4)
+                        .padding(.vertical, Spacing.xs)
                         .sharesTextScale(id: items(in: tab).map(\.name))
                     }
                 }
@@ -46,9 +46,9 @@ struct RecordsFilterSheet: View {
 
             footer
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 20)
-        .padding(.bottom, 8)
+        .padding(.horizontal, Spacing.xl)
+        .padding(.top, Spacing.xl)
+        .padding(.bottom, Spacing.s)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .backdrop()
         .haptic(.selection, trigger: filter)
@@ -122,7 +122,7 @@ private extension RecordsFilterSheet {
     }
 
     var footer: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             if !filter.isEmpty {
                 RecordsFilterClearButton {
                     withAnimation(.snappy) {
@@ -148,10 +148,10 @@ private extension RecordsFilterSheet {
                 item.toggle()
             }
         } label: {
-            VStack(spacing: 8) {
+            VStack(spacing: Spacing.s) {
                 IconBadge(item.icon, size: 34)
 
-                HStack(spacing: 2) {
+                HStack(spacing: Spacing.xxs) {
                     Text(item.name)
                         .textFont(.caption2)
                         .foregroundStyle(Palette.text)
@@ -180,7 +180,7 @@ private extension RecordsFilterSheet {
     static let columns = Array(
         repeating: GridItem(
             .flexible(),
-            spacing: 12
+            spacing: Spacing.m
         ),
         count: 4
     )

@@ -58,7 +58,7 @@ private extension CardButton {
 }
 
 #Preview {
-    VStack(spacing: 12) {
+    VStack(spacing: Spacing.m) {
         CardButton("使う", style: .filled) {}
 
         CardButton("選んでください", style: .filled) {}

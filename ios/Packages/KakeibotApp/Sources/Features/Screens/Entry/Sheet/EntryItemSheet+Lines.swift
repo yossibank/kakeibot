@@ -49,7 +49,7 @@ extension EntryItemSheet {
         } onAction: {
             remove(index)
         } content: {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 itemText(item)
 
                 EntryReceiptLeader()
@@ -68,8 +68,8 @@ extension EntryItemSheet {
                     .frame(height: 1)
                     .scaleEffect(x: isStruck ? 1 : 0, anchor: .leading)
             }
-            .padding(.vertical, 8)
-            .padding(.horizontal, 4)
+            .padding(.vertical, Spacing.s)
+            .padding(.horizontal, Spacing.xs)
             .background {
                 itemBackground(isLit: isAdded, isSuspect: isSuspect)
             }
@@ -83,7 +83,7 @@ private extension EntryItemSheet {
         let isNegative = item.amount < 0
 
         return VStack(alignment: .leading, spacing: 1) {
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
                 if items.output.isReduced(item) {
                     reducedMark
                 }

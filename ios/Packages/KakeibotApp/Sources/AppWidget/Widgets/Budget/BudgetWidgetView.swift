@@ -10,7 +10,7 @@ struct BudgetWidgetView: View {
 
     var body: some View {
         content
-            .padding(16)
+            .padding(Spacing.l)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .widgetURL(PlannedNotification.Route.home.url)
             .widgetTheme(entry.look, style: entry.style)
@@ -64,7 +64,7 @@ private extension BudgetWidgetView {
     }
 
     func medium(_ summary: BudgetWidgetSummary) -> some View {
-        HStack(spacing: 20) {
+        HStack(spacing: Spacing.xl) {
             budgetColumn(of: summary)
                 .frame(maxWidth: .infinity)
 
@@ -118,9 +118,9 @@ private extension BudgetWidgetView {
             Rectangle()
                 .fill(Palette.line)
                 .frame(height: 1)
-                .padding(.vertical, 8)
+                .padding(.vertical, Spacing.s)
 
-            VStack(spacing: 8) {
+            VStack(spacing: Spacing.s) {
                 ForEach(rows(of: summary)) { row in
                     HStack(alignment: .firstTextBaseline) {
                         Text(row.title)

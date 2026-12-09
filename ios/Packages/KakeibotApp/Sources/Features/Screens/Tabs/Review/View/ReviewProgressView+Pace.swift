@@ -7,7 +7,7 @@ extension ReviewProgressView {
     func paceCard(_ pace: ReviewPace) -> some View {
         let limitName = pace.limitName(unit: unit)
 
-        return VStack(alignment: .leading, spacing: 16) {
+        return VStack(alignment: .leading, spacing: Spacing.l) {
             ReviewReportTitle(title: "いまのペース")
 
             ReviewReportGaugeRow(pace: pace, limitName: limitName, showsMarker: true) {
@@ -24,7 +24,7 @@ extension ReviewProgressView {
         let leadSuffix = pace.lead >= 0 ? "少ない" : "多い"
         let lead = ReviewYen.number(abs(pace.lead))
 
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: Spacing.m) {
             Text(Self.verdictText(pace))
                 .displayFont(.title, weight: .bold)
                 .foregroundStyle(Palette.gold)

@@ -5,15 +5,15 @@ struct ProFeatureCard: View {
     let feature: ProFeature
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            HStack(spacing: Spacing.m) {
                 Image(systemName: feature.systemImage)
                     .sansFont(.small, weight: .medium)
                     .foregroundStyle(Palette.accent)
                     .frame(width: 38, height: 38)
                     .background(Palette.lit.opacity(.subtle), in: Circle())
 
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(feature.name)
                         .textFont(.caption2, weight: .semibold)
                         .tracking(1)
@@ -28,9 +28,9 @@ struct ProFeatureCard: View {
 
             FeatureArt(kind: feature.art)
 
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Spacing.s) {
                 ForEach(feature.points, id: \.self) { point in
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                         Image(systemName: "checkmark.circle.fill")
                             .foregroundStyle(Palette.accent)
 
@@ -42,7 +42,7 @@ struct ProFeatureCard: View {
                 }
             }
         }
-        .padding(16)
+        .padding(Spacing.l)
         .card()
     }
 }

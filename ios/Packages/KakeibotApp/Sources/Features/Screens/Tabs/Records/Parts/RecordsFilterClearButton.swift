@@ -8,7 +8,7 @@ struct RecordsFilterClearButton: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Image(systemName: "xmark")
                     .sansFont(.small, weight: .semibold)
 
@@ -18,7 +18,7 @@ struct RecordsFilterClearButton: View {
                     .minimumScaleFactor(0.8)
             }
             .foregroundStyle(Palette.accent)
-            .padding(.horizontal, 8)
+            .padding(.horizontal, Spacing.s)
             .frame(minHeight: 44)
             .contentShape(.rect)
         }
@@ -37,7 +37,7 @@ private extension RecordsFilterClearButton {
 }
 
 #Preview {
-    VStack(spacing: 16) {
+    VStack(spacing: Spacing.l) {
         RecordsFilterClearButton {}
         RecordsFilterClearButton(count: 3) {}
     }

@@ -30,7 +30,7 @@ struct AssetsDebtChip: View {
 
 private extension AssetsDebtChip {
     func chip(_ text: String) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Image(systemName: systemImage)
                 .sansFont(.small)
                 .foregroundStyle(Palette.accent)
@@ -42,8 +42,8 @@ private extension AssetsDebtChip {
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
+        .padding(.horizontal, Spacing.s)
+        .padding(.vertical, Spacing.xs)
         .background(Palette.lit.opacity(.faint), in: .capsule)
     }
 }

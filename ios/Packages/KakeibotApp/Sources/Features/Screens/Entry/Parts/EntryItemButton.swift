@@ -10,7 +10,7 @@ struct EntryItemButton: View {
 
     var body: some View {
         Button(action: onOpen) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 Image(systemName: "receipt")
                     .foregroundStyle(Palette.accent)
 
@@ -38,7 +38,7 @@ struct EntryItemButton: View {
             .textFont(.caption, weight: .semibold)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Spacing.m)
             .frame(maxWidth: .infinity)
             .frame(height: Self.height)
             .background(fill, in: .capsule)
@@ -65,7 +65,7 @@ private extension EntryItemButton {
 }
 
 #Preview {
-    VStack(spacing: 16) {
+    VStack(spacing: Spacing.l) {
         EntryItemButton(count: 4, total: 1674, adjustment: 0) {}
         EntryItemButton(count: 4, total: 1674, adjustment: -1008) {}
     }

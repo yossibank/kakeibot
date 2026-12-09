@@ -261,7 +261,7 @@ private struct TagString: Shape {
 
     let tags = names.map { TagLine<String>.Item(id: $0, name: $0) }
 
-    VStack(spacing: 24) {
+    VStack(spacing: Spacing.xxl) {
         TagLine(tags, selection: selection) { id in
             selection = selection == id ? nil : id
         } onAdd: {} onMove: { id, index in

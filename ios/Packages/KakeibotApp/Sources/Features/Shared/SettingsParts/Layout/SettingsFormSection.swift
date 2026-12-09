@@ -22,7 +22,7 @@ struct SettingsFormSection<Content: View>: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             HStack(alignment: .firstTextBaseline) {
                 SettingsSectionTitle(title)
                     .layoutPriority(1)
@@ -30,7 +30,7 @@ struct SettingsFormSection<Content: View>: View {
                 Spacer(minLength: 8)
 
                 if let value {
-                    HStack(spacing: 4) {
+                    HStack(spacing: Spacing.xs) {
                         if let valueIcon {
                             IconImage(valueIcon, size: 11)
                         }
@@ -42,7 +42,7 @@ struct SettingsFormSection<Content: View>: View {
                             .minimumScaleFactor(0.8)
                     }
                     .foregroundStyle(Palette.accentStrong)
-                    .padding(.trailing, 8)
+                    .padding(.trailing, Spacing.s)
                 }
             }
 

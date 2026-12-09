@@ -5,7 +5,7 @@ import SwiftUI
 
 extension EntrySheet {
     var categoryArea: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             categoryPager
 
             tagAndTemplates
@@ -13,7 +13,7 @@ extension EntrySheet {
     }
 
     var tagAndTemplates: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             TagLine(
                 tagItems,
                 selection: model.state.category.tagId,
@@ -105,7 +105,7 @@ extension EntrySheet {
 
 private extension EntrySheet {
     var categoryPager: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             ScrollView(.horizontal) {
                 LazyHStack(spacing: 0) {
                     ForEach(
@@ -142,7 +142,7 @@ private extension EntrySheet {
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            VStack(spacing: 4) {
+            VStack(spacing: Spacing.xs) {
                 Image(systemName: systemImage)
                     .sansFont(.body, weight: .ultraLight)
 

@@ -8,7 +8,7 @@ struct SettingsEditForm<Content: View, Save: View>: View {
     @ViewBuilder let save: () -> Save
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Spacing.l) {
             Color.clear
                 .frame(height: 44)
 
@@ -17,7 +17,7 @@ struct SettingsEditForm<Content: View, Save: View>: View {
                     content()
                 }
                 .padding(.horizontal, Self.inset)
-                .padding(.bottom, 8)
+                .padding(.bottom, Spacing.s)
                 .padding(.vertical, Self.fade)
             }
             .scrollIndicators(.hidden)
@@ -34,7 +34,7 @@ struct SettingsEditForm<Content: View, Save: View>: View {
         }
         .animation(.snappy, value: showsSave)
         .padding(.top, SettingsSpacing.top)
-        .padding(.bottom, 8)
+        .padding(.bottom, Spacing.s)
     }
 }
 

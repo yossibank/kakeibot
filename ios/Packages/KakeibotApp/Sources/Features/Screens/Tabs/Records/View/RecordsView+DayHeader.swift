@@ -19,7 +19,7 @@ extension RecordsView {
         Group {
             if let selection,
                let day {
-                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.m) {
                     daySelectButton(day, in: selection)
 
                     ViewThatFits(in: .horizontal) {
@@ -44,8 +44,8 @@ extension RecordsView {
                 }
             }
         }
-        .padding(.top, 12)
-        .padding(.bottom, 8)
+        .padding(.top, Spacing.m)
+        .padding(.bottom, Spacing.s)
     }
 }
 
@@ -56,8 +56,8 @@ private extension RecordsView {
         isCompact: Bool = false,
         @ViewBuilder trailing: () -> some View
     ) -> some View {
-        HStack(alignment: .dayTotals, spacing: 12) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+        HStack(alignment: .dayTotals, spacing: Spacing.m) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 dayTitle(date)
 
                 if let holiday = Holiday.name(of: date) {
@@ -85,8 +85,8 @@ private extension RecordsView {
         let holiday = Holiday.name(of: date)
         let hasTotals = day.map(Self.hasTotals) ?? false
 
-        return VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 12) {
+        return VStack(alignment: .leading, spacing: Spacing.xs) {
+            HStack(spacing: Spacing.m) {
                 dayTitle(date)
 
                 Spacer(minLength: 8)
@@ -96,7 +96,7 @@ private extension RecordsView {
 
             if holiday != nil || hasTotals {
                 ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                         if let holiday {
                             holidayText(holiday)
                                 .fixedSize()
@@ -110,7 +110,7 @@ private extension RecordsView {
                         }
                     }
 
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: .leading, spacing: Spacing.xs) {
                         if let holiday {
                             holidayText(holiday)
                                 .fixedSize()
@@ -129,7 +129,7 @@ private extension RecordsView {
     }
 
     func dayTitle(_ date: LocalDate) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             Text(PeriodText.day(date, today: model.input.today))
                 .displayFont(.headline)
                 .foregroundStyle(Palette.accentStrong)
@@ -245,9 +245,9 @@ private extension RecordsView {
         _ day: EntryDay,
         isCompact: Bool = false
     ) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             if day.expenseTotal > 0 {
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
                     Text("支出")
                         .textFont(size: .micro)
                         .foregroundStyle(Palette.hint)
@@ -262,7 +262,7 @@ private extension RecordsView {
             }
 
             if day.incomeTotal > 0 {
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
                     Text("収入")
                         .textFont(size: .micro)
                         .foregroundStyle(Palette.hint)

@@ -142,7 +142,7 @@ private extension EntrySheet {
     }
 
     var amountDeck: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             if deck == .fee {
                 FeeChoiceRow(
                     choices: model.output.feeChoices,
@@ -195,7 +195,7 @@ private extension EntrySheet {
         Button {
             open(.newItem)
         } label: {
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Image(systemName: "plus")
                     .textFont(.caption2, weight: .heavy)
                     .foregroundStyle(Palette.backgroundBottom)
@@ -206,9 +206,9 @@ private extension EntrySheet {
                     .textFont(.caption, weight: .bold)
                     .foregroundStyle(Palette.accent)
             }
-            .padding(.leading, 4)
-            .padding(.trailing, 12)
-            .padding(.vertical, 4)
+            .padding(.leading, Spacing.xs)
+            .padding(.trailing, Spacing.m)
+            .padding(.vertical, Spacing.xs)
             .background(Self.pillFill, in: .capsule)
             .overlay {
                 Capsule()

@@ -29,7 +29,7 @@ extension StampBoard: SettingsBoardSpec {
     }
 
     var grid: SettingsBoardGrid {
-        SettingsBoardGrid(columns: 4, itemHeight: 78, spacing: 8)
+        SettingsBoardGrid(columns: 4, itemHeight: 78, spacing: Spacing.s)
     }
 
     var space: String {

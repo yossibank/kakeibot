@@ -23,7 +23,7 @@ struct SettingsMenuRow<Accessory: View>: View {
     }
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             Image(systemName: systemImage)
                 .sansFont(.body, weight: .light)
                 .foregroundStyle(tint ?? Palette.accent)

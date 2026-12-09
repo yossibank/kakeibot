@@ -31,13 +31,13 @@ struct LaunchScreenOption: View {
         let mark = isSelected ? "checkmark.circle.fill" : "circle"
 
         Button(action: action) {
-            HStack(spacing: 16) {
+            HStack(spacing: Spacing.l) {
                 Image(systemName: systemImage)
                     .sansFont(.headline, weight: .light)
                     .foregroundStyle(Palette.accent)
                     .frame(width: 32)
 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text(title)
                         .textFont(.subheadline, weight: .semibold)
                         .foregroundStyle(Palette.accentStrong)
@@ -53,7 +53,7 @@ struct LaunchScreenOption: View {
                     .sansFont(.headline)
                     .foregroundStyle(Palette.accent)
             }
-            .padding(16)
+            .padding(Spacing.l)
             .background(fill, in: shape)
             .overlay {
                 shape

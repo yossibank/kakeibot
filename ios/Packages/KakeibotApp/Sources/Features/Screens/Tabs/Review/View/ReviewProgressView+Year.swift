@@ -5,7 +5,7 @@ import SwiftUI
 
 extension ReviewProgressView {
     func yearCard(_ year: ReviewYearProgress) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.l) {
             ReviewReportTitle(title: "\(currentName)の 12 か月")
 
             yearSpent(year)
@@ -22,13 +22,13 @@ private extension ReviewProgressView {
     func yearSpent(_ year: ReviewYearProgress) -> some View {
         let spent = ReviewYen.number(year.spent)
 
-        return VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
+        return VStack(alignment: .leading, spacing: Spacing.m) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("今日までに使った")
                     .textFont(.caption)
                     .foregroundStyle(Palette.subtext)
 
-                HStack(alignment: .lastTextBaseline, spacing: 2) {
+                HStack(alignment: .lastTextBaseline, spacing: Spacing.xxs) {
                     Text(spent)
                         .displayFont(.title, weight: .bold)
                         .foregroundStyle(Palette.gold)
@@ -105,8 +105,8 @@ private extension ReviewProgressView {
         let largest = max(year.largest, 1)
         let averageRatio = year.average.map { Double($0) / Double(largest) }
 
-        return VStack(spacing: 4) {
-            HStack(alignment: .bottom, spacing: 4) {
+        return VStack(spacing: Spacing.xs) {
+            HStack(alignment: .bottom, spacing: Spacing.xs) {
                 ForEach(year.months) { month in
                     Button {
                         onOpenMonth(month)
@@ -128,7 +128,7 @@ private extension ReviewProgressView {
                 }
             }
 
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 ForEach(year.months) { month in
                     Text(month.name)
                         .textFont(.caption2)
@@ -140,7 +140,7 @@ private extension ReviewProgressView {
             }
 
             if averageRatio != nil {
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     Rectangle()
                         .stroke(Palette.accent.opacity(.strong), style: .dashed)
                         .frame(width: 16, height: 0.5)

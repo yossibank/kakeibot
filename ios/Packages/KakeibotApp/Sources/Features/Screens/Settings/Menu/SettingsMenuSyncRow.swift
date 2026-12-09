@@ -30,7 +30,7 @@ struct SettingsMenuSyncRow: View {
             }
 
             if let message = status.troubleMessage {
-                HStack(spacing: 12) {
+                HStack(spacing: Spacing.m) {
                     Color.clear
                         .frame(width: 22, height: 0)
 
@@ -41,7 +41,7 @@ struct SettingsMenuSyncRow: View {
                         .minimumScaleFactor(0.8)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(.bottom, 12)
+                .padding(.bottom, Spacing.m)
             }
         }
     }
@@ -56,7 +56,7 @@ private extension SettingsMenuSyncRow {
 
     func troubleValue(_ title: String) -> some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 troubleDot
 
                 Text(title)

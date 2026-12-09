@@ -6,7 +6,7 @@ struct NotificationDeniedBanner: View {
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             Image(systemName: "exclamationmark.triangle")
                 .sansFont(.small)
 
@@ -18,13 +18,13 @@ struct NotificationDeniedBanner: View {
             Button {
                 openSettings()
             } label: {
-                HStack(spacing: 2) {
+                HStack(spacing: Spacing.xxs) {
                     Text("許可する")
                         .textFont(.caption, weight: .semibold)
 
                     DisclosureMark(.link)
                 }
-                .padding(.horizontal, 12)
+                .padding(.horizontal, Spacing.m)
                 .frame(minHeight: 30)
                 .background(Palette.rose.opacity(.subtle), in: Capsule())
                 .contentShape(Capsule())
@@ -32,9 +32,9 @@ struct NotificationDeniedBanner: View {
             .buttonStyle(.plain)
         }
         .foregroundStyle(Palette.rose)
-        .padding(.leading, 16)
-        .padding(.trailing, 8)
-        .padding(.vertical, 8)
+        .padding(.leading, Spacing.l)
+        .padding(.trailing, Spacing.s)
+        .padding(.vertical, Spacing.s)
         .background(Palette.rose.opacity(.faint), in: Capsule())
         .overlay {
             Capsule()

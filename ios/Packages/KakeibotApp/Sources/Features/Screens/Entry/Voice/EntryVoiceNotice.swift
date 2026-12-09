@@ -11,12 +11,12 @@ struct EntryVoiceNotice: View {
     let onClose: () -> Void
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: Spacing.m) {
             Image(systemName: notice.canUndo ? "checkmark.circle" : "exclamationmark.circle")
                 .sansFont(.body)
                 .foregroundStyle(tint)
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(notice.title)
                     .textFont(.subheadline, weight: .bold)
                     .foregroundStyle(notice.canUndo ? Palette.accentStrong : Palette.text)
@@ -41,7 +41,7 @@ struct EntryVoiceNotice: View {
                 ChipButton("取り消す", action: onUndo)
             }
         }
-        .padding(12)
+        .padding(Spacing.m)
         .background(Palette.panel, in: shape)
         .background(tint.opacity(.subtle), in: shape)
         .overlay {

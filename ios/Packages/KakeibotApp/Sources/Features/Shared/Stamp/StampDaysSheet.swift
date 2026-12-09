@@ -12,7 +12,7 @@ struct StampDaysSheet: View {
     let onOpen: (LocalDate) -> Void
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Spacing.l) {
             SheetHeader {
                 dismiss()
             } title: {
@@ -21,7 +21,7 @@ struct StampDaysSheet: View {
                     .foregroundStyle(Palette.accent)
             }
 
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 IconSeal(tally.icon, size: 40)
 
                 Text("押した日")
@@ -35,7 +35,7 @@ struct StampDaysSheet: View {
                     .monospacedDigit()
                     .foregroundStyle(Palette.accentStrong)
             }
-            .padding(.horizontal, 4)
+            .padding(.horizontal, Spacing.xs)
 
             ScrollView {
                 LazyVStack(spacing: 0) {
@@ -49,13 +49,13 @@ struct StampDaysSheet: View {
                         .topHairline()
                     }
                 }
-                .padding(.horizontal, 16)
+                .padding(.horizontal, Spacing.l)
                 .card()
             }
             .scrollIndicators(.hidden)
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 20)
+        .padding(.horizontal, Spacing.xl)
+        .padding(.top, Spacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .backdrop()
         .presentationSizing(.tallForm)
@@ -66,7 +66,7 @@ private extension StampDaysSheet {
     func row(_ date: LocalDate) -> some View {
         let day = entryDay(date)
 
-        return HStack(alignment: .firstTextBaseline, spacing: 8) {
+        return HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             Text(date.monthDayText)
                 .displayFont(.body)
                 .foregroundStyle(Palette.accentStrong)

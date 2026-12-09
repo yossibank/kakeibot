@@ -5,7 +5,7 @@ import WidgetKit
 
 extension QuickRecordWidgetView {
     var emptyTemplateGuide: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             Text("よく使う支出を 1 回で記録できます")
                 .textFont(size: .caption)
                 .foregroundStyle(Palette.subtext)
@@ -17,11 +17,11 @@ extension QuickRecordWidgetView {
                 .foregroundStyle(Palette.backgroundTop)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 4)
+                .padding(.horizontal, Spacing.m)
+                .padding(.vertical, Spacing.xs)
                 .background(Palette.accent, in: Capsule())
         }
-        .padding(8)
+        .padding(Spacing.s)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .modifier(QuickRecordEntryOutline())
     }
@@ -35,8 +35,8 @@ extension QuickRecordWidgetView {
                     .foregroundStyle(Palette.accent)
                     .lineLimit(1)
                     .fixedSize()
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
+                    .padding(.horizontal, Spacing.s)
+                    .padding(.vertical, Spacing.xs)
                     .overlay {
                         Capsule()
                             .strokeBorder(Palette.accent.opacity(.medium), lineWidth: 1)
@@ -65,7 +65,7 @@ private extension QuickRecordWidgetView {
     }
 
     func entryTileFace(padding: CGFloat) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             Image(systemName: "plus")
                 .font(.system(size: 12, weight: .bold))
                 .foregroundStyle(Palette.backgroundTop)
@@ -94,7 +94,7 @@ private extension QuickRecordWidgetView {
 
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Spacing.s)
         .padding(.vertical, padding)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .modifier(QuickRecordEntryOutline())

@@ -29,7 +29,11 @@ extension WalletBoard: SettingsBoardSpec {
     }
 
     var grid: SettingsBoardGrid {
-        SettingsBoardGrid(columns: 1, itemHeight: WalletRowCard<WalletRowBadge>.height, spacing: 12)
+        SettingsBoardGrid(
+            columns: 1,
+            itemHeight: WalletRowCard<WalletRowBadge>.height,
+            spacing: Spacing.m
+        )
     }
 
     var space: String {

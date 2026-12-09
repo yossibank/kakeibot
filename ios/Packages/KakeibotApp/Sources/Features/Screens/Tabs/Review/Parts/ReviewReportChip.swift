@@ -6,7 +6,7 @@ struct ReviewReportChip: View {
     let title: String
 
     var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Image(systemName: systemImage)
                 .sansFont(.micro, weight: .bold)
 
@@ -15,8 +15,8 @@ struct ReviewReportChip: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .foregroundStyle(Palette.accent)
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
+        .padding(.horizontal, Spacing.s)
+        .padding(.vertical, Spacing.xs)
         .background(
             Palette.lit.opacity(.subtle),
             in: .rect(cornerRadius: ReviewReportRadius.block)

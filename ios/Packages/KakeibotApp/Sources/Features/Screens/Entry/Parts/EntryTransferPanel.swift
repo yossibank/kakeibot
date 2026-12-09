@@ -20,10 +20,10 @@ struct EntryTransferPanel: View {
                         style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [1, 4])
                     )
                     .frame(width: Self.iconSize)
-                    .padding(.leading, 16)
+                    .padding(.leading, Spacing.l)
 
                 flow
-                    .padding(.leading, 8)
+                    .padding(.leading, Spacing.s)
 
                 Spacer(minLength: 0)
 
@@ -44,7 +44,7 @@ struct EntryTransferPanel: View {
                         .contentShape(.circle)
                 }
                 .buttonStyle(.plain)
-                .padding(.trailing, 20)
+                .padding(.trailing, Spacing.xl)
             }
             .frame(height: 44)
 
@@ -57,7 +57,7 @@ struct EntryTransferPanel: View {
 
 private extension EntryTransferPanel {
     var flow: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Image(systemName: "arrow.down")
                 .sansFont(.micro, weight: .heavy)
 
@@ -69,7 +69,7 @@ private extension EntryTransferPanel {
             }
         }
         .foregroundStyle(Palette.accent)
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Spacing.s)
         .frame(height: 24)
         .background(Palette.lit.opacity(.subtle), in: .capsule)
         .animation(.snappy, value: model.output.amount)
@@ -82,11 +82,11 @@ private extension EntryTransferPanel {
         return Button {
             onPick(role)
         } label: {
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 cardIcon(wallet)
 
                 ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.s) {
                         cardInfo(role, wallet: wallet)
                             .fixedSize()
 
@@ -95,7 +95,7 @@ private extension EntryTransferPanel {
                         cardBalances(role, wallet: wallet)
                     }
 
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: .leading, spacing: Spacing.xs) {
                         cardInfo(role, wallet: wallet)
 
                         cardBalances(role, wallet: wallet)
@@ -106,9 +106,9 @@ private extension EntryTransferPanel {
                 DisclosureMark(.strongLink)
                     .foregroundStyle(Palette.hint)
             }
-            .padding(.leading, 16)
-            .padding(.trailing, 12)
-            .padding(.vertical, 12)
+            .padding(.leading, Spacing.l)
+            .padding(.trailing, Spacing.m)
+            .padding(.vertical, Spacing.m)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(EntrySlip.cardFill, in: shape)
             .overlay {
@@ -147,7 +147,7 @@ private extension EntryTransferPanel {
     ) -> some View {
         let nameColor = wallet == nil ? Palette.hint : Palette.text
 
-        return VStack(alignment: .leading, spacing: 4) {
+        return VStack(alignment: .leading, spacing: Spacing.xs) {
             roleTag(role)
 
             Text(wallet?.name ?? "選ぶ")
@@ -174,7 +174,11 @@ private extension EntryTransferPanel {
             model.output.idleAfterLine(of: wallet, isSource: role == .source)
         }
 
-        return Grid(alignment: .trailing, horizontalSpacing: 8, verticalSpacing: 2) {
+        return Grid(
+            alignment: .trailing,
+            horizontalSpacing: Spacing.s,
+            verticalSpacing: Spacing.xxs
+        ) {
             if let current {
                 balanceLine(current)
             }
@@ -198,7 +202,7 @@ private extension EntryTransferPanel {
         let tag = Text(title(role))
             .textFont(.caption2, weight: .bold)
             .fixedSize()
-            .padding(.horizontal, 8)
+            .padding(.horizontal, Spacing.s)
             .frame(height: 20)
 
         switch role {

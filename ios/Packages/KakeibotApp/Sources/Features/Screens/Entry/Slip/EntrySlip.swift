@@ -49,9 +49,9 @@ struct EntrySlip: View {
                 .stroke(Self.shine, lineWidth: 1)
         }
         .shadow(color: Palette.shadow.opacity(.medium), radius: 8, y: 6)
-        .padding(.horizontal, 8)
-        .padding(.top, 8)
-        .padding(.bottom, 20)
+        .padding(.horizontal, Spacing.s)
+        .padding(.top, Spacing.s)
+        .padding(.bottom, Spacing.xl)
         .animation(.snappy, value: deck)
     }
 }
@@ -64,7 +64,7 @@ private extension EntrySlip {
         return Button {
             onSelect(.amount)
         } label: {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 Image(systemName: "yensign")
                     .sansFont(.caption, weight: .heavy)
                     .foregroundStyle(Palette.backgroundBottom)
@@ -92,8 +92,8 @@ private extension EntrySlip {
                 amountFace
                     .layoutPriority(1)
             }
-            .padding(.leading, 16)
-            .padding(.trailing, 16)
+            .padding(.leading, Spacing.l)
+            .padding(.trailing, Spacing.l)
             .frame(height: amountRowHeight)
             .background {
                 rowFace(isSelected: isSelected)
@@ -190,7 +190,7 @@ private extension EntrySlip {
         return Button {
             onSelect(target)
         } label: {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 mark()
 
                 Text(title)
@@ -212,8 +212,8 @@ private extension EntrySlip {
                     .foregroundStyle(arrowColor)
                     .rotationEffect(.degrees(isSelected ? 90 : 0))
             }
-            .padding(.leading, 16)
-            .padding(.trailing, 12)
+            .padding(.leading, Spacing.l)
+            .padding(.trailing, Spacing.m)
             .frame(height: fieldHeight)
             .background {
                 rowFace(isSelected: isSelected)

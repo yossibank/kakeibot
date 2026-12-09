@@ -5,7 +5,7 @@ import SwiftUI
 
 extension ReviewClosingView {
     func answerCard(_ item: ReviewGoalItem) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.l) {
             ReviewReportTitle(title: "\(name)の一手")
 
             answerHeader(item)
@@ -14,7 +14,7 @@ extension ReviewClosingView {
 
             answerSaved(item.goal)
         }
-        .padding(20)
+        .padding(Spacing.xl)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card(cornerRadius: 24)
     }
@@ -24,8 +24,8 @@ private extension ReviewClosingView {
     func answerHeader(_ item: ReviewGoalItem) -> some View {
         let isAchieved = item.goal.isAchieved ?? false
 
-        return HStack(alignment: .top, spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
+        return HStack(alignment: .top, spacing: Spacing.m) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("答え合わせ")
                     .displayFont(.headline, weight: .bold)
                     .foregroundStyle(Palette.text)
@@ -52,7 +52,7 @@ private extension ReviewClosingView {
         let resultRatio = Double(result) / max(scale, 1)
         let resultFill = isAchieved ? AnyShapeStyle(Palette.gold) : AnyShapeStyle(Palette.increase)
 
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: Spacing.s) {
             Text(goal.kind == .count ? "\(unit)の回数" : "1 回の平均")
                 .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
@@ -75,7 +75,7 @@ private extension ReviewClosingView {
                 isCurrent: true
             )
 
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Rectangle()
                     .fill(Palette.text)
                     .frame(width: 2, height: 10)
@@ -103,8 +103,8 @@ private extension ReviewClosingView {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.horizontal, Spacing.l)
+        .padding(.vertical, Spacing.m)
         .background(
             Palette.lit.opacity(.faint),
             in: .rect(cornerRadius: ReviewReportRadius.panel)
@@ -125,7 +125,7 @@ private extension ReviewClosingView {
     ) -> some View {
         let valueColor = isCurrent ? Palette.accent : Palette.subtext
 
-        return HStack(spacing: 8) {
+        return HStack(spacing: Spacing.s) {
             ZStack(alignment: .leading) {
                 ForEach([previousName, name], id: \.self) { name in
                     Text(name)
@@ -185,7 +185,7 @@ private extension ReviewClosingView {
             .overlay {
                 Circle()
                     .strokeBorder(color.opacity(.medium), lineWidth: 1)
-                    .padding(4)
+                    .padding(Spacing.xs)
             }
             .rotationEffect(.degrees(-12))
     }

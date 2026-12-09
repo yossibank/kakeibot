@@ -26,13 +26,13 @@ public struct MenuRow: View {
 
     public var body: some View {
         Button(action: action) {
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 Image(systemName: systemImage)
                     .sansFont(.body, weight: .light)
                     .foregroundStyle(iconColor)
                     .frame(width: 22)
 
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(title)
                         .textFont(.subheadline)
                         .foregroundStyle(titleColor)
@@ -52,7 +52,7 @@ public struct MenuRow: View {
                         .foregroundStyle(Palette.accent)
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .frame(minHeight: 48)
             .background(selectionFill)
             .contentShape(.rect)

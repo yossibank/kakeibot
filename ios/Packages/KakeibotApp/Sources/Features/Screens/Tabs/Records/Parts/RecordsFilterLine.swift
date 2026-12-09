@@ -7,7 +7,7 @@ struct RecordsFilterLine: View {
     let onClear: () -> Void
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             Image(systemName: "line.3.horizontal.decrease")
                 .sansFont(.caption, weight: .semibold)
                 .foregroundStyle(Palette.accent)
@@ -28,7 +28,7 @@ struct RecordsFilterLine: View {
             }
             .buttonStyle(.plain)
         }
-        .padding(.leading, 12)
+        .padding(.leading, Spacing.m)
         .background(Palette.lit.opacity(.subtle), in: Capsule())
         .contentShape(.rect)
         .onTapGesture(perform: onOpen)

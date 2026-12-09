@@ -31,21 +31,21 @@ extension WhatsNewPlanScene {
 
 private extension WhatsNewPlanScene {
     var tabBar: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             tab("ホーム", systemImage: "house", isSelected: false)
             tab("記録", systemImage: "calendar", isSelected: false)
             tab("資産", systemImage: "building.columns", isSelected: true)
         }
-        .padding(4)
+        .padding(Spacing.xs)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var planButton: some View {
         let shape = RoundedRectangle(cornerRadius: 8)
 
-        return VStack(alignment: .leading, spacing: 8) {
-            VStack(alignment: .leading, spacing: 2) {
+        return VStack(alignment: .leading, spacing: Spacing.s) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("手持ち")
                     .textFont(size: .micro)
                     .foregroundStyle(Palette.subtext)
@@ -57,7 +57,7 @@ private extension WhatsNewPlanScene {
                 )
             }
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("予定を含めると \(WhatsNewMove.samples.count) 件")
                     .textFont(size: .micro)
                     .foregroundStyle(Palette.subtext)
@@ -70,7 +70,7 @@ private extension WhatsNewPlanScene {
                     color: Palette.accentStrong
                 )
             }
-            .padding(.horizontal, 8)
+            .padding(.horizontal, Spacing.s)
             .frame(maxWidth: .infinity, alignment: .leading)
             .frame(height: 40)
             .background(Palette.faint, in: shape)
@@ -83,9 +83,9 @@ private extension WhatsNewPlanScene {
             }
         }
         .monospacedDigit()
-        .padding(8)
+        .padding(Spacing.s)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     func tab(
@@ -96,7 +96,7 @@ private extension WhatsNewPlanScene {
         let color = isSelected ? Palette.accentStrong : Palette.hint
         let fill = isSelected ? Palette.lit.opacity(.subtle) : Color.clear
 
-        return VStack(spacing: 2) {
+        return VStack(spacing: Spacing.xxs) {
             Image(systemName: systemImage)
                 .textFont(size: .small, weight: .semibold)
 

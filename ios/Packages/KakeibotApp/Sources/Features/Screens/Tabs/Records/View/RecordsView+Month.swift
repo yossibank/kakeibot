@@ -47,7 +47,7 @@ extension RecordsView {
             }
 
         case .calendar:
-            TwoColumnStack(spacing: 12, minWidth: Self.wideCalendarWidth) {
+            TwoColumnStack(spacing: Spacing.m, minWidth: Self.wideCalendarWidth) {
                 calendar
 
                 shownDayCard
@@ -63,7 +63,7 @@ extension RecordsView {
 
     func scrollContent(_ slide: PageSlideProxy) -> some View {
         ScrollView {
-            LazyVStack(spacing: 12) {
+            LazyVStack(spacing: Spacing.m) {
                 if model.state.fields.isSearching {
                     searchBar
 
@@ -74,9 +74,9 @@ extension RecordsView {
                     monthPage(slide)
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 8)
-            .padding(.bottom, 24)
+            .padding(.horizontal, Spacing.l)
+            .padding(.top, Spacing.s)
+            .padding(.bottom, Spacing.xxl)
         }
     }
 

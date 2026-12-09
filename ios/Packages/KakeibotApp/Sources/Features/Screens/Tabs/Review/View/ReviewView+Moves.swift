@@ -9,7 +9,7 @@ extension ReviewView {
         let ratio = model.output.repaymentRatio(in: moves)
         let repaidPercent = Int((ratio * 100).rounded())
 
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: Spacing.m) {
             VStack(alignment: .leading, spacing: 0) {
                 CardHeader("返済と積立", systemImage: "arrow.left.arrow.right") {
                     AmountText(total, font: .size(.headline), color: Palette.accentStrong)
@@ -22,7 +22,7 @@ extension ReviewView {
                     .foregroundStyle(Palette.hint)
             }
 
-            VStack(spacing: 8) {
+            VStack(spacing: Spacing.s) {
                 SplitBar(
                     ratio,
                     leading: Palette.accent,
@@ -58,8 +58,8 @@ extension ReviewView {
                 }
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 8)
+        .padding(.horizontal, Spacing.l)
+        .padding(.bottom, Spacing.s)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
         .sharesTextScale(id: moves.map(\.wallet.name))
@@ -72,7 +72,7 @@ private extension ReviewView {
         percent: Int,
         color: Color
     ) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Circle()
                 .fill(color)
                 .frame(width: 8, height: 8)
@@ -85,10 +85,10 @@ private extension ReviewView {
     }
 
     func moveRow(_ move: ReviewModel.Move) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             IconBadge(move.icon, size: 32)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(move.wallet.name)
                     .textFont(.subheadline)
                     .foregroundStyle(Palette.text)
@@ -112,7 +112,7 @@ private extension ReviewView {
 
             DisclosureMark()
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, Spacing.s)
         .contentShape(.rect)
     }
 }

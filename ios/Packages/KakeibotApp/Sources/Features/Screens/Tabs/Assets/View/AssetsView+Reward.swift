@@ -5,7 +5,7 @@ import SwiftUI
 
 extension AssetsView {
     var rewardCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             Button {
                 model.present(.reward)
             } label: {
@@ -32,8 +32,8 @@ extension AssetsView {
             }
             .buttonStyle(.plain)
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 16)
+        .padding(.horizontal, Spacing.l)
+        .padding(.bottom, Spacing.l)
         .card()
         .overlay {
             if model.output.isRewardGoalReached {
@@ -64,8 +64,8 @@ private extension AssetsView {
                         .foregroundStyle(Palette.background)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 4)
+                        .padding(.horizontal, Spacing.m)
+                        .padding(.vertical, Spacing.xs)
                         .background(Palette.accent, in: .capsule)
                 }
 
@@ -78,8 +78,8 @@ private extension AssetsView {
     }
 
     var rewardContent: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 AmountText(
                     model.output.rewardBalance,
                     font: .size(.title),
@@ -102,7 +102,7 @@ private extension AssetsView {
             }
 
             if !model.output.recentRewards.isEmpty {
-                VStack(spacing: 8) {
+                VStack(spacing: Spacing.s) {
                     ForEach(model.output.recentRewards) { log in
                         rewardRow(log)
                     }
@@ -116,7 +116,7 @@ private extension AssetsView {
         let progress = model.output.progress(to: goal)
         let note = remaining > 0 ? "あと \(Yen.text(remaining))" : "届きました"
 
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: Spacing.s) {
             Text("\(goal.name) まで")
                 .textFont(.caption, weight: .semibold)
                 .foregroundStyle(Palette.text)
@@ -146,10 +146,10 @@ private extension AssetsView {
         let rule = model.output.rewardRule(for: log)
         let icon = rule.flatMap { model.output.rewardIcon(for: $0) }
 
-        return HStack(spacing: 12) {
+        return HStack(spacing: Spacing.m) {
             IconBadge(icon, size: 26)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(rule?.name ?? "")
                     .textFont(.footnote)
                     .foregroundStyle(Palette.text)

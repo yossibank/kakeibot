@@ -13,7 +13,7 @@ struct AssetsBalanceMonthLine: View {
                     .foregroundStyle(index == shown ? Palette.accentStrong : Palette.hint)
                     .lineLimit(1)
                     .fixedSize()
-                    .padding(.vertical, 2)
+                    .padding(.vertical, Spacing.xxs)
                     .frame(maxWidth: .infinity)
             }
         }

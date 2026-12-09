@@ -63,7 +63,7 @@ private extension ReminderView {
     var sections: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: SettingsSpacing.section) {
-                VStack(spacing: 12) {
+                VStack(spacing: Spacing.m) {
                     hero
 
                     if model.output.isDenied {
@@ -84,13 +84,13 @@ private extension ReminderView {
                     recurringSection
                 }
             }
-            .padding(.vertical, 8)
+            .padding(.vertical, Spacing.s)
         }
         .scrollIndicators(.hidden)
     }
 
     var hero: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             Image(systemName: bellImage)
                 .sansFont(.headline, weight: .light)
                 .foregroundStyle(Palette.accent)
@@ -109,7 +109,7 @@ private extension ReminderView {
                 .foregroundStyle(timeColor)
                 .contentTransition(.numericText())
 
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 Text(summaryText)
                     .textFont(.caption)
                     .foregroundStyle(Palette.subtext)
@@ -121,17 +121,17 @@ private extension ReminderView {
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 20)
-        .padding(.horizontal, 16)
+        .padding(.vertical, Spacing.xl)
+        .padding(.horizontal, Spacing.l)
         .card()
     }
 
     var timeSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             SettingsSectionTitle("時刻")
 
             ScrollView(.horizontal) {
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.s) {
                     ForEach(ReminderModel.presets, id: \.self) { time in
                         let isSelected = !isPickingTime && model.input.time == time
 
@@ -148,8 +148,8 @@ private extension ReminderView {
                         model.state.presented.picker.show(.timePicker)
                     }
                 }
-                .padding(.vertical, 4)
-                .padding(.horizontal, 2)
+                .padding(.vertical, Spacing.xs)
+                .padding(.horizontal, Spacing.xxs)
             }
             .scrollIndicators(.hidden)
 

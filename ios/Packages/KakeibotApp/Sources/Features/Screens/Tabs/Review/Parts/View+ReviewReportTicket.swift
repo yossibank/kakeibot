@@ -3,7 +3,7 @@ import SwiftUI
 
 extension View {
     func reviewHero() -> some View {
-        padding(20)
+        padding(Spacing.xl)
             .reviewTicket()
     }
 

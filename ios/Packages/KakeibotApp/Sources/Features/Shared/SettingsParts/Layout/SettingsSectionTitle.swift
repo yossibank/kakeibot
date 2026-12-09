@@ -10,6 +10,6 @@ struct SettingsSectionTitle: View {
 
     var body: some View {
         SectionTitle(title)
-            .padding(.leading, 8)
+            .padding(.leading, Spacing.s)
     }
 }

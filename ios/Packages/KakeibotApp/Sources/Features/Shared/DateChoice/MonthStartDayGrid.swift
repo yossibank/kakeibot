@@ -7,7 +7,7 @@ struct MonthStartDayGrid: View {
     let onSelect: (MonthStartDay) -> Void
 
     var body: some View {
-        Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+        Grid(horizontalSpacing: Spacing.s, verticalSpacing: Spacing.s) {
             ForEach(Self.rows, id: \.self) { row in
                 GridRow {
                     ForEach(row, id: \.day) { day in
@@ -35,7 +35,7 @@ private extension MonthStartDayGrid {
                 .foregroundStyle(textColor)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
-                .padding(.horizontal, 4)
+                .padding(.horizontal, Spacing.xs)
                 .frame(maxWidth: .infinity, minHeight: 42)
                 .background(fill, in: Circle())
                 .overlay {

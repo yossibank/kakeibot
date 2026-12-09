@@ -21,20 +21,20 @@ extension ReviewClosingView {
 
 private extension ReviewClosingView {
     var restCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             ReviewReportTitle(title: "\(goals.nextName)の一手")
 
             Text("一手はお休みです")
                 .displayFont(.headline, weight: .bold)
                 .foregroundStyle(Palette.text)
-                .padding(.top, 4)
+                .padding(.top, Spacing.xs)
 
             Text("いつもより多いカテゴリはありませんでした。このまま続けましょう。")
                 .textFont(.caption)
                 .foregroundStyle(Palette.subtext)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(20)
+        .padding(Spacing.xl)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card(cornerRadius: 24)
     }
@@ -52,7 +52,7 @@ private extension ReviewClosingView {
                     style: StrokeStyle(lineWidth: 1.5, dash: [6, 4])
                 )
                 .frame(height: 1)
-                .padding(.horizontal, 20)
+                .padding(.horizontal, Spacing.xl)
 
             ticketSaving(item.goal)
 
@@ -67,15 +67,15 @@ private extension ReviewClosingView {
     ) -> some View {
         let start = goals.nextStart
 
-        return VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 8) {
+        return VStack(alignment: .leading, spacing: Spacing.m) {
+            HStack(spacing: Spacing.s) {
                 ReviewReportTitle(title: "\(goals.nextName)の一手")
 
                 Text("\(start.monthDayText) から")
                     .textFont(.caption2, weight: .bold)
                     .foregroundStyle(Palette.backgroundBottom)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 2)
+                    .padding(.horizontal, Spacing.s)
+                    .padding(.vertical, Spacing.xxs)
                     .background(Palette.gold, in: Capsule())
                     .fixedSize()
             }
@@ -95,9 +95,9 @@ private extension ReviewClosingView {
             }
 
             goalStep(item)
-                .padding(.top, 4)
+                .padding(.top, Spacing.xs)
         }
-        .padding(20)
+        .padding(Spacing.xl)
     }
 
     func ticketSaving(_ goal: ReviewGoal) -> some View {
@@ -115,13 +115,13 @@ private extension ReviewClosingView {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
         }
-        .padding(20)
+        .padding(Spacing.xl)
     }
 
     func ticketFoot(_ item: ReviewGoalItem) -> some View {
         let check = goals.checkDate
 
-        return VStack(spacing: 12) {
+        return VStack(spacing: Spacing.m) {
             Text("途中経過で進み具合を見て、\(check.monthDayText) に答え合わせします")
                 .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
@@ -140,8 +140,8 @@ private extension ReviewClosingView {
         let caption = goal.kind == .count ? "\(name)の回数" : "\(name)の 1 回"
         let change = Self.changePercent(from: goal.baseline, to: goal.target)
 
-        return HStack(spacing: 8) {
-            VStack(spacing: 2) {
+        return HStack(spacing: Spacing.s) {
+            VStack(spacing: Spacing.xxs) {
                 Text(caption)
                     .textFont(.caption2)
                     .lineLimit(1)
@@ -153,14 +153,14 @@ private extension ReviewClosingView {
                     .fixedSize()
             }
             .foregroundStyle(Palette.subtext)
-            .padding(12)
+            .padding(Spacing.m)
             .frame(maxWidth: .infinity)
             .background(
                 Palette.subtext.opacity(.faint),
                 in: .rect(cornerRadius: ReviewReportRadius.panel)
             )
 
-            VStack(spacing: 4) {
+            VStack(spacing: Spacing.xs) {
                 Image(systemName: "arrow.right")
                     .sansFont(.small, weight: .bold)
                     .foregroundStyle(Palette.cardBottom)
@@ -181,7 +181,7 @@ private extension ReviewClosingView {
     func goalTarget(_ item: ReviewGoalItem) -> some View {
         let goal = item.goal
 
-        return VStack(spacing: 2) {
+        return VStack(spacing: Spacing.xxs) {
             Text("目標")
                 .textFont(.caption2, weight: .bold)
                 .foregroundStyle(Palette.accent)
@@ -192,7 +192,7 @@ private extension ReviewClosingView {
                 .monospacedDigit()
                 .fixedSize()
         }
-        .padding(12)
+        .padding(Spacing.m)
         .frame(maxWidth: .infinity)
         .background(
             Palette.lit.opacity(.faint),

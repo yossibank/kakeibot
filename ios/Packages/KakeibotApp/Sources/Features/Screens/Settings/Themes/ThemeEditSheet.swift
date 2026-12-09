@@ -20,7 +20,7 @@ public struct ThemeEditSheet: View {
     }
 
     public var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Spacing.l) {
             header
 
             form
@@ -36,7 +36,7 @@ public struct ThemeEditSheet: View {
         .animation(.snappy, value: focus == nil)
         .padding(.horizontal, SettingsSpacing.side)
         .padding(.top, SettingsSpacing.top)
-        .padding(.bottom, 8)
+        .padding(.bottom, Spacing.s)
         .contentShape(.rect)
         .onTapGesture {
             focus = nil
@@ -92,7 +92,7 @@ private extension ThemeEditSheet {
                     colorRow(slot)
                 }
             }
-            .padding(.bottom, 8)
+            .padding(.bottom, Spacing.s)
             .padding(.vertical, Self.fade)
         }
         .scrollIndicators(.hidden)
@@ -102,10 +102,10 @@ private extension ThemeEditSheet {
     }
 
     func colorRow(_ slot: ThemeEditModel.Slot) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             SettingsSectionTitle(slot.title)
 
-            LazyVGrid(columns: Self.swatchColumns, spacing: 8) {
+            LazyVGrid(columns: Self.swatchColumns, spacing: Spacing.s) {
                 ForEach(slot.swatches, id: \.self) { hex in
                     swatch(hex, in: slot)
                 }
@@ -138,7 +138,7 @@ private extension ThemeEditSheet {
             Circle()
                 .fill(color)
                 .frame(width: 30, height: 30)
-                .padding(4)
+                .padding(Spacing.xs)
                 .overlay {
                     Circle()
                         .stroke(ring, lineWidth: ringWidth)
@@ -161,7 +161,7 @@ private extension ThemeEditSheet {
     static let fade: CGFloat = 16
 
     static let swatchColumns = [
-        GridItem(.adaptive(minimum: 36), spacing: 8)
+        GridItem(.adaptive(minimum: 36), spacing: Spacing.s)
     ]
 
     var name: Binding<String> {

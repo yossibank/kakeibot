@@ -7,9 +7,9 @@ extension QuickRecordWidgetView {
     static let regular = Metrics(
         top: 12,
         bottom: 16,
-        spacing: 4,
+        spacing: Spacing.xs,
         headerHeight: 32,
-        gridSpacing: 8,
+        gridSpacing: Spacing.s,
         tilePadding: 8,
         todaySlots: 2
     )
@@ -17,9 +17,9 @@ extension QuickRecordWidgetView {
     static let tight = Metrics(
         top: 8,
         bottom: 8,
-        spacing: 4,
+        spacing: Spacing.xs,
         headerHeight: 28,
-        gridSpacing: 8,
+        gridSpacing: Spacing.s,
         tilePadding: 8,
         todaySlots: 2
     )
@@ -27,9 +27,9 @@ extension QuickRecordWidgetView {
     static let compact = Metrics(
         top: 8,
         bottom: 8,
-        spacing: 4,
+        spacing: Spacing.xs,
         headerHeight: 24,
-        gridSpacing: 4,
+        gridSpacing: Spacing.xs,
         tilePadding: 4,
         todaySlots: 2
     )

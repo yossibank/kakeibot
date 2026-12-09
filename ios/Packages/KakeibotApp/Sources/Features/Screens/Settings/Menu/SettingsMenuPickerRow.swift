@@ -18,7 +18,7 @@ struct SettingsMenuPickerRow<Picker: View>: View {
 
     var body: some View {
         SettingsMenuPickerRowLayout {
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 Image(systemName: systemImage)
                     .sansFont(.body, weight: .light)
                     .foregroundStyle(Palette.accent)

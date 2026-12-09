@@ -8,7 +8,7 @@ struct FeatureArtPhone<Content: View>: View {
     @ViewBuilder let content: Content
 
     var body: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             Capsule()
                 .fill(Palette.text.opacity(0.7))
                 .frame(width: 22, height: 5)
@@ -16,9 +16,9 @@ struct FeatureArtPhone<Content: View>: View {
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-        .padding(.horizontal, 8)
-        .padding(.top, 4)
-        .padding(.bottom, 8)
+        .padding(.horizontal, Spacing.s)
+        .padding(.top, Spacing.xs)
+        .padding(.bottom, Spacing.s)
         .frame(width: 84, height: 150)
         .background(Palette.background, in: .rect(cornerRadius: 16))
         .overlay {

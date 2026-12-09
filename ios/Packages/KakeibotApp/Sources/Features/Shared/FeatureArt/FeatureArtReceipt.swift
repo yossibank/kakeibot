@@ -8,7 +8,7 @@ struct FeatureArtReceipt: View {
     var showsViewfinder = false
 
     var body: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             Text(FeatureArtSample.store)
                 .font(.display(size: 9, weight: .bold, in: themeStyle.textFont))
 
@@ -29,9 +29,9 @@ struct FeatureArtReceipt: View {
                 .font(.display(size: 8, weight: .bold, in: themeStyle.textFont))
         }
         .foregroundStyle(Self.ink)
-        .padding(.horizontal, 8)
-        .padding(.top, 8)
-        .padding(.bottom, 12)
+        .padding(.horizontal, Spacing.s)
+        .padding(.top, Spacing.s)
+        .padding(.bottom, Spacing.m)
         .frame(width: 96)
         .background {
             EntryReceiptShape(tooth: 6, hasTopEdge: true)

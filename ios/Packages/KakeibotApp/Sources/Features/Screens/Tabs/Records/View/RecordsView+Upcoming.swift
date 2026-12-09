@@ -27,7 +27,7 @@ extension RecordsView {
                 }
             }
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.l)
         .frame(maxWidth: .infinity)
         .card(isDashed: true)
     }
@@ -38,10 +38,10 @@ private extension RecordsView {
         _ plan: RecordsModel.UpcomingPlan,
         isOpen: Bool
     ) -> some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
+        HStack(spacing: Spacing.m) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 12) {
+                    HStack(spacing: Spacing.m) {
                         planTitle(plan)
 
                         Spacer(minLength: 8)
@@ -49,7 +49,7 @@ private extension RecordsView {
                         planTotals(plan)
                     }
 
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: Spacing.s) {
                         planTitle(plan)
 
                         planTotals(plan)
@@ -67,12 +67,12 @@ private extension RecordsView {
                 .sansFont(.small, weight: .semibold)
                 .foregroundStyle(Palette.accent)
         }
-        .padding(.vertical, 12)
+        .padding(.vertical, Spacing.m)
         .contentShape(.rect)
     }
 
     func planTitle(_ plan: RecordsModel.UpcomingPlan) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             Image(systemName: "repeat")
                 .sansFont(.small, weight: .medium)
                 .foregroundStyle(Palette.accent)
@@ -85,15 +85,15 @@ private extension RecordsView {
                 .textFont(.caption2, weight: .semibold)
                 .monospacedDigit()
                 .foregroundStyle(Palette.accentStrong)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 2)
+                .padding(.horizontal, Spacing.s)
+                .padding(.vertical, Spacing.xxs)
                 .background(Palette.lit.opacity(.subtle), in: .capsule)
         }
         .fixedSize()
     }
 
     func planTotals(_ plan: RecordsModel.UpcomingPlan) -> some View {
-        Grid(alignment: .trailing, horizontalSpacing: 8, verticalSpacing: 4) {
+        Grid(alignment: .trailing, horizontalSpacing: Spacing.s, verticalSpacing: Spacing.xs) {
             if plan.expense > 0 {
                 planTotal("支出", amount: plan.expense, type: .expense)
             }
@@ -121,7 +121,7 @@ private extension RecordsView {
     }
 
     func planDay(_ day: RecordsModel.UpcomingPlan.Day) -> some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: Spacing.m) {
             VStack(spacing: 0) {
                 Text("\(day.date.day)")
                     .displayFont(style: .title3)
@@ -133,7 +133,7 @@ private extension RecordsView {
                     .foregroundStyle(day.date.tint ?? Palette.subtext)
             }
             .frame(width: Self.planTileWidth)
-            .padding(.vertical, 4)
+            .padding(.vertical, Spacing.xs)
             .background(Palette.faint, in: planTileShape)
             .overlay {
                 planTileShape
@@ -152,14 +152,14 @@ private extension RecordsView {
             }
             .frame(minHeight: Self.planTileHeight)
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, Spacing.s)
     }
 
     func planRow(
         _ recurring: Recurring,
         on date: LocalDate
     ) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             Image(systemName: recurring.type == .transfer ? "arrow.left.arrow.right" : "repeat")
                 .sansFont(.micro, weight: .medium)
                 .foregroundStyle(Palette.accent)

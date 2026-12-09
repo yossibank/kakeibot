@@ -23,10 +23,10 @@ struct AssetsAdjustmentSheet: View {
 
 extension AssetsAdjustmentSheet {
     var content: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: Spacing.xl) {
             header
 
-            VStack(spacing: 8) {
+            VStack(spacing: Spacing.s) {
                 balances
 
                 outcome
@@ -67,7 +67,7 @@ private extension AssetsAdjustmentSheet {
 
     var balances: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 IconBadge(model.input.icon, size: Self.iconSize)
 
                 Text(model.input.wallet.name)
@@ -78,7 +78,7 @@ private extension AssetsAdjustmentSheet {
 
                 Spacer(minLength: 8)
 
-                VStack(alignment: .trailing, spacing: 2) {
+                VStack(alignment: .trailing, spacing: Spacing.xxs) {
                     Text("記録の残高")
                         .textFont(.caption2)
                         .foregroundStyle(Palette.subtext)
@@ -93,9 +93,9 @@ private extension AssetsAdjustmentSheet {
                 }
                 .fixedSize()
             }
-            .padding(.bottom, 16)
+            .padding(.bottom, Spacing.l)
 
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 Text("実際の残高")
                     .textFont(.subheadline, weight: .semibold)
                     .foregroundStyle(Palette.text)
@@ -103,17 +103,17 @@ private extension AssetsAdjustmentSheet {
 
                 actualField
             }
-            .padding(.top, 16)
+            .padding(.top, Spacing.l)
             .topHairline()
         }
-        .padding(16)
+        .padding(Spacing.l)
         .card()
     }
 
     var actualField: some View {
         let shape = RoundedRectangle(cornerRadius: corner.radius(12))
 
-        return HStack(spacing: 4) {
+        return HStack(spacing: Spacing.xs) {
             if model.output.isTyped {
                 AmountText(
                     model.state.submodels.calculator.amount,
@@ -134,7 +134,7 @@ private extension AssetsAdjustmentSheet {
                 .fill(Palette.accent)
                 .frame(width: 2, height: 28)
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Spacing.m)
         .frame(maxWidth: .infinity, minHeight: Self.fieldHeight, alignment: .trailing)
         .background(Palette.lit.opacity(.subtle), in: shape)
         .overlay {
@@ -147,7 +147,7 @@ private extension AssetsAdjustmentSheet {
         let shape = RoundedRectangle(cornerRadius: corner.radius(16))
         let isReady = model.output.canSave
 
-        return HStack(spacing: 12) {
+        return HStack(spacing: Spacing.m) {
             Image(systemName: model.output.isSame ? "checkmark" : RecordsAdjustmentRow.systemImage)
                 .sansFont(.small, weight: .light)
                 .foregroundStyle(model.output.isTyped ? Palette.accent : Palette.hint)
@@ -159,7 +159,7 @@ private extension AssetsAdjustmentSheet {
 
             outcomeAmount
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.l)
         .frame(minHeight: Self.outcomeHeight)
         .background(isReady ? Palette.faint : Color.clear, in: shape)
         .overlay {
@@ -174,7 +174,7 @@ private extension AssetsAdjustmentSheet {
     @ViewBuilder
     var outcomeText: some View {
         if model.output.canSave {
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(RecordsAdjustmentRow.title)
                     .textFont(.subheadline)
                     .foregroundStyle(Palette.text)

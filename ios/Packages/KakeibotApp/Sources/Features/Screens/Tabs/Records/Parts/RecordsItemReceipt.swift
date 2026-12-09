@@ -10,7 +10,7 @@ struct RecordsItemReceipt: View {
     let amount: Int
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             Text("お買上明細")
                 .textFont(.caption2, weight: .semibold)
                 .tracking(3)
@@ -18,7 +18,7 @@ struct RecordsItemReceipt: View {
 
             EntryReceiptRule(style: .dashed)
 
-            VStack(spacing: 8) {
+            VStack(spacing: Spacing.s) {
                 ForEach(items) { item in
                     itemLine(item)
                 }
@@ -38,7 +38,7 @@ struct RecordsItemReceipt: View {
 
             totalLine
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Spacing.m)
         .padding(.vertical, 12 + Self.tooth / 2)
         .background {
             paper
@@ -95,7 +95,7 @@ private extension RecordsItemReceipt {
     ) -> some View {
         let color = Palette.signed(item.amount, otherwise: Palette.text)
 
-        return HStack(alignment: .firstTextBaseline, spacing: 4) {
+        return HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
             Text(item.name)
                 .foregroundStyle(color)
                 .lineLimit(1)

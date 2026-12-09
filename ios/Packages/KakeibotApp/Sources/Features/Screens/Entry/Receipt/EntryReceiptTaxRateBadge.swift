@@ -12,7 +12,7 @@ struct EntryReceiptTaxRateBadge: View {
             .lineLimit(1)
             .fixedSize()
             .foregroundStyle(Palette.accentStrong)
-            .padding(.horizontal, 4)
+            .padding(.horizontal, Spacing.xs)
             .frame(minWidth: Self.minWidth)
             .padding(.vertical, 1)
             .background(Palette.lit.opacity(.subtle), in: .capsule)

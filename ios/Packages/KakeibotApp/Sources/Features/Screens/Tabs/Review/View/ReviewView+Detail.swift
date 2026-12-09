@@ -13,8 +13,8 @@ private extension ReviewView {
 
 extension ReviewView {
     var detailCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            HStack(spacing: Spacing.s) {
                 if model.output.hasPreviousEntries {
                     Image(systemName: Self.changeImage(model.output.change))
                         .sansFont(.caption)
@@ -31,7 +31,7 @@ extension ReviewView {
             }
 
             if model.input.kind == .balance {
-                VStack(spacing: 12) {
+                VStack(spacing: Spacing.m) {
                     balanceBar(
                         "収入",
                         amount: model.output.summary.income.total,
@@ -51,14 +51,14 @@ extension ReviewView {
                         )
                     }
                 }
-                .padding(.top, 8)
+                .padding(.top, Spacing.s)
             }
 
             if let usage = model.output.budgetUsage {
                 detailBudget(usage)
             }
         }
-        .padding(16)
+        .padding(Spacing.l)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
     }
@@ -94,7 +94,7 @@ private extension ReviewView {
         Button {
             select(.balance)
         } label: {
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Label(moveText, systemImage: "arrow.right")
 
                 DisclosureMark(.link)
@@ -116,7 +116,7 @@ private extension ReviewView {
         Button {
             model.state.presented.sheet.item = model.output.recurringShare.map { .share($0) }
         } label: {
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Label(recurringText(recurring), systemImage: "repeat")
 
                 DisclosureMark(.link)
@@ -135,7 +135,7 @@ private extension ReviewView {
     }
 
     func detailBudget(_ usage: BudgetUsage) -> some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             HStack {
                 Text(usage.budgetText)
                     .sharedTextScale()
@@ -152,7 +152,7 @@ private extension ReviewView {
 
             BudgetUsageBar(usage)
         }
-        .padding(.top, 4)
+        .padding(.top, Spacing.xs)
     }
 
     func balanceBar(
@@ -162,7 +162,7 @@ private extension ReviewView {
     ) -> some View {
         let tint = type == .income ? Palette.accent : Palette.accentStrong
 
-        return VStack(spacing: 4) {
+        return VStack(spacing: Spacing.xs) {
             HStack {
                 Text(title)
                     .textFont(.caption)

@@ -48,8 +48,8 @@ private extension WhatsNewPagerScene {
     }
 
     func page(isNext: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            HStack(spacing: Spacing.xs) {
                 monthTab("11月払い", total: Self.firstTotal, isSelected: !isNext)
                 monthTab("12月払い", total: Self.nextTotal, isSelected: isNext)
             }
@@ -57,9 +57,9 @@ private extension WhatsNewPagerScene {
             billRow(isNext: isNext)
         }
         .monospacedDigit()
-        .padding(8)
+        .padding(Spacing.s)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     func monthTab(
@@ -71,7 +71,7 @@ private extension WhatsNewPagerScene {
         let note = isSelected ? Palette.backgroundBottom.opacity(.strong) : Palette.subtext
         let fill = isSelected ? Palette.accent : Palette.faint
 
-        return VStack(alignment: .leading, spacing: 2) {
+        return VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(title)
                 .textFont(size: .micro, weight: .semibold)
                 .foregroundStyle(note)
@@ -80,7 +80,7 @@ private extension WhatsNewPagerScene {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
         .frame(maxWidth: .infinity, alignment: .leading)
         .frame(height: 36)
         .background(fill, in: .rect(cornerRadius: 8))
@@ -90,7 +90,7 @@ private extension WhatsNewPagerScene {
         let total = isNext ? Self.nextTotal : Self.firstTotal
         let status = isNext ? BillText.estimate : BillText.settled
 
-        return HStack(spacing: 4) {
+        return HStack(spacing: Spacing.xs) {
             if isNext {
                 BillRing(progress: 0.4)
             } else {

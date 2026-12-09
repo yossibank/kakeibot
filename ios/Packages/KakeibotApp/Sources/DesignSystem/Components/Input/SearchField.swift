@@ -21,7 +21,7 @@ public struct SearchField: View {
     }
 
     public var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             Image(systemName: "magnifyingglass")
                 .sansFont(.small, weight: .semibold)
                 .foregroundStyle(Palette.subtext)
@@ -54,7 +54,7 @@ public struct SearchField: View {
                 .buttonStyle(.plain)
             }
         }
-        .padding(.leading, 16)
+        .padding(.leading, Spacing.l)
         .padding(.trailing, text.isEmpty ? 16 : 8)
         .frame(height: 44)
         .background(Palette.faint, in: Capsule())

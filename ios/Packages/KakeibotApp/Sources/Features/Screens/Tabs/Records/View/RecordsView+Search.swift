@@ -5,7 +5,7 @@ import SwiftUI
 
 extension RecordsView {
     var searchBar: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             SearchField(
                 "メモや金額で探す",
                 text: Bindable(model.state).fields.searchText,

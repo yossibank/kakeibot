@@ -11,16 +11,16 @@ struct WhatsNewDockScene: View {
             storeForm
 
         case .dock:
-            VStack(spacing: 8) {
+            VStack(spacing: Spacing.s) {
                 FeatureArtSlip(showsRates: false, count: 2)
 
                 dock
             }
-            .padding(.horizontal, 4)
+            .padding(.horizontal, Spacing.xs)
 
         case .receipt:
             FeatureArtSlip(showsRates: false, showsTotal: true)
-                .padding(.horizontal, 4)
+                .padding(.horizontal, Spacing.xs)
         }
     }
 }
@@ -35,7 +35,7 @@ extension WhatsNewDockScene {
 
 private extension WhatsNewDockScene {
     var storeForm: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             Text("店名")
                 .textFont(size: .micro)
                 .foregroundStyle(Palette.subtext)
@@ -51,16 +51,16 @@ private extension WhatsNewDockScene {
 
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, 8)
+            .padding(.horizontal, Spacing.s)
             .frame(height: 26)
             .background(Palette.card, in: .rect(cornerRadius: 4))
         }
-        .padding(8)
+        .padding(Spacing.s)
         .whatsNewPaper()
     }
 
     var dock: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             slot("品名") {
                 Text(Self.added.name)
                     .foregroundStyle(Palette.text)
@@ -87,7 +87,7 @@ private extension WhatsNewDockScene {
         _ title: String,
         @ViewBuilder value: () -> some View
     ) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(title)
                 .textFont(size: .micro)
                 .foregroundStyle(Palette.hint)
@@ -98,7 +98,7 @@ private extension WhatsNewDockScene {
                 .minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
         .frame(height: 34)
         .background(Palette.card, in: .rect(cornerRadius: 8))
         .overlay {

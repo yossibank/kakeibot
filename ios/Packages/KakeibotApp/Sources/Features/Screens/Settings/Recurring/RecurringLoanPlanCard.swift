@@ -8,7 +8,7 @@ struct RecurringLoanPlanCard: View {
     let onMatch: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             if let total = model.output.plannedTotal,
                let end = model.output.scheduledEndDate {
                 summary(total: total, end: end)
@@ -32,7 +32,7 @@ struct RecurringLoanPlanCard: View {
 
             note
         }
-        .padding(16)
+        .padding(Spacing.l)
         .card()
     }
 }
@@ -41,7 +41,7 @@ private extension RecurringLoanPlanCard {
     @ViewBuilder
     var note: some View {
         if let noteText {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 Text(noteText)
                     .textFont(.caption)
                     .foregroundStyle(model.output.balanceGap == nil
@@ -66,7 +66,7 @@ private extension RecurringLoanPlanCard {
         end: LocalDate
     ) -> some View {
         HStack(alignment: .firstTextBaseline) {
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(totalTitle)
                     .textFont(.caption)
                     .foregroundStyle(Palette.subtext)
@@ -82,7 +82,7 @@ private extension RecurringLoanPlanCard {
 
             Spacer(minLength: 12)
 
-            VStack(alignment: .trailing, spacing: 2) {
+            VStack(alignment: .trailing, spacing: Spacing.xxs) {
                 Text("終わり")
                     .textFont(.caption)
                     .foregroundStyle(Palette.subtext)

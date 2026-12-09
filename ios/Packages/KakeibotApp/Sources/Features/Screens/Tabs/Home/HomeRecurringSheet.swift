@@ -18,23 +18,23 @@ public struct HomeRecurringSheet: View {
     }
 
     public var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Spacing.l) {
             header
 
             ScrollView {
-                VStack(spacing: 16) {
+                VStack(spacing: Spacing.l) {
                     summaryCard
 
                     timelineCard
                 }
-                .padding(.vertical, 8)
+                .padding(.vertical, Spacing.s)
             }
             .scrollIndicators(.hidden)
             .contentMargins(.horizontal, 20, for: .scrollContent)
             .padding(.horizontal, -20)
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 20)
+        .padding(.horizontal, Spacing.xl)
+        .padding(.top, Spacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .backdrop()
     }
@@ -56,13 +56,13 @@ private extension HomeRecurringSheet {
     }
 
     var summaryCard: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.l) {
             Text(model.output.monthRangeText)
                 .textFont(.caption2)
                 .tracking(2)
                 .foregroundStyle(Palette.accent)
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text("これから出ていく")
                     .textFont(.caption)
                     .foregroundStyle(Palette.subtext)
@@ -102,7 +102,7 @@ private extension HomeRecurringSheet {
                 )
             }
         }
-        .padding(20)
+        .padding(Spacing.xl)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
     }
@@ -138,12 +138,12 @@ private extension HomeRecurringSheet {
                 todayMarker
             }
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, Spacing.s)
         .card()
     }
 
     var todayMarker: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             Rectangle()
                 .fill(Palette.accent.opacity(.muted))
                 .frame(height: 1)
@@ -157,8 +157,8 @@ private extension HomeRecurringSheet {
                 .fill(Palette.accent.opacity(.muted))
                 .frame(height: 1)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 8)
+        .padding(.horizontal, Spacing.l)
+        .padding(.vertical, Spacing.s)
     }
 
     func stat(
@@ -166,7 +166,7 @@ private extension HomeRecurringSheet {
         amount: Int,
         type: Entry.Kind
     ) -> some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             Text(title)
                 .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
@@ -179,7 +179,7 @@ private extension HomeRecurringSheet {
     }
 
     func row(_ item: PeriodRecurring) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             VStack(spacing: 0) {
                 Text("\(item.date.day)")
                     .displayFont(.headline)
@@ -194,7 +194,7 @@ private extension HomeRecurringSheet {
 
             IconBadge(model.output.icon(of: item.recurring), size: 36)
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(model.output.title(of: item.recurring))
                     .textFont(.subheadline)
                     .foregroundStyle(Palette.text)
@@ -211,7 +211,7 @@ private extension HomeRecurringSheet {
 
             Spacer(minLength: 8)
 
-            VStack(alignment: .trailing, spacing: 4) {
+            VStack(alignment: .trailing, spacing: Spacing.xs) {
                 AmountText(item.amount, type: item.recurring.type, font: .style(.subheadline))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
@@ -221,8 +221,8 @@ private extension HomeRecurringSheet {
 
             DisclosureMark()
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.horizontal, Spacing.l)
+        .padding(.vertical, Spacing.m)
         .opacity(Self.opacity(of: item.status))
         .contentShape(.rect)
     }
@@ -236,7 +236,7 @@ private extension HomeRecurringSheet {
             Label("この日の分を記録", systemImage: "plus")
                 .textFont(.caption)
                 .foregroundStyle(Palette.accentStrong)
-                .padding(.horizontal, 12)
+                .padding(.horizontal, Spacing.m)
                 .frame(height: 30)
                 .background(Palette.faint, in: Capsule())
                 .overlay {
@@ -246,8 +246,8 @@ private extension HomeRecurringSheet {
         }
         .buttonStyle(.plain)
         .frame(maxWidth: .infinity, alignment: .trailing)
-        .padding(.horizontal, 16)
-        .padding(.bottom, 12)
+        .padding(.horizontal, Spacing.l)
+        .padding(.bottom, Spacing.m)
     }
 
     @ViewBuilder

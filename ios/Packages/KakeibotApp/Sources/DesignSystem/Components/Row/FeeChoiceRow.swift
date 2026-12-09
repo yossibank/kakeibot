@@ -17,7 +17,7 @@ public struct FeeChoiceRow: View {
     }
 
     public var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             button(0)
 
             ForEach(choices, id: \.self) { amount in

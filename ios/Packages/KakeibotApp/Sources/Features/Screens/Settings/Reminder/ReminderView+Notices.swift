@@ -10,10 +10,10 @@ extension ReminderView {
     }
 
     var previewSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             SettingsSectionTitle("届く通知")
 
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 dayStepButton("chevron.left", by: -1)
 
                 ForEach(Self.days, id: \.self) { day in
@@ -24,13 +24,13 @@ extension ReminderView {
             }
 
             notificationCard
-                .padding(12)
+                .padding(Spacing.m)
                 .background(wallpaper, in: cardShape)
         }
     }
 
     var recurringSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             SettingsSectionTitle("固定費の通知")
 
             VStack(spacing: 0) {
@@ -38,7 +38,7 @@ extension ReminderView {
                     noticeRow(notice)
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .card()
         }
     }
@@ -46,7 +46,7 @@ extension ReminderView {
 
 private extension ReminderView {
     var notificationCard: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: Spacing.m) {
             Image(systemName: "yensign")
                 .sansFont(.body, weight: .medium)
                 .foregroundStyle(Palette.cardBottom)
@@ -56,7 +56,7 @@ private extension ReminderView {
                     in: .rect(cornerRadius: corner.radius(8))
                 )
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 HStack {
                     Text("かけいぼっと")
                         .textFont(.caption2, weight: .semibold)
@@ -82,7 +82,7 @@ private extension ReminderView {
                     .contentTransition(.opacity)
             }
         }
-        .padding(12)
+        .padding(Spacing.m)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.regularMaterial, in: bubbleShape)
         .shadow(color: Palette.shadow.opacity(.muted), radius: 12, y: 4)
@@ -123,14 +123,14 @@ private extension ReminderView {
     }
 
     func noticeRow(_ notice: PlannedNotification) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.m) {
             Text("\(notice.date.monthDayText) \(notice.time.description)")
                 .textFont(.caption)
                 .monospacedDigit()
                 .foregroundStyle(Palette.accent)
                 .frame(width: 84, alignment: .leading)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(notice.title)
                     .textFont(.subheadline)
                     .foregroundStyle(Palette.text)
@@ -142,7 +142,7 @@ private extension ReminderView {
 
             Spacer(minLength: 0)
         }
-        .padding(.vertical, 12)
+        .padding(.vertical, Spacing.m)
     }
 }
 

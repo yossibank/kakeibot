@@ -84,10 +84,10 @@ public extension TemplateCard where Name == TemplateCardTitle, Amount == Templat
 }
 
 #Preview {
-    VStack(spacing: 20) {
+    VStack(spacing: Spacing.xl) {
         TemplateCard(icon: nil, name: "ランチ", detail: "食費・財布", amount: 980, size: .large)
 
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             TemplateCard(icon: nil, name: "コーヒー", detail: "カフェ・財布", amount: 450)
             TemplateCard(icon: nil, name: "定期", detail: "交通・銀行", amount: nil)
         }

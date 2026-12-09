@@ -34,7 +34,7 @@ extension WhatsNewIconScene {
 
 private extension WhatsNewIconScene {
     var row: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             Image(systemName: "tag")
                 .foregroundStyle(Palette.accent)
 
@@ -47,10 +47,10 @@ private extension WhatsNewIconScene {
                 .foregroundStyle(Palette.hint)
         }
         .textFont(size: .caption, weight: .semibold)
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Spacing.m)
         .frame(height: 40)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var iconButton: some View {
@@ -65,9 +65,9 @@ private extension WhatsNewIconScene {
         _ symbols: [[String]],
         emojis: [String]
     ) -> some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             ForEach(symbols, id: \.self) { row in
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.s) {
                     ForEach(row, id: \.self) { symbol in
                         Image(systemName: symbol)
                             .font(.system(size: 18))
@@ -78,7 +78,7 @@ private extension WhatsNewIconScene {
             }
 
             if !emojis.isEmpty {
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     ForEach(emojis, id: \.self) { emoji in
                         Text(emoji)
                             .font(.system(size: 18))
@@ -87,7 +87,7 @@ private extension WhatsNewIconScene {
                 }
             }
         }
-        .padding(8)
+        .padding(Spacing.s)
         .card(cornerRadius: 12)
     }
 }

@@ -13,7 +13,7 @@ public struct MenuHeader<Leading: View>: View {
     }
 
     public var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             leading
                 .foregroundStyle(Palette.accent)
 
@@ -26,7 +26,7 @@ public struct MenuHeader<Leading: View>: View {
 
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.l)
         .frame(height: 44)
     }
 }

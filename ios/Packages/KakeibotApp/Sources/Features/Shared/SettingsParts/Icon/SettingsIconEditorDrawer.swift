@@ -31,7 +31,7 @@ struct SettingsIconEditorDrawer<Field: Hashable>: ViewModifier {
                                     focus: focus,
                                     textField: textField
                                 )
-                                .padding(.bottom, 8)
+                                .padding(.bottom, Spacing.s)
                             }
                             .scrollIndicators(.hidden)
                             .scrollDismissesKeyboard(.interactively)

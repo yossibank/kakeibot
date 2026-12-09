@@ -5,7 +5,7 @@ import SwiftUI
 
 extension EntryItemSheet {
     var breakdown: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             EntryReceiptRule(style: .dashed)
 
             summaryLine("小計", amount: model.output.itemTotals.subtotal)
@@ -40,7 +40,7 @@ extension EntryItemSheet {
 
 private extension EntryItemSheet {
     var adjustmentLine: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             Text("差額")
                 .textFont(.subheadline)
                 .foregroundStyle(Palette.amber)
@@ -51,8 +51,8 @@ private extension EntryItemSheet {
                 Text("調整")
                     .textFont(.caption, weight: .semibold)
                     .foregroundStyle(Palette.accent)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 4)
+                    .padding(.horizontal, Spacing.m)
+                    .padding(.vertical, Spacing.xs)
                     .overlay {
                         Capsule()
                             .stroke(Palette.accent.opacity(.medium), lineWidth: 1)
@@ -74,7 +74,7 @@ private extension EntryItemSheet {
     }
 
     var taxModeLine: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Text("税の計算")
                 .textFont(.caption)
                 .foregroundStyle(Palette.subtext)
@@ -94,7 +94,7 @@ private extension EntryItemSheet {
     }
 
     var suspectHint: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Image(systemName: "exclamationmark.magnifyingglass")
 
             Text("色の付いた行が、読み違えているかもしれません")

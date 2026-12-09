@@ -22,7 +22,7 @@ public struct NoticeBanner: View {
     }
 
     public var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             NoticeBadge(systemImage: systemImage, tone: tone)
 
             Text(message)
@@ -41,8 +41,8 @@ public struct NoticeBanner: View {
                 .buttonStyle(.plain)
             }
         }
-        .padding(.leading, 12)
-        .padding(.trailing, 8)
+        .padding(.leading, Spacing.m)
+        .padding(.trailing, Spacing.s)
         .frame(minHeight: 54)
         .noticeCapsule(tone)
         .shadow(color: Palette.shadow.opacity(0.5), radius: 20, y: 10)
@@ -75,7 +75,7 @@ public extension EnvironmentValues {
 }
 
 #Preview {
-    VStack(spacing: 16) {
+    VStack(spacing: Spacing.l) {
         NoticeBanner("ランチ ¥980 を記録しました", systemImage: "checkmark", actionTitle: "取り消す") {}
         NoticeBanner("名前を入れてください", systemImage: "exclamationmark", tone: .error)
     }

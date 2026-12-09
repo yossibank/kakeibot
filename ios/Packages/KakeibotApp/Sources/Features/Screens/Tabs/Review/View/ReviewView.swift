@@ -65,7 +65,7 @@ extension ReviewView {
     @ViewBuilder
     var storeReviewCard: some View {
         if model.output.showsStoreReviewCard {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Spacing.m) {
                 CardHeader("使ってみていかがですか", systemImage: "star")
 
                 Text("レビューが開発の励みになります。感想をひとこといただけるとうれしいです。")
@@ -73,7 +73,7 @@ extension ReviewView {
                     .foregroundStyle(Palette.text)
                     .fixedSize(horizontal: false, vertical: true)
 
-                HStack(spacing: 12) {
+                HStack(spacing: Spacing.m) {
                     CardButton("レビューを書く", style: .filled, action: writeStoreReview)
 
                     CardButton(
@@ -84,8 +84,8 @@ extension ReviewView {
                     .frame(width: Self.storeReviewCloseWidth)
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 16)
+            .padding(.horizontal, Spacing.l)
+            .padding(.bottom, Spacing.l)
             .frame(maxWidth: .infinity, alignment: .leading)
             .card()
         }
@@ -172,7 +172,7 @@ extension ReviewView {
 private extension ReviewView {
     func screen(_ slide: PageSlideProxy) -> some View {
         ScrollView {
-            VStack(spacing: 12) {
+            VStack(spacing: Spacing.m) {
                 header(slide)
 
                 periodBar(slide)
@@ -182,9 +182,9 @@ private extension ReviewView {
                 content
                     .pageSlide(slide, page: model.output.period)
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 8)
-            .padding(.bottom, 24)
+            .padding(.horizontal, Spacing.l)
+            .padding(.top, Spacing.s)
+            .padding(.bottom, Spacing.xxl)
         }
         .onPageSwipe(following: slide, canMove: canMove) { direction in
             move(direction, with: slide)

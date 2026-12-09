@@ -9,14 +9,14 @@ struct RecordsSheetPlaceholder: View {
     let action: () -> Void
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Spacing.l) {
             Image(systemName: systemImage)
                 .sansFont(.title, weight: .light)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 64, height: 64)
                 .background(Palette.lit.opacity(.subtle), in: Circle())
 
-            VStack(spacing: 8) {
+            VStack(spacing: Spacing.s) {
                 Text(title)
                     .textFont(.subheadline, weight: .semibold)
                     .foregroundStyle(Palette.text)
@@ -28,9 +28,9 @@ struct RecordsSheetPlaceholder: View {
             .multilineTextAlignment(.center)
 
             PrimaryButton(actionTitle, action: action)
-                .padding(.top, 8)
+                .padding(.top, Spacing.s)
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, 12)
+        .padding(.top, Spacing.m)
     }
 }

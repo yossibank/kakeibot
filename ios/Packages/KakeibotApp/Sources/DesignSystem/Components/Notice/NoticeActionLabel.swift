@@ -15,7 +15,7 @@ public struct NoticeActionLabel: View {
     public var body: some View {
         Text(title)
             .foregroundStyle(Palette.accent)
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .frame(minHeight: height, maxHeight: height ?? .infinity)
             .overlay {
                 Capsule()

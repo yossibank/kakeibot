@@ -50,8 +50,8 @@ private extension WhatsNewBillScene {
 
 private extension WhatsNewBillScene {
     var unpaidRow: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            HStack(spacing: Spacing.xs) {
                 Image(systemName: "creditcard")
                     .foregroundStyle(Palette.accent)
 
@@ -72,20 +72,20 @@ private extension WhatsNewBillScene {
                 .textFont(size: .micro)
                 .monospacedDigit()
                 .foregroundStyle(Palette.subtext)
-                .padding(.horizontal, 8)
+                .padding(.horizontal, Spacing.s)
                 .frame(height: 20)
                 .background(Palette.faint, in: .capsule)
         }
-        .padding(12)
+        .padding(Spacing.m)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var unpaidButton: some View {
         Label("未払いの記録を見る", systemImage: "list.bullet")
             .textFont(size: .caption, weight: .semibold)
             .foregroundStyle(Palette.accent)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Spacing.m)
             .frame(height: 30)
             .overlay {
                 Capsule()
@@ -94,7 +94,7 @@ private extension WhatsNewBillScene {
     }
 
     var unpaidList: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("11/27 に引き落とし")
                 .textFont(size: .micro)
                 .foregroundStyle(Palette.subtext)
@@ -118,29 +118,29 @@ private extension WhatsNewBillScene {
             }
         }
         .monospacedDigit()
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Spacing.m)
     }
 
     var shiftWallet: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             Text("支払い元")
                 .textFont(size: .micro, weight: .semibold)
                 .tracking(1)
                 .foregroundStyle(Palette.accent)
 
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 ForEach(["財布", "カード"], id: \.self) { name in
                     choice(name, isSelected: name == "カード", height: 28)
                 }
             }
         }
-        .padding(12)
+        .padding(Spacing.m)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var shiftChoice: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("請求")
                 .textFont(size: .micro, weight: .semibold)
                 .foregroundStyle(Palette.accent)
@@ -149,16 +149,16 @@ private extension WhatsNewBillScene {
                 choice(title, isSelected: index == 1, height: 24)
             }
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Spacing.m)
     }
 
     var shiftBill: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             Text("引き落とし")
                 .textFont(size: .caption)
                 .foregroundStyle(Palette.subtext)
 
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Text("11/27")
                     .strikethrough()
                     .foregroundStyle(Palette.hint)
@@ -175,8 +175,8 @@ private extension WhatsNewBillScene {
             Text("12月の請求に入る")
                 .textFont(size: .caption, weight: .semibold)
                 .foregroundStyle(Palette.accentStrong)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 2)
+                .padding(.horizontal, Spacing.s)
+                .padding(.vertical, Spacing.xxs)
                 .background(Palette.lit.opacity(.subtle), in: .capsule)
         }
         .monospacedDigit()

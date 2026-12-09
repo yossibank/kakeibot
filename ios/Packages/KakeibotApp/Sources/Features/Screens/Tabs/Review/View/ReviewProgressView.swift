@@ -18,7 +18,7 @@ struct ReviewProgressView: View {
     let onOpenMonth: (ReviewYearProgress.Month) -> Void
 
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             if let pace {
                 paceCard(pace)
             }
@@ -38,7 +38,7 @@ struct ReviewProgressView: View {
 
 private extension ReviewProgressView {
     var closingCard: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.l) {
             ReviewReportTitle(title: closingTitle)
 
             closingHead
@@ -47,7 +47,7 @@ private extension ReviewProgressView {
 
             BandLinkButton(previousTitle, action: onOpenPrevious)
         }
-        .padding(20)
+        .padding(Spacing.xl)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card(cornerRadius: 24)
     }
@@ -55,9 +55,9 @@ private extension ReviewProgressView {
     var closingHead: some View {
         let day = closingDate.monthDayText
 
-        return HStack(alignment: .top, spacing: 8) {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .lastTextBaseline, spacing: 4) {
+        return HStack(alignment: .top, spacing: Spacing.s) {
+            VStack(alignment: .leading, spacing: Spacing.s) {
+                HStack(alignment: .lastTextBaseline, spacing: Spacing.xs) {
                     Text(day)
                         .displayFont(.largeTitle, weight: .bold)
                         .foregroundStyle(Palette.accent)
@@ -72,13 +72,13 @@ private extension ReviewProgressView {
                 }
 
                 ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.s) {
                         daysLeftChip
 
                         closingNote
                     }
 
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: Spacing.s) {
                         daysLeftChip
 
                         closingNote
@@ -93,7 +93,7 @@ private extension ReviewProgressView {
     }
 
     var closingSteps: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             closingRow(1, "checkmark.seal", "一手の答え合わせ", "決めた一手を守れたか")
             closingRow(2, "arrow.up.arrow.down", "いつもと比べる", "多めと少なめのカテゴリ")
             closingRow(3, "sparkles", "よかったこと", "減らせた所と続いたこと")
@@ -104,7 +104,7 @@ private extension ReviewProgressView {
                 .fill(Self.pathFill)
                 .frame(width: 2)
                 .frame(width: 40)
-                .padding(.vertical, 24)
+                .padding(.vertical, Spacing.xxl)
         }
     }
 
@@ -141,7 +141,7 @@ private extension ReviewProgressView {
         _ title: String,
         _ detail: String
     ) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             Image(systemName: systemImage)
                 .sansFont(.body, weight: .semibold)
                 .foregroundStyle(Palette.accent)
@@ -161,7 +161,7 @@ private extension ReviewProgressView {
                         .offset(x: 5, y: -5)
                 }
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(title)
                     .displayFont(style: .subheadline, weight: .bold)
                     .foregroundStyle(Palette.text)
@@ -177,7 +177,7 @@ private extension ReviewProgressView {
 
             Spacer(minLength: 0)
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, Spacing.xs)
     }
 }
 

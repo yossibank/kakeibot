@@ -5,8 +5,8 @@ import SwiftUI
 
 extension EntryItemSheet {
     var liveLine: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-            HStack(alignment: .center, spacing: 4) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
+            HStack(alignment: .center, spacing: Spacing.xs) {
                 if items.output.isReduced(draft.lineItem) {
                     reducedMark
                 }
@@ -33,11 +33,11 @@ extension EntryItemSheet {
             liveAmount
                 .layoutPriority(2)
         }
-        .padding(12)
+        .padding(Spacing.m)
         .background {
             liveFace
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, Spacing.xs)
         .contentShape(.rect)
         .onTapGesture {
             refocus()

@@ -164,7 +164,7 @@ private struct TagFont: ViewModifier {
 }
 
 #Preview {
-    HStack(spacing: 8) {
+    HStack(spacing: Spacing.s) {
         TagCard("朝ごはん")
         TagCard("昼ごはん", style: .selected)
         TagCard("＋", style: .add)

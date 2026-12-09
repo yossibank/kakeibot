@@ -5,12 +5,12 @@ import SwiftUI
 
 extension ReviewClosingView {
     func specialCard(_ special: ReviewClosing.Special) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             specialHeader(special)
 
             specialFooter(special)
         }
-        .padding(16)
+        .padding(Spacing.l)
         .background {
             RoundedRectangle(cornerRadius: ReviewReportRadius.panel)
                 .fill(Self.specialGlow)
@@ -26,7 +26,7 @@ private extension ReviewClosingView {
     func specialHeader(_ special: ReviewClosing.Special) -> some View {
         let date = special.date.monthDayText
 
-        return HStack(spacing: 12) {
+        return HStack(spacing: Spacing.m) {
             Image(systemName: "sparkles")
                 .sansFont(.small, weight: .bold)
                 .foregroundStyle(Palette.cardBottom)
@@ -52,8 +52,8 @@ private extension ReviewClosingView {
                 .textFont(.caption2, weight: .bold)
                 .foregroundStyle(Palette.amber)
                 .monospacedDigit()
-                .padding(.horizontal, 8)
-                .padding(.vertical, 2)
+                .padding(.horizontal, Spacing.s)
+                .padding(.vertical, Spacing.xxs)
                 .overlay {
                     Capsule()
                         .strokeBorder(Palette.amber.opacity(.medium))
@@ -65,7 +65,7 @@ private extension ReviewClosingView {
     func specialFooter(_ special: ReviewClosing.Special) -> some View {
         let amount = ReviewYen.number(special.amount)
 
-        return HStack(alignment: .lastTextBaseline, spacing: 8) {
+        return HStack(alignment: .lastTextBaseline, spacing: Spacing.s) {
             Text("平均の計算から外しています")
                 .textFont(.caption)
                 .foregroundStyle(Palette.subtext)
@@ -74,7 +74,7 @@ private extension ReviewClosingView {
 
             Spacer(minLength: 0)
 
-            HStack(alignment: .lastTextBaseline, spacing: 2) {
+            HStack(alignment: .lastTextBaseline, spacing: Spacing.xxs) {
                 Text(amount)
                     .displayFont(.headline, weight: .bold)
                     .monospacedDigit()
@@ -85,7 +85,7 @@ private extension ReviewClosingView {
             .foregroundStyle(Palette.amber)
             .fixedSize()
         }
-        .padding(.top, 12)
+        .padding(.top, Spacing.m)
         .overlay(alignment: .top) {
             Rectangle()
                 .fill(Palette.amber.opacity(.soft))

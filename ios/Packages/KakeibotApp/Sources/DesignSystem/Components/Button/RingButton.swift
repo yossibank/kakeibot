@@ -121,7 +121,7 @@ private extension RingButton.Size {
 }
 
 #Preview {
-    HStack(spacing: 24) {
+    HStack(spacing: Spacing.xxl) {
         RingButton(systemImage: "xmark") {}
         RingButton(systemImage: "xmark", size: .small) {}
         RingButton(systemImage: "checkmark", style: .prominent) {}

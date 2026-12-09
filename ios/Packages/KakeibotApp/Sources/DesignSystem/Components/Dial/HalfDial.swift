@@ -218,7 +218,7 @@ extension HalfTicks: Shape {
 }
 
 #Preview {
-    VStack(spacing: 24) {
+    VStack(spacing: Spacing.xxl) {
         HalfDial()
             .frame(width: 290)
 

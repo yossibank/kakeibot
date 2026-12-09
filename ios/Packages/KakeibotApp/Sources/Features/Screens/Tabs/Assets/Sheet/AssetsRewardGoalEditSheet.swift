@@ -66,7 +66,7 @@ private extension AssetsRewardGoalEditSheet {
 
 private extension AssetsRewardGoalEditSheet {
     var content: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Spacing.l) {
             Color.clear
                 .frame(height: 44)
 
@@ -91,7 +91,7 @@ private extension AssetsRewardGoalEditSheet {
                         open(panel)
                     }
                 }
-                .padding(.bottom, 8)
+                .padding(.bottom, Spacing.s)
                 .padding(.vertical, Self.fade)
             }
             .scrollIndicators(.hidden)
@@ -103,7 +103,7 @@ private extension AssetsRewardGoalEditSheet {
         }
         .padding(.horizontal, SettingsSpacing.side)
         .padding(.top, SettingsSpacing.top)
-        .padding(.bottom, 8)
+        .padding(.bottom, Spacing.s)
     }
 
     var saveButton: some View {
@@ -117,7 +117,7 @@ private extension AssetsRewardGoalEditSheet {
         SettingsDrawer("目標の額", showsDone: false) {
             closePanel()
         } content: {
-            VStack(spacing: 12) {
+            VStack(spacing: Spacing.m) {
                 Keypad(calculator: model.state.submodels.calculator) {
                     closePanel()
                 } onKey: { key in

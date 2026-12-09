@@ -18,7 +18,7 @@ extension AssetsView {
             model.present(.adjustment(row))
         } label: {
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.s) {
                     adjustMessage(showsReason: true)
 
                     Spacer(minLength: 8)
@@ -26,7 +26,7 @@ extension AssetsView {
                     adjustAction(fills: false)
                 }
 
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.s) {
                     adjustMessage(showsReason: false)
 
                     Spacer(minLength: 8)
@@ -34,13 +34,13 @@ extension AssetsView {
                     adjustAction(fills: false)
                 }
 
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: Spacing.m) {
                     adjustMessage(showsReason: true)
 
                     adjustAction(fills: true)
                 }
             }
-            .padding(12)
+            .padding(Spacing.m)
             .background(Palette.rose.opacity(.faint), in: shape)
             .overlay {
                 shape
@@ -55,19 +55,19 @@ extension AssetsView {
         Text("残高を合わせる")
             .textFont(.caption, weight: .bold)
             .lineLimit(1)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Spacing.m)
             .frame(maxWidth: fills ? .infinity : nil)
             .frame(height: 32)
             .goldBackground()
     }
 
     func adjustMessage(showsReason: Bool) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             Image(systemName: "exclamationmark.circle.fill")
                 .sansFont(.body)
                 .foregroundStyle(Palette.rose)
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text("手持ちがマイナスです")
                     .textFont(.caption, weight: .bold)
                     .foregroundStyle(Palette.rose)
@@ -90,7 +90,7 @@ extension AssetsView {
             Button {
                 model.present(.entries(.unpaid(rows)))
             } label: {
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     Label(
                         "未払いの記録を見る（\(count) 件）",
                         systemImage: "list.bullet"
@@ -104,7 +104,7 @@ extension AssetsView {
                 .foregroundStyle(Palette.accent)
                 .padding(.leading, 44)
                 .padding(.top, -4)
-                .padding(.bottom, 4)
+                .padding(.bottom, Spacing.xs)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .tapArea(Self.unpaidTapOutsets)
             }

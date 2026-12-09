@@ -23,7 +23,7 @@ struct SettingsFormCard<Content: View>: View {
         VStack(alignment: .leading, spacing: spacing) {
             content()
         }
-        .padding(16)
+        .padding(Spacing.l)
         .background(SettingsTileStyle.cardFill.opacity(0.7), in: shape)
         .overlay {
             shape

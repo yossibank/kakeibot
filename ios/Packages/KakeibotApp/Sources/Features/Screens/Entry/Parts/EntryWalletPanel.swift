@@ -15,7 +15,7 @@ struct EntryWalletPanel: View {
     let onAdd: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             HStack {
                 Spacer()
 
@@ -33,8 +33,8 @@ struct EntryWalletPanel: View {
             }
 
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    LazyVGrid(columns: Self.columns, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.l) {
+                    LazyVGrid(columns: Self.columns, spacing: Spacing.s) {
                         ForEach(wallets) { wallet in
                             tile(wallet)
                         }
@@ -45,7 +45,7 @@ struct EntryWalletPanel: View {
                             .transition(.opacity)
                     }
                 }
-                .padding(.top, 4)
+                .padding(.top, Spacing.xs)
                 .padding(.bottom, 1)
             }
             .scrollBounceBehavior(.basedOnSize)
@@ -110,7 +110,7 @@ private extension EntryWalletPanel {
                 onChoose(wallet)
             }
         } label: {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 IconImage(model.output.icon(for: wallet), size: 16)
                     .foregroundStyle(isSelected ? Palette.accent : Palette.subtext)
 
@@ -118,7 +118,7 @@ private extension EntryWalletPanel {
 
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Spacing.m)
             .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
             .background(fill, in: shape)
             .overlay {
@@ -142,8 +142,8 @@ private extension EntryWalletPanel {
         _ wallet: Wallet,
         isSelected: Bool
     ) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            HStack(spacing: Spacing.xs) {
                 Text(wallet.name)
                     .textFont(.subheadline, weight: .medium)
                     .foregroundStyle(isSelected ? Palette.accentStrong : Palette.text)
@@ -171,8 +171,8 @@ private extension EntryWalletPanel {
     static let badgeSize: CGFloat = 20
 
     static let columns = [
-        GridItem(.flexible(), spacing: 8),
-        GridItem(.flexible(), spacing: 8)
+        GridItem(.flexible(), spacing: Spacing.s),
+        GridItem(.flexible(), spacing: Spacing.s)
     ]
 
     var wallets: [Wallet] {

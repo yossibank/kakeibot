@@ -9,7 +9,7 @@ struct EntryMemoCard: View {
     let onDone: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             HStack {
                 Label("メモ", systemImage: "square.and.pencil")
                     .textFont(.caption)
@@ -38,7 +38,7 @@ struct EntryMemoCard: View {
 
             if !model.output.memoSuggestions.isEmpty {
                 ScrollView(.horizontal) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.s) {
                         ForEach(model.output.memoSuggestions, id: \.self) { memo in
                             suggestionButton(memo)
                         }
@@ -48,7 +48,7 @@ struct EntryMemoCard: View {
                 .scrollIndicators(.hidden)
             }
         }
-        .padding(16)
+        .padding(Spacing.l)
         .floatingCard()
         .task {
             isFocused.wrappedValue = true

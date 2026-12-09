@@ -7,7 +7,7 @@ struct EntryReceiptButton: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Image(systemName: "doc.text.viewfinder")
                     .foregroundStyle(Palette.accent)
 
@@ -24,7 +24,7 @@ struct EntryReceiptButton: View {
             .textFont(.caption, weight: .semibold)
             .lineLimit(1)
             .minimumScaleFactor(0.8)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Spacing.m)
             .padding(.bottom, Self.tooth / 2)
             .frame(height: Self.height)
             .background {
@@ -60,7 +60,7 @@ private extension EntryReceiptButton {
 }
 
 #Preview {
-    VStack(spacing: 16) {
+    VStack(spacing: Spacing.l) {
         EntryReceiptButton(freeLeft: 2) {}
         EntryReceiptButton(freeLeft: 0) {}
         EntryReceiptButton(freeLeft: nil) {}

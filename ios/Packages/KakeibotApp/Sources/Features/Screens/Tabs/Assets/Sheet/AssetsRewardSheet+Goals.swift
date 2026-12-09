@@ -5,7 +5,7 @@ import SwiftUI
 
 extension AssetsRewardSheet {
     var goalSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             HStack {
                 SectionTitle("目標")
 
@@ -32,7 +32,7 @@ extension AssetsRewardSheet {
     }
 
     var boughtSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             SectionTitle("買ったもの")
 
             ForEach(model.output.boughtGoals) { goal in
@@ -65,13 +65,13 @@ private extension AssetsRewardSheet {
     func boughtRow(_ goal: RewardGoal) -> some View {
         let date = goal.purchasedAt ?? goal.updatedAt
 
-        return HStack(spacing: 12) {
+        return HStack(spacing: Spacing.m) {
             Image(systemName: "bag.fill")
                 .sansFont(.body)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 36)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(goal.name)
                     .textFont(.footnote)
                     .foregroundStyle(Palette.text)
@@ -94,7 +94,7 @@ private extension AssetsRewardSheet {
                 Label("戻す", systemImage: "arrow.uturn.backward")
                     .textFont(.caption, weight: .semibold)
                     .foregroundStyle(Palette.accent)
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal, Spacing.m)
                     .frame(height: 30)
                     .overlay {
                         Capsule()
@@ -107,7 +107,7 @@ private extension AssetsRewardSheet {
             }
             .buttonStyle(.plain)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.l)
         .frame(minHeight: 56)
         .card()
     }

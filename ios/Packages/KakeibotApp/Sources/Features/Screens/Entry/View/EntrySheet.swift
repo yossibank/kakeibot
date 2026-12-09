@@ -89,7 +89,7 @@ extension EntrySheet {
 
     var saveButtons: some View {
         EntryLiveSlot {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 PrimaryButton(model.output.saveTitle) {
                     guard !opensKeypadOnSave else {
                         show(.amount)
@@ -172,19 +172,19 @@ extension EntrySheet {
 
 private extension EntrySheet {
     var content: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             header
-                .padding(.horizontal, 16)
-                .padding(.top, 16)
+                .padding(.horizontal, Spacing.l)
+                .padding(.top, Spacing.l)
 
             VStack(spacing: 0) {
                 summary
 
                 deckPanel
-                    .padding(.horizontal, 8)
+                    .padding(.horizontal, Spacing.s)
                     .padding(.bottom, bottomGap)
             }
-            .padding(.horizontal, 8)
+            .padding(.horizontal, Spacing.s)
             .ignoresSafeArea(edges: .bottom)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -242,7 +242,7 @@ private extension EntrySheet {
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            VStack(spacing: 4) {
+            VStack(spacing: Spacing.xs) {
                 Image(systemName: systemImage)
                     .sansFont(.body)
 

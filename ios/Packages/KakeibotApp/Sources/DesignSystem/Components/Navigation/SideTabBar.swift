@@ -26,15 +26,15 @@ public struct SideTabBar<Value: Hashable>: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 24) {
+        VStack(alignment: .leading, spacing: Spacing.xxl) {
             Text(title)
                 .displayFont(.headline)
                 .foregroundStyle(Palette.accentStrong)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
-                .padding(.horizontal, 16)
+                .padding(.horizontal, Spacing.l)
 
-            VStack(spacing: 4) {
+            VStack(spacing: Spacing.xs) {
                 ForEach(items, id: \.value) { item in
                     tabItem(item)
                 }
@@ -44,8 +44,8 @@ public struct SideTabBar<Value: Hashable>: View {
 
             addButton
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 24)
+        .padding(.horizontal, Spacing.l)
+        .padding(.vertical, Spacing.xxl)
         .frame(width: Self.width)
         .frame(maxHeight: .infinity)
         .backdrop()
@@ -68,7 +68,7 @@ public extension SideTabBar {
 private extension SideTabBar {
     var addButton: some View {
         Button(action: onAdd) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 Image(systemName: "plus")
                     .sansFont(.headline, weight: .ultraLight)
 
@@ -112,7 +112,7 @@ private extension SideTabBar {
                 selection = item.value
             }
         } label: {
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 Image(systemName: item.systemImage)
                     .sansFont(.headline, weight: .light)
                     .foregroundStyle(iconColor)
@@ -126,7 +126,7 @@ private extension SideTabBar {
 
                 Spacer()
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .frame(minHeight: 48)
             .background {
                 Capsule()

@@ -14,7 +14,7 @@ struct SettingsAmountButton: View {
         let shape = RoundedRectangle(cornerRadius: corner.radius(16), style: .continuous)
 
         Button(action: action) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 value
                     .layoutPriority(1)
 
@@ -27,7 +27,7 @@ struct SettingsAmountButton: View {
                             .stroke(Palette.outline, lineWidth: 1)
                     }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .frame(maxWidth: .infinity, minHeight: 56)
             .overlay {
                 shape

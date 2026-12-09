@@ -14,7 +14,7 @@ extension ThemeListView {
         let titleColor = isCurrent ? Palette.accentStrong : Palette.subtext
         let scale: CGFloat = model.state.presented.pressing == choice ? 0.94 : 1
 
-        return VStack(spacing: 8) {
+        return VStack(spacing: Spacing.s) {
             preview(palette, isCurrent: isCurrent)
                 .scaleEffect(scale)
                 .animation(.snappy(duration: 0.2), value: scale)
@@ -56,7 +56,7 @@ extension ThemeListView {
         let ring = isCurrent ? Palette.accent : Color.clear
 
         return content
-            .padding(4)
+            .padding(Spacing.xs)
             .overlay {
                 RoundedRectangle(cornerRadius: corner.radius(20))
                     .stroke(ring, lineWidth: 2)

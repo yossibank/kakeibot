@@ -14,7 +14,7 @@ struct SettingsCategoryTile: View {
         let color = isSelected ? Palette.accentStrong : Palette.subtext
 
         Button(action: action) {
-            VStack(spacing: 4) {
+            VStack(spacing: Spacing.xs) {
                 IconImage(icon, size: 17)
 
                 Text(category.name)

@@ -28,7 +28,7 @@ public struct PrimaryButton: View {
             }
             .lineLimit(1)
             .minimumScaleFactor(0.8)
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .frame(maxWidth: .infinity, minHeight: 56)
             .goldBackground()
         }
@@ -37,7 +37,7 @@ public struct PrimaryButton: View {
 }
 
 #Preview {
-    VStack(spacing: 16) {
+    VStack(spacing: Spacing.l) {
         PrimaryButton("¥12,800 を記録する") {}
 
         PrimaryButton("予算を決めて始める", detail: "1 分") {}

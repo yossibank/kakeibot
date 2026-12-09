@@ -16,7 +16,7 @@ extension AssetsView {
                     ) { index in
                         model.state.fields.billPage = index
                     }
-                    .padding(.bottom, 12)
+                    .padding(.bottom, Spacing.m)
                 }
 
                 ResizingPager(
@@ -31,7 +31,7 @@ extension AssetsView {
             }
         }
         .padding(.horizontal, Self.billInset)
-        .padding(.bottom, 16)
+        .padding(.bottom, Spacing.l)
         .card()
         .haptic(.selection, trigger: model.state.fields.billPage)
     }
@@ -39,7 +39,7 @@ extension AssetsView {
 
 private extension AssetsView {
     func billList(_ page: BillPage) -> some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             ForEach(model.output.upcomingBills(in: page.month)) { row in
                 Button {
                     onOpenRecurring(row.id)
@@ -63,7 +63,7 @@ private extension AssetsView {
                 Button {
                     model.present(.entries(.moved(row)))
                 } label: {
-                    HStack(spacing: 4) {
+                    HStack(spacing: Spacing.xs) {
                         Label(
                             moves,
                             systemImage: "arrow.uturn.right"
@@ -74,7 +74,7 @@ private extension AssetsView {
                     }
                     .textFont(.caption2)
                     .foregroundStyle(Palette.accent)
-                    .padding(.vertical, 4)
+                    .padding(.vertical, Spacing.xs)
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)

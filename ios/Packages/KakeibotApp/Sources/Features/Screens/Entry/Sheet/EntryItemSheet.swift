@@ -178,7 +178,7 @@ private extension EntryItemSheet {
     }
 
     var header: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             RingButton(systemImage: "questionmark") {
                 withAnimation(.snappy) {
                     items.state.presented.overlay.show(.help)
@@ -197,8 +197,8 @@ private extension EntryItemSheet {
         .overlay {
             SheetTitle("品目")
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 20)
+        .padding(.horizontal, Spacing.xl)
+        .padding(.top, Spacing.xl)
     }
 
     var receiptScroll: some View {
@@ -209,9 +209,9 @@ private extension EntryItemSheet {
                     .onTapGesture {
                         leaveInput()
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 24)
-                    .padding(.bottom, 16)
+                    .padding(.horizontal, Spacing.xl)
+                    .padding(.top, Spacing.xxl)
+                    .padding(.bottom, Spacing.l)
             }
             .defaultScrollAnchor(isInputting ? .bottom : .top)
             .defaultScrollAnchor(.top, for: .alignment)
@@ -235,7 +235,7 @@ private extension EntryItemSheet {
                 dismiss()
             }
         } label: {
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Image(systemName: "checkmark")
                     .sansFont(.micro, weight: .bold)
 
@@ -244,7 +244,7 @@ private extension EntryItemSheet {
                     .tracking(2)
             }
             .foregroundStyle(Palette.accentStrong)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Spacing.m)
             .frame(minHeight: 40)
             .background(Palette.card, in: doneShape)
             .overlay {

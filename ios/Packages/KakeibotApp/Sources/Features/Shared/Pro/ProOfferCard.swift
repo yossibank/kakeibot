@@ -11,8 +11,8 @@ struct ProOfferCard: View {
     let onCancel: () -> Void
 
     var body: some View {
-        VStack(spacing: 16) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+        VStack(spacing: Spacing.l) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 ProMark()
 
                 Text("\(feature)は Pro で使えます")
@@ -28,12 +28,12 @@ struct ProOfferCard: View {
             }
             .disabled(model.output.isWorking)
 
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 CardButton("Pro について", style: .outlined(Palette.accent), action: onLearnMore)
                 CardButton("あとで", style: .outlined(Palette.subtext), action: onCancel)
             }
         }
-        .padding(16)
+        .padding(Spacing.l)
         .floatingCard()
         .errorBanner(model.state.notices.error)
         .onOutcome(model.state.outcome) { _ in

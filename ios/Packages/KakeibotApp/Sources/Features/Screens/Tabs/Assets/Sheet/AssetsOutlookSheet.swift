@@ -21,8 +21,8 @@ struct AssetsOutlookSheet: View {
 
 extension AssetsOutlookSheet {
     var content: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xl) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text("今月これからの出入り")
                     .textFont(.subheadline, weight: .semibold)
                     .foregroundStyle(Palette.subtext)
@@ -70,13 +70,13 @@ private extension AssetsOutlookSheet {
                 }
             }
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.l)
         .card()
         .sharesTextScale(id: model.output.outlook.items)
     }
 
     var laterList: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             Text("月末より先の予定")
                 .textFont(.caption)
                 .foregroundStyle(Palette.subtext)
@@ -104,7 +104,7 @@ private extension AssetsOutlookSheet {
                     }
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .card()
             .sharesTextScale(id: model.output.outlook.later)
         }
@@ -119,7 +119,7 @@ private extension AssetsOutlookSheet {
     }
 
     var after: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             Text("月末の見込み")
                 .textFont(.caption)
                 .foregroundStyle(Palette.subtext)
@@ -137,7 +137,7 @@ private extension AssetsOutlookSheet {
 
     var total: some View {
         ViewThatFits(in: .horizontal) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 before
 
                 Spacer(minLength: 8)
@@ -146,15 +146,15 @@ private extension AssetsOutlookSheet {
                     .fixedSize()
             }
 
-            VStack(alignment: .trailing, spacing: 4) {
+            VStack(alignment: .trailing, spacing: Spacing.xs) {
                 before
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                 after
             }
         }
-        .padding(.vertical, 12)
-        .padding(.horizontal, 16)
+        .padding(.vertical, Spacing.m)
+        .padding(.horizontal, Spacing.l)
         .background(
             Palette.faint,
             in: .rect(cornerRadius: corner.radius(16))
@@ -169,15 +169,15 @@ private extension AssetsOutlookSheet {
         balance: Int?,
         isRecurring: Bool
     ) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             Text(date.monthDayText)
                 .textFont(.caption, weight: .semibold)
                 .monospacedDigit()
                 .foregroundStyle(Palette.accent)
                 .frame(minWidth: 40, alignment: .leading)
 
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                HStack(spacing: Spacing.xs) {
                     if isRecurring {
                         Image(systemName: "repeat")
                             .sansFont(.micro, weight: .semibold)
@@ -214,7 +214,7 @@ private extension AssetsOutlookSheet {
         change: Int,
         balance: Int?
     ) -> some View {
-        VStack(alignment: .trailing, spacing: 4) {
+        VStack(alignment: .trailing, spacing: Spacing.xs) {
             AmountText(
                 change,
                 font: .size(.body),

@@ -50,7 +50,7 @@ private extension WhatsNewEntryScene {
 
             Hairline()
 
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Text("金額")
                     .textFont(size: .micro, weight: .semibold)
                     .foregroundStyle(Palette.subtext)
@@ -61,15 +61,15 @@ private extension WhatsNewEntryScene {
             }
             .frame(height: 32)
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Spacing.s)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var deck: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             ForEach(Self.keys, id: \.self) { line in
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     ForEach(line, id: \.self) { key in
                         Text(key)
                             .textFont(size: .small, weight: .semibold)
@@ -87,11 +87,11 @@ private extension WhatsNewEntryScene {
                 .frame(height: 26)
                 .goldBackground()
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Spacing.s)
     }
 
     var shortcuts: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("テンプレート")
                 .textFont(size: .micro, weight: .bold)
                 .foregroundStyle(Palette.subtext)
@@ -100,14 +100,14 @@ private extension WhatsNewEntryScene {
                 card(shortcut)
             }
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     func row(
         _ label: String,
         value: String
     ) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Text(label)
                 .foregroundStyle(Palette.subtext)
 
@@ -121,7 +121,7 @@ private extension WhatsNewEntryScene {
     }
 
     func card(_ shortcut: Shortcut) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Image(systemName: shortcut.systemImage)
                 .textFont(size: .caption, weight: .semibold)
                 .foregroundStyle(Palette.accent)
@@ -133,7 +133,7 @@ private extension WhatsNewEntryScene {
                     .textFont(size: .caption, weight: .bold)
                     .foregroundStyle(Palette.text)
 
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     Text(shortcut.detail)
                         .foregroundStyle(Palette.subtext)
 
@@ -148,7 +148,7 @@ private extension WhatsNewEntryScene {
                 .textFont(size: .micro)
             }
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Spacing.s)
         .frame(height: 40)
         .card(cornerRadius: 12)
     }

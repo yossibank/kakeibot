@@ -8,14 +8,14 @@ struct EntryRecentRow<Content: View>: View {
     @ViewBuilder let content: Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text(title)
                 .textFont(.caption2, weight: .bold)
                 .foregroundStyle(Palette.subtext)
-                .padding(.horizontal, 4)
+                .padding(.horizontal, Spacing.xs)
 
             ScrollView(.horizontal) {
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.s) {
                     content
                 }
                 .padding(.vertical, 1)

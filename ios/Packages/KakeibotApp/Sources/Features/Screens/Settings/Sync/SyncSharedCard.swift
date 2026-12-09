@@ -15,8 +15,8 @@ struct SyncSharedCard: View {
 
     var body: some View {
         ModalCard(maxWidth: 360, onDismiss: onClose) {
-            VStack(spacing: 20) {
-                VStack(spacing: 12) {
+            VStack(spacing: Spacing.xl) {
+                VStack(spacing: Spacing.m) {
                     IconBadge(item.icon, size: 52)
 
                     Text(item.wallet.name)
@@ -32,14 +32,14 @@ struct SyncSharedCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.s) {
                     Text("参加している人")
                         .textFont(.caption, weight: .bold)
                         .foregroundStyle(Palette.subtext)
 
                     members
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 12)
+                        .padding(.horizontal, Spacing.m)
                         .background(Palette.faint, in: .rect(cornerRadius: corner.radius(16)))
                 }
 
@@ -49,7 +49,7 @@ struct SyncSharedCard: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
 
-                VStack(spacing: 12) {
+                VStack(spacing: Spacing.m) {
                     CardButton("ほかの人も誘う", style: .filled, action: onInvite)
                     CardButton("共有を終える", style: .outlined(Palette.rose), action: onStop)
                     CardButton("閉じる", style: .outlined(Palette.subtext), action: onClose)
@@ -77,7 +77,7 @@ private extension SyncSharedCard {
                 .textFont(.footnote)
                 .foregroundStyle(Palette.rose)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.vertical, 12)
+                .padding(.vertical, Spacing.m)
         } else {
             ProgressView()
                 .frame(maxWidth: .infinity, minHeight: 48)
@@ -88,7 +88,7 @@ private extension SyncSharedCard {
         let isInvited = participant.state == .invited
         let color = isInvited ? Palette.subtext : Palette.accent
 
-        return HStack(spacing: 8) {
+        return HStack(spacing: Spacing.s) {
             Image(systemName: "person.crop.circle")
                 .foregroundStyle(Palette.subtext)
 
@@ -103,8 +103,8 @@ private extension SyncSharedCard {
             Text(stateText(of: participant))
                 .textFont(.caption2, weight: .bold)
                 .foregroundStyle(color)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 2)
+                .padding(.horizontal, Spacing.s)
+                .padding(.vertical, Spacing.xxs)
                 .overlay {
                     Capsule()
                         .stroke(color.opacity(.medium), lineWidth: 1)

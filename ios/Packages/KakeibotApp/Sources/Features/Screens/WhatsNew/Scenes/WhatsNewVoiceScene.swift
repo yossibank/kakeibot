@@ -29,7 +29,7 @@ extension WhatsNewVoiceScene {
 
 private extension WhatsNewVoiceScene {
     var amountRow: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Text("金額")
                 .textFont(size: .micro, weight: .semibold)
                 .foregroundStyle(Palette.subtext)
@@ -40,15 +40,15 @@ private extension WhatsNewVoiceScene {
 
             circle("mic")
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Spacing.s)
         .frame(height: 40)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var listen: some View {
-        VStack(spacing: 8) {
-            HStack(spacing: 2) {
+        VStack(spacing: Spacing.s) {
+            HStack(spacing: Spacing.xxs) {
                 ForEach(Self.bars.indices, id: \.self) { index in
                     Capsule()
                         .fill(Palette.accent)
@@ -62,10 +62,10 @@ private extension WhatsNewVoiceScene {
                 .foregroundStyle(Palette.accentStrong)
                 .multilineTextAlignment(.center)
         }
-        .padding(8)
+        .padding(Spacing.s)
         .frame(maxWidth: .infinity)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var filled: some View {
@@ -78,7 +78,7 @@ private extension WhatsNewVoiceScene {
 
             Hairline()
 
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Text("金額")
                     .textFont(size: .micro, weight: .semibold)
                     .foregroundStyle(Palette.subtext)
@@ -89,9 +89,9 @@ private extension WhatsNewVoiceScene {
             }
             .frame(height: 32)
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Spacing.s)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     func circle(_ systemImage: String) -> some View {
@@ -110,7 +110,7 @@ private extension WhatsNewVoiceScene {
         value: String,
         isMarked: Bool
     ) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Text(label)
                 .foregroundStyle(Palette.subtext)
 

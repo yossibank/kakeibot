@@ -23,7 +23,7 @@ struct SettingsDrawer<Content: View>: View {
     }
 
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             HStack {
                 SectionTitle(title)
 
@@ -41,9 +41,9 @@ struct SettingsDrawer<Content: View>: View {
             content
         }
         .geometryGroup()
-        .padding(.horizontal, 16)
-        .padding(.top, 12)
-        .padding(.bottom, 12)
+        .padding(.horizontal, Spacing.l)
+        .padding(.top, Spacing.m)
+        .padding(.bottom, Spacing.m)
         .background {
             shape
                 .fill(Palette.panel)
@@ -52,8 +52,8 @@ struct SettingsDrawer<Content: View>: View {
                         .stroke(Palette.accent.opacity(.muted), lineWidth: 1)
                 }
         }
-        .padding(.horizontal, 12)
-        .padding(.bottom, 8)
+        .padding(.horizontal, Spacing.m)
+        .padding(.bottom, Spacing.s)
     }
 }
 

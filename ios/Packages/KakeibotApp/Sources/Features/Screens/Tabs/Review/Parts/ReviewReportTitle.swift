@@ -5,7 +5,7 @@ struct ReviewReportTitle: View {
     let title: String
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             Text(title)
                 .textFont(.caption2, weight: .bold)
                 .tracking(2)
