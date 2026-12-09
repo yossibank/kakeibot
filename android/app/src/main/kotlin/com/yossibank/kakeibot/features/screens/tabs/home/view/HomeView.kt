@@ -35,6 +35,7 @@ import com.yossibank.kakeibot.designsystem.theme.Palette
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.tabs.home.model.HomeModel
+import com.yossibank.kakeibot.featuremodels.screens.tabs.home.model.HomeRecentDay
 import com.yossibank.kakeibot.featuremodels.shared.amount.clamped
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
 import com.yossibank.kakeibot.features.shared.entrylist.EntryItemRow
@@ -317,7 +318,7 @@ private fun RecentCard(
     onOpenEntry: (Identifier<Entry>) -> Unit,
     onAddEntry: () -> Unit,
 ) {
-    val rows = model.output.recentRows
+    val days = model.output.recentDays
 
     Column(
         modifier = Modifier
@@ -351,13 +352,39 @@ private fun RecentCard(
             )
         }
 
-        rows.forEach { row ->
-            Hairline()
-
-            EntryItemRow(
-                item = row,
-                onOpen = { onOpenEntry(row.id) },
+        days.forEach { day ->
+            RecentDay(
+                day = day,
+                onOpenEntry = onOpenEntry,
             )
         }
+    }
+}
+
+@Composable
+private fun RecentDay(
+    day: HomeRecentDay,
+    onOpenEntry: (Identifier<Entry>) -> Unit,
+) {
+    Text(
+        text = day.title,
+        modifier = Modifier.padding(
+            top = 12.dp,
+            bottom = 4.dp,
+        ),
+        color = Palette.subtext,
+        style = textFont(
+            style = FontTextStyle.caption,
+            weight = FontWeight.SemiBold,
+        ),
+    )
+
+    day.rows.forEach { row ->
+        Hairline()
+
+        EntryItemRow(
+            item = row,
+            onOpen = { onOpenEntry(row.id) },
+        )
     }
 }

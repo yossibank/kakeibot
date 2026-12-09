@@ -67,6 +67,25 @@ data class EntryRowItem(
             )
         }
 
+        fun memoFirst(
+            entry: Entry,
+            list: EntryList,
+        ): EntryRowItem {
+            val row = of(
+                entry = entry,
+                list = list,
+            )
+
+            val memo = row.memo ?: return row
+            val detail = listOfNotNull(row.title, row.detail).joinToString("・")
+
+            return row.copy(
+                title = memo,
+                detail = detail,
+                memo = null,
+            )
+        }
+
         private fun walletText(
             entry: Entry,
             list: EntryList,

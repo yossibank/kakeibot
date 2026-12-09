@@ -49,26 +49,28 @@ class HomeModelOutput(
     val showsNoRecords: Boolean
         get() = input.overview.value?.list != null && recentRows.isEmpty()
 
-    val recentRows: List<EntryRowItem> by derivedStateOf {
-        val list = input.overview.value?.list
+    val recentDays: List<HomeRecentDay> by derivedStateOf {
+        val list = input.overview.value?.list ?: return@derivedStateOf emptyList()
 
-        list?.entries.orEmpty()
+        list.entries
             .sortedWith(recentOrder)
             .take(recentLimit)
-            .mapNotNull { entry ->
-                list?.let {
-                    EntryRowItem.of(
-                        entry = entry,
-                        list = it,
-                        dayLabel = dayLabel(entry.date),
-                    )
-                }
+            .groupBy { it.date }
+            .map { (date, entries) ->
+                HomeRecentDay(
+                    date = date,
+                    title = dayTitle(date),
+                    rows = entries.map { EntryRowItem.memoFirst(entry = it, list = list) },
+                )
             }
     }
 
-    private fun dayLabel(date: LocalDate): String = when (date) {
-        input.today -> "今日"
-        input.today.adding(days = -1) -> "昨日"
+    val recentRows: List<EntryRowItem>
+        get() = recentDays.flatMap { it.rows }
+
+    private fun dayTitle(date: LocalDate): String = when (date) {
+        input.today -> "今日 ${date.monthDayText}"
+        input.today.adding(days = -1) -> "昨日 ${date.monthDayText}"
         else -> date.monthDayText
     }
 
