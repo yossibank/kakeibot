@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.designsystem.components.surface.card
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.shared.model.ErrorNotice
 
@@ -26,7 +27,7 @@ fun NoticeBanner(
             .fillMaxWidth()
             .card()
             .clickable(onClick = onClose)
-            .padding(12.dp),
+            .padding(Spacing.m),
         color = Palette.rose,
         style = textFont(style = FontTextStyle.caption),
     )

@@ -18,6 +18,7 @@ import com.yossibank.kakeibot.designsystem.components.text.AmountText
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringEditModel
@@ -41,8 +42,8 @@ fun RecurringLoanPlanCard(
         modifier = Modifier
             .fillMaxWidth()
             .card()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(Spacing.l),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         val total = model.output.plannedTotal
         val end = model.output.scheduledEndDate
@@ -92,7 +93,7 @@ private fun Summary(
     Row(verticalAlignment = Alignment.Bottom) {
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             Caption(text = title)
 
@@ -107,7 +108,7 @@ private fun Summary(
         }
 
         Column(
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
             horizontalAlignment = Alignment.End,
         ) {
             Caption(text = "終わり")
@@ -131,7 +132,7 @@ private fun Note(
     onMatch: () -> Unit,
 ) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

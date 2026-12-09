@@ -30,6 +30,7 @@ import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Metrics
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
@@ -53,7 +54,7 @@ fun EntryRow(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = Metrics.rowMinHeight),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         LeadingIcon(
@@ -94,7 +95,7 @@ private fun LeadingIcon(
             contentDescription = null,
             modifier = Modifier
                 .size(28.dp)
-                .padding(4.dp),
+                .padding(Spacing.xs),
             tint = Palette.accent,
         )
     } else {
@@ -116,11 +117,11 @@ private fun RowScope.Texts(
     Column(
         modifier = Modifier
             .weight(1f)
-            .padding(vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(vertical = Spacing.s),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -170,7 +171,7 @@ private fun Details(
         HorizontalFit(
             wide = {
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     SmallTag(title = tag)
@@ -179,7 +180,7 @@ private fun Details(
                 }
             },
             narrow = {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                     Note(text = detail)
 
                     SmallTag(title = tag)
@@ -190,7 +191,7 @@ private fun Details(
         HorizontalFit(
             wide = {
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Note(text = detail)
@@ -199,7 +200,7 @@ private fun Details(
                 }
             },
             narrow = {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                     Note(text = detail)
 
                     EntryMemoText(text = memo)

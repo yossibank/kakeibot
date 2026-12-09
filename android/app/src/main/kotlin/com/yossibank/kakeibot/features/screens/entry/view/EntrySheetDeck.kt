@@ -34,6 +34,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.radius
 import com.yossibank.kakeibot.designsystem.theme.textFont
@@ -75,10 +76,10 @@ internal fun EntryBody(
             .navigationBarsPadding()
             .imePadding()
             .padding(
-                horizontal = 16.dp,
-                vertical = 12.dp,
+                horizontal = Spacing.l,
+                vertical = Spacing.m,
             ),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         EntryHeader(
             model = model,
@@ -208,8 +209,8 @@ private fun DeckPanel(
                 width = 1.dp,
                 color = Palette.accent.opacity(Emphasis.soft),
                 shape = shape,
-            ).padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            ).padding(Spacing.m),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
         content = content,
     )
 }

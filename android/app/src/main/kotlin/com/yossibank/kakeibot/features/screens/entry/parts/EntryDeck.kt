@@ -51,6 +51,7 @@ import com.yossibank.kakeibot.designsystem.components.tag.TagLineItem
 import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
@@ -92,7 +93,7 @@ private fun DeckFace(
 ) {
     Column(
         modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         DeckHeader(
             model = model,
@@ -181,7 +182,7 @@ private fun DeckContent(
 
 @Composable
 private fun FeeDeck(model: EntryModel) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         FeeChoiceRow(
             choices = model.output.feeChoices,
             selection = model.output.fee,
@@ -210,10 +211,10 @@ private fun ItemPill(onOpen: () -> Unit) {
                 shape = CircleShape,
             ).clickable(onClick = onOpen)
             .padding(
-                start = 4.dp,
-                end = 12.dp,
+                start = Spacing.xs,
+                end = Spacing.m,
             ),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
@@ -276,7 +277,7 @@ private fun CategoryArea(
     model: EntryModel,
     onSaveTemplate: () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         CategoryGrid(
             model = model,
             modifier = Modifier.weight(1f),
@@ -318,8 +319,8 @@ private fun SaveTemplateChip(onSelect: () -> Unit) {
                     ),
                 )
             }.clickable(onClick = onSelect)
-            .padding(horizontal = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(horizontal = Spacing.m),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(

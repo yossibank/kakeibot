@@ -22,6 +22,7 @@ import com.yossibank.kakeibot.designsystem.components.text.AmountText
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringEditModel
@@ -90,7 +91,7 @@ fun RecurringPanelBody(
 @Composable
 private fun AmountKeypad(model: RecurringEditModel) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         KeypadValue(amount = model.output.amount)
@@ -107,8 +108,8 @@ private fun EndChooser(
     model: RecurringEditModel,
     onClose: () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             ChoiceChip(
                 title = "終わりなし",
                 isSelected = model.output.scheduledEndDate == null,
@@ -145,12 +146,12 @@ private fun HolidayChooser(
     onClose: () -> Unit,
 ) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Note(text = "土日・祝日・年末年始（12/31〜1/3）に当たったときに、日をずらします")
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             HolidayShift.entries.forEach { shift ->
                 ChoiceChip(
                     title = shift.title,
@@ -171,7 +172,7 @@ private fun ClosingChooser(
     onClose: () -> Unit,
 ) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Note(text = "締め日までのカードの利用分を、引き落とし日に振り替えます")
@@ -198,7 +199,7 @@ private fun ClosingChooser(
 @Composable
 private fun FeeKeypad(model: RecurringEditModel) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         KeypadValue(amount = model.output.fee)
@@ -222,7 +223,7 @@ private fun CountKeypad(
     onClose: () -> Unit,
 ) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         CountChoices(
@@ -260,10 +261,10 @@ private fun CountChoices(
     val owed = model.output.loanOwed ?: return
 
     Column(
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             ChoiceChip(
                 title = "残高から自動",
                 isSelected = model.output.usesAutoCount,
@@ -301,8 +302,8 @@ private fun RemindChoices(
 ) {
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         RecurringEditModel.remindChoices.forEach { days ->
             ChoiceChip(

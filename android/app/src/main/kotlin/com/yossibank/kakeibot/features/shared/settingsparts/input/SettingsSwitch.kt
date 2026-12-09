@@ -28,6 +28,7 @@ import com.yossibank.kakeibot.designsystem.components.surface.card
 import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
 
@@ -45,8 +46,8 @@ fun SettingsSwitch(
             .fillMaxWidth()
             .card()
             .clickable { onChange(!isOn) }
-            .padding(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(Spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -58,7 +59,7 @@ fun SettingsSwitch(
 
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             Text(
                 text = title,
@@ -95,7 +96,7 @@ private fun SwitchTrack(isOn: Boolean) {
             .height(28.dp)
             .clip(CircleShape)
             .background(track)
-            .padding(2.dp),
+            .padding(Spacing.xxs),
     ) {
         Box(
             modifier = Modifier

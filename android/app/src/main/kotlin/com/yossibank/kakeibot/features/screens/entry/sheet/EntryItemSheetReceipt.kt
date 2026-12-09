@@ -28,6 +28,7 @@ import com.yossibank.kakeibot.designsystem.components.text.FittedText
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.radius
 import com.yossibank.kakeibot.designsystem.theme.textFont
@@ -58,10 +59,10 @@ fun EntryItemReceipt(
                 color = Palette.paperEdge,
                 shape = shape,
             ).padding(
-                horizontal = 20.dp,
-                vertical = 24.dp,
+                horizontal = Spacing.xl,
+                vertical = Spacing.xxl,
             ),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         ReceiptHeader(model = model)
 
@@ -96,7 +97,7 @@ private fun ReceiptHeader(model: EntryModel) {
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {
         val date = model.state.fields.form.date
 
@@ -119,9 +120,9 @@ private fun ReceiptItems(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 16.dp),
+                .padding(vertical = Spacing.l),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xs),
         ) {
             Text(
                 text = "品目はまだありません",

@@ -22,6 +22,7 @@ import com.yossibank.kakeibot.designsystem.components.text.FittedText
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.wallets.title
@@ -85,8 +86,8 @@ private fun TotalCard(model: AssetsModel) {
         modifier = Modifier
             .fillMaxWidth()
             .card()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(Spacing.l),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         Caption(text = "手元のお金")
 
@@ -139,15 +140,15 @@ private fun WalletCard(
         modifier = Modifier
             .fillMaxWidth()
             .card()
-            .padding(horizontal = 16.dp)
+            .padding(horizontal = Spacing.l)
             .padding(
-                top = 12.dp,
-                bottom = 4.dp,
+                top = Spacing.m,
+                bottom = Spacing.xs,
             ),
     ) {
         Caption(
             text = title,
-            modifier = Modifier.padding(bottom = 8.dp),
+            modifier = Modifier.padding(bottom = Spacing.s),
         )
 
         rows.forEach { row ->
@@ -164,7 +165,7 @@ private fun WalletRow(row: AssetsModel.Row) {
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 56.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconTile(
@@ -174,7 +175,7 @@ private fun WalletRow(row: AssetsModel.Row) {
 
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
             FittedText(
                 text = row.name,

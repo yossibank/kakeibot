@@ -36,6 +36,7 @@ import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Metrics
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringEditModel
@@ -54,8 +55,8 @@ fun RecurringQuickCard(
         modifier = Modifier
             .fillMaxWidth()
             .card()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+            .padding(Spacing.l),
+        verticalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
         Section(title = "金額") {
             AmountButton(
@@ -110,8 +111,8 @@ fun DayGrid(
     onSelect: (Int) -> Unit,
 ) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         MonthStartDay.allDays.forEach { day ->
             ChoiceChip(
@@ -129,7 +130,7 @@ private fun Section(
     title: String,
     content: @Composable () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Text(
             text = title,
             color = Palette.accent,
@@ -147,8 +148,8 @@ private fun Section(
 @Composable
 private fun Chips(content: @Composable () -> Unit) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         content()
     }
@@ -254,7 +255,7 @@ private fun BillShiftChips(model: RecurringEditModel) {
             style = textFont(style = FontTextStyle.caption),
         )
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             Recurring.billShiftTitles.forEachIndexed { index, title ->
                 val date = dates.getOrNull(index)
 
@@ -270,7 +271,7 @@ private fun BillShiftChips(model: RecurringEditModel) {
 
 @Composable
 private fun Schedule(model: RecurringEditModel) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         ScheduleHeader(model = model)
 
         if (model.state.presented.isScheduleOpen) {
@@ -312,7 +313,7 @@ private fun ScheduleHeader(model: RecurringEditModel) {
             painter = painterResource(R.drawable.ic_chevron_right),
             contentDescription = null,
             modifier = Modifier
-                .padding(start = 4.dp)
+                .padding(start = Spacing.xs)
                 .size(16.dp)
                 .rotate(if (model.state.presented.isScheduleOpen) 270f else 90f),
             tint = Palette.accentStrong,
@@ -332,8 +333,8 @@ private fun ScheduleChooser(model: RecurringEditModel) {
 
     if (model.state.fields.form.frequency == Recurring.Frequency.yearly) {
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+            verticalArrangement = Arrangement.spacedBy(Spacing.s),
         ) {
             (1..12).forEach { month ->
                 ChoiceChip(

@@ -33,6 +33,7 @@ import com.yossibank.kakeibot.designsystem.components.surface.card
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Metrics
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringListModel
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringListModel.DeleteTarget
@@ -168,11 +169,11 @@ private fun RecurringNotices(
         modifier = modifier
             .navigationBarsPadding()
             .padding(
-                start = 16.dp,
-                end = 16.dp,
+                start = Spacing.l,
+                end = Spacing.l,
                 bottom = Metrics.noticeLift,
             ),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         hiddenNotice.current?.let { id ->
             SettingsUndoNotice(
@@ -199,7 +200,7 @@ private fun RecurringNotices(
                     .fillMaxWidth()
                     .card()
                     .clickable(onClick = model.state.notices.error::clear)
-                    .padding(12.dp),
+                    .padding(Spacing.m),
                 color = Palette.rose,
                 style = textFont(style = FontTextStyle.caption),
             )
@@ -262,7 +263,7 @@ private fun RecurringContent(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
         if (model.output.rows.isEmpty()) {
             EmptyNote(text = model.output.emptyText)

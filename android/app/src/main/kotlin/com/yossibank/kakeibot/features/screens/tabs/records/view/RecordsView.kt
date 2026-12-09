@@ -32,6 +32,7 @@ import com.yossibank.kakeibot.designsystem.components.text.AmountText
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.tabs.records.model.RecordsModel
@@ -150,10 +151,10 @@ private fun SummaryCard(model: RecordsModel) {
             .fillMaxWidth()
             .card()
             .padding(
-                horizontal = 16.dp,
-                vertical = 12.dp,
+                horizontal = Spacing.l,
+                vertical = Spacing.m,
             ),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             SummaryValue(
@@ -207,7 +208,7 @@ private fun SummaryValue(
 ) {
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -232,7 +233,7 @@ private fun EmptyCard() {
             .fillMaxWidth()
             .card()
             .padding(
-                horizontal = 16.dp,
+                horizontal = Spacing.l,
                 vertical = 32.dp,
             ),
         color = Palette.subtext,

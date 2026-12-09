@@ -21,6 +21,7 @@ import com.yossibank.kakeibot.appfeature.main.MainView
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
 import com.yossibank.kakeibot.designsystem.theme.PaletteScene
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.shared.model.AppStorage
 import com.yossibank.kakeibot.notifications.NotificationScheduler
@@ -78,7 +79,7 @@ fun RootView(
 @Composable
 private fun OpenFailedView(onRetry: () -> Unit) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.l),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -91,7 +92,7 @@ private fun OpenFailedView(onRetry: () -> Unit) {
             text = "もう一度試す",
             modifier = Modifier
                 .clickable(onClick = onRetry)
-                .padding(8.dp),
+                .padding(Spacing.s),
             color = Palette.accent,
         )
     }

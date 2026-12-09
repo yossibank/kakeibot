@@ -38,6 +38,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.radius
 import com.yossibank.kakeibot.designsystem.theme.textFont
@@ -66,8 +67,8 @@ fun EntryVoiceCard(
                 width = 1.dp,
                 color = Palette.accent.opacity(Emphasis.soft),
                 shape = shape,
-            ).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            ).padding(Spacing.l),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         when (val phase = flow.state.phase) {
             EntryVoiceFlow.Phase.Denied -> {
@@ -119,7 +120,7 @@ private fun ColumnScope.Listening(
 
     Spacer(modifier = Modifier.weight(1f))
 
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
         CardButton(
             title = "やめる",
             isFilled = false,
@@ -164,7 +165,7 @@ private fun Slots(
     model: EntryModel,
     today: LocalDate,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Chip(
             label = "金額",
             value = reading?.amount?.let { AmountText.text(it) },
@@ -178,7 +179,7 @@ private fun Slots(
         )
     }
 
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Chip(
             label = "日付",
             value = reading?.date?.let { date ->
@@ -205,7 +206,7 @@ private fun Slots(
 private fun Reading(text: String) {
     Column(
         modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -237,7 +238,7 @@ private fun ColumnScope.Denied(
         modifier = Modifier
             .fillMaxWidth()
             .weight(1f),
-        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(
@@ -264,7 +265,7 @@ private fun ColumnScope.Denied(
         )
     }
 
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
         CardButton(
             title = "やめる",
             isFilled = false,
@@ -304,7 +305,7 @@ private fun RowScope.Chip(
                     },
                 ),
                 shape = CircleShape,
-            ).padding(horizontal = 8.dp),
+            ).padding(horizontal = Spacing.s),
         contentAlignment = Alignment.Center,
     ) {
         FittedText(

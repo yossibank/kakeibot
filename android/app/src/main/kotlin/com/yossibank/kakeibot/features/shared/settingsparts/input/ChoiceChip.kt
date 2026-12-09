@@ -20,6 +20,7 @@ import com.yossibank.kakeibot.designsystem.components.text.FittedText
 import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
 
@@ -45,7 +46,7 @@ fun ChoiceChip(
                 shape = CircleShape,
             ).clickable(onClick = onSelect)
             .padding(
-                horizontal = 12.dp,
+                horizontal = Spacing.m,
                 vertical = 6.dp,
             ),
         horizontalArrangement = Arrangement.spacedBy(6.dp),

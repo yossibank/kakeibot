@@ -39,6 +39,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.radius
@@ -70,8 +71,8 @@ fun EntryItemSlip(
                 color = Palette.paperEdge,
                 shape = shape,
             ).padding(
-                horizontal = 16.dp,
-                vertical = 12.dp,
+                horizontal = Spacing.l,
+                vertical = Spacing.m,
             ),
         verticalArrangement = Arrangement.spacedBy(slipSpacing),
     ) {
@@ -142,7 +143,7 @@ private fun Suggestions(
     if (suggestions.isNotEmpty()) {
         Row(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         ) {
             suggestions.forEach { suggestion ->
                 EntryItemChip(
@@ -160,7 +161,7 @@ private fun Suggestions(
 
 @Composable
 private fun TaxRow(items: EntryItemModel) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
         listOf(
             null to "税込",
             AmountCalculator.TaxRate.reduced to "8%",
@@ -244,7 +245,7 @@ private fun NameField(items: EntryItemModel) {
                 color = Palette.accent.opacity(Emphasis.soft),
                 shape = shape,
             ).padding(
-                horizontal = 12.dp,
+                horizontal = Spacing.m,
                 vertical = namePadding,
             ),
         onDone = focus::clearFocus,
@@ -254,7 +255,7 @@ private fun NameField(items: EntryItemModel) {
 @Composable
 private fun Equation(items: EntryItemModel) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Token(
@@ -303,8 +304,8 @@ private fun Token(
             .clip(shape)
             .background(fill)
             .clickable(onClick = onSelect)
-            .padding(8.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(Spacing.s),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -352,7 +353,7 @@ private fun EntryItemChip(
                 color = rim,
                 shape = CircleShape,
             ).clickable(onClick = onSelect)
-            .padding(horizontal = 12.dp),
+            .padding(horizontal = Spacing.m),
         contentAlignment = Alignment.Center,
     ) {
         FittedText(

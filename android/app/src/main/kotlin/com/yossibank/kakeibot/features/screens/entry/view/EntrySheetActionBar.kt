@@ -23,6 +23,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Metrics
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
@@ -32,7 +33,7 @@ import com.yossibank.kakeibot.featuremodels.shared.model.perform
 @Composable
 internal fun ActionBar(model: EntryModel) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         PrimaryButton(
@@ -89,7 +90,7 @@ private fun SideButton(
                 onClick = onSelect,
             ),
         verticalArrangement = Arrangement.spacedBy(
-            space = 4.dp,
+            space = Spacing.xs,
             alignment = Alignment.CenterVertically,
         ),
         horizontalAlignment = Alignment.CenterHorizontally,

@@ -30,6 +30,7 @@ import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Metrics
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
@@ -102,8 +103,8 @@ private fun ColumnScope.Drawer(model: BudgetListModel) {
                 .clip(CircleShape)
                 .clickable { model.perform { it.clear() } }
                 .padding(
-                    horizontal = 16.dp,
-                    vertical = 12.dp,
+                    horizontal = Spacing.l,
+                    vertical = Spacing.m,
                 ),
             color = Palette.rose,
             style = textFont(style = FontTextStyle.footnote),
@@ -115,7 +116,7 @@ private fun ColumnScope.Drawer(model: BudgetListModel) {
 private fun SuggestionRow(model: BudgetListModel) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         model.output.suggestions.forEach { suggestion ->
             SuggestionChip(
@@ -164,8 +165,8 @@ private fun SuggestionChip(
 }
 
 private val drawerPadding = PaddingValues(
-    start = 16.dp,
-    top = 16.dp,
-    end = 16.dp,
-    bottom = 12.dp,
+    start = Spacing.l,
+    top = Spacing.l,
+    end = Spacing.l,
+    bottom = Spacing.m,
 )

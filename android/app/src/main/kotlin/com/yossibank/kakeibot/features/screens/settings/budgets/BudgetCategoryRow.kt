@@ -36,6 +36,7 @@ import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Metrics
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
@@ -55,11 +56,11 @@ internal fun BudgetCategoryRow(
             .fillMaxWidth()
             .heightIn(min = Metrics.rowMinHeight)
             .clickable { model.startEditing(BudgetListModel.Target.Category(category)) }
-            .padding(vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(vertical = Spacing.m),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconTile(
@@ -108,8 +109,8 @@ internal fun BudgetPlainRow(
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .clickable { model.startEditing(BudgetListModel.Target.Category(category)) }
-            .padding(vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(vertical = Spacing.s),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconTile(
@@ -144,7 +145,7 @@ internal fun UsageLine(
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         BudgetUsageBar(usage = usage)
 

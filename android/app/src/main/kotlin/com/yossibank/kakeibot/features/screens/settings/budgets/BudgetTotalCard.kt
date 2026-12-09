@@ -29,6 +29,7 @@ import com.yossibank.kakeibot.designsystem.components.text.FittedText
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.budgets.BudgetListModel
 
@@ -45,14 +46,14 @@ internal fun BudgetTotalCard(
             .fillMaxWidth()
             .card()
             .clickable(onClick = onEdit)
-            .padding(vertical = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(vertical = Spacing.xl),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         TotalHeader(model = model)
 
         Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             AmountValue(
@@ -77,9 +78,9 @@ internal fun BudgetTotalCard(
             UsageLine(
                 usage = usage,
                 modifier = Modifier.padding(
-                    start = 24.dp,
-                    top = 4.dp,
-                    end = 24.dp,
+                    start = Spacing.xxl,
+                    top = Spacing.xs,
+                    end = Spacing.xxl,
                 ),
             )
         }
@@ -93,7 +94,7 @@ internal fun BudgetTotalCard(
 @Composable
 private fun TotalHeader(model: BudgetListModel) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -116,8 +117,8 @@ private fun CarryoverLine(
     onReset: () -> Unit,
 ) {
     Row(
-        modifier = Modifier.padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.padding(horizontal = Spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         FittedText(
@@ -135,7 +136,7 @@ private fun CarryoverLine(
                     .card()
                     .padding(
                         horizontal = 10.dp,
-                        vertical = 4.dp,
+                        vertical = Spacing.xs,
                     ),
                 color = Palette.accentStrong,
                 style = textFont(
@@ -151,11 +152,11 @@ private fun CarryoverLine(
 private fun RecurringLine(model: BudgetListModel) {
     Row(
         modifier = Modifier.padding(
-            start = 16.dp,
-            top = 4.dp,
-            end = 16.dp,
+            start = Spacing.l,
+            top = Spacing.xs,
+            end = Spacing.l,
         ),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(

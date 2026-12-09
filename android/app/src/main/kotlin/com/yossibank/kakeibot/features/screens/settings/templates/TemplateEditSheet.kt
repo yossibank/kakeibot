@@ -44,6 +44,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
@@ -118,7 +119,7 @@ private fun TemplateEditContent(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         Preview(
             model = model,
@@ -168,7 +169,7 @@ private fun Preview(
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         TemplateCard(
             icon = model.output.category?.let { model.output.icon(of = it.iconId) },
@@ -217,7 +218,7 @@ private fun MemoCard(
             style = textFont(style = FontTextStyle.body),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .padding(Spacing.l),
             onDone = onDone,
         )
     }
@@ -227,8 +228,8 @@ private fun MemoCard(
 @Composable
 private fun CategoryGrid(model: TemplateEditModel) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         model.output.categories.forEach { category ->
             ChoiceChip(
@@ -249,8 +250,8 @@ private fun CategoryGrid(model: TemplateEditModel) {
 @Composable
 private fun WalletGrid(model: TemplateEditModel) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         model.output.wallets.forEach { wallet ->
             ChoiceChip(
@@ -271,7 +272,7 @@ private fun WalletGrid(model: TemplateEditModel) {
 private fun BillShiftChooser(model: TemplateEditModel) {
     SettingsNote(text = "請求")
 
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Recurring.billShiftTitles.forEachIndexed { index, title ->
             ChoiceChip(
                 title = title,
@@ -291,9 +292,9 @@ private fun CapsuleSection(model: TemplateEditModel) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp),
+            .padding(vertical = Spacing.s),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         CapsulePreview(model = model)
 
@@ -335,10 +336,10 @@ private fun CapsulePreview(model: TemplateEditModel) {
                 color = Palette.accent.opacity(Emphasis.muted),
                 shape = CircleShape,
             ).padding(
-                start = 8.dp,
-                end = 12.dp,
+                start = Spacing.s,
+                end = Spacing.m,
             ),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         CompositionLocalProvider(LocalContentColor provides Palette.accent) {

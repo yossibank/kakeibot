@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.R
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -114,7 +115,7 @@ private fun BoxScope.SwipeActions(
             .align(Alignment.CenterEnd)
             .fillMaxHeight()
             .graphicsLayer { alpha = opacity() },
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         Action(
             title = "削除",
@@ -152,8 +153,8 @@ private fun Action(
             .clip(RoundedCornerShape(20.dp))
             .background(color)
             .clickable(onClick = onSelect)
-            .padding(4.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+            .padding(Spacing.xs),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(

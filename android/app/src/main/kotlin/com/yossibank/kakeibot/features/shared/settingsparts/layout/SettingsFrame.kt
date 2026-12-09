@@ -17,6 +17,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.designsystem.theme.Metrics
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 
 @Composable
 fun SettingsFrame(
@@ -43,7 +44,7 @@ fun SettingsFrame(
                 .navigationBarsPadding()
                 .then(keyboard)
                 .padding(Metrics.screenPadding),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {
             SettingsHeader(
                 title = title,
