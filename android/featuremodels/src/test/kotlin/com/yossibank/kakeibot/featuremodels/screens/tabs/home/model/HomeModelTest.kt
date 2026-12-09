@@ -157,13 +157,27 @@ class HomeModelTest {
 
         val model = setup.observedModel()
         val rows = model.output.recentRows
+        val days = model.output.recentDays
 
         assertEquals(listOf(100, 101, 102, 103, 104), rows.map { it.amount })
-        assertEquals("食費", rows.first().title)
-        assertEquals("今日・財布", rows.first().detail)
-        assertEquals("昨日・財布", rows[1].detail)
-        assertEquals("10/10・財布", rows[2].detail)
-        assertEquals("メモ0", rows.first().memo)
+        assertEquals("メモ0", rows.first().title)
+        assertEquals("食費・財布", rows.first().detail)
+        assertEquals(null, rows.first().memo)
+        assertEquals(
+            listOf("今日 10/12", "昨日 10/11", "10/10", "10/9", "10/8"),
+            days.map { it.title },
+        )
+    }
+
+    @Test
+    fun keepsCategoryAsTitleOfRecentEntryWithoutMemo() = modelTest(today = "2026-10-12") { setup ->
+        setup.save(Entry.Kind.expense, amount = 100, daysAgo = 0)
+
+        val model = setup.observedModel()
+        val row = model.output.recentRows.first()
+
+        assertEquals("食費", row.title)
+        assertEquals("財布", row.detail)
     }
 
     @Test
@@ -183,11 +197,11 @@ class HomeModelTest {
         setup.save(Entry.Kind.expense, amount = 102, daysAgo = 2)
         setup.save(Entry.Kind.expense, amount = 103, on = date("2026-10-13"))
         val model = setup.observedModel()
-        val rows = model.output.recentRows
+        val days = model.output.recentDays
 
         assertEquals(
-            listOf("10/13・財布", "今日・財布", "昨日・財布", "10/10・財布"),
-            rows.map { it.detail },
+            listOf("10/13", "今日 10/12", "昨日 10/11", "10/10"),
+            days.map { it.title },
         )
     }
 
@@ -198,11 +212,11 @@ class HomeModelTest {
         val model = setup.observedModel()
 
         model.input.today = date("2026-10-13")
-        ModelWait.until { model.output.recentRows.first().detail == "昨日・財布" }
+        ModelWait.until { model.output.recentDays.first().title == "昨日 10/12" }
 
         assertEquals(
-            listOf("昨日・財布", "10/11・財布"),
-            model.output.recentRows.map { it.detail },
+            listOf("昨日 10/12", "10/11"),
+            model.output.recentDays.map { it.title },
         )
     }
 

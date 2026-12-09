@@ -37,7 +37,7 @@ class ScreenFlowTest {
 
         assertEquals(5000L, tabs.assets.output.total)
         assertEquals(5000L, tabs.balance(of = bank))
-        assertEquals(true, tabs.home.output.recentRows.first().detail?.contains("今日"))
+        assertEquals(true, tabs.home.output.recentDays.first().title.startsWith("今日"))
     }
 
     @Test
@@ -276,12 +276,12 @@ class ScreenFlowTest {
         val recorded = setup.database.entryList().entries.first()
         val editor = setup.entryModel(editing = recorded.id)
         ModelWait.until { tabs.amounts.all { it == listOf(1200) } }
-        val memos = tabs.home.output.recentRows.map { it.memo }
+        val titles = tabs.home.output.recentRows.map { it.title }
 
         val isDeleted = editor.delete()
         ModelWait.until { tabs.amounts.all { it.isEmpty() } }
 
-        assertEquals(listOf<String?>("ランチ"), memos)
+        assertEquals(listOf("ランチ"), titles)
         assertTrue(isDeleted)
         assertTrue(tabs.home.output.showsNoRecords)
         assertEquals(0L, tabs.overview.todayExpense)
