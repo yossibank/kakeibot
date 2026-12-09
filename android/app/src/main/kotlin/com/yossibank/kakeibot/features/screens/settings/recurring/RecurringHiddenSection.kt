@@ -32,6 +32,7 @@ import com.yossibank.kakeibot.core.concepts.recurring.Recurring
 import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringRow
 import kotlin.math.roundToInt
@@ -45,7 +46,7 @@ fun RecurringHiddenSection(
     onEdit: (Identifier<Recurring>) -> Unit,
     onShow: (Identifier<Recurring>) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         HiddenHeader(
             count = rows.size,
             isOpen = isOpen,
@@ -72,7 +73,7 @@ private fun HiddenHeader(
     onToggle: () -> Unit,
     onDeleteAll: () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             ToggleButton(
                 count = count,
@@ -106,7 +107,7 @@ private fun RowScope.ToggleButton(
             .weight(1f)
             .heightIn(min = 32.dp)
             .clickable(onClick = onToggle),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -135,7 +136,7 @@ private fun DeleteAllButton(onDeleteAll: () -> Unit) {
         modifier = Modifier
             .heightIn(min = 32.dp)
             .clickable(onClick = onDeleteAll),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(

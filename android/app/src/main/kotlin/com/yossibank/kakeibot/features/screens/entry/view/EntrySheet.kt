@@ -24,6 +24,7 @@ import com.yossibank.kakeibot.core.shared.Identifier
 import com.yossibank.kakeibot.designsystem.components.modal.DiscardDialog
 import com.yossibank.kakeibot.designsystem.theme.Haptic
 import com.yossibank.kakeibot.designsystem.theme.HapticEffect
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.receiveTemplate
 import com.yossibank.kakeibot.featuremodels.screens.entry.voice.EntryVoiceFlow
@@ -188,8 +189,8 @@ private fun BoxScope.EntryNoticeLayer(
         .align(Alignment.BottomCenter)
         .navigationBarsPadding()
         .padding(
-            start = 20.dp,
-            end = 20.dp,
+            start = Spacing.xl,
+            end = Spacing.xl,
             bottom = 96.dp,
         )
 

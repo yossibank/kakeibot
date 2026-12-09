@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.designsystem.components.button.PrimaryButton
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.textFont
 
 @Composable
@@ -28,11 +29,11 @@ fun EmptyPlaceholder(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 32.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.l),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Column(
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(Spacing.m),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Icon(

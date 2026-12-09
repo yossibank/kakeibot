@@ -54,6 +54,7 @@ import com.yossibank.kakeibot.designsystem.theme.Haptic
 import com.yossibank.kakeibot.designsystem.theme.HapticEffect
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.glow
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
@@ -84,9 +85,9 @@ fun <Value> FloatingTabBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
+            .padding(horizontal = Spacing.l)
             .padding(bottom = FloatingTabBar.bottomGap),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Tabs(
@@ -229,7 +230,7 @@ private fun <Value> TabItem(
     Column(
         modifier = modifier.height(FloatingTabBar.height - 12.dp),
         verticalArrangement = Arrangement.spacedBy(
-            space = 4.dp,
+            space = Spacing.xs,
             alignment = Alignment.CenterVertically,
         ),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -309,7 +310,7 @@ private fun AddMark() {
         lineWidth = 1.dp,
         modifier = Modifier
             .fillMaxSize()
-            .padding(8.dp),
+            .padding(Spacing.s),
     )
 
     Icon(
@@ -336,7 +337,7 @@ private fun Modifier.tabsSurface(): Modifier = glass(tint = Palette.backgroundBo
         brush = TabBarStyle.rim,
         shape = CircleShape,
     )
-    .padding(8.dp)
+    .padding(Spacing.s)
 
 private suspend fun PointerInputScope.selectByDrag(
     count: () -> Int,

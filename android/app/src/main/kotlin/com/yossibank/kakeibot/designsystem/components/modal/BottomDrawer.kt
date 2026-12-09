@@ -36,6 +36,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.Metrics
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
 
@@ -45,7 +46,7 @@ fun <Item : Any> BottomDrawer(
     title: (Item) -> String,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
-    padding: PaddingValues = PaddingValues(16.dp),
+    padding: PaddingValues = PaddingValues(Spacing.l),
     horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     content: @Composable ColumnScope.(Item) -> Unit,
 ) {
@@ -83,7 +84,7 @@ fun <Item : Any> BottomDrawer(
                     ).pointerInput(Unit) {}
                     .navigationBarsPadding()
                     .padding(padding),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(Spacing.m),
                 horizontalAlignment = horizontalAlignment,
             ) {
                 DrawerHeader(

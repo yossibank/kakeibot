@@ -34,6 +34,7 @@ import com.yossibank.kakeibot.designsystem.components.modal.UndoNotice
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.Metrics
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
 import com.yossibank.kakeibot.featuremodels.screens.entry.sheet.EntryItemModel
@@ -70,8 +71,8 @@ fun EntryItemSheet(
                     .weight(1f)
                     .verticalScroll(rememberScrollState())
                     .padding(
-                        horizontal = 20.dp,
-                        vertical = 8.dp,
+                        horizontal = Spacing.xl,
+                        vertical = Spacing.s,
                     ),
             ) {
                 EntryItemReceipt(
@@ -103,8 +104,8 @@ private fun SheetHeader(onClose: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(
-                horizontal = 20.dp,
-                vertical = 12.dp,
+                horizontal = Spacing.xl,
+                vertical = Spacing.m,
             ),
         contentAlignment = Alignment.Center,
     ) {
@@ -142,8 +143,8 @@ private fun BoxScope.ItemUndoNotice(
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
                 .padding(
-                    start = 20.dp,
-                    end = 20.dp,
+                    start = Spacing.xl,
+                    end = Spacing.xl,
                     bottom = 76.dp,
                 ),
             onUndo = { items.restore(model) },
@@ -156,8 +157,8 @@ private fun AddBar(onAdd: () -> Unit) {
     Box(
         modifier = Modifier
             .padding(
-                horizontal = 20.dp,
-                vertical = 8.dp,
+                horizontal = Spacing.xl,
+                vertical = Spacing.s,
             ).fillMaxWidth()
             .height(Metrics.buttonHeight)
             .clip(CircleShape)

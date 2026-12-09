@@ -22,6 +22,7 @@ import com.yossibank.kakeibot.designsystem.components.surface.card
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.shared.period.PeriodText
@@ -42,7 +43,7 @@ fun MonthStartDayView(
 ) {
     Column(
         modifier = modifier.verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
         PeriodCard(
             selection = selection,
@@ -53,12 +54,12 @@ fun MonthStartDayView(
             modifier = Modifier
                 .fillMaxWidth()
                 .card()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+                .padding(Spacing.l),
+            verticalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+                verticalArrangement = Arrangement.spacedBy(Spacing.s),
             ) {
                 MonthStartDay.allDays.forEach { day ->
                     ChoiceChip(
@@ -90,8 +91,8 @@ private fun PeriodCard(
         modifier = Modifier
             .fillMaxWidth()
             .card()
-            .padding(vertical = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(vertical = Spacing.xl),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -127,8 +128,8 @@ private fun ShiftSection(
         modifier = Modifier
             .fillMaxWidth()
             .card()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(Spacing.l),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         Text(
             text = "土日・祝日のとき",
@@ -136,7 +137,7 @@ private fun ShiftSection(
             style = textFont(style = FontTextStyle.caption2),
         )
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             HolidayShift.entries.forEach { shift ->
                 ChoiceChip(
                     title = shift.title,

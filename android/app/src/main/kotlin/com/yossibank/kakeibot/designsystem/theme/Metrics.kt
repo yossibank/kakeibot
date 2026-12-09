@@ -11,7 +11,7 @@ object Metrics {
     val noticeLift = 84.dp
 
     val screenPadding = PaddingValues(
-        horizontal = 16.dp,
-        vertical = 12.dp,
+        horizontal = Spacing.l,
+        vertical = Spacing.m,
     )
 }

@@ -36,6 +36,7 @@ import com.yossibank.kakeibot.designsystem.components.text.FittedText
 import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
@@ -75,7 +76,7 @@ internal fun ItemRow(
                     painter = painterResource(R.drawable.ic_trash),
                     contentDescription = null,
                     modifier = Modifier
-                        .padding(end = 16.dp)
+                        .padding(end = Spacing.l)
                         .size(20.dp),
                     tint = Palette.backgroundTop,
                 )
@@ -116,7 +117,7 @@ internal fun SummaryLine(
 @Composable
 internal fun AdjustmentLine(model: EntryModel) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -135,7 +136,7 @@ internal fun AdjustmentLine(model: EntryModel) {
                         color = Palette.accent.opacity(Emphasis.medium),
                         shape = CircleShape,
                     ).clickable(onClick = model::adjustToItems)
-                    .padding(horizontal = 12.dp),
+                    .padding(horizontal = Spacing.m),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -176,15 +177,15 @@ private fun ItemLine(
             .background(fill)
             .clickable(onClick = onSelect)
             .padding(
-                horizontal = 4.dp,
-                vertical = 8.dp,
+                horizontal = Spacing.xs,
+                vertical = Spacing.s,
             ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(start = if (isNegative) 12.dp else 0.dp),
+                .padding(start = if (isNegative) Spacing.m else 0.dp),
             verticalArrangement = Arrangement.spacedBy(1.dp),
         ) {
             ItemName(
@@ -215,7 +216,7 @@ private fun ItemName(
     showsRate: Boolean,
 ) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         FittedText(

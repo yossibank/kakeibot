@@ -21,6 +21,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
@@ -34,7 +35,7 @@ fun ReviewBalanceBars(
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         bars.forEach { bar ->
             BalanceBar(bar = bar)
@@ -46,7 +47,7 @@ fun ReviewBalanceBars(
 private fun BalanceBar(bar: ReviewModel.BalanceBar) {
     val tint = if (bar.type == Entry.Kind.income) Palette.accent else Palette.accentStrong
 
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = bar.title,

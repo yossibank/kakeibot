@@ -27,6 +27,7 @@ import com.yossibank.kakeibot.R
 import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.EntryModel
@@ -47,7 +48,7 @@ internal fun EntryTransferRoutes(model: EntryModel) {
         modifier = Modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         routes.forEach { route ->
             RouteChip(
@@ -72,7 +73,7 @@ internal fun PayOffButton(
                 color = Palette.accent.opacity(Emphasis.medium),
                 shape = CircleShape,
             ).clickable(onClick = onSelect)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = Spacing.l),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -117,8 +118,8 @@ private fun RouteChip(
                 color = rim,
                 shape = CircleShape,
             ).clickable { model.state.applyRoute(route) }
-            .padding(horizontal = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(horizontal = Spacing.m),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

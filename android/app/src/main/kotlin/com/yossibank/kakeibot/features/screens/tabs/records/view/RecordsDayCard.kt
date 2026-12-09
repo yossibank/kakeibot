@@ -22,6 +22,7 @@ import com.yossibank.kakeibot.designsystem.components.surface.card
 import com.yossibank.kakeibot.designsystem.components.text.AmountText
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.tabs.records.model.RecordsModel
@@ -40,8 +41,8 @@ internal fun RecordsDayCard(
         modifier = Modifier
             .fillMaxWidth()
             .card()
-            .padding(horizontal = 16.dp)
-            .padding(bottom = 4.dp),
+            .padding(horizontal = Spacing.l)
+            .padding(bottom = Spacing.xs),
     ) {
         DayHeader(
             day = day,
@@ -52,8 +53,8 @@ internal fun RecordsDayCard(
             Text(
                 text = "この日の記録はありません",
                 modifier = Modifier.padding(
-                    top = 4.dp,
-                    bottom = 16.dp,
+                    top = Spacing.xs,
+                    bottom = Spacing.l,
                 ),
                 color = Palette.subtext,
                 style = textFont(style = FontTextStyle.subheadline),
@@ -83,10 +84,10 @@ private fun DayHeader(
         modifier = Modifier
             .fillMaxWidth()
             .padding(
-                top = 12.dp,
-                bottom = 8.dp,
+                top = Spacing.m,
+                bottom = Spacing.s,
             ),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

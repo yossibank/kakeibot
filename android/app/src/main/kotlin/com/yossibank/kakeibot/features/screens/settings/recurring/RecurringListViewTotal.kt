@@ -20,6 +20,7 @@ import com.yossibank.kakeibot.designsystem.components.text.AmountText
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.shared.amount.clamped
@@ -33,8 +34,8 @@ internal fun TotalCard(
         modifier = Modifier
             .fillMaxWidth()
             .card()
-            .padding(vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(vertical = Spacing.l),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -57,8 +58,8 @@ internal fun EmptyNote(text: String) {
         modifier = Modifier
             .fillMaxWidth()
             .card()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(Spacing.xxl),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(

@@ -32,6 +32,7 @@ import com.yossibank.kakeibot.designsystem.components.text.AmountText
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.tabs.home.model.HomeModel
@@ -96,7 +97,7 @@ private fun TitleRow(
     onOpenSettings: () -> Unit,
 ) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         verticalAlignment = Alignment.Bottom,
     ) {
         Text(
@@ -133,8 +134,8 @@ private fun BudgetCard(
         modifier = Modifier
             .fillMaxWidth()
             .card()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(Spacing.l),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Dial(
@@ -163,10 +164,10 @@ private fun BudgetLink(
         modifier = Modifier
             .clickable(onClick = onOpenBudget)
             .padding(
-                horizontal = 12.dp,
-                vertical = 4.dp,
+                horizontal = Spacing.m,
+                vertical = Spacing.xs,
             ),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -229,7 +230,7 @@ private fun Dial(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 24.dp),
+            .padding(horizontal = Spacing.xxl),
         contentAlignment = Alignment.BottomCenter,
     ) {
         HalfDial(
@@ -238,7 +239,7 @@ private fun Dial(
         )
 
         Column(
-            modifier = Modifier.padding(horizontal = 24.dp),
+            modifier = Modifier.padding(horizontal = Spacing.xxl),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
@@ -282,7 +283,7 @@ private fun Stat(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -324,15 +325,15 @@ private fun RecentCard(
         modifier = Modifier
             .fillMaxWidth()
             .card()
-            .padding(horizontal = 16.dp)
+            .padding(horizontal = Spacing.l)
             .padding(
-                top = 12.dp,
-                bottom = 4.dp,
+                top = Spacing.m,
+                bottom = Spacing.xs,
             ),
     ) {
         Text(
             text = "最近の記録",
-            modifier = Modifier.padding(bottom = 8.dp),
+            modifier = Modifier.padding(bottom = Spacing.s),
             color = Palette.accent,
             style = textFont(
                 style = FontTextStyle.caption,

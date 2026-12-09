@@ -31,6 +31,7 @@ import com.yossibank.kakeibot.designsystem.components.text.AmountText
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.tabs.records.model.RecordsModel
@@ -45,10 +46,10 @@ internal fun RecordsCalendarCard(model: RecordsModel) {
             .fillMaxWidth()
             .card()
             .padding(
-                horizontal = 8.dp,
-                vertical = 12.dp,
+                horizontal = Spacing.s,
+                vertical = Spacing.m,
             ),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         Row(modifier = Modifier.fillMaxWidth()) {
             model.output.weekdays.forEach { weekday ->
@@ -114,7 +115,7 @@ private fun CalendarCell(
             .fillMaxWidth()
             .heightIn(min = 62.dp)
             .clickable(onClick = onSelect)
-            .padding(vertical = 2.dp),
+            .padding(vertical = Spacing.xxs),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(

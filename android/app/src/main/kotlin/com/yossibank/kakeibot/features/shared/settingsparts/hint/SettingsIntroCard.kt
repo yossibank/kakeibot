@@ -30,6 +30,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
@@ -80,8 +81,8 @@ fun SettingsIntroCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .card()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+                .padding(Spacing.l),
+            verticalArrangement = Arrangement.spacedBy(Spacing.l),
         ) {
             IntroHeader(
                 icon = icon,
@@ -93,7 +94,7 @@ fun SettingsIntroCard(
             if (notes.isNotEmpty()) {
                 SettingsDivider()
 
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                     notes.forEach { note ->
                         NoteRow(note = note)
                     }
@@ -135,7 +136,7 @@ private fun IntroHeader(
     model: SettingsFoldModel,
 ) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
@@ -186,7 +187,7 @@ private fun IntroHeader(
 @Composable
 private fun NoteRow(note: SettingsIntroNote) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(

@@ -20,6 +20,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.textFont
 
 @Composable
@@ -30,9 +31,9 @@ fun LoadFailedPlaceholder(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 16.dp),
+            .padding(vertical = Spacing.l),
         verticalArrangement = Arrangement.spacedBy(
-            space = 8.dp,
+            space = Spacing.s,
             alignment = Alignment.CenterVertically,
         ),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -48,7 +49,7 @@ fun LoadFailedPlaceholder(
                 .heightIn(min = 44.dp)
                 .clip(CircleShape)
                 .clickable(onClick = onRetry)
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = Spacing.l),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -69,12 +70,12 @@ fun LoadFailedColumn(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
-            start = 16.dp,
-            top = 12.dp,
-            end = 16.dp,
-            bottom = 24.dp,
+            start = Spacing.l,
+            top = Spacing.m,
+            end = Spacing.l,
+            bottom = Spacing.xxl,
         ),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         if (isFailed) {
             item(key = "loadFailed") {

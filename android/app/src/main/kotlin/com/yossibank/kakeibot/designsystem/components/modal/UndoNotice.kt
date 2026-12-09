@@ -27,6 +27,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.radius
 import com.yossibank.kakeibot.designsystem.theme.textFont
@@ -57,10 +58,10 @@ fun UndoNotice(
                 enabled = onTap != null,
                 onClick = { onTap?.invoke() },
             ).padding(
-                horizontal = 16.dp,
-                vertical = 12.dp,
+                horizontal = Spacing.l,
+                vertical = Spacing.m,
             ),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -90,7 +91,7 @@ private fun RowScope.NoticeTexts(
 ) {
     Column(
         modifier = Modifier.weight(1f),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {
         Text(
             text = title,
@@ -133,8 +134,8 @@ private fun UndoButton(onUndo: () -> Unit) {
                 shape = CircleShape,
             ).clickable(onClick = onUndo)
             .padding(
-                horizontal = 12.dp,
-                vertical = 8.dp,
+                horizontal = Spacing.m,
+                vertical = Spacing.s,
             ),
         color = Palette.accentStrong,
         style = textFont(

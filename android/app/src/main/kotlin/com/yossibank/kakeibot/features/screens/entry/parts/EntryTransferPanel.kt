@@ -43,6 +43,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.colorOf
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
@@ -78,7 +79,7 @@ internal fun EntryTransferPanel(model: EntryModel) {
 
             Flow(
                 amount = model.output.amount,
-                modifier = Modifier.padding(start = 8.dp),
+                modifier = Modifier.padding(start = Spacing.s),
             )
 
             Spacer(modifier = Modifier.weight(1f))
@@ -99,7 +100,7 @@ private fun LinkLine() {
 
     Canvas(
         modifier = Modifier
-            .padding(start = 16.dp)
+            .padding(start = Spacing.l)
             .width(iconSize)
             .fillMaxHeight(),
     ) {
@@ -118,7 +119,7 @@ private fun LinkLine() {
 private fun SwapButton(onSwap: () -> Unit) {
     Box(
         modifier = Modifier
-            .padding(end = 20.dp)
+            .padding(end = Spacing.xl)
             .size(32.dp)
             .clip(CircleShape)
             .background(Palette.card)
@@ -150,8 +151,8 @@ private fun Flow(
             .height(24.dp)
             .clip(CircleShape)
             .background(Palette.accent.opacity(Emphasis.subtle))
-            .padding(horizontal = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(horizontal = Spacing.s),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -199,12 +200,12 @@ private fun WalletCard(
                     if (isSource) EntryModel.Field.wallet else EntryModel.Field.toWallet,
                 )
             }.padding(
-                start = 16.dp,
-                end = 12.dp,
-                top = 12.dp,
-                bottom = 12.dp,
+                start = Spacing.l,
+                end = Spacing.m,
+                top = Spacing.m,
+                bottom = Spacing.m,
             ),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         CardIcon(icon = icon)
@@ -265,7 +266,7 @@ private fun RowScope.CardInfo(
 ) {
     Column(
         modifier = Modifier.weight(1f),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         RoleTag(
             title = title,
@@ -294,7 +295,7 @@ private fun CardBalances(
 ) {
     Column(
         horizontalAlignment = Alignment.End,
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {
         val color = if (isOver) Palette.rose else Palette.subtext
 
@@ -327,7 +328,7 @@ private fun RoleTag(
     Box(
         modifier = modifier
             .height(20.dp)
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = Spacing.s),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -347,7 +348,7 @@ private fun BalanceText(
     color: Color,
 ) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         FittedText(

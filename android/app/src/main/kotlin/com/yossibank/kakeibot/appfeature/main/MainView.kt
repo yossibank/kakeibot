@@ -22,6 +22,7 @@ import com.yossibank.kakeibot.core.concepts.notification.PlannedNotification
 import com.yossibank.kakeibot.designsystem.components.modal.SheetLayer
 import com.yossibank.kakeibot.designsystem.components.navigation.FloatingTabBar
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.featuremodels.screens.main.MainModel
 import com.yossibank.kakeibot.featuremodels.shared.model.ForegroundReturn
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
@@ -129,9 +130,9 @@ private fun MainLayers(
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
                 .padding(
-                    start = 16.dp,
-                    end = 16.dp,
-                    bottom = FloatingTabBar.clearance + 12.dp,
+                    start = Spacing.l,
+                    end = Spacing.l,
+                    bottom = FloatingTabBar.clearance + Spacing.m,
                 ),
         )
 

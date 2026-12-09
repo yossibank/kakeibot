@@ -36,6 +36,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.radius
 import com.yossibank.kakeibot.designsystem.theme.textFont
@@ -52,8 +53,8 @@ internal fun CategoryGrid(
     LazyVerticalGrid(
         columns = GridCells.Fixed(4),
         modifier = modifier.fillMaxSize(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         items(
             items = model.output.categories,
@@ -77,7 +78,7 @@ internal fun WalletList(
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         items(
             items = model.output.wallets,
@@ -91,10 +92,10 @@ internal fun WalletList(
                     .choice(isSelected = isSelected)
                     .clickable { onSelect(wallet) }
                     .padding(
-                        horizontal = 12.dp,
-                        vertical = 8.dp,
+                        horizontal = Spacing.m,
+                        vertical = Spacing.s,
                     ),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.m),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconTile(
@@ -138,10 +139,10 @@ internal fun ChoiceCell(
             .choice(isSelected = isSelected)
             .clickable(onClick = onSelect)
             .padding(
-                horizontal = 4.dp,
-                vertical = 8.dp,
+                horizontal = Spacing.xs,
+                vertical = Spacing.s,
             ),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         IconTile(

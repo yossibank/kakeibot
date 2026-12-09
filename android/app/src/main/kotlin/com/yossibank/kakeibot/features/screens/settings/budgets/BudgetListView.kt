@@ -26,6 +26,7 @@ import com.yossibank.kakeibot.core.concepts.date.LocalDate
 import com.yossibank.kakeibot.designsystem.components.surface.card
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.budgets.BudgetListModel
 import com.yossibank.kakeibot.featuremodels.shared.model.ScreenParts
@@ -113,7 +114,7 @@ private fun BudgetContent(
 ) {
     Column(
         modifier = modifier.padding(bottom = 96.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
         BudgetTotalCard(
             model = model,
@@ -181,10 +182,10 @@ private fun BudgetNotices(
         modifier = modifier
             .navigationBarsPadding()
             .padding(
-                horizontal = 16.dp,
-                vertical = 8.dp,
+                horizontal = Spacing.l,
+                vertical = Spacing.s,
             ),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         cleared.current?.let { current ->
             SettingsUndoNotice(
@@ -213,7 +214,7 @@ private fun BudgetNotices(
                     .fillMaxWidth()
                     .card()
                     .clickable(onClick = model.state.notices.error::clear)
-                    .padding(12.dp),
+                    .padding(Spacing.m),
                 color = Palette.rose,
                 style = textFont(style = FontTextStyle.caption),
             )
@@ -227,7 +228,7 @@ private fun Section(
     note: String,
     content: @Composable () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             SettingsNote(
                 text = title,
@@ -236,7 +237,7 @@ private fun Section(
 
             Text(
                 text = note,
-                modifier = Modifier.padding(end = 8.dp),
+                modifier = Modifier.padding(end = Spacing.s),
                 color = Palette.subtext,
                 style = textFont(style = FontTextStyle.caption2),
             )
@@ -255,7 +256,7 @@ private fun RowsCard(
         modifier = Modifier
             .fillMaxWidth()
             .card()
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = Spacing.l),
     ) {
         categories.forEachIndexed { index, category ->
             if (index > 0) {

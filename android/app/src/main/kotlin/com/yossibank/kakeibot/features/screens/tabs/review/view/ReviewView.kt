@@ -30,6 +30,7 @@ import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Metrics
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.tabs.review.model.ReviewModel
@@ -111,8 +112,8 @@ private fun TotalsCard(model: ReviewModel) {
             .fillMaxWidth()
             .card()
             .padding(
-                horizontal = 8.dp,
-                vertical = 12.dp,
+                horizontal = Spacing.s,
+                vertical = Spacing.m,
             ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -136,7 +137,7 @@ private fun TotalsCard(model: ReviewModel) {
 
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
@@ -164,7 +165,7 @@ private fun Total(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -192,8 +193,8 @@ private fun BreakdownCard(model: ReviewModel) {
         modifier = Modifier
             .fillMaxWidth()
             .card()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(Spacing.l),
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         BreakdownHeader(
@@ -215,7 +216,7 @@ private fun BreakdownCard(model: ReviewModel) {
         } else if (rows.isEmpty()) {
             Text(
                 text = "この期間の記録はまだありません",
-                modifier = Modifier.padding(vertical = 8.dp),
+                modifier = Modifier.padding(vertical = Spacing.s),
                 color = Palette.subtext,
                 style = textFont(style = FontTextStyle.subheadline),
             )
@@ -305,7 +306,7 @@ private fun CategoryRow(row: ReviewModel.Row) {
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = Metrics.rowMinHeight),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconTile(

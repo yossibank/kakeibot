@@ -24,6 +24,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.radius
 import com.yossibank.kakeibot.designsystem.theme.textFont
@@ -111,7 +112,7 @@ fun TagCard(
             modifier = Modifier.padding(
                 start = size.padding,
                 end = size.padding,
-                top = 4.dp,
+                top = Spacing.xs,
             ),
             color = style.foreground,
             style = textFont(size = size.font),

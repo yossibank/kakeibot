@@ -27,6 +27,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringEditModel
@@ -37,7 +38,7 @@ import com.yossibank.kakeibot.features.shared.settingsparts.input.RoundIconButto
 @Composable
 internal fun EditActions(model: RecurringEditModel) {
     if (model.flow.output.isEditing) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             HideButton(
                 isHidden = model.flow.output.isHidden,
                 onSelect = { model.flow.perform { it.toggleHidden() } },
@@ -86,8 +87,8 @@ internal fun DeniedBanner(onOpen: () -> Unit) {
             .fillMaxWidth()
             .card()
             .clickable(onClick = onOpen)
-            .padding(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(Spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(

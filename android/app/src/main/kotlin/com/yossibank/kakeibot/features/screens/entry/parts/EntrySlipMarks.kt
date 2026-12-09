@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
 
@@ -56,9 +57,9 @@ fun EntrySlipActiveRow(
                 .weight(1f)
                 .padding(
                     start = 13.dp,
-                    end = 12.dp,
+                    end = Spacing.m,
                 ),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             content()

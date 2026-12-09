@@ -46,6 +46,7 @@ import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Haptic
 import com.yossibank.kakeibot.designsystem.theme.HapticEffect
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
 
@@ -80,7 +81,7 @@ fun EntryMemoText(
         Text(
             text = shown,
             modifier = Modifier
-                .padding(start = 8.dp)
+                .padding(start = Spacing.s)
                 .animateContentSize()
                 .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                 .fade(
@@ -131,7 +132,7 @@ private fun BoxScope.ToggleMark(angle: Float) {
             .size(
                 width = toggleWidth,
                 height = 16.dp,
-            ).padding(4.dp)
+            ).padding(Spacing.xs)
             .rotate(angle),
         tint = Palette.accent,
     )

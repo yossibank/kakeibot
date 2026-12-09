@@ -32,6 +32,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.radius
@@ -53,11 +54,11 @@ fun EntryRecentRow(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         Text(
             text = if (model.state.fields.form.type == Entry.Kind.transfer) "最近の振替" else "よく使う",
-            modifier = Modifier.padding(horizontal = 4.dp),
+            modifier = Modifier.padding(horizontal = Spacing.xs),
             color = Palette.subtext,
             style = textFont(
                 size = FontSize.caption,
@@ -67,7 +68,7 @@ fun EntryRecentRow(
 
         Row(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         ) {
             if (model.state.fields.form.type == Entry.Kind.transfer) {
                 model.output.recentTransfers.forEach { transfer ->
@@ -176,10 +177,10 @@ private fun RecentCard(
                 shape = shape,
             ).clickable(onClick = onUse)
             .padding(
-                start = 8.dp,
-                end = 12.dp,
+                start = Spacing.s,
+                end = Spacing.m,
             ),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconTile(
@@ -187,7 +188,7 @@ private fun RecentCard(
             size = 32.dp,
         )
 
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
             RecentCardTitle(
                 title = title,
                 isPinned = isPinned,
@@ -215,7 +216,7 @@ private fun RecentCardTitle(
     isPinned: Boolean,
 ) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (isPinned) {

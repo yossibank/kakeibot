@@ -28,6 +28,7 @@ import com.yossibank.kakeibot.designsystem.components.modal.BottomDrawer
 import com.yossibank.kakeibot.designsystem.components.surface.card
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringEditModel
 import com.yossibank.kakeibot.featuremodels.screens.settings.recurring.RecurringPanel
@@ -149,7 +150,7 @@ private fun RecurringEditContent(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
         if (!model.flow.output.isEditing) {
             SegmentSwitch(
@@ -208,7 +209,7 @@ private fun NameField(model: RecurringEditModel) {
         modifier = Modifier
             .fillMaxWidth()
             .card()
-            .padding(16.dp),
+            .padding(Spacing.l),
     )
 }
 
