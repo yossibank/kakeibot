@@ -76,6 +76,7 @@
 | `themeStyle(_:)` | 文字と見た目を下の画面に渡す modifier。落とす字体を読み込み、済むまでは明朝かゴシックを渡す | `DesignSystem/Theme/` |
 | `ThemeFontLoader` | iOS が配るフォントを落とす口。字体ごとに、まだ・読み込み中・済みを持つ | `DesignSystem/Theme/` |
 | `Spacing` | 余白と間隔の目盛り（iOS だけ）。0・1 と、1 か所だけの値は数字で書く | `DesignSystem/Theme/` |
+| `Palette.signed` | 金額の色。マイナスなら `rose`、ほかは渡した色を返す | `DesignSystem/Theme/`・`designsystem/theme/` |
 
 `Loadable` の値は、監視の中で次のように移る。
 

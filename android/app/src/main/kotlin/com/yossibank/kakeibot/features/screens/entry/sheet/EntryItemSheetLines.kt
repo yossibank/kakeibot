@@ -220,7 +220,10 @@ private fun ItemName(
     ) {
         FittedText(
             text = item.trimmedName,
-            color = if (item.amount < 0) Palette.rose else Palette.text,
+            color = Palette.signed(
+                amount = item.amount.toLong(),
+                otherwise = Palette.text,
+            ),
             style = textFont(size = FontSize.small),
         )
 
