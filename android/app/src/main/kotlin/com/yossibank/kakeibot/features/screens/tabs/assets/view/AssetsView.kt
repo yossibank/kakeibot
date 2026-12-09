@@ -96,7 +96,7 @@ private fun TotalCard(model: AssetsModel) {
                 size = FontSize.largeTitle,
                 weight = FontWeight.Bold,
             ),
-            color = Palette.accentStrong,
+            color = Palette.signed(amount = model.output.total),
         )
 
         FittedText(
@@ -121,7 +121,10 @@ private fun TotalCard(model: AssetsModel) {
                     size = FontSize.body,
                     weight = FontWeight.SemiBold,
                 ),
-                color = if (model.output.netWorth < 0) Palette.rose else Palette.text,
+                color = Palette.signed(
+                    amount = model.output.netWorth,
+                    otherwise = Palette.text,
+                ),
             )
         }
     }
@@ -189,7 +192,10 @@ private fun WalletRow(row: AssetsModel.Row) {
         AmountText(
             amount = row.balance.clamped,
             style = displayFont(size = FontSize.body),
-            color = if (row.balance < 0) Palette.rose else Palette.text,
+            color = Palette.signed(
+                amount = row.balance,
+                otherwise = Palette.text,
+            ),
         )
     }
 }

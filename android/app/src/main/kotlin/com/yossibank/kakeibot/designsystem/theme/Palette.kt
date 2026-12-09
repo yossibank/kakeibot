@@ -144,6 +144,13 @@ object Palette {
             end = Offset.Infinite,
         )
 
+    @Composable
+    @ReadOnlyComposable
+    fun signed(
+        amount: Long,
+        otherwise: Color = accentStrong,
+    ): Color = if (amount < 0) rose else otherwise
+
     fun background(of: ThemePalette): Brush = Brush.verticalGradient(
         colors = listOf(
             colorOf(rgb = of.backgroundTop),
