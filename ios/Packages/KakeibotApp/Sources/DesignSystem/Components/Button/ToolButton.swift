@@ -30,7 +30,7 @@ public struct ToolButton: View {
 }
 
 #Preview {
-    HStack(spacing: 16) {
+    HStack(spacing: Spacing.l) {
         ToolButton(systemImage: "plus") {}
         ToolButton(systemImage: "pencil") {}
     }

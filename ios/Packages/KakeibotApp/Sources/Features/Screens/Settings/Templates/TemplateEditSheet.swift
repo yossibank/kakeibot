@@ -87,7 +87,7 @@ extension TemplateEditSheet {
     func drawerBody(_ panel: Panel) -> some View {
         switch panel {
         case .amount:
-            VStack(spacing: 12) {
+            VStack(spacing: Spacing.m) {
                 Keypad(calculator: model.state.submodels.calculator) {
                     closePanel()
                 } onKey: { key in
@@ -97,7 +97,7 @@ extension TemplateEditSheet {
 
         case .tag:
             tagChooser
-                .padding(.bottom, 8)
+                .padding(.bottom, Spacing.s)
 
         case .memo:
             EmptyView()

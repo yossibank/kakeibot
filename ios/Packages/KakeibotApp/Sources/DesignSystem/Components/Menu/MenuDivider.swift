@@ -7,6 +7,6 @@ public struct MenuDivider: View {
         Rectangle()
             .fill(Palette.accent.opacity(.soft))
             .frame(height: 0.5)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Spacing.m)
     }
 }

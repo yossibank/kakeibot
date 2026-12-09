@@ -30,7 +30,7 @@ extension WhatsNewOutlookScene {
 
 private extension WhatsNewOutlookScene {
     var block: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Label("今月これから", systemImage: "calendar")
                 .textFont(size: .micro, weight: .semibold)
                 .foregroundStyle(Palette.subtext)
@@ -47,7 +47,7 @@ private extension WhatsNewOutlookScene {
                 .textFont(size: .micro, weight: .semibold)
                 .foregroundStyle(Palette.subtext)
 
-            HStack(spacing: 2) {
+            HStack(spacing: Spacing.xxs) {
                 Spacer(minLength: 2)
 
                 AmountText(
@@ -64,9 +64,9 @@ private extension WhatsNewOutlookScene {
             }
         }
         .monospacedDigit()
-        .padding(8)
+        .padding(Spacing.s)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     func totalRow(
@@ -74,7 +74,7 @@ private extension WhatsNewOutlookScene {
         amount: Int,
         color: Color
     ) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Text(label)
                 .foregroundStyle(Palette.subtext)
 

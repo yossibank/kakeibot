@@ -92,7 +92,7 @@ private extension RewardRuleEditSheet {
                 field: .name
             )
 
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Spacing.s) {
                 SettingsFormCard {
                     SettingsFormSection("金額") {
                         SettingsAmountButton(
@@ -179,7 +179,7 @@ private extension RewardRuleEditSheet {
         SettingsDrawer("金額", showsDone: false) {
             closePanel()
         } content: {
-            VStack(spacing: 12) {
+            VStack(spacing: Spacing.m) {
                 Keypad(calculator: model.state.submodels.calculator) {
                     closePanel()
                 } onKey: { key in

@@ -10,23 +10,23 @@ struct EntryDeletionBanner: View {
     let onUndo: () -> Void
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             NoticeBadge(systemImage: "trash", tone: .error)
 
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     subject
 
                     amountAndPredicate
                 }
 
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
                     subject
 
                     amountAndPredicate
                 }
 
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
                     subject
 
                     amount
@@ -42,9 +42,9 @@ struct EntryDeletionBanner: View {
 
             undoButton
         }
-        .padding(.leading, 12)
-        .padding(.trailing, 8)
-        .padding(.vertical, 8)
+        .padding(.leading, Spacing.m)
+        .padding(.trailing, Spacing.s)
+        .padding(.vertical, Spacing.s)
         .frame(minHeight: 54)
         .overlay(alignment: .bottom) {
             timeLine
@@ -84,7 +84,7 @@ private extension EntryDeletionBanner {
     }
 
     var amountAndPredicate: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             amount
 
             predicate
@@ -97,7 +97,7 @@ private extension EntryDeletionBanner {
                 .textFont(.caption, weight: .semibold)
                 .lineLimit(1)
                 .fixedSize()
-                .padding(.horizontal, 16)
+                .padding(.horizontal, Spacing.l)
                 .frame(height: 34)
                 .goldBackground()
         }
@@ -110,6 +110,6 @@ private extension EntryDeletionBanner {
             .frame(height: 2)
             .scaleEffect(x: layout.remaining, anchor: .leading)
             .padding(.horizontal, 28)
-            .padding(.bottom, 4)
+            .padding(.bottom, Spacing.xs)
     }
 }

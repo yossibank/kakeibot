@@ -38,7 +38,7 @@ extension EntrySheet {
                         voice.clearNotice()
                     }
                 }
-                .padding(.horizontal, 20)
+                .padding(.horizontal, Spacing.xl)
                 .padding(.bottom, bottom)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }

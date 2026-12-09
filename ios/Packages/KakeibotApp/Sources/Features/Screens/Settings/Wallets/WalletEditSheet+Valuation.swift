@@ -21,7 +21,7 @@ extension WalletEditSheet {
     }
 
     var valuationField: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             SettingsRowList(items: valuationItems) { panel in
                 open(panel)
             }
@@ -35,9 +35,9 @@ extension WalletEditSheet {
     }
 
     var valuationHistory: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             SettingsSectionTitle("これまでの評価額")
-                .padding(.top, 12)
+                .padding(.top, Spacing.m)
 
             ForEach(model.input.valuations) { valuation in
                 SwipeRow(
@@ -73,7 +73,7 @@ extension WalletEditSheet {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.l)
         .frame(height: 48)
         .card(cornerRadius: 16)
     }

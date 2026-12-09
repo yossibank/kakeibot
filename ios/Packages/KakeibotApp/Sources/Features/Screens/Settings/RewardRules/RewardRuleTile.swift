@@ -14,7 +14,7 @@ struct RewardRuleTile: View {
     var body: some View {
         let opacity: Double = isHidden ? 0.6 : 1
 
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             HStack(alignment: .top) {
                 IconBadge(icon, size: 46)
 
@@ -33,7 +33,7 @@ struct RewardRuleTile: View {
 
             Spacer(minLength: 0)
 
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
                 Text("達成で")
                     .textFont(.caption2)
                     .foregroundStyle(Palette.subtext)
@@ -48,7 +48,7 @@ struct RewardRuleTile: View {
                 .minimumScaleFactor(0.5)
             }
         }
-        .padding(16)
+        .padding(Spacing.l)
         .frame(
             maxWidth: .infinity,
             maxHeight: .infinity,
@@ -75,12 +75,12 @@ private extension RewardRuleTile {
     }
 
     func totalBadge(_ total: RewardRuleList.Total) -> some View {
-        VStack(alignment: .trailing, spacing: 4) {
+        VStack(alignment: .trailing, spacing: Spacing.xs) {
             Text("これまで \(total.count) 回")
                 .textFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.accent)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
+                .padding(.horizontal, Spacing.s)
+                .padding(.vertical, Spacing.xs)
                 .background(Palette.lit.opacity(.subtle), in: .capsule)
 
             Text("計 \(Yen.text(total.amount))")

@@ -5,7 +5,7 @@ import SwiftUI
 
 extension SettingsMenuSheet {
     var sampleSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             sectionTitle("開発")
 
             Button {
@@ -15,7 +15,7 @@ extension SettingsMenuSheet {
             }
             .buttonStyle(.plain)
             .disabled(sample.state.task.isRunning)
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .card()
             .confirmationDialog(
                 "4 か月分の記録・予算・テンプレート・固定費を足します",
@@ -38,7 +38,7 @@ extension SettingsMenuSheet {
                 Text(message)
                     .textFont(.footnote)
                     .foregroundStyle(Palette.subtext)
-                    .padding(.leading, 8)
+                    .padding(.leading, Spacing.s)
             }
         }
     }

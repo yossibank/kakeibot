@@ -11,7 +11,7 @@ struct WhatsNewScene: View {
         FeatureArtCanvas(width: Self.size, height: Self.size) {
             content
         }
-        .padding(2)
+        .padding(Spacing.xxs)
         .background(Palette.faint, in: .rect(cornerRadius: corner.radius(12)))
         .overlay {
             RoundedRectangle(cornerRadius: corner.radius(12))
@@ -89,7 +89,7 @@ extension View {
             EntryReceiptShape(tooth: 6, hasTopEdge: true, hasBottomEdge: false)
                 .stroke(Palette.paperEdge, lineWidth: 1)
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     func whatsNewTapped() -> some View {

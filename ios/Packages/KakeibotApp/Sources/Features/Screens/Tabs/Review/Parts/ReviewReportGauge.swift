@@ -73,7 +73,7 @@ private extension ReviewReportGauge {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
         }
-        .padding(.horizontal, 24)
+        .padding(.horizontal, Spacing.xxl)
         .frame(maxHeight: .infinity, alignment: .bottom)
     }
 
@@ -96,7 +96,7 @@ private extension ReviewReportGauge {
                 .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
         }
-        .padding(.horizontal, 20)
+        .padding(.horizontal, Spacing.xl)
     }
 }
 

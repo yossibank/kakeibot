@@ -12,8 +12,8 @@ struct FeatureArtMiniHome: View {
 
 private extension FeatureArtMiniHome {
     var screen: some View {
-        VStack(spacing: 12) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+        VStack(spacing: Spacing.m) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 Text("11月")
                     .displayFont(.body)
                     .tracking(3)
@@ -43,16 +43,16 @@ private extension FeatureArtMiniHome {
 
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 12)
-        .padding(.top, 8)
+        .padding(.horizontal, Spacing.m)
+        .padding(.top, Spacing.s)
     }
 
     var dialCard: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             ZStack(alignment: .bottom) {
                 HalfDial(progress: 0.62)
 
-                VStack(spacing: 2) {
+                VStack(spacing: Spacing.xxs) {
                     Text("今月あといくら")
                         .textFont(size: .caption)
                         .tracking(4)
@@ -77,23 +77,23 @@ private extension FeatureArtMiniHome {
                 summary("今日の支出", amount: FeatureArtSample.todayExpense)
                 summary("今月の支出", amount: FeatureArtSample.monthExpense)
             }
-            .padding(.top, 4)
+            .padding(.top, Spacing.xs)
         }
-        .padding(.vertical, 16)
-        .padding(.horizontal, 12)
+        .padding(.vertical, Spacing.l)
+        .padding(.horizontal, Spacing.m)
         .frame(maxWidth: .infinity)
         .card()
     }
 
     var recentCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             Text("最近の記録")
                 .textFont(.caption)
                 .tracking(3)
                 .foregroundStyle(Palette.accent)
 
             ForEach(FeatureArtSample.items, id: \.self) { item in
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.s) {
                     Circle()
                         .fill(Palette.lit.opacity(.subtle))
                         .frame(width: 26, height: 26)
@@ -112,7 +112,7 @@ private extension FeatureArtMiniHome {
                 }
             }
         }
-        .padding(16)
+        .padding(Spacing.l)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
     }
@@ -121,7 +121,7 @@ private extension FeatureArtMiniHome {
         _ title: String,
         amount: Int
     ) -> some View {
-        VStack(spacing: 2) {
+        VStack(spacing: Spacing.xxs) {
             Text(title)
                 .textFont(size: .caption)
                 .foregroundStyle(Palette.subtext)

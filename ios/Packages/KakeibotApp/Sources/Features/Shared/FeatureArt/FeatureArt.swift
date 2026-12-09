@@ -12,8 +12,8 @@ struct FeatureArt: View {
         FeatureArtCanvas(width: Self.width, height: Self.height) {
             content
         }
-        .padding(.vertical, 12)
-        .padding(.horizontal, 8)
+        .padding(.vertical, Spacing.m)
+        .padding(.horizontal, Spacing.s)
         .background(Palette.faint, in: .rect(cornerRadius: corner.radius(16)))
         .overlay {
             RoundedRectangle(cornerRadius: corner.radius(16))
@@ -52,14 +52,14 @@ private extension FeatureArt {
     }
 
     var receipt: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             FeatureArtReceipt(showsViewfinder: true)
                 .rotationEffect(.degrees(-4))
-                .padding(12)
+                .padding(Spacing.m)
 
             arrow
 
-            VStack(spacing: 8) {
+            VStack(spacing: Spacing.s) {
                 FeatureArtSlip()
 
                 EntryItemButton(
@@ -74,10 +74,10 @@ private extension FeatureArt {
     }
 
     var sync: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: Spacing.l) {
             phone("いまの iPhone")
 
-            VStack(spacing: 4) {
+            VStack(spacing: Spacing.xs) {
                 Image(systemName: "checkmark.icloud")
                     .font(.system(size: 26, weight: .light))
                     .foregroundStyle(Palette.accent)
@@ -96,10 +96,10 @@ private extension FeatureArt {
     }
 
     var share: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             member("自分", systemImage: "person.fill")
 
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Spacing.s) {
                 HStack {
                     Text("家族の財布")
                         .textFont(size: .caption, weight: .semibold)
@@ -114,13 +114,13 @@ private extension FeatureArt {
 
                 AmountText(32400, font: .size(.headline, weight: .bold), color: Palette.text)
 
-                VStack(spacing: 4) {
+                VStack(spacing: Spacing.xs) {
                     sharedRow("自", title: "スーパー", amount: 2180)
                     sharedRow("家", title: "ドラッグストア", amount: 1340)
                     sharedRow("自", title: "電気代", amount: 6820)
                 }
             }
-            .padding(12)
+            .padding(Spacing.m)
             .frame(width: 168)
             .card(cornerRadius: 12)
 
@@ -129,9 +129,9 @@ private extension FeatureArt {
     }
 
     var theme: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: Spacing.m) {
             ForEach(Self.themeSamples, id: \.self) { preset in
-                VStack(spacing: 4) {
+                VStack(spacing: Spacing.xs) {
                     ThemePreview(palette: preset.palette)
                         .frame(width: Self.themeWidth)
 
@@ -141,8 +141,8 @@ private extension FeatureArt {
                 }
             }
 
-            VStack(spacing: 4) {
-                VStack(spacing: 4) {
+            VStack(spacing: Spacing.xs) {
+                VStack(spacing: Spacing.xs) {
                     Image(systemName: "paintpalette")
                         .font(.system(size: 20, weight: .light))
 
@@ -165,7 +165,7 @@ private extension FeatureArt {
     }
 
     var fonts: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             ForEach(Self.fontSamples, id: \.self) { sample in
                 HStack(alignment: .firstTextBaseline) {
                     Text(sample.title)
@@ -181,8 +181,8 @@ private extension FeatureArt {
 
                     Spacer(minLength: 0)
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 4)
+                .padding(.horizontal, Spacing.m)
+                .padding(.vertical, Spacing.xs)
                 .background(Palette.card, in: .rect(cornerRadius: 8))
             }
         }
@@ -195,7 +195,7 @@ private extension FeatureArt {
     }
 
     func phone(_ title: String) -> some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             FeatureArtPhone {
                 FeatureArtMiniHome()
             }
@@ -210,7 +210,7 @@ private extension FeatureArt {
         _ title: String,
         systemImage: String
     ) -> some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             Image(systemName: systemImage)
                 .font(.system(size: 18))
                 .foregroundStyle(Palette.accent)
@@ -232,7 +232,7 @@ private extension FeatureArt {
         title: String,
         amount: Int
     ) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Text(initial)
                 .font(.display(size: 7, weight: .bold, in: themeStyle.textFont))
                 .foregroundStyle(Palette.backgroundTop)

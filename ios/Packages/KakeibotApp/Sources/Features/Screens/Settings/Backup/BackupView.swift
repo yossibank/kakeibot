@@ -20,7 +20,7 @@ public struct BackupView: View {
         }
         .padding(.horizontal, SettingsSpacing.side)
         .padding(.top, SettingsSpacing.top)
-        .padding(.bottom, 8)
+        .padding(.bottom, Spacing.s)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .errorBanner(model.state.notices.error)
         .backdrop()
@@ -79,19 +79,19 @@ private extension BackupView {
                     Label(message, systemImage: "checkmark.circle")
                         .textFont(.footnote)
                         .foregroundStyle(Palette.accent)
-                        .padding(.leading, 8)
+                        .padding(.leading, Spacing.s)
                         .transition(.opacity)
                 }
             }
             .disabled(model.state.task.isRunning)
             .buttonStyle(.plain)
-            .padding(.vertical, 8)
+            .padding(.vertical, Spacing.s)
         }
         .scrollIndicators(.hidden)
     }
 
     var saveSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             SettingsSectionTitle("残す")
 
             VStack(spacing: 0) {
@@ -115,13 +115,13 @@ private extension BackupView {
                     exportFile(.csv)
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .card()
         }
     }
 
     var restoreSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             SettingsSectionTitle("戻す")
 
             VStack(spacing: 0) {
@@ -149,7 +149,7 @@ private extension BackupView {
             }
             .disabled(model.input.isSyncActive)
             .opacity(restoreOpacity)
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .card()
 
             SettingsNote(
@@ -174,13 +174,13 @@ private extension BackupView {
             model.press(row)
             action()
         } label: {
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 Image(systemName: systemImage)
                     .sansFont(.body, weight: .light)
                     .foregroundStyle(Palette.accent)
                     .frame(width: 22)
 
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(title)
                         .textFont(.subheadline)
                         .foregroundStyle(Palette.text)

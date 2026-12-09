@@ -28,11 +28,11 @@ struct WalletRowCard<Leading: View>: View {
     }
 
     var body: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: Spacing.l) {
             icon
 
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                HStack(spacing: Spacing.xs) {
                     Text(name)
                         .textFont(.subheadline)
                         .foregroundStyle(Palette.text)
@@ -51,7 +51,7 @@ struct WalletRowCard<Leading: View>: View {
 
             Spacer(minLength: 8)
 
-            VStack(alignment: .trailing, spacing: 2) {
+            VStack(alignment: .trailing, spacing: Spacing.xxs) {
                 if let caption {
                     Text(caption)
                         .textFont(.caption2)
@@ -63,7 +63,7 @@ struct WalletRowCard<Leading: View>: View {
                     .minimumScaleFactor(0.5)
             }
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.l)
         .frame(height: Self.height)
         .card()
     }

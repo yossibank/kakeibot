@@ -11,7 +11,7 @@ struct EntryReceiptDiscountBadge: View {
             .lineLimit(1)
             .fixedSize()
             .foregroundStyle(Palette.stickerInk)
-            .padding(.horizontal, 4)
+            .padding(.horizontal, Spacing.xs)
             .padding(.vertical, 1)
             .background(Palette.sticker, in: .rect(cornerRadius: corner.radius(4)))
             .rotationEffect(.degrees(Self.tilt))

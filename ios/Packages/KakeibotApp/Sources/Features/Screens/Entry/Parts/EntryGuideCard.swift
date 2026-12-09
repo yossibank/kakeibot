@@ -16,12 +16,12 @@ struct EntryGuideCard: View {
                 .ignoresSafeArea()
                 .onTapGesture(perform: onClose)
 
-            VStack(spacing: 16) {
+            VStack(spacing: Spacing.l) {
                 SheetTitle(guide.title)
 
                 EntryReceiptRule(style: .dashed)
 
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.l) {
                     ForEach(guide.steps, id: \.title) { step in
                         stepRow(step)
                     }
@@ -36,7 +36,7 @@ struct EntryGuideCard: View {
 
                 PrimaryButton(guide.buttonTitle, action: onConfirm ?? onClose)
             }
-            .padding(.horizontal, 24)
+            .padding(.horizontal, Spacing.xxl)
             .padding(.top, 32)
             .padding(.bottom, 28)
             .frame(maxWidth: Self.maxWidth)
@@ -45,7 +45,7 @@ struct EntryGuideCard: View {
                     .fill(Palette.card)
                     .shadow(color: Palette.shadow.opacity(0.5), radius: 30, y: 14)
             }
-            .padding(.horizontal, 24)
+            .padding(.horizontal, Spacing.xxl)
             .scaleEffect(layout.scale)
         }
         .transition(.opacity)
@@ -81,10 +81,10 @@ private extension EntryGuideCard {
 
 private extension EntryGuideCard {
     func stepRow(_ step: Step) -> some View {
-        HStack(alignment: step.art == nil ? .top : .center, spacing: 12) {
+        HStack(alignment: step.art == nil ? .top : .center, spacing: Spacing.m) {
             stepMark(step)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(step.title)
                     .textFont(.subheadline, weight: .semibold)
                     .foregroundStyle(Palette.accentStrong)
@@ -103,7 +103,7 @@ private extension EntryGuideCard {
         return Button {
             hidesNext.wrappedValue.toggle()
         } label: {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 Image(systemName: symbol)
                     .foregroundStyle(Palette.accent)
 

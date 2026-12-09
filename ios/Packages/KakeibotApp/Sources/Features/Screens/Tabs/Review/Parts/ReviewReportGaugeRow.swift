@@ -19,7 +19,7 @@ struct ReviewReportGaugeRow<Detail: View>: View {
 
 private extension ReviewReportGaugeRow {
     func row(size: CGFloat) -> some View {
-        HStack(spacing: 16) {
+        HStack(spacing: Spacing.l) {
             if let pace {
                 ReviewReportGauge(
                     pace: pace,

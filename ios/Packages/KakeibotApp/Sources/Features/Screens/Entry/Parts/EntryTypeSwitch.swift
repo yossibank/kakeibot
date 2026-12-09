@@ -12,7 +12,7 @@ struct EntryTypeSwitch: View {
     @Namespace private var face
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             ForEach(Self.kinds, id: \.self) { kind in
                 key(kind)
             }
@@ -39,7 +39,7 @@ private extension EntryTypeSwitch {
             selection = kind
             layout.bounce += 1
         } label: {
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Image(systemName: symbol(of: kind))
                     .textFont(.caption2, weight: weight)
                     .keyframeAnimator(initialValue: 1.0, trigger: layout.bounce) { content, scale in
@@ -55,7 +55,7 @@ private extension EntryTypeSwitch {
                     .fixedSize()
             }
             .foregroundStyle(color)
-            .padding(.horizontal, 4)
+            .padding(.horizontal, Spacing.xs)
             .frame(maxWidth: 76)
             .frame(height: 34)
             .background {

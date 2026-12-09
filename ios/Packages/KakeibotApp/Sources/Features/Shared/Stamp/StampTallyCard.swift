@@ -8,7 +8,7 @@ struct StampTallyCard: View {
     let onOpen: (StampBook.Tally) -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             CardHeader("押したスタンプ")
 
             if tallies.isEmpty {
@@ -21,7 +21,7 @@ struct StampTallyCard: View {
                         Button {
                             onOpen(tally)
                         } label: {
-                            HStack(spacing: 8) {
+                            HStack(spacing: Spacing.s) {
                                 IconSeal(tally.icon, size: 28)
 
                                 Text("×\(tally.count)")
@@ -36,8 +36,8 @@ struct StampTallyCard: View {
                 }
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 16)
+        .padding(.horizontal, Spacing.l)
+        .padding(.bottom, Spacing.l)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
     }
@@ -45,6 +45,6 @@ struct StampTallyCard: View {
 
 private extension StampTallyCard {
     static let columns = [
-        GridItem(.adaptive(minimum: 72), spacing: 12, alignment: .leading)
+        GridItem(.adaptive(minimum: 72), spacing: Spacing.m, alignment: .leading)
     ]
 }

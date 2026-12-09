@@ -15,11 +15,11 @@ extension ReviewClosingView {
     var streakCard: some View {
         let streak = content.streak
 
-        return VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 8) {
+        return VStack(alignment: .leading, spacing: Spacing.m) {
+            HStack(spacing: Spacing.s) {
                 ReviewReportTitle(title: "記録のつづき")
 
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     Image(systemName: "flame.fill")
                         .sansFont(.micro, weight: .bold)
 
@@ -27,8 +27,8 @@ extension ReviewClosingView {
                         .textFont(.caption2, weight: .bold)
                 }
                 .foregroundStyle(Palette.cardBottom)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
+                .padding(.horizontal, Spacing.s)
+                .padding(.vertical, Spacing.xs)
                 .background(Palette.gold, in: Capsule())
                 .fixedSize()
             }
@@ -45,7 +45,7 @@ extension ReviewClosingView {
 
             streakTrio
         }
-        .padding(20)
+        .padding(Spacing.xl)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card(cornerRadius: 24)
     }
@@ -81,7 +81,7 @@ private extension ReviewClosingView {
                 title: "続けている"
             )
         }
-        .padding(.top, 12)
+        .padding(.top, Spacing.m)
         .overlay(alignment: .top) {
             Rectangle()
                 .fill(Palette.line)
@@ -92,7 +92,7 @@ private extension ReviewClosingView {
     var calendar: some View {
         let weekdays = Weekday.week(startingOn: content.weekStart)
 
-        return Grid(horizontalSpacing: 0, verticalSpacing: 4) {
+        return Grid(horizontalSpacing: 0, verticalSpacing: Spacing.xs) {
             GridRow {
                 ForEach(weekdays, id: \.self) { weekday in
                     Text(weekday.shortName)
@@ -118,7 +118,7 @@ private extension ReviewClosingView {
     }
 
     var legend: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             legendItem(.recorded, title: "記録した日")
             legendItem(.noSpend, title: "支出なしの日")
             legendItem(.empty, title: "記録なし")
@@ -180,7 +180,7 @@ private extension ReviewClosingView {
         _ mark: DayMark,
         title: String
     ) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             dayCircle(mark, size: 12) {
                 Color.clear
             }
@@ -199,13 +199,13 @@ private extension ReviewClosingView {
         unit: String,
         title: String
     ) -> some View {
-        VStack(spacing: 2) {
+        VStack(spacing: Spacing.xxs) {
             Image(systemName: systemImage)
                 .sansFont(.small, weight: .semibold)
                 .foregroundStyle(Palette.accent)
-                .padding(.bottom, 2)
+                .padding(.bottom, Spacing.xxs)
 
-            HStack(alignment: .firstTextBaseline, spacing: 2) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.xxs) {
                 Text(value)
                     .displayFont(.headline, weight: .bold)
                     .foregroundStyle(Palette.text)

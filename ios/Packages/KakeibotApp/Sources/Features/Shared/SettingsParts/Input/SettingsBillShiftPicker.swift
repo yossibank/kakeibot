@@ -10,10 +10,10 @@ struct SettingsBillShiftPicker: View {
     var body: some View {
         let titles = Recurring.billShiftTitles
 
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             SettingsSectionTitle("請求")
 
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 ForEach(titles.indices, id: \.self) { index in
                     SettingsChoice(titles[index], isSelected: shift == index) {
                         shift = index

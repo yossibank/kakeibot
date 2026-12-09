@@ -34,7 +34,7 @@ public extension View {
 }
 
 #Preview {
-    HStack(spacing: 16) {
+    HStack(spacing: Spacing.l) {
         EditBadge()
 
         EditBadge(size: 16)

@@ -11,7 +11,7 @@ struct AssetsRewardGoalCard: View {
     var onBuy: (() -> Void)?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             HStack(alignment: .firstTextBaseline) {
                 Text(name)
                     .textFont(.subheadline, weight: .semibold)
@@ -48,15 +48,15 @@ struct AssetsRewardGoalCard: View {
                         Text("買った")
                             .textFont(.caption, weight: .semibold)
                             .foregroundStyle(Palette.background)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 8)
+                            .padding(.horizontal, Spacing.l)
+                            .padding(.vertical, Spacing.s)
                             .background(Palette.accent, in: .capsule)
                     }
                     .buttonStyle(.plain)
                 }
             }
         }
-        .padding(16)
+        .padding(Spacing.l)
         .card()
     }
 }

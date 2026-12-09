@@ -55,8 +55,8 @@ extension SettingsIntroCard {
 
 private extension SettingsIntroCard {
     var card: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.l) {
+            HStack(spacing: Spacing.m) {
                 Image(systemName: systemImage)
                     .sansFont(.body, weight: .light)
                     .foregroundStyle(Palette.accent)
@@ -66,7 +66,7 @@ private extension SettingsIntroCard {
                             .stroke(Palette.outline, lineWidth: 0.8)
                     }
 
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(headline.0)
                     Text(headline.1)
                 }
@@ -91,20 +91,20 @@ private extension SettingsIntroCard {
             if !notes.isEmpty {
                 Hairline()
 
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: Spacing.m) {
                     ForEach(notes) { note in
                         row(note)
                     }
                 }
             }
         }
-        .padding(16)
+        .padding(Spacing.l)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
     }
 
     func row(_ note: Note) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             Image(systemName: note.systemImage)
                 .sansFont(.caption, weight: .medium)
                 .foregroundStyle(Palette.accent)

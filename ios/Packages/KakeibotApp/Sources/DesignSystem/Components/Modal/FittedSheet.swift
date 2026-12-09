@@ -18,9 +18,9 @@ public struct FittedSheet<Content: View>: View {
     public var body: some View {
         ScrollView {
             content
-                .padding(.horizontal, 20)
+                .padding(.horizontal, Spacing.xl)
                 .padding(.top, 28)
-                .padding(.bottom, 12)
+                .padding(.bottom, Spacing.m)
                 .onGeometryChange(for: CGFloat.self) { proxy in
                     proxy.size.height
                 } action: { height in

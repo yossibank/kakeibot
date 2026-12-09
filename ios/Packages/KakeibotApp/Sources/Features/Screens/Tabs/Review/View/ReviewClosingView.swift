@@ -14,7 +14,7 @@ struct ReviewClosingView: View {
     let onOpenWhy: (ReviewClosing.CompareRow, ReviewCompare.Why) -> Void
 
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             resultCard
 
             if let summary = notes.summary {
@@ -58,7 +58,7 @@ private extension ReviewClosingView {
     var resultCard: some View {
         let limitName = content.pace?.limitName(unit: unit) ?? ""
 
-        return VStack(alignment: .leading, spacing: 16) {
+        return VStack(alignment: .leading, spacing: Spacing.l) {
             ReviewReportTitle(title: "\(name)の結果")
 
             ReviewReportGaugeRow(pace: content.pace, limitName: limitName, showsMarker: false) {
@@ -71,8 +71,8 @@ private extension ReviewClosingView {
     }
 
     var resultVerdict: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            VStack(alignment: .leading, spacing: Spacing.s) {
                 Text(verdictText)
                     .displayFont(.title, weight: .bold)
                     .foregroundStyle(Palette.gold)
@@ -150,7 +150,7 @@ private extension ReviewClosingView {
     func summaryCard(_ summary: String) -> some View {
         let sparkle = Text(Image(systemName: "sparkles"))
 
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: Spacing.m) {
             ReviewReportTitle(title: "AI のひとこと")
 
             Text(summary)
@@ -164,7 +164,7 @@ private extension ReviewClosingView {
                 .foregroundStyle(Palette.accent)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(20)
+        .padding(Spacing.xl)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card(cornerRadius: 24)
     }

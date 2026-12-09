@@ -54,7 +54,7 @@ private extension QuickRecordWidgetView {
     func layout(_ metrics: Metrics) -> some View {
         content(metrics)
             .frame(maxHeight: .infinity, alignment: .top)
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .padding(.top, metrics.top)
             .padding(.bottom, metrics.bottom)
     }
@@ -92,7 +92,7 @@ private extension QuickRecordWidgetView {
     @ViewBuilder
     func header(of summary: QuickRecordWidgetSummary) -> some View {
         if let recorded = summary.recorded(at: entry.date) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 NoticeBadge(systemImage: "checkmark", size: Self.badgeSize)
 
                 Text("\(recorded.name) \(Yen.text(recorded.amount)) を記録しました")
@@ -113,12 +113,12 @@ private extension QuickRecordWidgetView {
                 }
                 .buttonStyle(.plain)
             }
-            .padding(.leading, 4)
-            .padding(.trailing, 2)
-            .padding(.vertical, 2)
+            .padding(.leading, Spacing.xs)
+            .padding(.trailing, Spacing.xxs)
+            .padding(.vertical, Spacing.xxs)
             .noticeCapsule()
         } else {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 Text("すぐ記録")
                     .textFont(size: .caption)
                     .tracking(1)
@@ -147,7 +147,7 @@ private extension QuickRecordWidgetView {
         let visible = summary.tiles.prefix(count)
         let tiles = Array(visible)
 
-        return Grid(horizontalSpacing: 8, verticalSpacing: metrics.gridSpacing) {
+        return Grid(horizontalSpacing: Spacing.s, verticalSpacing: metrics.gridSpacing) {
             gridRow(0, of: tiles, padding: metrics.tilePadding)
 
             gridRow(1, of: tiles, padding: metrics.tilePadding)
@@ -242,7 +242,7 @@ private extension QuickRecordWidgetView {
     }
 
     func recordRow(_ record: QuickRecordWidgetSummary.Record) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             IconTile(record.icon, size: Self.recordIconSize)
 
             VStack(alignment: .leading, spacing: 1) {

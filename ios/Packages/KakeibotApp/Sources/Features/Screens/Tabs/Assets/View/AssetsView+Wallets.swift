@@ -18,7 +18,7 @@ extension AssetsView {
                     .textFont(.footnote)
                     .foregroundStyle(Palette.subtext)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.bottom, 8)
+                    .padding(.bottom, Spacing.s)
             } else {
                 AmountText(
                     sections.total,
@@ -27,7 +27,7 @@ extension AssetsView {
                 )
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
-                .padding(.bottom, 4)
+                .padding(.bottom, Spacing.xs)
             }
 
             ForEach(sections) { section in
@@ -38,7 +38,7 @@ extension AssetsView {
             addWalletRow(note: addNote, action: onAdd)
                 .topHairline()
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.l)
         .card()
     }
 }
@@ -63,8 +63,8 @@ private extension AssetsView {
                     .minimumScaleFactor(0.8)
                 }
             }
-            .padding(.top, 12)
-            .padding(.bottom, 4)
+            .padding(.top, Spacing.m)
+            .padding(.bottom, Spacing.xs)
 
             ForEach(section.rows) { row in
                 Button {
@@ -79,17 +79,17 @@ private extension AssetsView {
                 unpaidLink(of: section.rows)
             }
         }
-        .padding(.bottom, 4)
+        .padding(.bottom, Spacing.xs)
         .sharesTextScale(id: section.rows.map(\.wallet.name))
     }
 
     func walletRow(_ row: AssetsModel.WalletRow) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 12) {
-                HStack(alignment: .top, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            HStack(spacing: Spacing.m) {
+                HStack(alignment: .top, spacing: Spacing.m) {
                     IconBadge(row.icon, size: 32)
 
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: .leading, spacing: Spacing.xs) {
                         walletLine(row)
 
                         debtDetail(of: row)
@@ -105,7 +105,7 @@ private extension AssetsView {
                     .padding(.leading, 44)
             }
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, Spacing.s)
         .contentShape(.rect)
     }
 
@@ -113,13 +113,13 @@ private extension AssetsView {
         let label = Self.label(of: row)
         let nameWidth = label == nil ? Self.nameMinWidth : Self.labeledNameMinWidth
 
-        return HStack(alignment: .firstTextBaseline, spacing: 8) {
+        return HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             walletName(row)
                 .frame(minWidth: nameWidth, alignment: .leading)
 
             Spacer(minLength: 0)
 
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
                 if let label {
                     walletLabel(label)
                 }
@@ -133,7 +133,7 @@ private extension AssetsView {
     }
 
     func walletName(_ row: AssetsModel.WalletRow) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Text(row.wallet.name)
                 .textFont(.subheadline)
                 .foregroundStyle(Palette.text)
@@ -167,7 +167,7 @@ private extension AssetsView {
         let shape = RoundedRectangle(cornerRadius: corner.radius(32 * 0.3), style: .continuous)
 
         return Button(action: action) {
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 shape
                     .fill(Palette.faint)
                     .overlay {
@@ -181,7 +181,7 @@ private extension AssetsView {
                     }
                     .frame(width: 32, height: 32)
 
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text("新しい口座を追加")
                         .textFont(.subheadline, weight: .semibold)
                         .foregroundStyle(Palette.accentStrong)
@@ -196,7 +196,7 @@ private extension AssetsView {
 
                 DisclosureMark()
             }
-            .padding(.vertical, 12)
+            .padding(.vertical, Spacing.m)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)

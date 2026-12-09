@@ -62,7 +62,7 @@ public struct OnboardingView: View {
 
 private extension OnboardingView {
     func content(_ slide: PageSlideProxy) -> some View {
-        VStack(spacing: 20) {
+        VStack(spacing: Spacing.xl) {
             topBar(slide)
 
             page(slide)
@@ -81,9 +81,9 @@ private extension OnboardingView {
                 }
             }
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 12)
-        .padding(.bottom, 8)
+        .padding(.horizontal, Spacing.xl)
+        .padding(.top, Spacing.m)
+        .padding(.bottom, Spacing.s)
         .frame(maxWidth: Self.contentWidth, maxHeight: .infinity, alignment: .top)
         .frame(maxWidth: .infinity)
         .errorBanner(model.state.notices.error)
@@ -143,10 +143,10 @@ private extension OnboardingView {
     }
 
     func welcomePage(_ slide: PageSlideProxy) -> some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             Spacer()
 
-            VStack(spacing: 12) {
+            VStack(spacing: Spacing.m) {
                 Text("ようこそ")
                     .displayFont(.title)
                     .tracking(8)
@@ -208,13 +208,13 @@ private extension OnboardingView {
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 Image(systemName: systemImage)
                     .sansFont(.body, weight: .light)
                     .foregroundStyle(Palette.accent)
                     .frame(width: 24)
 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text(title)
                         .textFont(.subheadline)
                         .foregroundStyle(Palette.text)
@@ -236,7 +236,7 @@ private extension OnboardingView {
                 DisclosureMark()
             }
             .frame(minHeight: 56)
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)

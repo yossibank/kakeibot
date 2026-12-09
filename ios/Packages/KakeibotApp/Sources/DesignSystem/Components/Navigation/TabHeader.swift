@@ -17,7 +17,7 @@ public struct TabHeader<Accessory: View>: View {
 
     public var body: some View {
         HStack {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 Text(title)
                     .displayFont(.headline)
                     .tracking(3)
@@ -53,7 +53,7 @@ private extension TabHeader {
 }
 
 #Preview {
-    VStack(spacing: 12) {
+    VStack(spacing: Spacing.m) {
         TabHeader("11月", subtitle: "10/25〜11/24") {
             HeaderButton(systemImage: "gearshape") {}
         }

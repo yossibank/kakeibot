@@ -19,11 +19,11 @@ struct HomeCustomizeCard: View {
     let onClose: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             CardHeader("自分好みにカスタマイズ", onClose: onClose)
 
             ScrollView(.horizontal) {
-                HStack(spacing: 12) {
+                HStack(spacing: Spacing.m) {
                     ForEach(SetupItem.customize) { item in
                         Button {
                             onOpen(item)
@@ -50,8 +50,8 @@ struct HomeCustomizeCard: View {
             .padding(.horizontal, -16)
             .padding(.vertical, -8)
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 16)
+        .padding(.horizontal, Spacing.l)
+        .padding(.bottom, Spacing.l)
         .card()
         .onChange(of: isSheetOpen) { _, isOpen in
             if !isOpen {
@@ -83,7 +83,7 @@ private extension HomeCustomizeCard {
 
 private extension HomeCustomizeCard {
     func tile(_ item: SetupItem) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Image(systemName: item.systemImage)
                 .sansFont(.body, weight: .light)
                 .foregroundStyle(Palette.accent)
@@ -103,7 +103,7 @@ private extension HomeCustomizeCard {
                 .minimumScaleFactor(Self.textScale)
                 .contentTransition(.opacity)
         }
-        .padding(12)
+        .padding(Spacing.m)
         .frame(width: Self.tileSize.width, height: Self.tileSize.height, alignment: .leading)
         .templateCardBackground(cornerRadius: Self.cornerRadius, shadowRadius: 12)
         .overlay {

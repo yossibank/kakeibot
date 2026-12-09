@@ -13,8 +13,8 @@ struct SyncChoiceCard: View {
 
     var body: some View {
         ModalCard(maxWidth: 360, onDismiss: onKeep) {
-            VStack(spacing: 20) {
-                VStack(spacing: 12) {
+            VStack(spacing: Spacing.xl) {
+                VStack(spacing: Spacing.m) {
                     Image(systemName: "icloud")
                         .sansFont(.headline, weight: .ultraLight)
                         .foregroundStyle(Palette.accent)
@@ -37,7 +37,7 @@ struct SyncChoiceCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                HStack(alignment: .top, spacing: 12) {
+                HStack(alignment: .top, spacing: Spacing.m) {
                     tile(.local)
                     tile(.cloud)
                 }
@@ -61,8 +61,8 @@ private extension SyncChoiceCard {
         let buttonStyle: CardButton.Style = isNewer ? .filled : .outlined(Palette.accent)
         let rim = isNewer ? Palette.accent : Palette.hairline
 
-        return VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 4) {
+        return VStack(alignment: .leading, spacing: Spacing.m) {
+            HStack(spacing: Spacing.xs) {
                 Image(systemName: symbol(of: side))
 
                 Text(name(of: side))
@@ -72,7 +72,7 @@ private extension SyncChoiceCard {
             .textFont(.caption, weight: .bold)
             .foregroundStyle(Palette.accentStrong)
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text("記録 \(summary.entryCount.formatted()) 件")
                     .textFont(.subheadline, weight: .bold)
                     .foregroundStyle(Palette.text)
@@ -92,7 +92,7 @@ private extension SyncChoiceCard {
                 use(side)
             }
         }
-        .padding(12)
+        .padding(Spacing.m)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Palette.faint, in: .rect(cornerRadius: corner.radius(16)))
         .overlay {
@@ -104,8 +104,8 @@ private extension SyncChoiceCard {
                 Text("新しい")
                     .textFont(.caption2, weight: .bold)
                     .foregroundStyle(Palette.backgroundBottom)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 2)
+                    .padding(.horizontal, Spacing.s)
+                    .padding(.vertical, Spacing.xxs)
                     .background(Palette.goldFace, in: Capsule())
                     .fixedSize()
                     .offset(y: -9)

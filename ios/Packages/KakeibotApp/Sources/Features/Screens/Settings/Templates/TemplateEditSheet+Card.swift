@@ -9,12 +9,12 @@ extension TemplateEditSheet {
     }
 
     var preview: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Spacing.l) {
             card
 
             SettingsPreviewNote("ホームでは、このカードで並びます")
         }
-        .padding(.vertical, 12)
+        .padding(.vertical, Spacing.m)
         .frame(maxWidth: .infinity)
         .background {
             EllipticalGradient(
@@ -27,8 +27,8 @@ extension TemplateEditSheet {
     }
 
     var capsulePreview: some View {
-        VStack(spacing: 8) {
-            HStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
+            HStack(spacing: Spacing.s) {
                 IconImage(categoryIcon, size: 12)
                     .foregroundStyle(Palette.accent)
 
@@ -44,8 +44,8 @@ extension TemplateEditSheet {
             .textFont(size: .caption)
             .lineLimit(1)
             .minimumScaleFactor(0.8)
-            .padding(.leading, 8)
-            .padding(.trailing, 12)
+            .padding(.leading, Spacing.s)
+            .padding(.trailing, Spacing.m)
             .frame(height: 30)
             .overlay {
                 Capsule()
@@ -58,7 +58,7 @@ extension TemplateEditSheet {
     }
 
     var memoCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             HStack {
                 Label("メモ", systemImage: "square.and.pencil")
                     .textFont(.caption)
@@ -83,7 +83,7 @@ extension TemplateEditSheet {
             .tint(Palette.accent)
             .focused($focus, equals: .memo)
         }
-        .padding(16)
+        .padding(Spacing.l)
         .floatingCard()
         .task {
             focus = .memo
@@ -94,7 +94,7 @@ extension TemplateEditSheet {
 private extension TemplateEditSheet {
     var card: some View {
         TemplateCard(icon: categoryIcon, detail: detail, size: .large) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 TextField(
                     "名前",
                     text: Bindable(model.state).fields.name,
@@ -119,7 +119,7 @@ private extension TemplateEditSheet {
                 .buttonStyle(.plain)
                 .opacity(nameBadgeOpacity)
             }
-            .padding(.bottom, 8)
+            .padding(.bottom, Spacing.s)
             .overlay(alignment: .bottom) {
                 Rectangle()
                     .fill(nameLine)
@@ -129,7 +129,7 @@ private extension TemplateEditSheet {
             Button {
                 open(.amount)
             } label: {
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.s) {
                     TemplateCardAmount(amount: model.output.amount, size: .large)
 
                     Spacer(minLength: 8)

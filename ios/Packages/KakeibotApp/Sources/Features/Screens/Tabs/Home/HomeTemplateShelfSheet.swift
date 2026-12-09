@@ -24,7 +24,7 @@ public struct HomeTemplateShelfSheet: View {
 
     public var body: some View {
         NavigationStack {
-            VStack(spacing: 16) {
+            VStack(spacing: Spacing.l) {
                 header
 
                 CapsulePicker(
@@ -39,7 +39,7 @@ public struct HomeTemplateShelfSheet: View {
                 )
 
                 ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 20) {
+                    LazyVStack(alignment: .leading, spacing: Spacing.xl) {
                         ForEach(sections) { section in
                             sectionView(section)
                         }
@@ -52,15 +52,15 @@ public struct HomeTemplateShelfSheet: View {
                                 .padding(.vertical, 40)
                         }
                     }
-                    .padding(.vertical, 8)
+                    .padding(.vertical, Spacing.s)
                 }
                 .scrollIndicators(.hidden)
                 .contentMargins(.horizontal, 20, for: .scrollContent)
                 .padding(.horizontal, -20)
                 .scrollDismissesKeyboard(.interactively)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 20)
+            .padding(.horizontal, Spacing.xl)
+            .padding(.top, Spacing.xl)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .backdrop()
             .toolbar(.hidden, for: .navigationBar)
@@ -87,7 +87,7 @@ private extension HomeTemplateShelfSheet {
     }
 
     func sectionView(_ section: HomeModel.TemplateSection) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             SectionTitle(section.title)
 
             ForEach(section.templates) { template in

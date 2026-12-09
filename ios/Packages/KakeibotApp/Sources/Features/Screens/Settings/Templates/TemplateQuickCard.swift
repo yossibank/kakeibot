@@ -10,7 +10,7 @@ struct TemplateQuickCard: View {
     var body: some View {
         SettingsFormCard {
             SettingsFormSection("金額") {
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.s) {
                     SettingsAmountButton(
                         amount: model.output.amount ?? 0,
                         text: model.output.amount == nil ? "毎回入れる" : nil,
@@ -29,7 +29,7 @@ struct TemplateQuickCard: View {
                     selected: model.state.fields.categoryId,
                     columns: 5,
                     rows: 2,
-                    spacing: 4
+                    spacing: Spacing.xs
                 ) { category in
                     SettingsCategoryTile(
                         category: category,
@@ -53,13 +53,13 @@ private extension TemplateQuickCard {
             value: model.output.selectedWallet?.name,
             valueIcon: model.output.selectedWallet.flatMap(model.output.icon(for:))
         ) {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Spacing.m) {
                 SettingsPagedGrid(
                     items: model.output.wallets,
                     selected: model.state.fields.walletId,
                     columns: 2,
                     rows: 3,
-                    spacing: 8
+                    spacing: Spacing.s
                 ) { wallet in
                     SettingsWalletTile(
                         wallet: wallet,

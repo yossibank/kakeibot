@@ -12,7 +12,7 @@ extension HomeView {
                 Text("これからの引き落としはありません")
                     .textFont(.footnote)
                     .foregroundStyle(Palette.subtext)
-                    .padding(.vertical, 16)
+                    .padding(.vertical, Spacing.l)
             } else {
                 if model.output.billPages.count > 1 {
                     BillTabs(
@@ -21,7 +21,7 @@ extension HomeView {
                     ) { index in
                         model.state.fields.billPage = index
                     }
-                    .padding(.bottom, 4)
+                    .padding(.bottom, Spacing.xs)
                 }
 
                 ResizingPager(
@@ -39,7 +39,7 @@ extension HomeView {
             }
         }
         .padding(.horizontal, Self.billInset)
-        .padding(.bottom, 8)
+        .padding(.bottom, Spacing.s)
         .card()
         .haptic(.selection, trigger: model.output.billPage)
         .sharesTextScale(id: model.output.billPages.flatMap(\.bills)

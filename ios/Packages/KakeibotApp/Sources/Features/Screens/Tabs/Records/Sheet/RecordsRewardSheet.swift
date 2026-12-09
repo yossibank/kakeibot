@@ -20,7 +20,7 @@ public struct RecordsRewardSheet: View {
 
     public var body: some View {
         FittedSheet {
-            VStack(spacing: 20) {
+            VStack(spacing: Spacing.xl) {
                 header
 
                 if rules.isEmpty {
@@ -33,7 +33,7 @@ public struct RecordsRewardSheet: View {
                         model.state.presented.adding.show(.mark)
                     }
                 } else {
-                    VStack(spacing: 8) {
+                    VStack(spacing: Spacing.s) {
                         ForEach(rules) { rule in
                             row(rule)
                         }
@@ -87,7 +87,7 @@ private extension RecordsRewardSheet {
             .contentTransition(.numericText())
             .animation(.snappy, value: model.output.rewardTotal(on: date))
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Spacing.s)
     }
 
     func row(_ rule: RewardRule) -> some View {
@@ -100,7 +100,7 @@ private extension RecordsRewardSheet {
                 await $0.toggleReward(rule, on: date)
             }
         } label: {
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 IconBadge(model.output.rewardIcon(for: rule), size: 36)
 
                 Text(rule.name)
@@ -122,7 +122,7 @@ private extension RecordsRewardSheet {
                     .foregroundStyle(Palette.accent)
                     .contentTransition(.symbolEffect(.replace))
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .frame(minHeight: 56)
             .background(Palette.panel, in: shape)
             .overlay {

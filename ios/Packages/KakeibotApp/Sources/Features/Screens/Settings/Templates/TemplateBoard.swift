@@ -53,7 +53,11 @@ extension TemplateBoard: SettingsBoardSpec {
     }
 
     var grid: SettingsBoardGrid {
-        SettingsBoardGrid(columns: 1, itemHeight: TemplateRowCard.Fit.fill.height, spacing: 12)
+        SettingsBoardGrid(
+            columns: 1,
+            itemHeight: TemplateRowCard.Fit.fill.height,
+            spacing: Spacing.m
+        )
     }
 
     var space: String {

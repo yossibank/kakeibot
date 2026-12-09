@@ -11,8 +11,8 @@ struct RecordsAdjustmentSheet: View {
 
     var body: some View {
         FittedSheet {
-            VStack(spacing: 20) {
-                VStack(spacing: 8) {
+            VStack(spacing: Spacing.xl) {
+                VStack(spacing: Spacing.s) {
                     Image(systemName: RecordsAdjustmentRow.systemImage)
                         .sansFont(.title, weight: .light)
                         .foregroundStyle(Palette.accent)

@@ -46,10 +46,10 @@ extension ReviewClosingView {
     var compareCard: some View {
         let scale = compareScale
 
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: Spacing.m) {
             ReviewReportTitle(title: "いつもと比べる")
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("\(content.averagePeriods) \(periodsUnit)の平均と")
                     .displayFont(.headline, weight: .bold)
                     .foregroundStyle(Palette.text)
@@ -69,13 +69,13 @@ extension ReviewClosingView {
                 specialCard(special)
             }
         }
-        .padding(20)
+        .padding(Spacing.xl)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card(cornerRadius: 24)
     }
 
     var goodCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             ReviewReportTitle(title: "よかったこと")
 
             VStack(spacing: 0) {
@@ -84,7 +84,7 @@ extension ReviewClosingView {
                 }
             }
         }
-        .padding(20)
+        .padding(Spacing.xl)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card(cornerRadius: 24)
     }
@@ -98,8 +98,8 @@ private extension ReviewClosingView {
         let row = item.row
         let color = Self.color(of: row.tone)
 
-        return VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+        return VStack(alignment: .leading, spacing: Spacing.s) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 Text(item.name)
                     .textFont(.subheadline, weight: .bold)
                     .foregroundStyle(Palette.text)
@@ -109,8 +109,8 @@ private extension ReviewClosingView {
                 Text(Self.toneText(row.tone))
                     .textFont(.caption2, weight: .bold)
                     .foregroundStyle(color)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 2)
+                    .padding(.horizontal, Spacing.s)
+                    .padding(.vertical, Spacing.xxs)
                     .background(color.opacity(.subtle), in: Capsule())
                     .fixedSize()
 
@@ -143,7 +143,7 @@ private extension ReviewClosingView {
                 whyButton(item, why: why)
             }
         }
-        .padding(.vertical, 12)
+        .padding(.vertical, Spacing.m)
         .overlay(alignment: .top) {
             Rectangle()
                 .fill(Palette.line)
@@ -158,7 +158,7 @@ private extension ReviewClosingView {
         Button {
             onOpenWhy(item, why)
         } label: {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 Image(systemName: "sparkles")
                     .sansFont(.micro, weight: .bold)
                     .foregroundStyle(Palette.gold)
@@ -176,8 +176,8 @@ private extension ReviewClosingView {
                 DisclosureMark(.strongLink)
                     .foregroundStyle(Palette.accent)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
+            .padding(.horizontal, Spacing.m)
+            .padding(.vertical, Spacing.s)
             .background(
                 Palette.lit.opacity(.faint),
                 in: .rect(cornerRadius: ReviewReportRadius.block)
@@ -185,7 +185,7 @@ private extension ReviewClosingView {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .padding(.top, 4)
+        .padding(.top, Spacing.xs)
     }
 
     func track(
@@ -230,7 +230,7 @@ private extension ReviewClosingView {
         _ item: GoodItem,
         isLast: Bool
     ) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             Image(systemName: item.systemImage)
                 .sansFont(.small, weight: .bold)
                 .foregroundStyle(Palette.accent)
@@ -240,7 +240,7 @@ private extension ReviewClosingView {
                     in: .rect(cornerRadius: ReviewReportRadius.block)
                 )
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(item.title)
                     .textFont(.subheadline, weight: .bold)
                     .foregroundStyle(Palette.text)
@@ -263,7 +263,7 @@ private extension ReviewClosingView {
                 .monospacedDigit()
                 .fixedSize()
         }
-        .padding(.top, 12)
+        .padding(.top, Spacing.m)
         .padding(.bottom, isLast ? 0 : 12)
         .overlay(alignment: .top) {
             Rectangle()

@@ -3,10 +3,10 @@ import SwiftUI
 
 struct ProComparisonSection: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             SettingsSectionTitle("無料と Pro")
 
-            Grid(alignment: .leading, horizontalSpacing: 8, verticalSpacing: 0) {
+            Grid(alignment: .leading, horizontalSpacing: Spacing.s, verticalSpacing: 0) {
                 GridRow {
                     Color.clear
                         .frame(height: 1)
@@ -15,7 +15,7 @@ struct ProComparisonSection: View {
 
                     header("Pro")
                 }
-                .padding(.bottom, 8)
+                .padding(.bottom, Spacing.s)
 
                 ForEach(Self.rows) { row in
                     Divider()
@@ -31,10 +31,10 @@ struct ProComparisonSection: View {
 
                         mark(row.pro, isPro: true)
                     }
-                    .padding(.vertical, 12)
+                    .padding(.vertical, Spacing.m)
                 }
             }
-            .padding(16)
+            .padding(Spacing.l)
             .card()
         }
     }

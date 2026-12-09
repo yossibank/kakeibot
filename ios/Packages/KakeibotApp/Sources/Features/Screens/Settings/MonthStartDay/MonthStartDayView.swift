@@ -37,7 +37,7 @@ public struct MonthStartDayView: View {
 
                     shiftSection
                 }
-                .padding(.vertical, 8)
+                .padding(.vertical, Spacing.s)
             }
             .scrollIndicators(.hidden)
         }
@@ -51,13 +51,13 @@ public struct MonthStartDayView: View {
 
 private extension MonthStartDayView {
     var shiftSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             Text("土日・祝日のとき")
                 .textFont(.caption2)
                 .tracking(3)
                 .foregroundStyle(Palette.accent)
 
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 ForEach(HolidayShift.allCases, id: \.self) { shift in
                     SettingsChoice(shift.title, isSelected: model.input.startDay.shift == shift) {
                         model.perform {
@@ -75,7 +75,7 @@ private extension MonthStartDayView {
                 .contentTransition(.numericText())
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
+        .padding(Spacing.l)
         .card()
         .animation(.snappy, value: model.output.shiftNote)
     }

@@ -71,11 +71,11 @@ public struct HomeView: View {
 
     public var body: some View {
         ScrollView {
-            VStack(spacing: 12) {
+            VStack(spacing: Spacing.m) {
                 header
 
                 TwoColumnStack(
-                    spacing: 12,
+                    spacing: Spacing.m,
                     minWidth: Self.twoColumnWidth,
                     isLazy: false
                 ) {
@@ -89,9 +89,9 @@ public struct HomeView: View {
                     }
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 8)
-            .padding(.bottom, 24)
+            .padding(.horizontal, Spacing.l)
+            .padding(.top, Spacing.s)
+            .padding(.bottom, Spacing.xxl)
             .animation(.snappy, value: setup.output.showsCard)
             .animation(.snappy, value: model.output.homeLayout)
         }
@@ -122,7 +122,7 @@ extension HomeView {
 private extension HomeView {
     var header: some View {
         TabHeader("\(model.output.month.month)月", subtitle: model.output.monthRangeText) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 HeaderButton(systemImage: "bell", action: onOpenNews)
                     .overlay(alignment: .topTrailing) {
                         if setup.output.hasUnreadNews {
@@ -173,8 +173,8 @@ private extension HomeView {
                         .monospacedDigit()
                         .foregroundStyle(Palette.subtext)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.top, 12)
-                        .padding(.bottom, 4)
+                        .padding(.top, Spacing.m)
+                        .padding(.bottom, Spacing.xs)
 
                     ForEach(day.rows) { row in
                         SwipeRow(id: row.id, openId: Bindable(model.state).presented.row.item) {
@@ -199,8 +199,8 @@ private extension HomeView {
                 }
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 8)
+        .padding(.horizontal, Spacing.l)
+        .padding(.bottom, Spacing.s)
         .card()
         .sharesTextScale(id: model.output.recentRows)
     }

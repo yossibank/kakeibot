@@ -22,7 +22,7 @@ private extension SelectionMark {
 }
 
 #Preview {
-    HStack(spacing: 16) {
+    HStack(spacing: Spacing.l) {
         SelectionMark(isSelected: true)
         SelectionMark(isSelected: false)
     }

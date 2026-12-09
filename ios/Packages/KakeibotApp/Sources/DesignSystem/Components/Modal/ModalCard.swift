@@ -29,7 +29,7 @@ public struct ModalCard<Content: View>: View {
                 .onTapGesture(perform: onDismiss)
 
             content
-                .padding(24)
+                .padding(Spacing.xxl)
                 .frame(maxWidth: maxWidth)
                 .background(Palette.panel, in: .rect(cornerRadius: corner.radius(28)))
                 .overlay {
@@ -37,7 +37,7 @@ public struct ModalCard<Content: View>: View {
                         .stroke(Palette.accent.opacity(.medium), lineWidth: 0.8)
                 }
                 .shadow(color: Palette.shadow.opacity(0.5), radius: 30, y: 14)
-                .padding(.horizontal, 16)
+                .padding(.horizontal, Spacing.l)
                 .scaleEffect(scale)
         }
         .transition(.opacity)

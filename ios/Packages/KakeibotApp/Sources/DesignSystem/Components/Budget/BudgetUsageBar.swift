@@ -20,7 +20,7 @@ public struct BudgetUsageBar: View {
 private extension BudgetUsageBar {
     var over: some View {
         GeometryReader { proxy in
-            HStack(spacing: 2) {
+            HStack(spacing: Spacing.xxs) {
                 Rectangle()
                     .fill(RatioBar.fill(of: Palette.accent))
                     .frame(width: proxy.size.width * budgetRatio)

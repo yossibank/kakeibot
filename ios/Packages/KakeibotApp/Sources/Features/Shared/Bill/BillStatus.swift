@@ -7,7 +7,7 @@ struct BillStatus: View {
     let today: LocalDate
 
     var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             if bill.isOpen {
                 BillRing(progress: bill.progress(on: today))
 

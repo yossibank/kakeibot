@@ -8,9 +8,9 @@ struct FeatureArtSlip: View {
     var count = FeatureArtSample.items.count
 
     var body: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             ForEach(FeatureArtSample.items.prefix(count), id: \.self) { item in
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
                     Text(item.name)
                         .foregroundStyle(Palette.text)
                         .fixedSize()
@@ -44,8 +44,8 @@ struct FeatureArtSlip: View {
             }
         }
         .textFont(size: .caption)
-        .padding(.horizontal, 8)
-        .padding(.top, 8)
+        .padding(.horizontal, Spacing.s)
+        .padding(.top, Spacing.s)
         .padding(.bottom, 8 + Self.tooth / 2)
         .background {
             EntryReceiptShape(tooth: Self.tooth, hasTopEdge: false)

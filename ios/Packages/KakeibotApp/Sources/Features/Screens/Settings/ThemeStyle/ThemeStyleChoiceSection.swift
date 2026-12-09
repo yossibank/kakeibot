@@ -18,10 +18,10 @@ struct ThemeStyleChoiceSection<Option: Hashable & Sendable, Sample: View>: View 
     let choose: (Option) -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             SettingsSectionTitle(title)
 
-            LazyVGrid(columns: gridColumns, spacing: 12) {
+            LazyVGrid(columns: gridColumns, spacing: Spacing.m) {
                 ForEach(options, id: \.self) { option in
                     tile(option)
                 }
@@ -41,10 +41,10 @@ private extension ThemeStyleChoiceSection {
         return Button {
             choose(option)
         } label: {
-            VStack(spacing: 8) {
+            VStack(spacing: Spacing.s) {
                 sample(option)
 
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     Text(label(option))
                         .textFont(.caption2)
                         .foregroundStyle(titleColor)
@@ -57,7 +57,7 @@ private extension ThemeStyleChoiceSection {
                 }
             }
             .frame(maxWidth: .infinity, minHeight: 48)
-            .padding(8)
+            .padding(Spacing.s)
             .background(Palette.panel, in: shape)
             .overlay {
                 shape
@@ -74,7 +74,7 @@ private extension ThemeStyleChoiceSection {
         let count = min(options.count, columns)
 
         return Array(
-            repeating: GridItem(.flexible(), spacing: 12),
+            repeating: GridItem(.flexible(), spacing: Spacing.m),
             count: count
         )
     }

@@ -8,8 +8,8 @@ struct ThemePreview: View {
     let palette: ThemePalette
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            VStack(alignment: .leading, spacing: Spacing.s) {
                 Capsule()
                     .fill(Palette.subtext)
                     .frame(width: 24, height: 3)
@@ -22,7 +22,7 @@ struct ThemePreview: View {
                     .fill(Palette.accent)
                     .frame(height: 3)
             }
-            .padding(8)
+            .padding(Spacing.s)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Palette.card, in: .rect(cornerRadius: corner.radius(8)))
             .overlay {
@@ -31,7 +31,7 @@ struct ThemePreview: View {
             }
 
             ForEach(Self.rows, id: \.self) { width in
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.s) {
                     Circle()
                         .fill(Palette.lit.opacity(.muted))
                         .frame(width: 10, height: 10)
@@ -50,7 +50,7 @@ struct ThemePreview: View {
 
             Spacer(minLength: 0)
         }
-        .padding(8)
+        .padding(Spacing.s)
         .frame(height: 132)
         .background(Palette.background, in: .rect(cornerRadius: corner.radius(16)))
         .environment(\.palette, palette)

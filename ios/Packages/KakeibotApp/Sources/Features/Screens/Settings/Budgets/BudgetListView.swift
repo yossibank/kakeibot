@@ -47,7 +47,7 @@ extension BudgetListView {
     }
 
     func usageLine(_ usage: BudgetUsage) -> some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             BudgetUsageBar(usage)
 
             HStack {
@@ -106,7 +106,7 @@ private extension BudgetListView {
 
                     unbudgetedSection
                 }
-                .padding(.vertical, 8)
+                .padding(.vertical, Spacing.s)
             }
             .scrollIndicators(.hidden)
             .undoNotice(
@@ -137,7 +137,7 @@ private extension BudgetListView {
     @ViewBuilder
     var budgetedSection: some View {
         if !model.output.budgeted.isEmpty {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Spacing.s) {
                 HStack {
                     SettingsSectionTitle("カテゴリごと")
 
@@ -147,7 +147,7 @@ private extension BudgetListView {
                         .textFont(.caption2)
                         .monospacedDigit()
                         .foregroundStyle(Palette.subtext)
-                        .padding(.trailing, 8)
+                        .padding(.trailing, Spacing.s)
                 }
 
                 rowsCard(model.output.budgeted, row: categoryRow)
@@ -158,7 +158,7 @@ private extension BudgetListView {
     @ViewBuilder
     var unbudgetedSection: some View {
         if !model.output.unbudgeted.isEmpty {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Spacing.s) {
                 HStack {
                     SettingsSectionTitle("予算なし")
 
@@ -168,7 +168,7 @@ private extension BudgetListView {
                         .textFont(.caption2)
                         .monospacedDigit()
                         .foregroundStyle(Palette.subtext)
-                        .padding(.trailing, 8)
+                        .padding(.trailing, Spacing.s)
                 }
 
                 rowsCard(model.output.unbudgeted, row: plainRow)
@@ -184,8 +184,8 @@ private extension BudgetListView {
         return Button {
             openDrawer(.category(category))
         } label: {
-            VStack(spacing: 8) {
-                HStack(spacing: 12) {
+            VStack(spacing: Spacing.s) {
+                HStack(spacing: Spacing.m) {
                     IconBadge(model.output.icon(for: category), size: 28)
 
                     Text(category.name)
@@ -211,7 +211,7 @@ private extension BudgetListView {
                         .padding(.leading, 40)
                 }
             }
-            .padding(.vertical, 12)
+            .padding(.vertical, Spacing.m)
             .frame(minHeight: 52)
             .contentShape(.rect)
         }
@@ -224,7 +224,7 @@ private extension BudgetListView {
         return Button {
             openDrawer(.category(category))
         } label: {
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 IconBadge(model.output.icon(for: category), size: 28)
 
                 Text(category.name)
@@ -248,7 +248,7 @@ private extension BudgetListView {
                     .foregroundStyle(Palette.hint)
                     .frame(width: 16, height: 16)
             }
-            .padding(.vertical, 8)
+            .padding(.vertical, Spacing.s)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -267,7 +267,7 @@ private extension BudgetListView {
                 }
             }
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.l)
         .card()
     }
 }

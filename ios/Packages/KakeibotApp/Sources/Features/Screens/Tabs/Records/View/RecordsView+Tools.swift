@@ -43,13 +43,13 @@ extension RecordsView {
     }
 
     func toolRow(_ slide: PageSlideProxy) -> some View {
-        RecordsToolLayout(spacing: 8) {
+        RecordsToolLayout(spacing: Spacing.s) {
             CapsulePicker(
                 selection: layoutBinding(slide),
                 options: Self.layoutOptions
             )
 
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 if model.input.layout == .list {
                     selectButton
                 }
@@ -83,7 +83,7 @@ extension RecordsView {
         let ring = isOn ? Palette.accent : Palette.line
 
         return Button(action: action) {
-            VStack(spacing: 2) {
+            VStack(spacing: Spacing.xxs) {
                 Image(systemName: systemImage)
                     .sansFont(.small, weight: .semibold)
                     .foregroundStyle(Palette.accent)

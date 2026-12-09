@@ -7,7 +7,7 @@ extension ReviewProgressView {
     func goalCard(_ item: ReviewGoalItem) -> some View {
         let status = item.goal.status(of: item.progress)
 
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: Spacing.m) {
             ReviewReportTitle(title: "\(currentName)の一手")
 
             ReviewEmphasisText(
@@ -32,14 +32,14 @@ extension ReviewProgressView {
                     goalStatus(status)
                 }
 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     goalNote(item)
 
                     goalStatus(status)
                 }
             }
         }
-        .padding(20)
+        .padding(Spacing.xl)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card(cornerRadius: 24)
     }
@@ -73,7 +73,7 @@ private extension ReviewProgressView {
         count: Int,
         target: Int
     ) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             ForEach(0..<max(target, 1), id: \.self) { index in
                 let fill = index < count ? Palette.accent : Palette.lit.opacity(.subtle)
 

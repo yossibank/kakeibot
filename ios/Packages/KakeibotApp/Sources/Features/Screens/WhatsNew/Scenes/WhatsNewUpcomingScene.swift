@@ -12,9 +12,9 @@ struct WhatsNewUpcomingScene: View {
 
         case .open:
             row(Self.recurrings[0])
-                .padding(.horizontal, 8)
+                .padding(.horizontal, Spacing.s)
                 .card(cornerRadius: 12)
-                .padding(.horizontal, 4)
+                .padding(.horizontal, Spacing.xs)
                 .whatsNewTapped()
 
         case .captions:
@@ -28,7 +28,7 @@ struct WhatsNewUpcomingScene: View {
             planCard(isOpen: true)
 
         case .today:
-            VStack(spacing: 8) {
+            VStack(spacing: Spacing.s) {
                 planCard(isOpen: false)
 
                 today
@@ -57,7 +57,7 @@ private extension WhatsNewUpcomingScene {
 
 private extension WhatsNewUpcomingScene {
     var captions: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             caption("これから")
 
             dayCard(title: "25日", weekday: "（水）", isToday: false)
@@ -66,11 +66,11 @@ private extension WhatsNewUpcomingScene {
 
             dayCard(title: "17日", weekday: "（火）", isToday: true)
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Spacing.s)
     }
 
     var day: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             dayTitle("25日", weekday: "（水）", isToday: false)
 
             Hairline(thickness: 1)
@@ -84,16 +84,16 @@ private extension WhatsNewUpcomingScene {
                 row(recurring)
             }
         }
-        .padding(8)
+        .padding(Spacing.s)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var today: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             dayTitle("17日", weekday: "（火）", isToday: true)
 
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Text("ランチ")
                     .foregroundStyle(Palette.text)
 
@@ -104,14 +104,14 @@ private extension WhatsNewUpcomingScene {
             .textFont(size: .caption)
             .frame(height: 24)
         }
-        .padding(8)
+        .padding(Spacing.s)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     func planCard(isOpen: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            HStack(spacing: Spacing.xs) {
                 Image(systemName: "repeat")
                     .foregroundStyle(Palette.accent)
 
@@ -134,7 +134,7 @@ private extension WhatsNewUpcomingScene {
                     row(recurring)
                 }
             } else {
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     Text("\(Self.recurrings.count) 件")
                         .textFont(size: .micro, weight: .semibold)
                         .foregroundStyle(Palette.accentStrong)
@@ -145,9 +145,9 @@ private extension WhatsNewUpcomingScene {
                 }
             }
         }
-        .padding(8)
+        .padding(Spacing.s)
         .card(cornerRadius: 12, isDashed: true)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     func caption(_ title: String) -> some View {
@@ -162,7 +162,7 @@ private extension WhatsNewUpcomingScene {
         weekday: String,
         isToday: Bool
     ) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             dayTitle(title, weekday: weekday, isToday: isToday)
 
             Capsule()
@@ -170,7 +170,7 @@ private extension WhatsNewUpcomingScene {
                 .frame(width: 64, height: 3)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(8)
+        .padding(Spacing.s)
         .card(cornerRadius: 8)
     }
 
@@ -179,7 +179,7 @@ private extension WhatsNewUpcomingScene {
         weekday: String,
         isToday: Bool
     ) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 2) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.xxs) {
             Text(title)
                 .textFont(size: .small, weight: .semibold)
                 .foregroundStyle(Palette.accentStrong)
@@ -197,7 +197,7 @@ private extension WhatsNewUpcomingScene {
     }
 
     func row(_ recurring: Recurring) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Image(systemName: "repeat")
                 .foregroundStyle(Palette.hint)
 

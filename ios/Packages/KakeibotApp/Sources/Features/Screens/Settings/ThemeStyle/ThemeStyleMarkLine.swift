@@ -7,7 +7,7 @@ struct ThemeStyleMarkLine: View {
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 cornerMark
 
                 stampMark
@@ -15,7 +15,7 @@ struct ThemeStyleMarkLine: View {
                 backdropMark
             }
 
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 cornerMark
 
                 stampMark

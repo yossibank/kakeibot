@@ -14,14 +14,14 @@ struct EntryVoiceCard: View {
     let onOpenSettings: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             if flow.state.presented.step == .denied {
                 denied
             } else {
                 listening
             }
         }
-        .padding(16)
+        .padding(Spacing.l)
         .frame(maxWidth: .infinity, minHeight: Self.minHeight, alignment: .top)
         .background(Palette.card, in: .rect(cornerRadius: corner.radius(20)))
         .overlay {
@@ -33,8 +33,8 @@ struct EntryVoiceCard: View {
 
 private extension EntryVoiceCard {
     var listening: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            HStack(spacing: Spacing.s) {
                 if isReading {
                     Text("読んでいます")
                         .textFont(.caption, weight: .semibold)
@@ -63,7 +63,7 @@ private extension EntryVoiceCard {
 
             slots
 
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 CardButton("やめる", style: .outlined(Palette.subtext), height: 44, action: onCancel)
                     .frame(width: Self.cancelWidth)
 
@@ -103,7 +103,7 @@ private extension EntryVoiceCard {
     var slots: some View {
         let reading = flow.input.preview
 
-        return SlotRows(spacing: 8) {
+        return SlotRows(spacing: Spacing.s) {
             slot(
                 systemImage: "square.grid.2x2",
                 label: "カテゴリ",
@@ -136,7 +136,7 @@ private extension EntryVoiceCard {
     }
 
     var denied: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             Image(systemName: "mic.slash")
                 .sansFont(.headline, weight: .light)
                 .foregroundStyle(Palette.accent)
@@ -158,7 +158,7 @@ private extension EntryVoiceCard {
 
             Spacer(minLength: 0)
 
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 CardButton("やめる", style: .outlined(Palette.subtext), height: 44, action: onCancel)
                     .frame(width: Self.cancelWidth)
 
@@ -175,7 +175,7 @@ private extension EntryVoiceCard {
     ) -> some View {
         let isRead = value != nil
 
-        return HStack(spacing: 4) {
+        return HStack(spacing: Spacing.xs) {
             Image(systemName: systemImage)
                 .sansFont(.micro, weight: .semibold)
 
@@ -184,8 +184,8 @@ private extension EntryVoiceCard {
                 .lineLimit(2)
         }
         .foregroundStyle(isRead ? Palette.accentStrong : Palette.subtext)
-        .padding(.horizontal, 12)
-        .padding(.vertical, 4)
+        .padding(.horizontal, Spacing.m)
+        .padding(.vertical, Spacing.xs)
         .frame(minHeight: 28)
         .background(isRead ? Palette.faint : Color.clear, in: slotShape)
         .overlay {

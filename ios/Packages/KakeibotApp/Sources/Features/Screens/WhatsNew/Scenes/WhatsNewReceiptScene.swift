@@ -16,12 +16,12 @@ struct WhatsNewReceiptScene: View {
                 .scaleEffect(0.95)
 
         case .items:
-            VStack(spacing: 8) {
+            VStack(spacing: Spacing.s) {
                 FeatureArtSlip(showsRates: false)
 
                 countBadge
             }
-            .padding(.horizontal, 4)
+            .padding(.horizontal, Spacing.xs)
         }
     }
 }
@@ -36,7 +36,7 @@ extension WhatsNewReceiptScene {
 
 private extension WhatsNewReceiptScene {
     var countBadge: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Image(systemName: "receipt")
 
             Text("品目 \(FeatureArtSample.items.count)件")
@@ -45,7 +45,7 @@ private extension WhatsNewReceiptScene {
         }
         .textFont(size: .caption, weight: .semibold)
         .foregroundStyle(Palette.accentStrong)
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Spacing.s)
         .frame(height: 24)
         .background(Palette.lit.opacity(.subtle), in: .capsule)
     }

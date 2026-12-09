@@ -5,7 +5,7 @@ import SwiftUI
 
 extension EntryItemSheet {
     var priceRow: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             taxChoice
 
             Spacer(minLength: 0)
@@ -34,7 +34,7 @@ extension EntryItemSheet {
     }
 
     var taxChoice: some View {
-        HStack(spacing: 2) {
+        HStack(spacing: Spacing.xxs) {
             ForEach(Self.taxRates, id: \.self) { rate in
                 let isSelected = rate == draft.taxRate
 
@@ -47,7 +47,7 @@ extension EntryItemSheet {
                         .lineLimit(1)
                         .fixedSize()
                         .foregroundStyle(isSelected ? Palette.accentStrong : Palette.subtext)
-                        .padding(.horizontal, 12)
+                        .padding(.horizontal, Spacing.m)
                         .frame(height: Self.priceHeight - 8)
                         .background {
                             if isSelected {
@@ -67,7 +67,7 @@ extension EntryItemSheet {
                 .buttonStyle(.plain)
             }
         }
-        .padding(4)
+        .padding(Spacing.xs)
         .background(Palette.faint, in: slotShape)
         .overlay {
             slotShape

@@ -90,7 +90,7 @@ private extension IconSeal {
         updatedAt: now
     )
 
-    HStack(spacing: 16) {
+    HStack(spacing: Spacing.l) {
         IconSeal(star, size: 18)
         IconSeal(cake, size: 18)
         IconSeal(star, size: 30)

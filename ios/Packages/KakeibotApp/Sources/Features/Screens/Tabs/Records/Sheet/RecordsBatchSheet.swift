@@ -14,10 +14,10 @@ struct RecordsBatchSheet: View {
 
     var body: some View {
         FittedSheet {
-            VStack(spacing: 20) {
+            VStack(spacing: Spacing.xl) {
                 header
 
-                VStack(spacing: 8) {
+                VStack(spacing: Spacing.s) {
                     switch target {
                     case let .category(type):
                         ForEach(model.output.batchCategories(for: type)) { category in
@@ -64,7 +64,7 @@ private extension RecordsBatchSheet {
             onChoose(change)
             dismiss()
         } label: {
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 IconBadge(icon, size: 36)
 
                 Text(name)
@@ -74,7 +74,7 @@ private extension RecordsBatchSheet {
 
                 Spacer(minLength: 8)
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .frame(minHeight: 56)
             .background(Palette.panel, in: shape)
             .overlay {

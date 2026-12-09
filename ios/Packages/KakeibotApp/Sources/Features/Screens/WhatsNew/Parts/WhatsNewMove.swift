@@ -34,7 +34,7 @@ struct WhatsNewMoveList: View {
     let title: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text(title)
                 .textFont(size: .micro, weight: .semibold)
                 .tracking(1)
@@ -45,9 +45,9 @@ struct WhatsNewMoveList: View {
             }
         }
         .monospacedDigit()
-        .padding(8)
+        .padding(Spacing.s)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 }
 
@@ -55,7 +55,7 @@ private extension WhatsNewMoveList {
     func row(_ move: WhatsNewMove) -> some View {
         let color = move.amount > 0 ? Palette.accentStrong : Palette.text
 
-        return HStack(spacing: 4) {
+        return HStack(spacing: Spacing.xs) {
             Text(move.day)
                 .foregroundStyle(Palette.subtext)
 

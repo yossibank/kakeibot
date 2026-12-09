@@ -15,7 +15,7 @@ struct SettingsPagedGrid<Item: Identifiable, Tile: View>: View {
     var body: some View {
         let pages = Self.pages(of: items, size: columns * rows)
 
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             ScrollView(.horizontal) {
                 HStack(alignment: .top, spacing: 0) {
                     ForEach(pages.indices, id: \.self) { index in

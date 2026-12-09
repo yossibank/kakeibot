@@ -17,7 +17,7 @@ public struct HeaderButton: View {
 
     public var body: some View {
         Button(action: action) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 Image(systemName: systemImage)
                     .sansFont(.body, weight: .light)
 
@@ -73,7 +73,7 @@ private extension HeaderButton {
 }
 
 #Preview {
-    HStack(spacing: 24) {
+    HStack(spacing: Spacing.xxl) {
         HeaderButton(systemImage: "gearshape") {}
         HeaderButton(systemImage: "arrow.left.arrow.right", title: "振替") {}
     }

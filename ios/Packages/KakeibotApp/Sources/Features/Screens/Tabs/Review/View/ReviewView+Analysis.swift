@@ -23,7 +23,7 @@ extension ReviewView {
 
             model.state.presented.sheet.show(.analysis)
         } label: {
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 Image(systemName: bannerSymbol)
                     .sansFont(.body, weight: .semibold)
                     .foregroundStyle(Palette.accent)
@@ -42,8 +42,8 @@ extension ReviewView {
                         .sansFont(.micro, weight: .bold)
                         .tracking(1)
                         .foregroundStyle(Palette.backgroundBottom)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
+                        .padding(.horizontal, Spacing.s)
+                        .padding(.vertical, Spacing.xs)
                         .background(Palette.gold, in: Capsule())
                         .fixedSize()
                         .transition(.scale.combined(with: .opacity))
@@ -52,9 +52,9 @@ extension ReviewView {
                 DisclosureMark(.band)
                     .foregroundStyle(Palette.accent)
             }
-            .padding(.vertical, 8)
-            .padding(.leading, 8)
-            .padding(.trailing, 16)
+            .padding(.vertical, Spacing.s)
+            .padding(.leading, Spacing.s)
+            .padding(.trailing, Spacing.l)
             .background(Palette.card, in: .rect(cornerRadius: ReviewReportRadius.card))
             .overlay {
                 RoundedRectangle(cornerRadius: ReviewReportRadius.card)
@@ -68,7 +68,7 @@ extension ReviewView {
     }
 
     func analysisSheet(_ slide: PageSlideProxy) -> some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             SheetHeader {
                 model.state.presented.sheet.closeAll()
             } title: {
@@ -76,7 +76,7 @@ extension ReviewView {
                     .displayFont(.body)
                     .foregroundStyle(Palette.accent)
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, Spacing.xl)
 
             PeriodStepper(
                 title: periodTitle,
@@ -91,12 +91,12 @@ extension ReviewView {
                     moveToCurrentPeriod(with: slide)
                 }
             )
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
 
             ScrollView {
                 sheetContent(slide)
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 24)
+                    .padding(.horizontal, Spacing.l)
+                    .padding(.bottom, Spacing.xxl)
                     .pageSlide(slide, page: model.output.period)
             }
             .scrollIndicators(.hidden)
@@ -105,7 +105,7 @@ extension ReviewView {
                 move(direction, with: slide)
             }
         }
-        .padding(.top, 20)
+        .padding(.top, Spacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task(id: model.output.period.commentKey) {
             await model.loadGoals()
@@ -126,7 +126,7 @@ extension ReviewView {
 
 private extension ReviewView {
     var bannerText: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(bannerLabel)
                 .textFont(.caption2, weight: .bold)
                 .tracking(2)

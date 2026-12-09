@@ -12,7 +12,7 @@ extension ReviewView {
     ) -> some View {
         if model.input.scale == .month {
             Button(action: onOpenRecurrings) {
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     upcomingLabel(upcoming)
 
                     DisclosureMark(.link)
@@ -38,7 +38,7 @@ private extension ReviewView {
                 Text("\(rest)・\(outlook)")
                     .lineLimit(1)
 
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(rest)
                     Text(outlook)
                 }

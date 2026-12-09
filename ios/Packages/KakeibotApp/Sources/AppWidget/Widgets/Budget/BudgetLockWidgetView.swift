@@ -74,7 +74,7 @@ private extension BudgetLockWidgetView {
                         .minimumScaleFactor(0.5)
                         .privacySensitive()
                 }
-                .padding(.horizontal, 4)
+                .padding(.horizontal, Spacing.xs)
             }
         }
     }

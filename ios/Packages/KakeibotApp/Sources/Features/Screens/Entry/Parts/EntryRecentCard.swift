@@ -18,11 +18,11 @@ struct EntryRecentCard<Mark: View>: View {
 
         Button(action: onUse) {
             CappedWidthLayout(maxWidth: Self.maxWidth) {
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.s) {
                     mark
 
-                    VStack(alignment: .leading, spacing: 2) {
-                        HStack(spacing: 4) {
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
+                        HStack(spacing: Spacing.xs) {
                             if isPinned {
                                 Image(systemName: "pin.fill")
                                     .sansFont(.micro, weight: .bold)
@@ -36,7 +36,7 @@ struct EntryRecentCard<Mark: View>: View {
                                 .minimumScaleFactor(0.8)
                         }
 
-                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                             Text(detail)
                                 .textFont(.caption2)
                                 .foregroundStyle(Palette.subtext)
@@ -49,8 +49,8 @@ struct EntryRecentCard<Mark: View>: View {
                         }
                     }
                 }
-                .padding(.leading, 8)
-                .padding(.trailing, 12)
+                .padding(.leading, Spacing.s)
+                .padding(.trailing, Spacing.m)
                 .frame(height: Self.height, alignment: .leading)
             }
             .background(Palette.card, in: shape)

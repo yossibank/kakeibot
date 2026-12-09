@@ -14,12 +14,12 @@ struct CategoryTagCard: View {
     let onClose: () -> Void
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Spacing.l) {
             header
 
             preview
 
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Spacing.s) {
                 SettingsField(
                     "朝ごはん など",
                     text: $name,
@@ -32,12 +32,12 @@ struct CategoryTagCard: View {
                 Text(note)
                     .textFont(.caption2)
                     .foregroundStyle(noteColor)
-                    .padding(.leading, 4)
+                    .padding(.leading, Spacing.xs)
             }
 
             PrimaryButton(commitTitle, action: onCommit)
         }
-        .padding(16)
+        .padding(Spacing.l)
         .floatingCard()
         .task {
             isFocused.wrappedValue = true

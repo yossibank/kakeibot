@@ -9,7 +9,7 @@ struct ReviewReportLead: View {
     let color: Color
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(caption)
                 .textFont(.caption)
                 .foregroundStyle(Palette.subtext)
@@ -17,12 +17,12 @@ struct ReviewReportLead: View {
                 .minimumScaleFactor(0.8)
 
             ViewThatFits(in: .horizontal) {
-                HStack(alignment: .lastTextBaseline, spacing: 2) {
+                HStack(alignment: .lastTextBaseline, spacing: Spacing.xxs) {
                     amount
                         .fixedSize()
 
                     suffixText
-                        .padding(.leading, 2)
+                        .padding(.leading, Spacing.xxs)
                 }
 
                 VStack(alignment: .leading, spacing: 0) {
@@ -38,7 +38,7 @@ struct ReviewReportLead: View {
 
 private extension ReviewReportLead {
     var amount: some View {
-        HStack(alignment: .lastTextBaseline, spacing: 2) {
+        HStack(alignment: .lastTextBaseline, spacing: Spacing.xxs) {
             Text(value)
                 .displayFont(.title, weight: .bold)
                 .monospacedDigit()

@@ -59,8 +59,8 @@ public struct ThemeStyleTextView: View {
 
 private extension ThemeStyleTextView {
     var preview: some View {
-        VStack(spacing: 12) {
-            VStack(spacing: 4) {
+        VStack(spacing: Spacing.m) {
+            VStack(spacing: Spacing.xs) {
                 Text("今月あといくら")
                     .textFont(size: .caption)
                     .tracking(4)
@@ -80,12 +80,12 @@ private extension ThemeStyleTextView {
                     .minimumScaleFactor(0.8)
             }
             .lineLimit(1)
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .frame(maxWidth: .infinity)
             .frame(height: Self.restCardHeight)
             .card()
 
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 TemplateCard(
                     icon: .styleSample(.food),
                     name: "ランチ",
@@ -104,7 +104,7 @@ private extension ThemeStyleTextView {
     }
 
     var largeSuggestion: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             Text("\(DeviceName.current) の文字を大きくしています。このアプリでは「大きめ」にすると読みやすくなります。")
                 .textFont(.subheadline)
                 .foregroundStyle(Palette.text)
@@ -116,7 +116,7 @@ private extension ThemeStyleTextView {
                 }
             }
         }
-        .padding(16)
+        .padding(Spacing.l)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
     }
@@ -184,7 +184,7 @@ private extension ThemeStyleTextView {
                 .hidden()
 
         case .loading:
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 ProgressView()
                     .controlSize(.mini)
 
@@ -196,7 +196,7 @@ private extension ThemeStyleTextView {
             }
 
         case .notLoaded:
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Image(systemName: "arrow.down.circle")
                     .sansFont(.caption)
                     .foregroundStyle(Palette.accent)

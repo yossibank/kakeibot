@@ -37,7 +37,7 @@ public struct EntryRow: View {
     }
 
     public var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             leadingIcon
 
             texts
@@ -95,8 +95,8 @@ private extension EntryRow {
     }
 
     var texts: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 Text(title)
                     .textFont(.subheadline)
                     .foregroundStyle(Palette.text)
@@ -127,7 +127,7 @@ private extension EntryRow {
     var details: some View {
         if let tag {
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.s) {
                     tagCard(tag)
 
                     if let detail {
@@ -136,7 +136,7 @@ private extension EntryRow {
                     }
                 }
 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     if let detail {
                         detailText(detail)
                     }
@@ -146,7 +146,7 @@ private extension EntryRow {
             }
         } else if let detailMemo {
             ViewThatFits(in: .horizontal) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                     detailText(detailMemo.detail)
                         .fixedSize()
 
@@ -154,7 +154,7 @@ private extension EntryRow {
                         .fixedSize()
                 }
 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     detailText(detailMemo.detail)
 
                     EntryMemoText(detailMemo.memo)

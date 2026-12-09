@@ -5,10 +5,10 @@ import SwiftUI
 
 extension WidgetGuideStage {
     var quickRecordLarge: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             quickRecordHeader
 
-            Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+            Grid(horizontalSpacing: Spacing.s, verticalSpacing: Spacing.s) {
                 ForEach(0..<3, id: \.self) { row in
                     GridRow {
                         tile(Self.tiles[row * 2], isLarge: true)
@@ -22,7 +22,7 @@ extension WidgetGuideStage {
                 .frame(height: 1)
                 .frame(height: 17)
 
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Spacing.s) {
                 HStack(alignment: .firstTextBaseline) {
                     Text("今日の記録 3 件")
                         .textFont(size: .micro)
@@ -43,15 +43,15 @@ extension WidgetGuideStage {
                 }
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 12)
-        .padding(.bottom, 16)
+        .padding(.horizontal, Spacing.l)
+        .padding(.top, Spacing.m)
+        .padding(.bottom, Spacing.l)
         .frame(height: Self.largeHeight)
         .card(cornerRadius: Self.widgetRadius)
     }
 
     var quickRecordHeader: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             Text("すぐ記録")
                 .textFont(size: .caption)
                 .tracking(1)
@@ -62,8 +62,8 @@ extension WidgetGuideStage {
                 .foregroundStyle(Palette.accent)
                 .lineLimit(1)
                 .fixedSize()
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
+                .padding(.horizontal, Spacing.s)
+                .padding(.vertical, Spacing.xs)
                 .overlay {
                     Capsule()
                         .strokeBorder(Palette.accent.opacity(.medium), lineWidth: 1)
@@ -80,10 +80,10 @@ extension WidgetGuideStage {
     }
 
     var quickRecord: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             quickRecordHeader
 
-            Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+            Grid(horizontalSpacing: Spacing.s, verticalSpacing: Spacing.s) {
                 GridRow {
                     tile(Self.tiles[0])
                     tile(Self.tiles[1])
@@ -95,9 +95,9 @@ extension WidgetGuideStage {
                 }
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 12)
-        .padding(.bottom, 16)
+        .padding(.horizontal, Spacing.l)
+        .padding(.top, Spacing.m)
+        .padding(.bottom, Spacing.l)
         .frame(height: Self.widgetHeight)
         .card(cornerRadius: Self.widgetRadius)
     }
@@ -128,7 +128,7 @@ extension WidgetGuideStage {
 
 private extension WidgetGuideStage {
     func recordRow(_ record: Record) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             IconTile(Self.icon(record.glyph, color: record.color), size: 24)
 
             VStack(alignment: .leading, spacing: 1) {
@@ -151,7 +151,7 @@ private extension WidgetGuideStage {
         _ tile: Tile,
         isLarge: Bool = false
     ) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             IconTile(Self.icon(tile.glyph, color: tile.color), size: isLarge ? 30 : 26)
 
             VStack(alignment: .leading, spacing: 1) {
@@ -196,7 +196,7 @@ private extension WidgetGuideStage {
                     .background(Palette.accent, in: Circle())
             }
         }
-        .padding(8)
+        .padding(Spacing.s)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .templateCardBackground(cornerRadius: Self.tileRadius, shadowRadius: 4)
     }

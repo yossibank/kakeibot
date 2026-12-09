@@ -82,7 +82,7 @@ public struct SheetHeaderSlot: View {
 }
 
 #Preview {
-    VStack(spacing: 24) {
+    VStack(spacing: Spacing.xxl) {
         SheetHeader("お知らせ") {}
 
         SheetHeader("テンプレート") {} trailing: {

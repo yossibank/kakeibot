@@ -52,7 +52,7 @@ private extension EntryReceiptArt {
                     anchor: .bottom,
                     perspective: 0.6
                 )
-                .padding(.bottom, 4)
+                .padding(.bottom, Spacing.xs)
         }
         .frame(width: 56, height: 56)
     }
@@ -70,7 +70,7 @@ private extension EntryReceiptArt {
 
     var edges: some View {
         paper(width: 28, height: 40)
-            .padding(8)
+            .padding(Spacing.s)
             .overlay {
                 FinderCorners(length: 9)
                     .stroke(
@@ -99,7 +99,7 @@ private extension EntryReceiptArt {
                 }
                 .clipShape(EntryReceiptShape(tooth: 6, hasTopEdge: true))
             }
-            .padding(8)
+            .padding(Spacing.s)
             .overlay {
                 FinderCorners(length: 14)
                     .stroke(
@@ -144,7 +144,7 @@ private extension EntryReceiptArt {
                 .frame(width: (width - 10) * 0.45, height: max(2, height / 20))
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
         .padding(.top, tooth)
         .padding(.bottom, tooth)
         .frame(width: width, height: height)
@@ -188,7 +188,7 @@ private struct FinderCorners: Shape {
 }
 
 #Preview {
-    HStack(spacing: 16) {
+    HStack(spacing: Spacing.l) {
         EntryReceiptArt(kind: .flat)
         EntryReceiptArt(kind: .bright)
         EntryReceiptArt(kind: .edges)

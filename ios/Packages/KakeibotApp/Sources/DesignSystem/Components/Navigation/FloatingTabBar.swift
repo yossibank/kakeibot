@@ -28,12 +28,12 @@ public struct FloatingTabBar<Value: Hashable>: View {
     }
 
     public var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             tabs
 
             addButton
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.l)
         .padding(.bottom, Self.bottomGap)
     }
 }
@@ -104,7 +104,7 @@ private extension FloatingTabBar {
         .contentShape(Capsule())
         .gesture(dragGesture)
         .haptic(.selection, trigger: highlightedIndex)
-        .padding(8)
+        .padding(Spacing.s)
         .background {
             Capsule()
                 .fill(TabBarStyle.sheen)
@@ -143,7 +143,7 @@ private extension FloatingTabBar {
             ZStack {
                 DialTicks(count: 12, length: 4)
                     .stroke(Palette.accent.opacity(.strong), lineWidth: 1)
-                    .padding(8)
+                    .padding(Spacing.s)
 
                 Image(systemName: "plus")
                     .sansFont(.headline, weight: .ultraLight)
@@ -181,7 +181,7 @@ private extension FloatingTabBar {
 
         let iconScale: Image.Scale = showsTitles ? .medium : .large
 
-        return VStack(spacing: 4) {
+        return VStack(spacing: Spacing.xs) {
             Image(systemName: item.systemImage)
                 .sansFont(.headline, weight: .light)
                 .imageScale(iconScale)

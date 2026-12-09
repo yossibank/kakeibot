@@ -5,14 +5,14 @@ import SwiftUI
 
 extension EntryItemSheet {
     var dock: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             if items.output.isNaming, !suggestions.isEmpty {
                 suggestionRow
                     .frame(height: Self.contextHeight)
                     .transition(.opacity)
             }
 
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 HStack(spacing: 0) {
                     nameSlot
 
@@ -20,7 +20,7 @@ extension EntryItemSheet {
 
                     amountSlot
                 }
-                .padding(4)
+                .padding(Spacing.xs)
                 .background(Palette.faint, in: trackShape)
                 .overlay {
                     trackShape
@@ -35,14 +35,14 @@ extension EntryItemSheet {
                 goButton
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 16)
-        .padding(.bottom, 16)
+        .padding(.horizontal, Spacing.l)
+        .padding(.top, Spacing.l)
+        .padding(.bottom, Spacing.l)
         .overlay(alignment: .top) {
             Capsule()
                 .fill(Palette.gold)
                 .frame(width: 44, height: 3)
-                .padding(.top, 8)
+                .padding(.top, Spacing.s)
         }
     }
 
@@ -79,7 +79,7 @@ extension EntryItemSheet {
     var amountSlot: some View {
         slot(2, "金額", isActive: !items.output.isNaming) {
             if draft.hasPrice {
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
                     AmountText(
                         draft.unit.amount,
                         font: .style(.subheadline, weight: .bold),
@@ -118,7 +118,7 @@ extension EntryItemSheet {
                 submit()
             }
         } label: {
-            VStack(spacing: 4) {
+            VStack(spacing: Spacing.xs) {
                 Image(systemName: goSymbol)
                     .sansFont(.small, weight: .bold)
                     .frame(width: 24, height: 24)
@@ -160,12 +160,12 @@ extension EntryItemSheet {
         }
         .stroke(Palette.outline, style: StrokeStyle(lineWidth: 1, lineCap: .round, dash: [1, 4]))
         .frame(width: 1, height: Self.slotHeight - 16)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var suggestionRow: some View {
         ScrollView(.horizontal) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 ForEach(suggestions, id: \.self) { suggestion in
                     ChipButton {
                         choose(suggestion)
@@ -201,8 +201,8 @@ extension EntryItemSheet {
         isActive: Bool,
         @ViewBuilder value: () -> some View
     ) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            HStack(spacing: Spacing.xs) {
                 Text("\(number)")
                     .displayFont(style: .caption2, weight: .bold)
                     .foregroundStyle(isActive ? Palette.backgroundBottom : Palette.subtext)
@@ -226,7 +226,7 @@ extension EntryItemSheet {
             value()
                 .frame(height: Self.slotValueHeight, alignment: .leading)
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Spacing.m)
         .frame(maxWidth: .infinity, minHeight: Self.slotHeight, alignment: .leading)
         .background {
             if isActive {

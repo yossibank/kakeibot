@@ -11,7 +11,7 @@ struct BillTabs: View {
     let onSelect: (Int) -> Void
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             ForEach(Array(pages.enumerated()), id: \.element.month) { index, page in
                 Button {
                     if index != current {
@@ -36,7 +36,7 @@ private extension BillTabs {
         let label = isSelected ? Palette.accentStrong : Palette.text
         let note = isSelected ? Palette.accent : Palette.subtext
 
-        return VStack(alignment: .leading, spacing: 2) {
+        return VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(BillText.page(page.month))
                 .textFont(.caption, weight: .semibold)
                 .foregroundStyle(note)
@@ -56,8 +56,8 @@ private extension BillTabs {
         }
         .lineLimit(1)
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        .padding(.horizontal, Spacing.m)
+        .padding(.vertical, Spacing.s)
         .background {
             if isSelected {
                 shape

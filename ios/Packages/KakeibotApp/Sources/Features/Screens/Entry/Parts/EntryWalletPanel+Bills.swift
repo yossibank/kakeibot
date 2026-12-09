@@ -12,8 +12,8 @@ extension EntryWalletPanel {
             billHeader
 
             if shown.isBillOpen {
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.s) {
+                    HStack(spacing: Spacing.s) {
                         ForEach(model.output.billChoices) { choice in
                             billButton(choice)
                         }
@@ -24,7 +24,7 @@ extension EntryWalletPanel {
                             .textFont(.caption2)
                             .foregroundStyle(Palette.subtext)
                             .fixedSize(horizontal: false, vertical: true)
-                            .padding(.horizontal, 4)
+                            .padding(.horizontal, Spacing.xs)
                     }
                 }
                 .padding([.horizontal, .bottom], 8)
@@ -46,7 +46,7 @@ private extension EntryWalletPanel {
                 model.openBills(!shown.isBillOpen)
             }
         } label: {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 Image(systemName: "calendar")
                     .textFont(.subheadline)
                     .foregroundStyle(Palette.accent)
@@ -63,8 +63,8 @@ private extension EntryWalletPanel {
                     Text(shiftTitle)
                         .textFont(.caption2, weight: .semibold)
                         .foregroundStyle(Palette.accentStrong)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 2)
+                        .padding(.horizontal, Spacing.s)
+                        .padding(.vertical, Spacing.xxs)
                         .background(Palette.lit.opacity(.subtle), in: .capsule)
                 }
 
@@ -80,7 +80,7 @@ private extension EntryWalletPanel {
                     .textFont(.caption2, weight: .semibold)
                     .foregroundStyle(Palette.accent)
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Spacing.m)
             .frame(minHeight: 44)
             .contentShape(.rect)
         }
@@ -99,7 +99,7 @@ private extension EntryWalletPanel {
                 model.selectBill(choice.date)
             }
         } label: {
-            VStack(spacing: 4) {
+            VStack(spacing: Spacing.xs) {
                 FlipDate(choice.date, isSelected: isSelected)
 
                 Text(choice.title)
@@ -107,7 +107,7 @@ private extension EntryWalletPanel {
                     .foregroundStyle(titleColor)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 8)
+            .padding(.vertical, Spacing.s)
             .background(fill, in: shape)
             .overlay {
                 shape

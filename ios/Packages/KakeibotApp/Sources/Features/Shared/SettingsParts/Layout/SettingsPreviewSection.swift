@@ -1,3 +1,4 @@
+import DesignSystem
 import SwiftUI
 
 struct SettingsPreviewSection<Preview: View>: View {
@@ -20,11 +21,11 @@ struct SettingsPreviewSection<Preview: View>: View {
     }
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             preview()
 
             if let colorNote {
-                VStack(spacing: 4) {
+                VStack(spacing: Spacing.xs) {
                     SettingsPreviewNote(note)
                     SettingsPreviewNote(colorNote, dot: dot)
                 }

@@ -24,12 +24,12 @@ extension AssetsView {
         return Button {
             model.present(.outlook)
         } label: {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Spacing.s) {
                 Label("今月これから", systemImage: "calendar")
                     .textFont(.caption)
                     .foregroundStyle(Palette.subtext)
 
-                VStack(spacing: 4) {
+                VStack(spacing: Spacing.xs) {
                     ForEach(outlookLines) { line in
                         outlookRow(line)
                     }
@@ -47,7 +47,7 @@ extension AssetsView {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .padding(12)
+            .padding(Spacing.m)
             .background(Palette.faint, in: shape)
             .overlay {
                 shape.stroke(Palette.hairline, lineWidth: 1)
@@ -60,7 +60,7 @@ extension AssetsView {
 
 private extension AssetsView {
     var outlookTotal: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             Text("月末の見込み")
                 .textFont(.caption)
                 .foregroundStyle(Palette.subtext)
@@ -81,7 +81,7 @@ private extension AssetsView {
     }
 
     func outlookRow(_ line: OutlookLine) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             Text(line.label)
                 .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)

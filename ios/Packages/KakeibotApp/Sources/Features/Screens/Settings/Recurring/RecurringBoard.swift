@@ -23,7 +23,7 @@ extension RecurringBoard {
 
 private extension RecurringBoard {
     func totalCard(in model: RecurringListModel) -> some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             Text("今月の\(model.state.fields.type.name)")
                 .textFont(.caption2)
                 .tracking(2)
@@ -34,7 +34,7 @@ private extension RecurringBoard {
                 .minimumScaleFactor(0.5)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 16)
+        .padding(.vertical, Spacing.l)
         .card()
     }
 }
@@ -84,7 +84,7 @@ extension RecurringBoard: SettingsBoardSpec {
     }
 
     var grid: SettingsBoardGrid {
-        SettingsBoardGrid(columns: 1, itemHeight: RecurringRowCard.height, spacing: 12)
+        SettingsBoardGrid(columns: 1, itemHeight: RecurringRowCard.height, spacing: Spacing.m)
     }
 
     var space: String {

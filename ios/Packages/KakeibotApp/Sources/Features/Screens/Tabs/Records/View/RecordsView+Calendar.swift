@@ -5,7 +5,7 @@ import SwiftUI
 
 extension RecordsView {
     var calendar: some View {
-        VStack(spacing: 2) {
+        VStack(spacing: Spacing.xxs) {
             HStack(spacing: 0) {
                 ForEach(Weekday.week(startingOn: model.input.weekStart), id: \.self) { weekday in
                     Text(weekday.shortName)
@@ -25,8 +25,8 @@ extension RecordsView {
                 }
             }
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 12)
+        .padding(.horizontal, Spacing.s)
+        .padding(.vertical, Spacing.m)
         .card()
     }
 
@@ -55,7 +55,7 @@ extension RecordsView {
                     upcomingList(upcoming, on: date)
                 } else {
                     upcomingList(upcoming, on: date)
-                        .padding(.top, 8)
+                        .padding(.top, Spacing.s)
                         .overlay(alignment: .top) {
                             plannedRule
                         }
@@ -65,13 +65,13 @@ extension RecordsView {
                     .textFont(.footnote)
                     .foregroundStyle(Palette.subtext)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.bottom, 12)
+                    .padding(.bottom, Spacing.m)
             }
 
             dayActions(on: date)
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 4)
+        .padding(.horizontal, Spacing.l)
+        .padding(.bottom, Spacing.xs)
         .card(isDashed: day == nil && !upcoming.isEmpty)
     }
 }

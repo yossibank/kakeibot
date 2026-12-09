@@ -15,7 +15,7 @@ struct SettingsIconEditor<Field: Hashable>: View {
     let textField: Field
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Spacing.l) {
             colors
 
             CapsulePicker(
@@ -46,7 +46,7 @@ private extension SettingsIconEditor {
 
 private extension SettingsIconEditor {
     var colors: some View {
-        LazyVGrid(columns: Self.colorColumns, spacing: 4) {
+        LazyVGrid(columns: Self.colorColumns, spacing: Spacing.xs) {
             ForEach(SettingsIconEditorModel.colors, id: \.self) { hex in
                 colorButton(hex)
             }
@@ -76,12 +76,12 @@ private extension SettingsIconEditor {
     }
 
     var glyphChooser: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.l) {
             ForEach(SettingsIconEditorModel.glyphSections) { section in
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.s) {
                     SectionTitle(section.title)
 
-                    LazyVGrid(columns: Self.gridColumns, spacing: 8) {
+                    LazyVGrid(columns: Self.gridColumns, spacing: Spacing.s) {
                         ForEach(section.glyphs, id: \.self) { glyph in
                             glyphButton(glyph)
                         }
@@ -92,12 +92,12 @@ private extension SettingsIconEditor {
     }
 
     var emojiChooser: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.l) {
             ForEach(SettingsIconEditorModel.emojiSections) { section in
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.s) {
                     SectionTitle(section.title)
 
-                    LazyVGrid(columns: Self.gridColumns, spacing: 8) {
+                    LazyVGrid(columns: Self.gridColumns, spacing: Spacing.s) {
                         ForEach(section.emojis, id: \.self) { emoji in
                             emojiButton(emoji)
                         }
@@ -108,7 +108,7 @@ private extension SettingsIconEditor {
     }
 
     var textChooser: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             SettingsField(
                 "3 文字まで",
                 text: textBinding,
@@ -138,7 +138,7 @@ private extension SettingsIconEditor {
                     .fontWeight(.light)
                     .foregroundStyle(isSelected ? Palette.accent : Palette.subtext)
                     .frame(maxHeight: 20)
-                    .padding(4)
+                    .padding(Spacing.xs)
             }
         }
         .buttonStyle(.plain)
@@ -183,7 +183,7 @@ private extension SettingsIconEditor {
         } label: {
             Circle()
                 .fill(fill)
-                .padding(4)
+                .padding(Spacing.xs)
                 .overlay {
                     Circle()
                         .strokeBorder(ring, lineWidth: 1.5)
@@ -207,12 +207,12 @@ private extension SettingsIconEditor {
     }
 
     static var colorColumns: [GridItem] {
-        let column = GridItem(.flexible(), spacing: 2)
+        let column = GridItem(.flexible(), spacing: Spacing.xxs)
         return Array(repeating: column, count: 11)
     }
 
     static var gridColumns: [GridItem] {
-        let column = GridItem(.flexible(), spacing: 8)
+        let column = GridItem(.flexible(), spacing: Spacing.s)
         return Array(repeating: column, count: 8)
     }
 

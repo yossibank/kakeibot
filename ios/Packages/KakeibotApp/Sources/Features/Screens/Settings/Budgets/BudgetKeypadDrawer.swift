@@ -30,7 +30,7 @@ private extension BudgetKeypadDrawer {
                 await $0.finishEditing()
             }
         } content: {
-            VStack(spacing: 12) {
+            VStack(spacing: Spacing.m) {
                 AmountText(
                     model.state.submodels.calculator.amount,
                     font: .size(.largeTitle, weight: .bold),
@@ -69,7 +69,7 @@ private extension BudgetKeypadDrawer {
                         Text("予算をなくす")
                             .textFont(.footnote)
                             .foregroundStyle(Palette.rose)
-                            .padding(.horizontal, 16)
+                            .padding(.horizontal, Spacing.l)
                             .frame(minHeight: 44)
                             .contentShape(.rect)
                     }
@@ -79,7 +79,7 @@ private extension BudgetKeypadDrawer {
     }
 
     var suggestionRow: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             ForEach(model.output.suggestions, id: \.self) { suggestion in
                 suggestionChip(suggestion)
             }
@@ -103,7 +103,7 @@ private extension BudgetKeypadDrawer {
             }
             .lineLimit(1)
             .minimumScaleFactor(0.8)
-            .padding(.vertical, 4)
+            .padding(.vertical, Spacing.xs)
         }
     }
 }

@@ -27,7 +27,7 @@ struct RecordsSearchHistory: View {
 
 private extension RecordsSearchHistory {
     var guide: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             Text("メモ・カテゴリ・タグ・口座の名前や、金額で探せます")
                 .textFont(.footnote)
                 .foregroundStyle(Palette.subtext)
@@ -51,7 +51,7 @@ private extension RecordsSearchHistory {
                     Text("履歴を消す")
                         .textFont(.caption)
                         .foregroundStyle(Palette.subtext)
-                        .padding(.horizontal, 8)
+                        .padding(.horizontal, Spacing.s)
                         .frame(minHeight: 36)
                         .contentShape(.rect)
                 }
@@ -62,7 +62,7 @@ private extension RecordsSearchHistory {
                 Button {
                     onSelect(word)
                 } label: {
-                    HStack(spacing: 12) {
+                    HStack(spacing: Spacing.m) {
                         Image(systemName: "clock.arrow.circlepath")
                             .sansFont(.small)
                             .foregroundStyle(Palette.subtext)
@@ -81,14 +81,14 @@ private extension RecordsSearchHistory {
                 .topHairline()
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 4)
+        .padding(.horizontal, Spacing.l)
+        .padding(.bottom, Spacing.xs)
         .card()
         .sharesTextScale(id: words)
     }
 
     var undoLine: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             Text("履歴を消しました")
                 .textFont(.caption)
                 .foregroundStyle(Palette.subtext)
@@ -99,7 +99,7 @@ private extension RecordsSearchHistory {
                 Text("取り消す")
                     .textFont(.caption, weight: .bold)
                     .foregroundStyle(Palette.accent)
-                    .padding(.horizontal, 8)
+                    .padding(.horizontal, Spacing.s)
                     .frame(minHeight: 44)
                     .contentShape(.rect)
             }

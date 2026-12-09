@@ -10,7 +10,7 @@ struct CategoryTileFace: View {
     var body: some View {
         let opacity: Double = isHidden ? 0.6 : 1
 
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             IconBadge(icon, size: 40)
 
             Text(name)

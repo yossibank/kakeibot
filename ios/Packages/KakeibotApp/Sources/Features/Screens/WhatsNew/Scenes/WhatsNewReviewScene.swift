@@ -31,7 +31,7 @@ private extension WhatsNewReviewScene {
     @ViewBuilder
     var pace: some View {
         if let pace = Self.samplePace {
-            VStack(spacing: 4) {
+            VStack(spacing: Spacing.xs) {
                 ReviewReportGauge(
                     pace: pace,
                     limitName: "予算",
@@ -39,7 +39,7 @@ private extension WhatsNewReviewScene {
                     size: 100
                 )
 
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     Text("1日")
                         .foregroundStyle(Palette.subtext)
 
@@ -50,7 +50,7 @@ private extension WhatsNewReviewScene {
                         .foregroundStyle(Palette.subtext)
                 }
                 .textFont(size: .micro, weight: .semibold)
-                .padding(.horizontal, 8)
+                .padding(.horizontal, Spacing.s)
                 .frame(height: 22)
                 .background(Palette.lit.opacity(.faint), in: .capsule)
             }
@@ -58,10 +58,10 @@ private extension WhatsNewReviewScene {
     }
 
     var closing: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             ReviewReportTitle(title: "10月の結果")
 
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Text("予算内")
                     .displayFont(.headline, weight: .bold)
                     .foregroundStyle(Palette.text)
@@ -71,7 +71,7 @@ private extension WhatsNewReviewScene {
                 seal
             }
 
-            HStack(spacing: 2) {
+            HStack(spacing: Spacing.xxs) {
                 Text("あと")
 
                 AmountText(4200, font: .size(.micro, weight: .semibold))
@@ -82,9 +82,9 @@ private extension WhatsNewReviewScene {
             .foregroundStyle(Palette.subtext)
             .fixedSize()
         }
-        .padding(8)
+        .padding(Spacing.s)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var seal: some View {
@@ -99,14 +99,14 @@ private extension WhatsNewReviewScene {
             .overlay {
                 Circle()
                     .strokeBorder(Palette.accent.opacity(.medium), lineWidth: 1)
-                    .padding(4)
+                    .padding(Spacing.xs)
             }
             .rotationEffect(.degrees(-12))
     }
 
     var goal: some View {
         VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 ReviewReportTitle(title: "11月の一手")
 
                 Text("外食は 4 回まで")
@@ -115,7 +115,7 @@ private extension WhatsNewReviewScene {
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
-            .padding(8)
+            .padding(Spacing.s)
 
             Rectangle()
                 .stroke(
@@ -123,7 +123,7 @@ private extension WhatsNewReviewScene {
                     style: StrokeStyle(lineWidth: 1, dash: [4, 3])
                 )
                 .frame(height: 1)
-                .padding(.horizontal, 8)
+                .padding(.horizontal, Spacing.s)
 
             HStack {
                 Text("浮く金額")
@@ -135,10 +135,10 @@ private extension WhatsNewReviewScene {
                 AmountText(3200, font: .size(.caption, weight: .bold))
                     .foregroundStyle(Palette.gold)
             }
-            .padding(8)
+            .padding(Spacing.s)
         }
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 }
 

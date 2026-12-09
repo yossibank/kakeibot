@@ -5,7 +5,7 @@ import SwiftUI
 
 extension AssetsView {
     var trendContent: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.l) {
             if model.output.showsNetWorth {
                 netWorthRow
             }
@@ -23,9 +23,9 @@ extension AssetsView {
 
 private extension AssetsView {
     var netWorthRow: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                     Text("純資産")
                         .textFont(.caption)
                         .foregroundStyle(Palette.text)
@@ -58,7 +58,7 @@ private extension AssetsView {
                 netWorthShares
             }
         }
-        .padding(16)
+        .padding(Spacing.l)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             Palette.lit.opacity(.faint),
@@ -67,7 +67,7 @@ private extension AssetsView {
     }
 
     var netWorthShares: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             SplitBar(
                 model.output.sections.ownedShare,
                 leading: Palette.accent,
@@ -93,7 +93,7 @@ private extension AssetsView {
         amount: Int,
         color: Color
     ) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Circle()
                 .fill(color)
                 .frame(width: 8, height: 8)

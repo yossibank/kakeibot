@@ -16,8 +16,8 @@ struct ReviewSharesCard: View {
 
             content
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 16)
+        .padding(.horizontal, Spacing.l)
+        .padding(.bottom, Spacing.l)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
         .sharesTextScale(id: shares.map(\.name))
@@ -33,13 +33,13 @@ extension ReviewSharesCard {
 
 private extension ReviewSharesCard {
     var content: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             if shares.isEmpty {
                 Text("この期間の記録はありません")
                     .textFont(.footnote)
                     .foregroundStyle(Palette.subtext)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 20)
+                    .padding(.vertical, Spacing.xl)
             } else {
                 if let total {
                     DonutChart(Self.slices(shares)) { id in
@@ -52,10 +52,10 @@ private extension ReviewSharesCard {
                         center(total)
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 4)
+                    .padding(.vertical, Spacing.xs)
 
                     if let others = Self.otherShares(shares) {
-                        HStack(spacing: 8) {
+                        HStack(spacing: Spacing.s) {
                             Circle()
                                 .fill(Palette.hint)
                                 .frame(width: 8, height: 8)
@@ -84,7 +84,7 @@ private extension ReviewSharesCard {
     }
 
     func center(_ total: Total) -> some View {
-        VStack(spacing: 2) {
+        VStack(spacing: Spacing.xxs) {
             Text(total.title)
                 .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
@@ -100,8 +100,8 @@ private extension ReviewSharesCard {
         _ share: ReviewModel.Share,
         percent: String?
     ) -> some View {
-        HStack(spacing: 12) {
-            HStack(spacing: 8) {
+        HStack(spacing: Spacing.m) {
+            HStack(spacing: Spacing.s) {
                 if total != nil {
                     Circle()
                         .fill(Self.color(of: share, in: shares))
@@ -111,8 +111,8 @@ private extension ReviewSharesCard {
                 IconBadge(share.icon, size: 26)
             }
 
-            VStack(spacing: 8) {
-                HStack(spacing: 12) {
+            VStack(spacing: Spacing.s) {
+                HStack(spacing: Spacing.m) {
                     labelName(share, percent: percent)
                         .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -131,7 +131,7 @@ private extension ReviewSharesCard {
     }
 
     func labelAmount(_ share: ReviewModel.Share) -> some View {
-        VStack(alignment: .trailing, spacing: 2) {
+        VStack(alignment: .trailing, spacing: Spacing.xxs) {
             AmountText(share.amount, type: type, font: .size(.body))
                 .fixedSize()
 
@@ -151,7 +151,7 @@ private extension ReviewSharesCard {
         percent: String?
     ) -> some View {
         ZStack(alignment: .leading) {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(verbatim: " ")
                     .textFont(.subheadline)
 
@@ -160,7 +160,7 @@ private extension ReviewSharesCard {
             }
             .hidden()
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(share.name)
                     .textFont(.subheadline)
                     .foregroundStyle(Palette.text)

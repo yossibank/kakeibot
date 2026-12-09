@@ -62,14 +62,14 @@ private extension ThemeStyleLookView {
     var preview: some View {
         let shape = RoundedRectangle(cornerRadius: model.output.style.corner.radius(28))
 
-        return VStack(spacing: 8) {
+        return VStack(spacing: Spacing.s) {
             dayCard
 
             ThemeStyleTabBar()
         }
-        .padding(.horizontal, 8)
-        .padding(.top, 8)
-        .padding(.bottom, 4)
+        .padding(.horizontal, Spacing.s)
+        .padding(.top, Spacing.s)
+        .padding(.bottom, Spacing.xs)
         .background {
             Backdrop()
         }
@@ -82,8 +82,8 @@ private extension ThemeStyleLookView {
 
     var dayCard: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 12) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
+            HStack(spacing: Spacing.m) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                     Text("10/30")
                         .displayFont(.headline)
                         .foregroundStyle(Palette.accentStrong)
@@ -101,8 +101,8 @@ private extension ThemeStyleLookView {
 
                 IconSeal(.styleSample(.star), size: Self.stampSize)
             }
-            .padding(.top, 12)
-            .padding(.bottom, 8)
+            .padding(.top, Spacing.m)
+            .padding(.bottom, Spacing.s)
 
             EntryRow(
                 icon: .styleSample(.food),
@@ -122,8 +122,8 @@ private extension ThemeStyleLookView {
             )
             .topHairline()
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 4)
+        .padding(.horizontal, Spacing.l)
+        .padding(.bottom, Spacing.xs)
         .card()
     }
 
@@ -178,7 +178,7 @@ private extension ThemeStyleLookView {
     }
 
     var feelSwitches: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             SettingsSectionTitle("振動と飾り")
 
             SettingsSwitch(

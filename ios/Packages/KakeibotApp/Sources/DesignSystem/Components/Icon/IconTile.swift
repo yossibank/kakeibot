@@ -30,7 +30,7 @@ public struct IconTile: View {
 }
 
 #Preview {
-    HStack(spacing: 12) {
+    HStack(spacing: Spacing.m) {
         IconTile(nil, size: 32)
         IconTile(nil, size: 40)
     }

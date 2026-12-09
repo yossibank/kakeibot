@@ -20,11 +20,11 @@ public struct ProView: View {
     }
 
     public var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Spacing.l) {
             SettingsBackHeader("Pro")
 
             ScrollView {
-                VStack(spacing: 20) {
+                VStack(spacing: Spacing.xl) {
                     ProHeroCard(price: model.input.price)
 
                     ForEach(ProFeature.all) { feature in
@@ -33,7 +33,7 @@ public struct ProView: View {
 
                     ProComparisonSection()
                 }
-                .padding(.vertical, 8)
+                .padding(.vertical, Spacing.s)
             }
             .contentMargins(.horizontal, SettingsSpacing.side, for: .scrollContent)
             .padding(.horizontal, -SettingsSpacing.side)
@@ -43,7 +43,7 @@ public struct ProView: View {
         }
         .padding(.horizontal, SettingsSpacing.side)
         .padding(.top, SettingsSpacing.top)
-        .padding(.bottom, 8)
+        .padding(.bottom, Spacing.s)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .errorBanner(model.state.notices.error)
         .backdrop()
@@ -68,7 +68,7 @@ private extension ProView {
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity, minHeight: 48)
         } else {
-            VStack(spacing: 4) {
+            VStack(spacing: Spacing.xs) {
                 Button {
                     purchase()
                 } label: {
@@ -115,7 +115,7 @@ private extension ProView {
             Text(title)
                 .opacity(isWorking ? 0 : 1)
 
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 ProgressView()
                     .controlSize(.small)
                     .tint(tint)

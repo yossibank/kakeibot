@@ -11,7 +11,7 @@ struct HomeTemplateOrderButton: View {
         Button {
             onOpen(layout.frame)
         } label: {
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Image(systemName: "arrow.up.arrow.down")
                     .sansFont(.caption, weight: .light)
 
@@ -21,7 +21,7 @@ struct HomeTemplateOrderButton: View {
                     .minimumScaleFactor(0.8)
             }
             .foregroundStyle(Palette.accent)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Spacing.m)
             .frame(height: 32)
             .overlay {
                 Capsule()

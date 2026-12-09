@@ -30,7 +30,7 @@ private struct CardBackground: ViewModifier {
 }
 
 #Preview {
-    VStack(spacing: 16) {
+    VStack(spacing: Spacing.l) {
         Text("今月の支出")
             .foregroundStyle(Palette.text)
             .frame(maxWidth: .infinity, minHeight: 120)

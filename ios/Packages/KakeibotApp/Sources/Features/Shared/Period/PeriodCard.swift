@@ -7,7 +7,7 @@ struct PeriodCard: View {
     let month: YearMonth
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             Text("いまの期間")
                 .textFont(.caption2)
                 .tracking(3)
@@ -25,7 +25,7 @@ struct PeriodCard: View {
                 .contentTransition(.numericText())
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 20)
+        .padding(.vertical, Spacing.xl)
         .card()
         .animation(.snappy, value: periodText)
     }

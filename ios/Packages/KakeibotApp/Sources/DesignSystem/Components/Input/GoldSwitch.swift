@@ -12,7 +12,12 @@ public struct GoldSwitch<Label: View>: View {
     public init(
         isOn: Binding<Bool>,
         systemImage: String,
-        insets: EdgeInsets = EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16),
+        insets: EdgeInsets = EdgeInsets(
+            top: Spacing.m,
+            leading: Spacing.l,
+            bottom: Spacing.m,
+            trailing: Spacing.l
+        ),
         @ViewBuilder label: () -> Label
     ) {
         _isOn = isOn
@@ -26,7 +31,7 @@ public struct GoldSwitch<Label: View>: View {
         Button {
             isOn.toggle()
         } label: {
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 label
                     .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -160,7 +165,7 @@ private extension GoldSwitch {
     @Previewable @State var haptics = true
     @Previewable @State var decorations = false
 
-    VStack(spacing: 12) {
+    VStack(spacing: Spacing.m) {
         GoldSwitch(isOn: $haptics, systemImage: "waveform") {
             Text("押した時の振動")
         }

@@ -36,7 +36,7 @@ public struct WidgetGuideView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: SettingsSpacing.section) {
-                    VStack(spacing: 16) {
+                    VStack(spacing: Spacing.l) {
                         CapsulePicker(
                             selection: Bindable(model.state).presented.place,
                             options: Self.options,
@@ -61,13 +61,13 @@ public struct WidgetGuideView: View {
 
                     steps
                 }
-                .padding(.vertical, 8)
+                .padding(.vertical, Spacing.s)
             }
             .scrollIndicators(.hidden)
         }
         .padding(.horizontal, SettingsSpacing.side)
         .padding(.top, SettingsSpacing.top)
-        .padding(.bottom, 8)
+        .padding(.bottom, Spacing.s)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .backdrop()
         .toolbar(.hidden, for: .navigationBar)
@@ -76,7 +76,7 @@ public struct WidgetGuideView: View {
 
 private extension WidgetGuideView {
     var carousel: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             WidgetGuideStage(
                 place: .home,
                 widget: widget,
@@ -87,7 +87,7 @@ private extension WidgetGuideView {
             .overlay {
                 GeometryReader { proxy in
                     ScrollView(.horizontal) {
-                        HStack(alignment: .top, spacing: 8) {
+                        HStack(alignment: .top, spacing: Spacing.s) {
                             ForEach(WidgetGuideSample.all, id: \.self) { item in
                                 WidgetGuideStage(
                                     place: .home,
@@ -115,7 +115,7 @@ private extension WidgetGuideView {
                 .textFont(.subheadline, weight: .semibold)
                 .foregroundStyle(Palette.text)
 
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 ForEach(WidgetGuideSample.all, id: \.self) { item in
                     Circle()
                         .fill(isCurrent(item) ? Palette.accent : Palette.line)
@@ -126,19 +126,19 @@ private extension WidgetGuideView {
     }
 
     var abilities: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             SettingsSectionTitle("できること")
 
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Spacing.m) {
                 ForEach(place.abilities(for: widget), id: \.self) { ability in
-                    HStack(alignment: .top, spacing: 12) {
+                    HStack(alignment: .top, spacing: Spacing.m) {
                         Image(systemName: ability.systemImage)
                             .sansFont(.small, weight: .medium)
                             .foregroundStyle(Palette.accent)
                             .frame(width: 34, height: 34)
                             .background(Palette.lit.opacity(.subtle), in: Circle())
 
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: Spacing.xxs) {
                             Text(ability.title)
                                 .textFont(.subheadline, weight: .semibold)
                                 .foregroundStyle(Palette.text)
@@ -153,7 +153,7 @@ private extension WidgetGuideView {
                     }
                 }
             }
-            .padding(16)
+            .padding(Spacing.l)
             .card()
         }
     }
@@ -161,12 +161,12 @@ private extension WidgetGuideView {
     var steps: some View {
         let texts = place.steps(for: widget, size: size)
 
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: Spacing.s) {
             SettingsSectionTitle("置き方")
 
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(texts.enumerated()), id: \.offset) { index, text in
-                    HStack(alignment: .top, spacing: 12) {
+                    HStack(alignment: .top, spacing: Spacing.m) {
                         VStack(spacing: 0) {
                             Text("\(index + 1)")
                                 .textFont(.caption, weight: .bold)
@@ -187,16 +187,16 @@ private extension WidgetGuideView {
                             .textFont(.subheadline)
                             .foregroundStyle(Palette.text)
                             .fixedSize(horizontal: false, vertical: true)
-                            .padding(.top, 2)
-                            .padding(.bottom, 12)
+                            .padding(.top, Spacing.xxs)
+                            .padding(.bottom, Spacing.m)
 
                         Spacer(minLength: 0)
                     }
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 16)
-            .padding(.bottom, 2)
+            .padding(.horizontal, Spacing.l)
+            .padding(.top, Spacing.l)
+            .padding(.bottom, Spacing.xxs)
             .card()
         }
     }

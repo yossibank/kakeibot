@@ -29,15 +29,15 @@ extension RecordsView {
 
                 if !upcoming.isEmpty {
                     upcomingList(upcoming, on: day.date)
-                        .padding(.top, 8)
+                        .padding(.top, Spacing.s)
                         .overlay(alignment: .top) {
                             plannedRule
                         }
                 }
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 4)
+        .padding(.horizontal, Spacing.l)
+        .padding(.bottom, Spacing.xs)
         .card()
         .sharesTextScale(id: rows)
     }
@@ -51,7 +51,7 @@ extension RecordsView {
                 .textFont(.caption2)
                 .tracking(2)
                 .foregroundStyle(Palette.hint)
-                .padding(.bottom, 4)
+                .padding(.bottom, Spacing.xs)
 
             ForEach(recurrings, id: \.id) { recurring in
                 Button {
@@ -63,7 +63,7 @@ extension RecordsView {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.bottom, 8)
+        .padding(.bottom, Spacing.s)
     }
 
     func upcomingRow(
@@ -72,7 +72,7 @@ extension RecordsView {
     ) -> some View {
         let amount = model.output.amount(of: recurring, on: date)
 
-        return HStack(spacing: 12) {
+        return HStack(spacing: Spacing.m) {
             Image(systemName: "repeat")
                 .sansFont(.small, weight: .light)
                 .foregroundStyle(Palette.hint)
@@ -92,7 +92,7 @@ extension RecordsView {
 
             DisclosureMark()
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, Spacing.s)
         .contentShape(.rect)
     }
 
@@ -102,8 +102,8 @@ extension RecordsView {
             .tracking(2)
             .foregroundStyle(Palette.accent)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 16)
-            .padding(.top, 4)
+            .padding(.horizontal, Spacing.l)
+            .padding(.top, Spacing.xs)
     }
 
     @ViewBuilder
@@ -114,7 +114,7 @@ extension RecordsView {
             Button {
                 toggleSelection(row.id)
             } label: {
-                HStack(spacing: 12) {
+                HStack(spacing: Spacing.m) {
                     SelectionMark(isSelected: isSelected)
 
                     entryRow(row)

@@ -82,7 +82,7 @@ struct SettingsBoardScreen<
         }
         .padding(.horizontal, SettingsSpacing.side)
         .padding(.top, SettingsSpacing.top)
-        .padding(.bottom, 8)
+        .padding(.bottom, Spacing.s)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .settingsLiftLayer(drag, size: liftSize, scale: liftScale) { id in
             floatingTile(id)
@@ -122,7 +122,7 @@ private extension SettingsBoardScreen {
                     hiddenSection
                 }
             }
-            .padding(.vertical, 8)
+            .padding(.vertical, Spacing.s)
             .coordinateSpace(.named(space))
             .onGeometryChange(for: CGPoint.self) { proxy in
                 proxy.frame(in: .global).origin

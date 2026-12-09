@@ -14,12 +14,12 @@ extension AssetsView {
                 bills: bills,
                 showsAmounts: Self.showsBillAmounts(bills, balance: row.balance)
             )
-            .padding(.top, 2)
+            .padding(.top, Spacing.xxs)
         }
 
         if let ratio = row.repaidRatio,
            let percent = row.repaidPercent {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 RatioBar(ratio, tint: Palette.accent)
 
                 Text("\(percent)% 返した")

@@ -8,25 +8,25 @@ struct ProHeroCard: View {
     let price: String?
 
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             emblem
 
             titles
 
             priceTag
 
-            RowOrColumnLayout(rowSpacing: 12, columnSpacing: 8) {
+            RowOrColumnLayout(rowSpacing: Spacing.m, columnSpacing: Spacing.s) {
                 promises
             }
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 24)
+        .padding(.horizontal, Spacing.xl)
+        .padding(.vertical, Spacing.xxl)
         .frame(maxWidth: .infinity)
         .background(Self.night, in: .rect(cornerRadius: radius))
         .overlay {
             RoundedRectangle(cornerRadius: innerRadius)
                 .stroke(Self.gold, lineWidth: 1.2)
-                .padding(4)
+                .padding(Spacing.xs)
                 .opacity(0.6)
         }
         .overlay {
@@ -50,7 +50,7 @@ private extension ProHeroCard {
     }
 
     var titles: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             Text("かけいぼっと Pro")
                 .displayFont(.title, weight: .medium)
                 .foregroundStyle(Self.gold)
@@ -66,7 +66,7 @@ private extension ProHeroCard {
     }
 
     var priceTag: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             if let price {
                 Text(price)
                     .displayFont(.largeTitle, weight: .bold)
@@ -78,8 +78,8 @@ private extension ProHeroCard {
                 .textFont(.caption, weight: .semibold)
                 .tracking(2)
                 .foregroundStyle(Self.ink)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
+                .padding(.horizontal, Spacing.s)
+                .padding(.vertical, Spacing.xs)
                 .background(Self.gold, in: .capsule)
         }
     }
@@ -137,7 +137,7 @@ private extension ProHeroCard {
 
 private struct PromiseLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             configuration.icon
                 .foregroundStyle(Color(red: 0.9, green: 0.76, blue: 0.48))
 

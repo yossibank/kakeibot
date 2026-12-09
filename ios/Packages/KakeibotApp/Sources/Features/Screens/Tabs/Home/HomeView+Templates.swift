@@ -5,8 +5,8 @@ import SwiftUI
 
 extension HomeView {
     var templateCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HomeTemplateHeaderLayout(spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            HomeTemplateHeaderLayout(spacing: Spacing.s) {
                 SectionTitle("テンプレート")
 
                 CapsulePicker(
@@ -20,7 +20,7 @@ extension HomeView {
                     .foregroundStyle(Palette.accent)
                     .frame(minHeight: 44)
             }
-            .padding(.top, 8)
+            .padding(.top, Spacing.s)
 
             if model.output.templates.isEmpty {
                 AddButton("テンプレートを作る", action: onAddTemplate)
@@ -30,15 +30,15 @@ extension HomeView {
                 templateShelf
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 16)
+        .padding(.horizontal, Spacing.l)
+        .padding(.bottom, Spacing.l)
         .card()
     }
 }
 
 private extension HomeView {
     var templateTools: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             Text("押すとすぐ記録")
                 .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
@@ -59,9 +59,9 @@ private extension HomeView {
 
     var templateShelf: some View {
         ScrollView(.horizontal) {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Spacing.m) {
                 ForEach(Array(shelfRows.enumerated()), id: \.offset) { _, row in
-                    HStack(spacing: 12) {
+                    HStack(spacing: Spacing.m) {
                         ForEach(row) { template in
                             CappedWidthLayout(maxWidth: shelfCardWidth) {
                                 templateButton(template)

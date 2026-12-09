@@ -5,7 +5,7 @@ import SwiftUI
 
 extension EntrySheet {
     var header: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             EntryTypeSwitch(selection: typeBinding)
 
             Spacer(minLength: 0)

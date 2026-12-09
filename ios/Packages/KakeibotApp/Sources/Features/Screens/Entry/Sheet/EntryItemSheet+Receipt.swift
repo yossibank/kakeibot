@@ -5,7 +5,7 @@ import SwiftUI
 
 extension EntryItemSheet {
     var receipt: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             storeHeader
 
             receiptLines
@@ -18,8 +18,8 @@ extension EntryItemSheet {
 
             totalLine
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 24)
+        .padding(.horizontal, Spacing.xl)
+        .padding(.vertical, Spacing.xxl)
         .background {
             receiptShape
                 .fill(Palette.paper)
@@ -34,7 +34,7 @@ extension EntryItemSheet {
 
 private extension EntryItemSheet {
     var storeHeader: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             TextField(
                 "店名",
                 text: Bindable(model.state).fields.store,
@@ -46,13 +46,13 @@ private extension EntryItemSheet {
             .tint(Palette.accent)
             .submitLabel(.done)
             .focused($focus, equals: .store)
-            .padding(.vertical, 4)
+            .padding(.vertical, Spacing.xs)
             .padding(.horizontal, Self.storeInset)
             .overlay(alignment: .trailing) {
                 Image(systemName: "pencil")
                     .sansFont(.small, weight: .semibold)
                     .foregroundStyle(Palette.accent)
-                    .padding(.trailing, 12)
+                    .padding(.trailing, Spacing.m)
                     .allowsHitTesting(false)
             }
             .background {
@@ -65,7 +65,7 @@ private extension EntryItemSheet {
                 }
             }
 
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.m) {
                 hairline
 
                 Text(dateText)
@@ -87,7 +87,7 @@ private extension EntryItemSheet {
     }
 
     var totalLine: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             Text("合計")
                 .displayFont(style: .subheadline, weight: .bold)
                 .tracking(4)
@@ -98,8 +98,8 @@ private extension EntryItemSheet {
                 .monospacedDigit()
                 .contentTransition(.numericText())
                 .foregroundStyle(Palette.accentStrong)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 2)
+                .padding(.horizontal, Spacing.s)
+                .padding(.vertical, Spacing.xxs)
                 .background(Palette.lit.opacity(.subtle), in: .capsule)
 
             if !isInputting, !model.output.hasItemAdjustment {
@@ -126,7 +126,7 @@ private extension EntryItemSheet {
                 items.toggleBreakdown()
             }
         } label: {
-            HStack(spacing: 2) {
+            HStack(spacing: Spacing.xxs) {
                 Text("内訳")
 
                 Image(systemName: "chevron.down")

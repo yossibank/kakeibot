@@ -30,7 +30,7 @@ public struct WhatsNewSheet: View {
     }
 
     public var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Spacing.l) {
             header
 
             versionPicker
@@ -43,7 +43,7 @@ public struct WhatsNewSheet: View {
                                 proxy.scrollTo(id, anchor: .top)
                             }
                         }
-                        .padding(.vertical, 8)
+                        .padding(.vertical, Spacing.s)
                     }
                 }
                 .id(model.state.fields.version)
@@ -54,8 +54,8 @@ public struct WhatsNewSheet: View {
             }
             .animation(.snappy, value: model.state.fields.version)
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 20)
+        .padding(.horizontal, Spacing.xl)
+        .padding(.top, Spacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .backdrop()
     }
@@ -78,12 +78,12 @@ private extension WhatsNewSheet {
 
     var versionPicker: some View {
         ScrollView(.horizontal) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 ForEach(WhatsNewRelease.all) { release in
                     versionChip(release)
                 }
             }
-            .padding(.vertical, 2)
+            .padding(.vertical, Spacing.xxs)
         }
         .haptic(.selection, trigger: model.state.fields.version)
         .scrollIndicators(.hidden)
@@ -97,7 +97,7 @@ private extension WhatsNewSheet {
         return Button {
             model.choose(release.version)
         } label: {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 Text(release.version)
                     .textFont(.subheadline, weight: isSelected ? .bold : .medium)
                     .monospacedDigit()
@@ -109,7 +109,7 @@ private extension WhatsNewSheet {
                 }
             }
             .foregroundStyle(isSelected ? Palette.backgroundTop : Palette.accentStrong)
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .frame(height: 36)
             .background(
                 isSelected ? AnyShapeStyle(Palette.accent) : AnyShapeStyle(Palette.card),
@@ -128,7 +128,7 @@ private extension WhatsNewSheet {
         _ release: WhatsNewRelease,
         onJump: @escaping (String) -> Void
     ) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             summary(release, onJump: onJump)
 
             ForEach(release.features) { feature in
@@ -146,8 +146,8 @@ private extension WhatsNewSheet {
         _ release: WhatsNewRelease,
         onJump: @escaping (String) -> Void
     ) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 Text("\(release.features.count) つの新しいこと")
                     .textFont(.subheadline, weight: .semibold)
                     .foregroundStyle(Palette.text)
@@ -159,11 +159,11 @@ private extension WhatsNewSheet {
                 Spacer(minLength: 0)
             }
 
-            RowOrColumnLayout(rowSpacing: 8, columnSpacing: 8) {
+            RowOrColumnLayout(rowSpacing: Spacing.s, columnSpacing: Spacing.s) {
                 chips(release, onJump: onJump)
             }
         }
-        .padding(16)
+        .padding(Spacing.l)
         .background(Palette.lit.opacity(.subtle), in: .rect(cornerRadius: 20))
         .overlay {
             RoundedRectangle(cornerRadius: 20)
@@ -184,7 +184,7 @@ private extension WhatsNewSheet {
                     .foregroundStyle(Palette.accentStrong)
                     .lineLimit(1)
                     .fixedSize()
-                    .padding(.horizontal, 8)
+                    .padding(.horizontal, Spacing.s)
                     .frame(height: 32)
                     .background(Palette.card, in: .capsule)
                     .overlay {

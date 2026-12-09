@@ -22,7 +22,7 @@ struct RecordsCalendarTile: View {
     let onSelect: () -> Void
 
     var body: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             dayNumber
 
             marks
@@ -33,7 +33,7 @@ struct RecordsCalendarTile: View {
             if heat > 0 {
                 RoundedRectangle(cornerRadius: corner.radius(12))
                     .fill(Palette.accent.opacity(Self.heatFloor + Self.heatRange * heat))
-                    .padding(2)
+                    .padding(Spacing.xxs)
             }
         }
         .contentShape(.rect)
@@ -109,7 +109,7 @@ private extension RecordsCalendarTile {
         AmountText(amount, type: type, font: .size(.caption), isCompact: true)
             .lineLimit(1)
             .minimumScaleFactor(0.5)
-            .padding(.horizontal, 2)
+            .padding(.horizontal, Spacing.xxs)
     }
 }
 

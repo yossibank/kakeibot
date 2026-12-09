@@ -13,9 +13,9 @@ struct ReviewReportStatTile: View {
     var color: Color = Palette.text
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     titleText
 
                     Spacer(minLength: 4)
@@ -35,7 +35,7 @@ struct ReviewReportStatTile: View {
             }
             .frame(height: 24)
 
-            HStack(alignment: .lastTextBaseline, spacing: 2) {
+            HStack(alignment: .lastTextBaseline, spacing: Spacing.xxs) {
                 Text(value)
                     .displayFont(style: .title2, weight: .bold)
                     .monospacedDigit()
@@ -51,7 +51,7 @@ struct ReviewReportStatTile: View {
 
             detail
         }
-        .padding(12)
+        .padding(Spacing.m)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Palette.lit.opacity(.faint))
         .background(Palette.cardBottom)
@@ -81,14 +81,14 @@ private extension ReviewReportStatTile {
                             .frame(width: proxy.size.width * clamped)
                     }
                 }
-                .padding(.top, 8)
+                .padding(.top, Spacing.s)
         } else {
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 if let badge {
                     Text(badge)
                         .textFont(.caption2, weight: .bold)
                         .foregroundStyle(color)
-                        .padding(.horizontal, 8)
+                        .padding(.horizontal, Spacing.s)
                         .padding(.vertical, 1)
                         .background(color.opacity(.subtle), in: Capsule())
                         .fixedSize()

@@ -15,7 +15,7 @@ struct EntryReceiptRule: View {
                 .frame(height: 1)
 
         case .double:
-            VStack(spacing: 2) {
+            VStack(spacing: Spacing.xxs) {
                 Rectangle()
                     .fill(Palette.text.opacity(0.6))
                     .frame(height: 1)

@@ -39,7 +39,7 @@ extension RecurringEditSheet {
 
 private extension RecurringEditSheet {
     var amountKeypad: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             SettingsKeypadAmount(model.output.amount)
 
             Keypad(calculator: model.state.submodels.amount) {
@@ -51,7 +51,7 @@ private extension RecurringEditSheet {
     }
 
     var feeKeypad: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             SettingsKeypadAmount(model.output.fee)
 
             FeeChoiceRow(
@@ -70,7 +70,7 @@ private extension RecurringEditSheet {
     }
 
     var countKeypad: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             countChoices
 
             countValue
@@ -84,7 +84,7 @@ private extension RecurringEditSheet {
     }
 
     var countValue: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             Text("\(model.state.repayment.countCalculator.amount) 回")
                 .displayFont(.largeTitle, weight: .bold)
                 .monospacedDigit()
@@ -103,8 +103,8 @@ private extension RecurringEditSheet {
     var countChoices: some View {
         if let plan = model.output.autoPlan,
            let owed = model.output.loanOwed {
-            VStack(spacing: 8) {
-                HStack(spacing: 8) {
+            VStack(spacing: Spacing.s) {
+                HStack(spacing: Spacing.s) {
                     SettingsChoice("残高から自動", isSelected: model.output.usesAutoCount) {
                         model.useAutoCount()
                         model.prepareCount()
@@ -127,8 +127,8 @@ private extension RecurringEditSheet {
     }
 
     var endChooser: some View {
-        VStack(spacing: 12) {
-            HStack(spacing: 8) {
+        VStack(spacing: Spacing.m) {
+            HStack(spacing: Spacing.s) {
                 SettingsChoice("終わりなし", isSelected: model.output.scheduledEndDate == nil) {
                     model.setEnd(nil)
                     closePanel()
@@ -145,13 +145,13 @@ private extension RecurringEditSheet {
     }
 
     var holidayChooser: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             Text("土日・祝日・年末年始（12/31〜1/3）に当たったときに、日をずらします")
                 .textFont(.caption)
                 .foregroundStyle(Palette.subtext)
                 .multilineTextAlignment(.center)
 
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 ForEach(HolidayShift.allCases, id: \.self) { shift in
                     SettingsChoice(
                         shift.title,
@@ -163,11 +163,11 @@ private extension RecurringEditSheet {
                 }
             }
         }
-        .padding(.bottom, 8)
+        .padding(.bottom, Spacing.s)
     }
 
     var closingChooser: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             Text("締め日までのカードの利用分を、引き落とし日に振り替えます")
                 .textFont(.caption)
                 .foregroundStyle(Palette.subtext)
@@ -186,11 +186,11 @@ private extension RecurringEditSheet {
                 closePanel()
             }
         }
-        .padding(.bottom, 8)
+        .padding(.bottom, Spacing.s)
     }
 
     var remindChooser: some View {
-        LazyVGrid(columns: Self.remindColumns, spacing: 8) {
+        LazyVGrid(columns: Self.remindColumns, spacing: Spacing.s) {
             ForEach(RecurringEditModel.remindChoices, id: \.self) { days in
                 SettingsChoice(
                     RecurringText.remind(days),
@@ -201,7 +201,7 @@ private extension RecurringEditSheet {
                 }
             }
         }
-        .padding(.bottom, 8)
+        .padding(.bottom, Spacing.s)
     }
 }
 
@@ -209,7 +209,7 @@ private extension RecurringEditSheet {
     static let remindColumns = Array(
         repeating: GridItem(
             .flexible(),
-            spacing: 8
+            spacing: Spacing.s
         ),
         count: 3
     )

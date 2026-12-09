@@ -29,7 +29,7 @@ extension RewardRuleBoard: SettingsBoardSpec {
     }
 
     var grid: SettingsBoardGrid {
-        SettingsBoardGrid(columns: 2, itemHeight: 156, spacing: 12)
+        SettingsBoardGrid(columns: 2, itemHeight: 156, spacing: Spacing.m)
     }
 
     var space: String {

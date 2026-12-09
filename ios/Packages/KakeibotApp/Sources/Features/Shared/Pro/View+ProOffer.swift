@@ -1,3 +1,4 @@
+import DesignSystem
 import FeatureModels
 import SwiftUI
 
@@ -65,8 +66,8 @@ private struct ProOfferLayer: ViewModifier {
                         },
                         onCancel: onCancel
                     )
-                    .padding(.horizontal, 20)
-                    .padding(.bottom, 8)
+                    .padding(.horizontal, Spacing.xl)
+                    .padding(.bottom, Spacing.s)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }

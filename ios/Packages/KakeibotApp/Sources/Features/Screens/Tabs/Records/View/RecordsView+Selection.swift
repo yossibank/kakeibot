@@ -29,15 +29,15 @@ extension RecordsView {
                 isStacked: true
             )
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Spacing.s)
         .frame(minHeight: 56)
         .background(Palette.field, in: .capsule)
         .overlay {
             Capsule()
                 .stroke(Palette.outline, lineWidth: 1)
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 12)
+        .padding(.horizontal, Spacing.l)
+        .padding(.bottom, Spacing.m)
     }
 }
 
@@ -48,7 +48,7 @@ private extension RecordsView {
         isCompact: Bool,
         isStacked: Bool
     ) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             selectAll(selection, isCompact: isCompact)
 
             Spacer(minLength: 4)
@@ -69,7 +69,7 @@ private extension RecordsView {
         let title = selectsAll ? "すべて外す" : "すべて選ぶ"
         let systemImage = selectsAll ? "xmark" : "checkmark"
 
-        return HStack(spacing: 8) {
+        return HStack(spacing: Spacing.s) {
             Text("\(selection.count) 件")
                 .textFont(.subheadline, weight: .semibold)
                 .monospacedDigit()
@@ -80,7 +80,7 @@ private extension RecordsView {
             ChipButton(isSelected: selectsAll) {
                 model.select(selectsAll ? [] : model.output.selectingAllShown(in: selection))
             } content: {
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     Image(systemName: systemImage)
 
                     if !isCompact {
@@ -92,7 +92,7 @@ private extension RecordsView {
             .fixedSize()
             .disabled(model.output.shownEntryIDs.isEmpty)
         }
-        .padding(.leading, 8)
+        .padding(.leading, Spacing.s)
         .animation(.snappy, value: selectsAll)
     }
 
@@ -101,7 +101,7 @@ private extension RecordsView {
         type: Entry.Kind?,
         isStacked: Bool
     ) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             barButton(
                 "カテゴリ",
                 systemImage: "tag",
@@ -156,7 +156,7 @@ private extension RecordsView {
         } label: {
             Group {
                 if isStacked {
-                    VStack(spacing: 2) {
+                    VStack(spacing: Spacing.xxs) {
                         Image(systemName: systemImage)
                             .sansFont(.body, weight: .semibold)
 
@@ -172,7 +172,7 @@ private extension RecordsView {
             .lineLimit(1)
             .fixedSize()
             .foregroundStyle(tint)
-            .padding(.horizontal, 8)
+            .padding(.horizontal, Spacing.s)
             .frame(minHeight: 44)
             .contentShape(.rect)
         }

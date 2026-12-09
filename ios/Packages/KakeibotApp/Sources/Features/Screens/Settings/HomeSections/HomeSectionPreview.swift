@@ -9,7 +9,7 @@ struct HomeSectionPreview: View {
 
     var body: some View {
         content
-            .padding(4)
+            .padding(Spacing.xs)
             .frame(width: Self.size.width, height: Self.size.height, alignment: .topLeading)
             .background(Palette.card, in: .rect(cornerRadius: corner.radius(8)))
             .overlay {
@@ -34,7 +34,7 @@ private extension HomeSectionPreview {
     }
 
     var customize: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             ForEach(Self.dots.prefix(3).indices, id: \.self) { index in
                 let isLit = index == 0
                 let glowColor = isLit ? Palette.glow : Color.clear
@@ -58,7 +58,7 @@ private extension HomeSectionPreview {
     }
 
     var budget: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             ZStack {
                 ThumbnailArc(progress: 1)
                     .stroke(Palette.line, style: Self.dialStroke)
@@ -86,7 +86,7 @@ private extension HomeSectionPreview {
     }
 
     var recent: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             ForEach(Self.recentWidths.indices, id: \.self) { index in
                 row(color: Self.dots[index], width: Self.recentWidths[index])
             }
@@ -94,9 +94,9 @@ private extension HomeSectionPreview {
     }
 
     var bills: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             ForEach(Self.billWidths.indices, id: \.self) { index in
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     RoundedRectangle(cornerRadius: 1)
                         .stroke(Palette.accent, lineWidth: 0.6)
                         .frame(width: 6, height: 6)
@@ -112,7 +112,7 @@ private extension HomeSectionPreview {
     }
 
     var stamps: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             ForEach(0..<4, id: \.self) { index in
                 let isPressed = index < 2
                 let fillColor = isPressed ? Palette.lit.opacity(.muted) : Color.clear
@@ -137,7 +137,7 @@ private extension HomeSectionPreview {
     }
 
     func titled(_ body: some View) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             line(Palette.accent, width: 14, opacity: 0.8)
 
             body
@@ -145,7 +145,7 @@ private extension HomeSectionPreview {
     }
 
     func templateTile(color: Color) -> some View {
-        HStack(spacing: 2) {
+        HStack(spacing: Spacing.xxs) {
             Circle()
                 .fill(color)
                 .frame(width: 4, height: 4)
@@ -164,7 +164,7 @@ private extension HomeSectionPreview {
         color: Color,
         width: CGFloat
     ) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Circle()
                 .fill(color)
                 .frame(width: 4, height: 4)

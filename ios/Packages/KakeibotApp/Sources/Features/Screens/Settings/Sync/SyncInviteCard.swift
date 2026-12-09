@@ -9,7 +9,7 @@ struct SyncInviteCard: View {
 
     var body: some View {
         ModalCard(maxWidth: 360, onDismiss: onCancel) {
-            VStack(spacing: 20) {
+            VStack(spacing: Spacing.xl) {
                 heading
 
                 points
@@ -20,7 +20,7 @@ struct SyncInviteCard: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
 
-                VStack(spacing: 12) {
+                VStack(spacing: Spacing.m) {
                     CardButton("招待を送る", style: .filled, action: onInvite)
                     CardButton("あとで", style: .outlined(Palette.subtext), action: onCancel)
                 }
@@ -31,7 +31,7 @@ struct SyncInviteCard: View {
 
 private extension SyncInviteCard {
     var heading: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             Image(systemName: "person.2")
                 .sansFont(.headline, weight: .ultraLight)
                 .foregroundStyle(Palette.accent)
@@ -62,7 +62,7 @@ private extension SyncInviteCard {
     }
 
     var points: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.l) {
             point(
                 "tray.full",
                 title: "共有するもの",
@@ -89,13 +89,13 @@ private extension SyncInviteCard {
         title: String,
         text: String
     ) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.m) {
             Image(systemName: systemImage)
                 .sansFont(.caption, weight: .medium)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 22)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(title)
                     .textFont(.caption, weight: .bold)
                     .foregroundStyle(Palette.text)

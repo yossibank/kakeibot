@@ -16,10 +16,10 @@ struct RecurringRowCard: View {
     }
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             IconBadge(row.icon, size: 38)
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(row.title)
                         .textFont(.subheadline)
@@ -68,7 +68,7 @@ struct RecurringRowCard: View {
                 }
             }
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.l)
         .frame(maxHeight: .infinity)
         .contentShape(.rect)
         .card()

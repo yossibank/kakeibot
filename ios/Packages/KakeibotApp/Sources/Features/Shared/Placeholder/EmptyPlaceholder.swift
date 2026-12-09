@@ -20,13 +20,13 @@ struct EmptyPlaceholder<Action: View>: View {
     }
 
     var body: some View {
-        VStack(spacing: 16) {
-            VStack(spacing: 12) {
+        VStack(spacing: Spacing.l) {
+            VStack(spacing: Spacing.m) {
                 Image(systemName: systemImage)
                     .sansFont(.title, weight: .ultraLight)
                     .foregroundStyle(Palette.accent)
 
-                VStack(spacing: 4) {
+                VStack(spacing: Spacing.xs) {
                     Text(text)
                         .textFont(.footnote)
                         .foregroundStyle(Palette.subtext)

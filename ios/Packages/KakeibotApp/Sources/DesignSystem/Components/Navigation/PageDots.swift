@@ -15,7 +15,7 @@ public struct PageDots: View {
     public var body: some View {
         let opacity: Double = count > 1 ? 1 : 0
 
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             ForEach(0..<count, id: \.self) { index in
                 let isCurrent = index == current
                 let fill = isCurrent ? Palette.accent : Palette.line
@@ -32,7 +32,7 @@ public struct PageDots: View {
 }
 
 #Preview {
-    VStack(spacing: 16) {
+    VStack(spacing: Spacing.l) {
         PageDots(count: 2, current: 0)
         PageDots(count: 3, current: 2)
     }

@@ -29,7 +29,7 @@ extension WhatsNewCarryoverScene {
 
 private extension WhatsNewCarryoverScene {
     var toggle: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             Text("予算")
                 .textFont(size: .micro, weight: .semibold)
                 .tracking(1)
@@ -49,17 +49,17 @@ private extension WhatsNewCarryoverScene {
                         Circle()
                             .fill(.white)
                             .shadow(color: Palette.shadow, radius: 1, y: 1)
-                            .padding(2)
+                            .padding(Spacing.xxs)
                     }
             }
         }
-        .padding(12)
+        .padding(Spacing.m)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var left: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Spacing.xs) {
             Text("11月の残り")
                 .textFont(size: .caption)
                 .foregroundStyle(Palette.subtext)
@@ -80,7 +80,7 @@ private extension WhatsNewCarryoverScene {
     var next: some View {
         let total = FeatureArtSample.budget + FeatureArtSample.carryover
 
-        return VStack(alignment: .leading, spacing: 4) {
+        return VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("12月")
                 .textFont(size: .caption, weight: .semibold)
                 .foregroundStyle(Palette.accent)
@@ -92,14 +92,14 @@ private extension WhatsNewCarryoverScene {
             Text("＋ 繰越 \(Yen.text(FeatureArtSample.carryover))")
                 .textFont(size: .caption, weight: .semibold)
                 .foregroundStyle(Palette.accentStrong)
-                .padding(.horizontal, 4)
-                .padding(.vertical, 2)
+                .padding(.horizontal, Spacing.xs)
+                .padding(.vertical, Spacing.xxs)
                 .background(Palette.lit.opacity(.subtle), in: .capsule)
 
             AmountText(total, font: .size(.headline, weight: .bold), color: Palette.accentStrong)
         }
         .monospacedDigit()
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Spacing.m)
     }
 }

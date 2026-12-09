@@ -6,7 +6,7 @@ import SwiftUI
 extension OnboardingView {
     var monthStartPage: some View {
         ScrollView {
-            VStack(spacing: 20) {
+            VStack(spacing: Spacing.xl) {
                 pageHeader(
                     "月と週の始まり",
                     message: "給料日に合わせると、給料日から\n次の給料日の前の日までを 1 か月として数えます"
@@ -24,7 +24,7 @@ extension OnboardingView {
                         }
                     }
 
-                HStack(spacing: 12) {
+                HStack(spacing: Spacing.m) {
                     Text("週の始まり")
                         .textFont(.subheadline)
                         .foregroundStyle(Palette.text)
@@ -37,16 +37,16 @@ extension OnboardingView {
                     )
                 }
                 .frame(minHeight: 52)
-                .padding(.horizontal, 16)
+                .padding(.horizontal, Spacing.l)
                 .card()
             }
-            .padding(.vertical, 8)
+            .padding(.vertical, Spacing.s)
         }
         .scrollIndicators(.hidden)
     }
 
     var budgetPage: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: Spacing.xl) {
             pageHeader(
                 "月の予算",
                 message: "1 か月に使う額を決めると、\nホームで「あといくら」が分かります"
@@ -57,7 +57,7 @@ extension OnboardingView {
                     budget.startEditing(.total)
                 }
             } label: {
-                VStack(spacing: 8) {
+                VStack(spacing: Spacing.s) {
                     Text("\(budget.input.month.month)月の予算")
                         .textFont(.caption2)
                         .tracking(3)
@@ -70,7 +70,7 @@ extension OnboardingView {
                         .editBadge()
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 24)
+                .padding(.vertical, Spacing.xxl)
                 .card()
                 .contentShape(.rect)
             }
@@ -85,7 +85,7 @@ extension OnboardingView {
 
     var setupPage: some View {
         ScrollView {
-            VStack(spacing: 20) {
+            VStack(spacing: Spacing.xl) {
                 pageHeader(
                     "ほかに決めること",
                     message: "押すと設定の画面が開きます。\nあとからでも、設定で変えられます"
@@ -95,7 +95,7 @@ extension OnboardingView {
 
                 setupSection("自分好みに", items: SetupItem.customize)
             }
-            .padding(.vertical, 8)
+            .padding(.vertical, Spacing.s)
         }
         .scrollIndicators(.hidden)
     }
@@ -106,14 +106,14 @@ private extension OnboardingView {
         _ title: String,
         items: [SetupItem]
     ) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             SectionTitle(title)
-                .padding(.leading, 8)
+                .padding(.leading, Spacing.s)
 
             SetupList(items, model: model.state.submodels.setup) { item in
                 model.open(item)
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .card()
         }
     }
@@ -122,7 +122,7 @@ private extension OnboardingView {
         _ title: String,
         message: String
     ) -> some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             Text(title)
                 .displayFont(.headline)
                 .tracking(4)
@@ -133,7 +133,7 @@ private extension OnboardingView {
                 .foregroundStyle(Palette.subtext)
                 .multilineTextAlignment(.center)
         }
-        .padding(.top, 8)
+        .padding(.top, Spacing.s)
     }
 }
 

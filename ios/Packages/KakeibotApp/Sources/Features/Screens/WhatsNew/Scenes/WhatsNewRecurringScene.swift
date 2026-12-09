@@ -39,7 +39,7 @@ private extension WhatsNewRecurringScene {
 
 private extension WhatsNewRecurringScene {
     var row: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.s) {
             Image(systemName: "repeat")
                 .foregroundStyle(Palette.accent)
 
@@ -52,10 +52,10 @@ private extension WhatsNewRecurringScene {
                 .foregroundStyle(Palette.hint)
         }
         .textFont(size: .caption, weight: .semibold)
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Spacing.m)
         .frame(height: 40)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var tabs: some View {
@@ -71,15 +71,15 @@ private extension WhatsNewRecurringScene {
                     .background(Palette.card.opacity(isSelected ? 1 : 0), in: .capsule)
             }
         }
-        .padding(2)
+        .padding(Spacing.xxs)
         .background(Palette.lit.opacity(.subtle), in: .capsule)
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Spacing.s)
     }
 
     var list: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.s) {
             ForEach(Self.incomes, id: \.name) { income in
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
                     HStack {
                         Text(income.name)
                             .foregroundStyle(Palette.text)
@@ -98,11 +98,11 @@ private extension WhatsNewRecurringScene {
                         .textFont(size: .micro)
                         .foregroundStyle(Palette.subtext)
                 }
-                .padding(8)
+                .padding(Spacing.s)
                 .card(cornerRadius: 8)
             }
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Spacing.s)
     }
 }
 

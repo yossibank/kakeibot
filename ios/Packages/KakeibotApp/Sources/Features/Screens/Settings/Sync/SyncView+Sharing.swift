@@ -5,9 +5,9 @@ import SwiftUI
 
 extension SyncView {
     var sharingSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             SectionTitle("共有する口座")
-                .padding(.leading, 8)
+                .padding(.leading, Spacing.s)
 
             VStack(spacing: 0) {
                 ForEach(model.input.shares, id: \.wallet.id) { item in
@@ -19,7 +19,7 @@ extension SyncView {
                 }
             }
             .sharesTextScale(id: model.input.shares.map(\.wallet.name))
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .card()
             .disabled(isSharingLocked)
 
@@ -30,9 +30,9 @@ extension SyncView {
     }
 
     var joinedSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             SectionTitle("誘われた口座")
-                .padding(.leading, 8)
+                .padding(.leading, Spacing.s)
 
             VStack(spacing: 0) {
                 ForEach(model.input.joined, id: \.wallet.id) { item in
@@ -44,7 +44,7 @@ extension SyncView {
                 }
             }
             .sharesTextScale(id: model.input.joined.map(\.wallet.name))
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .card()
             .disabled(isSharingLocked)
 
@@ -87,20 +87,20 @@ extension SyncView {
 
 private extension SyncView {
     var steps: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             step(1, "「招待」から、相手に招待を送ります")
             step(2, "相手が、届いたリンクを開きます")
             step(3, "相手のかけいぼっとにこの口座が並び、一緒に記録できます")
         }
-        .padding(.top, 8)
-        .padding(.leading, 8)
+        .padding(.top, Spacing.s)
+        .padding(.leading, Spacing.s)
     }
 
     func step(
         _ number: Int,
         _ text: String
     ) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             Text("\(number)")
                 .textFont(.caption2, weight: .bold)
                 .foregroundStyle(Palette.accent)
@@ -118,7 +118,7 @@ private extension SyncView {
     }
 
     func shareRow(_ item: WalletShare) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             IconBadge(item.icon, size: 32)
 
             Text(item.wallet.name)
@@ -154,7 +154,7 @@ private extension SyncView {
     ) -> some View {
         Group {
             if isShared {
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     Image(systemName: "person.2.fill")
 
                     Text("共有中")
@@ -165,13 +165,13 @@ private extension SyncView {
                 .textFont(.footnote, weight: .bold)
                 .foregroundStyle(Palette.subtext)
             } else {
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     Image(systemName: "person.badge.plus")
 
                     Text("招待")
                 }
                 .textFont(.footnote, weight: .bold)
-                .padding(.horizontal, 16)
+                .padding(.horizontal, Spacing.l)
                 .frame(minHeight: 32)
                 .goldBackground()
             }
@@ -190,7 +190,7 @@ private extension SyncView {
     }
 
     func joinedRow(_ item: JoinedShare) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.m) {
             IconBadge(item.icon, size: 32)
 
             Text(item.wallet.name)
@@ -225,7 +225,7 @@ private extension SyncView {
     ) -> some View {
         let fill = isFilled ? color.opacity(.muted) : .clear
 
-        return HStack(spacing: 4) {
+        return HStack(spacing: Spacing.xs) {
             Text(title)
 
             if let systemImage {
@@ -243,7 +243,7 @@ private extension SyncView {
                     .tint(color)
             }
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.l)
         .frame(minHeight: 32)
         .background(fill, in: Capsule())
         .overlay {

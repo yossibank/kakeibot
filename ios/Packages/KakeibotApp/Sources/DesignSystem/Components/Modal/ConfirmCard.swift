@@ -53,8 +53,8 @@ public extension ConfirmCard {
 
 private extension ConfirmCard {
     var card: some View {
-        VStack(spacing: 20) {
-            VStack(spacing: 12) {
+        VStack(spacing: Spacing.xl) {
+            VStack(spacing: Spacing.m) {
                 Image(systemName: systemImage)
                     .sansFont(.headline, weight: .ultraLight)
                     .foregroundStyle(Palette.accent)
@@ -80,7 +80,7 @@ private extension ConfirmCard {
                 }
             }
 
-            VStack(spacing: 12) {
+            VStack(spacing: Spacing.m) {
                 if let alternateTitle {
                     CardButton(alternateTitle, style: .filled, action: onAlternate)
 

@@ -6,12 +6,12 @@ struct PeriodCurrentLink: View {
     let action: () -> Void
 
     var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Text("·")
                 .foregroundStyle(Palette.subtext)
 
             Button(action: action) {
-                HStack(spacing: 2) {
+                HStack(spacing: Spacing.xxs) {
                     Text("\(title)へ")
 
                     Image(systemName: "arrow.uturn.backward")

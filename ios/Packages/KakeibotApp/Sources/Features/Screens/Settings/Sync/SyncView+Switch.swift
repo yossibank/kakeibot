@@ -36,7 +36,7 @@ extension SyncView {
         if progress.isProblem {
             warning(progress.message)
         } else {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.s) {
                 if progress.isBusy {
                     ProgressView()
                         .controlSize(.mini)
@@ -50,12 +50,12 @@ extension SyncView {
             }
             .textFont(.footnote)
             .foregroundStyle(Palette.subtext)
-            .padding(.vertical, 12)
+            .padding(.vertical, Spacing.m)
         }
     }
 
     func warning(_ text: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             Image(systemName: "exclamationmark.triangle")
 
             Text(text)
@@ -63,7 +63,7 @@ extension SyncView {
         }
         .textFont(.footnote)
         .foregroundStyle(Palette.rose)
-        .padding(.vertical, 12)
+        .padding(.vertical, Spacing.m)
     }
 
     static func hasFinishedSyncing(

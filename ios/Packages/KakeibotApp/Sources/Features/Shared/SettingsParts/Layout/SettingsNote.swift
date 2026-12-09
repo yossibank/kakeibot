@@ -11,7 +11,7 @@ struct SettingsNote: View {
     }
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 4) {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
             Image(systemName: systemImage)
 
             Text(text)
@@ -19,7 +19,7 @@ struct SettingsNote: View {
         }
         .textFont(.caption)
         .foregroundStyle(color)
-        .padding(.leading, 8)
+        .padding(.leading, Spacing.s)
     }
 }
 

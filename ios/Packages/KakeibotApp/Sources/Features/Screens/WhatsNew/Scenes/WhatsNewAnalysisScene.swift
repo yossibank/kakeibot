@@ -38,23 +38,23 @@ private extension WhatsNewAnalysisScene {
 
 private extension WhatsNewAnalysisScene {
     var displaySwitch: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             segment("グラフ", systemImage: "chart.pie", isSelected: false)
             segment("分析", systemImage: "sparkles", isSelected: true)
         }
-        .padding(4)
+        .padding(Spacing.xs)
         .background(Palette.lit.opacity(.faint), in: .rect(cornerRadius: 12))
-        .padding(4)
+        .padding(Spacing.xs)
         .background(Palette.card, in: .rect(cornerRadius: 16))
         .overlay {
             RoundedRectangle(cornerRadius: 16)
                 .strokeBorder(Palette.accent.opacity(.medium))
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var reason: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
             Text("いちばん増えたカテゴリ")
                 .textFont(size: .micro)
                 .foregroundStyle(Palette.subtext)
@@ -71,21 +71,21 @@ private extension WhatsNewAnalysisScene {
                     .foregroundStyle(Palette.increase)
             }
 
-            HStack(alignment: .bottom, spacing: 12) {
+            HStack(alignment: .bottom, spacing: Spacing.m) {
                 ForEach(Self.metrics, id: \.title) { metric in
                     bars(metric)
                 }
             }
         }
         .monospacedDigit()
-        .padding(8)
+        .padding(Spacing.s)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     var summary: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            HStack(spacing: Spacing.xs) {
                 Image(systemName: "sparkle")
                     .textFont(size: .micro, weight: .bold)
                     .foregroundStyle(Palette.backgroundBottom)
@@ -104,9 +104,9 @@ private extension WhatsNewAnalysisScene {
                 .lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(8)
+        .padding(Spacing.s)
         .card(cornerRadius: 12)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Spacing.xs)
     }
 
     func segment(
@@ -114,7 +114,7 @@ private extension WhatsNewAnalysisScene {
         systemImage: String,
         isSelected: Bool
     ) -> some View {
-        HStack(spacing: 2) {
+        HStack(spacing: Spacing.xxs) {
             Image(systemName: systemImage)
 
             Text(title)
@@ -134,8 +134,8 @@ private extension WhatsNewAnalysisScene {
     func bars(_ metric: Metric) -> some View {
         let fill = metric.isUp ? AnyShapeStyle(Palette.increase) : AnyShapeStyle(Palette.gold)
 
-        return VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .bottom, spacing: 4) {
+        return VStack(alignment: .leading, spacing: Spacing.xs) {
+            HStack(alignment: .bottom, spacing: Spacing.xs) {
                 RoundedRectangle(cornerRadius: 2)
                     .fill(Palette.lit.opacity(.soft))
                     .frame(width: 12, height: 28 * metric.previous)

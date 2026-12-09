@@ -5,7 +5,7 @@ import SwiftUI
 
 extension EntrySheet {
     var transferArea: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             EntryTransferPanel(model: model) { role in
                 show(.wallet(role))
             }
@@ -15,7 +15,7 @@ extension EntrySheet {
     }
 
     var transferExtras: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.m) {
             EntryRouteRow(model: model) { route in
                 withAnimation(.snappy) {
                     model.applyRoute(route)

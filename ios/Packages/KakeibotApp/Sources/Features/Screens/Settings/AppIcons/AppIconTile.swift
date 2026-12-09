@@ -22,9 +22,9 @@ struct AppIconTile: View {
 
             onSelect()
         } label: {
-            VStack(spacing: 8) {
+            VStack(spacing: Spacing.s) {
                 preview
-                    .padding(4)
+                    .padding(Spacing.xs)
                     .overlay {
                         RoundedRectangle(cornerRadius: 24, style: .continuous)
                             .stroke(ring, lineWidth: 2)

@@ -37,7 +37,7 @@ struct EntryMemoText: View {
                     toggleMark
                 }
             }
-            .padding(.leading, 8)
+            .padding(.leading, Spacing.s)
             .overlay(alignment: .leading) {
                 Capsule()
                     .fill(Palette.accent.opacity(.medium))
@@ -140,7 +140,7 @@ private extension EntryMemoText {
 }
 
 #Preview {
-    VStack(alignment: .leading, spacing: 16) {
+    VStack(alignment: .leading, spacing: Spacing.l) {
         EntryMemoText("ランチ")
 
         EntryMemoText(

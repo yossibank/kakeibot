@@ -18,7 +18,7 @@ struct RecordsStampSheet: View {
 
     var body: some View {
         FittedSheet {
-            VStack(spacing: 20) {
+            VStack(spacing: Spacing.xl) {
                 header
 
                 if choices.isEmpty {
@@ -31,12 +31,12 @@ struct RecordsStampSheet: View {
                         isAdding = true
                     }
                 } else {
-                    LazyVGrid(columns: Self.columns, spacing: 12) {
+                    LazyVGrid(columns: Self.columns, spacing: Spacing.m) {
                         ForEach(choices, id: \.id) { icon in
                             choice(icon)
                         }
                     }
-                    .padding(.vertical, 4)
+                    .padding(.vertical, Spacing.xs)
                 }
 
                 if current != nil {
@@ -84,7 +84,7 @@ private extension RecordsStampSheet {
             dismiss()
         } label: {
             IconBadge(icon, size: 52)
-                .padding(4)
+                .padding(Spacing.xs)
                 .overlay {
                     RoundedRectangle(cornerRadius: corner.radius(20))
                         .stroke(ring, lineWidth: 1.5)
@@ -100,7 +100,7 @@ private extension RecordsStampSheet {
     static let columns = Array(
         repeating: GridItem(
             .flexible(),
-            spacing: 12
+            spacing: Spacing.m
         ),
         count: 5
     )

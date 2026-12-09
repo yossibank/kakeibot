@@ -9,7 +9,7 @@ extension RecordsView {
         if !row.items.isEmpty {
             let isOpen = model.state.presented.openItemIds.contains(row.id)
 
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Spacing.s) {
                 itemToggle(row, isOpen: isOpen)
 
                 if isOpen {
@@ -25,7 +25,7 @@ extension RecordsView {
                 }
             }
             .padding(.leading, Self.itemIndent)
-            .padding(.bottom, 12)
+            .padding(.bottom, Spacing.m)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
@@ -39,7 +39,7 @@ private extension RecordsView {
         Button {
             toggleItems(row.id)
         } label: {
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Image(systemName: "receipt")
                     .foregroundStyle(Palette.accent)
 

@@ -8,9 +8,9 @@ extension EntryItemSheet {
         PrimaryButton("＋ 品目を追加") {
             startAdding()
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 8)
-        .padding(.bottom, 8)
+        .padding(.horizontal, Spacing.xl)
+        .padding(.top, Spacing.s)
+        .padding(.bottom, Spacing.s)
     }
 
     var slip: some View {
@@ -28,7 +28,7 @@ extension EntryItemSheet {
                     }
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.l)
             .frame(height: items.output.isNaming ? padHeight : amountPadHeight)
         }
         .background {
