@@ -8,7 +8,6 @@ public struct EntryRowItem: Identifiable, Equatable, Sendable {
     public let tag: String?
     public let detail: String?
     public let route: Route?
-    public let memo: String?
     public let amount: Int
     public let type: Entry.Kind
     public let isRecurring: Bool
@@ -34,15 +33,16 @@ extension EntryRowItem {
         let memo = entry.memo.flatMap { $0.isEmpty ? nil : $0 }
         let route = Self.route(for: entry, in: list)
         let wallet = route == nil ? Self.walletText(for: entry, in: list) : nil
+        let name = list.title(of: entry)
+        let kind = memo == nil ? nil : name
 
         self.init(
             id: entry.id,
             icon: category.flatMap { list.icons[$0.iconId] },
-            title: list.title(of: entry),
+            title: memo ?? name,
             tag: tag?.name,
-            detail: [dayLabel, wallet].rowDetail,
+            detail: [kind, dayLabel, wallet].rowDetail,
             route: route,
-            memo: memo,
             amount: entry.amount,
             type: entry.type,
             isRecurring: entry.recurringId != nil,
@@ -56,32 +56,6 @@ extension EntryRowItem {
         in list: EntryList
     ) -> EntryRowItem {
         EntryRowItem(entry, in: list, dayLabel: entry.date.monthDayText)
-    }
-
-    static func memoFirst(
-        _ entry: Entry,
-        in list: EntryList
-    ) -> EntryRowItem {
-        let row = EntryRowItem(entry, in: list)
-
-        guard let memo = row.memo else {
-            return row
-        }
-
-        return EntryRowItem(
-            id: row.id,
-            icon: row.icon,
-            title: memo,
-            tag: row.tag,
-            detail: [row.title, row.detail].rowDetail,
-            route: row.route,
-            memo: nil,
-            amount: row.amount,
-            type: row.type,
-            isRecurring: row.isRecurring,
-            items: row.items,
-            taxIncluded: row.taxIncluded
-        )
     }
 }
 

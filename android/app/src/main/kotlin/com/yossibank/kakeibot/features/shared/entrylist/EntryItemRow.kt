@@ -21,7 +21,6 @@ fun EntryItemRow(
         modifier = modifier.clickable(onClick = onOpen),
         tag = item.tag,
         route = item.route,
-        memo = item.memo,
         isRecurring = item.isRecurring,
     )
 }

@@ -9,7 +9,6 @@ public struct EntryRow: View {
     let tag: String?
     let detail: String?
     let route: Route?
-    let memo: String?
     let amount: Int
     let type: Entry.Kind
     let isRecurring: Bool
@@ -20,7 +19,6 @@ public struct EntryRow: View {
         tag: String? = nil,
         detail: String?,
         route: Route? = nil,
-        memo: String? = nil,
         amount: Int,
         type: Entry.Kind,
         isRecurring: Bool = false
@@ -30,7 +28,6 @@ public struct EntryRow: View {
         self.tag = tag
         self.detail = detail
         self.route = route
-        self.memo = memo
         self.amount = amount
         self.type = type
         self.isRecurring = isRecurring
@@ -67,13 +64,6 @@ public extension EntryRow {
             self.source = source
             self.destination = destination
         }
-    }
-}
-
-private extension EntryRow {
-    struct DetailMemo {
-        let detail: String
-        let memo: String
     }
 }
 
@@ -116,10 +106,6 @@ private extension EntryRow {
             if let route {
                 EntryRouteLine(source: route.source, destination: route.destination)
             }
-
-            if let memo, tag != nil || detail == nil || route != nil {
-                EntryMemoText(memo)
-            }
         }
     }
 
@@ -144,22 +130,6 @@ private extension EntryRow {
                     tagCard(tag)
                 }
             }
-        } else if let detailMemo {
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
-                    detailText(detailMemo.detail)
-                        .fixedSize()
-
-                    EntryMemoText(detailMemo.memo)
-                        .fixedSize()
-                }
-
-                VStack(alignment: .leading, spacing: Spacing.xs) {
-                    detailText(detailMemo.detail)
-
-                    EntryMemoText(detailMemo.memo)
-                }
-            }
         } else if let detail {
             detailText(detail)
         }
@@ -177,20 +147,6 @@ private extension EntryRow {
             .lineLimit(1)
             .truncationMode(.tail)
             .minimumScaleFactor(0.8)
-    }
-}
-
-private extension EntryRow {
-    var detailMemo: DetailMemo? {
-        guard
-            route == nil,
-            let detail,
-            let memo
-        else {
-            return nil
-        }
-
-        return DetailMemo(detail: detail, memo: memo)
     }
 }
 
@@ -220,10 +176,9 @@ private extension EntryRow {
     VStack(spacing: 0) {
         EntryRow(
             icon: food,
-            title: "食費",
+            title: "同僚と駅前の新しいイタリアンでランチ。パスタとサラダのセット",
             tag: "昼ごはん",
-            detail: "財布",
-            memo: "同僚と駅前の新しいイタリアンでランチ。パスタとサラダのセット",
+            detail: "食費・財布",
             amount: 980,
             type: .expense
         )

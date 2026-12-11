@@ -88,7 +88,6 @@ private extension AssetsWalletSectionTests {
             tag: nil,
             detail: nil,
             route: nil,
-            memo: nil,
             amount: amount,
             type: .expense,
             isRecurring: false,

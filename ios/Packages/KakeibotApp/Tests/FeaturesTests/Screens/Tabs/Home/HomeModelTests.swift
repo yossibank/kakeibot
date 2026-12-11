@@ -153,7 +153,6 @@ struct HomeModelTests {
         #expect(rows.map(\.amount) == [100, 101, 102, 103, 104])
         #expect(rows.first?.title == "メモ0")
         #expect(rows.first?.detail == "食費・財布")
-        #expect(rows.first?.memo == nil)
         #expect(days.map(\.title) == ["今日 10/12", "昨日 10/11", "10/10", "10/9", "10/8"])
     }
 
