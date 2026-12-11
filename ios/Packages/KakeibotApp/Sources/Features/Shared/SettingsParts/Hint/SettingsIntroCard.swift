@@ -58,7 +58,7 @@ private extension SettingsIntroCard {
         VStack(alignment: .leading, spacing: Spacing.l) {
             HStack(spacing: Spacing.m) {
                 Image(systemName: systemImage)
-                    .sansFont(.body, weight: .light)
+                    .sansFont(.callout, weight: .light)
                     .foregroundStyle(Palette.accent)
                     .frame(width: 40, height: 40)
                     .overlay {
@@ -70,7 +70,7 @@ private extension SettingsIntroCard {
                     Text(headline.0)
                     Text(headline.1)
                 }
-                .displayFont(.body, weight: .medium)
+                .displayFont(.callout, weight: .medium)
                 .foregroundStyle(Palette.accentStrong)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -106,7 +106,7 @@ private extension SettingsIntroCard {
     func row(_ note: Note) -> some View {
         HStack(spacing: Spacing.m) {
             Image(systemName: note.systemImage)
-                .sansFont(.caption, weight: .medium)
+                .sansFont(.caption2, weight: .medium)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 22)
 

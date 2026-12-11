@@ -25,7 +25,7 @@ struct StampTallyCard: View {
                                 IconSeal(tally.icon, size: 28)
 
                                 Text("×\(tally.count)")
-                                    .displayFont(.body)
+                                    .displayFont(.callout)
                                     .monospacedDigit()
                                     .foregroundStyle(Palette.accentStrong)
                             }

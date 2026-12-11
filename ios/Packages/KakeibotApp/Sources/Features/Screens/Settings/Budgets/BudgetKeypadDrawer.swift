@@ -99,7 +99,7 @@ private extension BudgetKeypadDrawer {
                     .textFont(.caption2)
                     .foregroundStyle(Palette.subtext)
 
-                AmountText(suggestion.amount, font: .size(.caption))
+                AmountText(suggestion.amount, font: .size(.caption2))
             }
             .lineLimit(1)
             .minimumScaleFactor(0.8)

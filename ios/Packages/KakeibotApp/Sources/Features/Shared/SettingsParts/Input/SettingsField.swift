@@ -42,7 +42,7 @@ struct SettingsField<Field: Hashable>: View {
                 text: $text,
                 prompt: Text(prompt).foregroundStyle(Palette.hint)
             )
-            .font(font ?? .text(.body, in: textFont, scale: textScale))
+            .font(font ?? .themed(.body, in: textFont, scale: textScale))
             .foregroundStyle(Palette.text)
             .tint(Palette.accent)
             .submitLabel(.done)

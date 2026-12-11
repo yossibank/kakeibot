@@ -17,7 +17,7 @@ struct StampDaysSheet: View {
                 dismiss()
             } title: {
                 Text(periodTitle)
-                    .displayFont(.body)
+                    .displayFont(.callout)
                     .foregroundStyle(Palette.accent)
             }
 
@@ -25,13 +25,13 @@ struct StampDaysSheet: View {
                 IconSeal(tally.icon, size: 40)
 
                 Text("押した日")
-                    .textFont(.headline)
+                    .textFont(.body)
                     .foregroundStyle(Palette.accentStrong)
 
                 Spacer()
 
                 Text("×\(tally.count)")
-                    .displayFont(.headline)
+                    .displayFont(.title3)
                     .monospacedDigit()
                     .foregroundStyle(Palette.accentStrong)
             }
@@ -68,7 +68,7 @@ private extension StampDaysSheet {
 
         return HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             Text(date.monthDayText)
-                .displayFont(.body)
+                .displayFont(.callout)
                 .foregroundStyle(Palette.accentStrong)
 
             Text("（\(date.weekday.shortName)）")
@@ -79,14 +79,14 @@ private extension StampDaysSheet {
 
             if let day,
                day.expenseTotal > 0 {
-                AmountText(day.expenseTotal, type: .expense, font: .style(.caption))
+                AmountText(day.expenseTotal, type: .expense, font: .size(.caption))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
 
             if let day,
                day.incomeTotal > 0 {
-                AmountText(day.incomeTotal, type: .income, font: .style(.caption))
+                AmountText(day.incomeTotal, type: .income, font: .size(.caption))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }

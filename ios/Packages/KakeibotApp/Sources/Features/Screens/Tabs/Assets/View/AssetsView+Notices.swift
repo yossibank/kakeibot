@@ -64,7 +64,7 @@ extension AssetsView {
     func adjustMessage(showsReason: Bool) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             Image(systemName: "exclamationmark.circle.fill")
-                .sansFont(.body)
+                .sansFont(.callout)
                 .foregroundStyle(Palette.negative)
 
             VStack(alignment: .leading, spacing: Spacing.xs) {

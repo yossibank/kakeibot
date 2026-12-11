@@ -17,7 +17,7 @@ struct ReviewSharesSheet: View {
                 dismiss()
             } title: {
                 Text(periodTitle)
-                    .displayFont(.body)
+                    .displayFont(.callout)
                     .foregroundStyle(Palette.accent)
             }
 
@@ -56,14 +56,14 @@ private extension ReviewSharesSheet {
             badge
 
             Text(share.name)
-                .textFont(.headline)
+                .textFont(.body)
                 .foregroundStyle(Palette.accentStrong)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
 
             Spacer()
 
-            AmountText(share.amount, font: .size(.headline), color: Palette.accentStrong)
+            AmountText(share.amount, font: .size(.title3), color: Palette.accentStrong)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
         }

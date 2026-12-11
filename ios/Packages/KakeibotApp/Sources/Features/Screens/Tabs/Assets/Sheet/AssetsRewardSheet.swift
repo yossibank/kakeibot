@@ -115,7 +115,7 @@ private extension AssetsRewardSheet {
                         SectionTitle("使い方")
 
                         Image(systemName: "chevron.down")
-                            .sansFont(.micro, weight: .semibold)
+                            .sansFont(.caption2, weight: .semibold)
                             .foregroundStyle(Palette.accent)
                             .rotationEffect(.degrees(isGuideOpen ? 180 : 0))
 
@@ -264,7 +264,7 @@ private extension AssetsRewardSheet {
 
             AmountText(
                 rule.amount,
-                font: .style(.footnote),
+                font: .size(.footnote),
                 sign: .plus,
                 color: Palette.accent
             )

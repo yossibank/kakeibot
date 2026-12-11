@@ -70,7 +70,7 @@ private extension QuickRecordWidgetView {
     ) -> some View {
         VStack(alignment: .leading, spacing: spacing) {
             Text(tile.name)
-                .textFont(size: .caption, weight: .medium)
+                .textFont(.caption2, weight: .medium)
                 .foregroundStyle(Palette.accentStrong)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -85,7 +85,7 @@ private extension QuickRecordWidgetView {
             if let amount = tile.amount {
                 AmountText(
                     amount,
-                    font: .size(.body, weight: .medium),
+                    font: .size(.callout, weight: .medium),
                     color: Palette.accentStrong
                 )
                 .lineLimit(1)
@@ -93,7 +93,7 @@ private extension QuickRecordWidgetView {
                 .privacySensitive()
             } else {
                 Text("毎回入れる")
-                    .textFont(size: .micro)
+                    .textFont(.caption2)
                     .foregroundStyle(Palette.hint)
             }
         }
@@ -101,7 +101,7 @@ private extension QuickRecordWidgetView {
 
     func detailText(_ detail: String) -> some View {
         Text(detail)
-            .textFont(size: .micro)
+            .textFont(.caption2)
             .foregroundStyle(Palette.subtext)
             .lineLimit(1)
             .minimumScaleFactor(0.8)

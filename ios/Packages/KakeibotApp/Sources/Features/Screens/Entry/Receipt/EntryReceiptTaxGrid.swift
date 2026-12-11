@@ -42,7 +42,7 @@ private extension EntryReceiptTaxGrid {
                     .fixedSize()
             }
 
-            AmountText(tax.base, font: .style(.caption))
+            AmountText(tax.base, font: .size(.caption))
                 .fixedSize()
                 .gridColumnAlignment(.trailing)
 
@@ -53,7 +53,7 @@ private extension EntryReceiptTaxGrid {
                 .fixedSize()
                 .gridColumnAlignment(.trailing)
 
-            AmountText(tax.amount, font: .style(.caption), color: Palette.text)
+            AmountText(tax.amount, font: .size(.caption), color: Palette.text)
                 .fixedSize()
                 .gridColumnAlignment(.trailing)
         }

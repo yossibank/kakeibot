@@ -34,7 +34,7 @@ private extension AssetsRewardSheet {
 
                 Spacer()
 
-                AmountText(total, font: .style(.caption), sign: .plus, color: Palette.accent)
+                AmountText(total, font: .size(.caption), sign: .plus, color: Palette.accent)
             }
 
             VStack(spacing: Spacing.s) {
@@ -68,7 +68,7 @@ private extension AssetsRewardSheet {
                 .monospacedDigit()
                 .foregroundStyle(Palette.subtext)
 
-            AmountText(log.amount, font: .style(.footnote), sign: .plus, color: Palette.accent)
+            AmountText(log.amount, font: .size(.footnote), sign: .plus, color: Palette.accent)
         }
     }
 }

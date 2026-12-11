@@ -158,10 +158,10 @@ private extension RecordsView {
                 if isStacked {
                     VStack(spacing: Spacing.xxs) {
                         Image(systemName: systemImage)
-                            .sansFont(.body, weight: .semibold)
+                            .sansFont(.callout, weight: .semibold)
 
                         Text(title)
-                            .textFont(size: .caption)
+                            .textFont(.caption2)
                     }
                     .frame(minWidth: 44)
                 } else {

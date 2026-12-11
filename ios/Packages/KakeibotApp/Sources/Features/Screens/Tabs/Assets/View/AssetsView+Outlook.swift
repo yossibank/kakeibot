@@ -70,7 +70,7 @@ private extension AssetsView {
 
             AmountText(
                 model.output.outlook.total,
-                font: .size(.headline),
+                font: .size(.title3),
                 color: Palette.signed(model.output.outlook.total)
             )
             .lineLimit(1)
@@ -98,7 +98,7 @@ private extension AssetsView {
 
             AmountText(
                 line.amount,
-                font: .size(.body),
+                font: .size(.callout),
                 sign: .plus,
                 color: line.amount > 0 ? Palette.accent : Palette.accentStrong
             )

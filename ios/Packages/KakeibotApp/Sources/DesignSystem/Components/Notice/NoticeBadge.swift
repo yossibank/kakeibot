@@ -17,7 +17,7 @@ public struct NoticeBadge: View {
 
     public var body: some View {
         Image(systemName: systemImage)
-            .sansFont(.caption, weight: .semibold)
+            .sansFont(.caption2, weight: .semibold)
             .foregroundStyle(tone.color)
             .frame(width: size, height: size)
             .background(tone.color.opacity(.subtle), in: Circle())

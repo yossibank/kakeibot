@@ -28,7 +28,7 @@ public struct SideTabBar<Value: Hashable>: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xxl) {
             Text(title)
-                .displayFont(.headline)
+                .displayFont(.title3)
                 .foregroundStyle(Palette.accentStrong)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -70,10 +70,10 @@ private extension SideTabBar {
         Button(action: onAdd) {
             HStack(spacing: Spacing.s) {
                 Image(systemName: "plus")
-                    .sansFont(.headline, weight: .ultraLight)
+                    .sansFont(.title3, weight: .ultraLight)
 
                 Text("記録する")
-                    .textFont(size: .body, weight: .medium)
+                    .textFont(.callout, weight: .medium)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
@@ -114,12 +114,12 @@ private extension SideTabBar {
         } label: {
             HStack(spacing: Spacing.m) {
                 Image(systemName: item.systemImage)
-                    .sansFont(.headline, weight: .light)
+                    .sansFont(.title3, weight: .light)
                     .foregroundStyle(iconColor)
                     .frame(width: 28)
 
                 Text(item.title)
-                    .textFont(size: .body)
+                    .textFont(.callout)
                     .foregroundStyle(titleColor)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)

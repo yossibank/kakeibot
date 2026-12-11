@@ -171,7 +171,7 @@ private extension HomeRecurringSheet {
                 .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
 
-            AmountText(amount, type: type, font: .style(.subheadline))
+            AmountText(amount, type: type, font: .size(.subheadline))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
@@ -182,7 +182,7 @@ private extension HomeRecurringSheet {
         HStack(spacing: Spacing.m) {
             VStack(spacing: 0) {
                 Text("\(item.date.day)")
-                    .displayFont(.headline)
+                    .displayFont(.title3)
                     .monospacedDigit()
                     .foregroundStyle(Palette.text)
 
@@ -212,7 +212,7 @@ private extension HomeRecurringSheet {
             Spacer(minLength: 8)
 
             VStack(alignment: .trailing, spacing: Spacing.xs) {
-                AmountText(item.amount, type: item.recurring.type, font: .style(.subheadline))
+                AmountText(item.amount, type: item.recurring.type, font: .size(.subheadline))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
 

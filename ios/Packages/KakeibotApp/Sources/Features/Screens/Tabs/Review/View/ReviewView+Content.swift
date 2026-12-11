@@ -157,7 +157,7 @@ private extension ReviewView {
 
                     if model.output.hasPreviousEntries {
                         Image(systemName: Self.changeImage(change))
-                            .sansFont(.caption, weight: .semibold)
+                            .sansFont(.caption2, weight: .semibold)
                             .foregroundStyle(Self.changeColor(change, of: kind))
                     }
                 }
@@ -189,12 +189,12 @@ private extension ReviewView {
         if kind == .balance {
             AmountText(
                 total,
-                font: .size(.body),
+                font: .size(.callout),
                 sign: .plus,
                 color: ReviewText.balanceColor(total)
             )
         } else {
-            AmountText(total, type: kind.entryType, font: .size(.body))
+            AmountText(total, type: kind.entryType, font: .size(.callout))
         }
     }
 }

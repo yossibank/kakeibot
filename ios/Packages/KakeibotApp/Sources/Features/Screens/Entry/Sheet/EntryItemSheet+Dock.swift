@@ -82,7 +82,7 @@ extension EntryItemSheet {
                 HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
                     AmountText(
                         draft.unit.amount,
-                        font: .style(.subheadline, weight: .bold),
+                        font: .size(.subheadline, weight: .bold),
                         color: draft.isDiscount ? Palette.negative : Palette.text
                     )
                     .contentTransition(.numericText())
@@ -120,7 +120,7 @@ extension EntryItemSheet {
         } label: {
             VStack(spacing: Spacing.xs) {
                 Image(systemName: goSymbol)
-                    .sansFont(.small, weight: .bold)
+                    .sansFont(.footnote, weight: .bold)
                     .frame(width: 24, height: 24)
                     .background(
                         Color.black.opacity(isEnabled ? Emphasis.subtle.rawValue : 0),
@@ -204,7 +204,7 @@ extension EntryItemSheet {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             HStack(spacing: Spacing.xs) {
                 Text("\(number)")
-                    .displayFont(style: .caption2, weight: .bold)
+                    .displayFont(.caption2, weight: .bold)
                     .foregroundStyle(isActive ? Palette.backgroundBottom : Palette.subtext)
                     .frame(width: 18, height: 18)
                     .background {

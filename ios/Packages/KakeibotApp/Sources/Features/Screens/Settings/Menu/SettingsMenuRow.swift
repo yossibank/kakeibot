@@ -25,7 +25,7 @@ struct SettingsMenuRow<Accessory: View>: View {
     var body: some View {
         HStack(spacing: Spacing.m) {
             Image(systemName: systemImage)
-                .sansFont(.body, weight: .light)
+                .sansFont(.callout, weight: .light)
                 .foregroundStyle(tint ?? Palette.accent)
                 .frame(width: 22)
 
@@ -41,7 +41,7 @@ struct SettingsMenuRow<Accessory: View>: View {
             accessory
 
             Image(systemName: trailingImage)
-                .sansFont(.small)
+                .sansFont(.footnote)
                 .foregroundStyle(Palette.hint)
         }
         .frame(minHeight: 48)

@@ -11,7 +11,7 @@ struct RecordsAdjustmentRow: View {
     var body: some View {
         HStack(spacing: Spacing.m) {
             Image(systemName: Self.systemImage)
-                .sansFont(.small, weight: .light)
+                .sansFont(.footnote, weight: .light)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 21, height: 21)
 
@@ -32,7 +32,7 @@ struct RecordsAdjustmentRow: View {
 
             AmountText(
                 row.adjustment.amount,
-                font: .size(.body),
+                font: .size(.callout),
                 sign: .plus,
                 color: Palette.subtext
             )

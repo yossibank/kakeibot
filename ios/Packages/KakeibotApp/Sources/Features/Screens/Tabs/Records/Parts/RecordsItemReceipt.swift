@@ -72,7 +72,7 @@ private extension RecordsItemReceipt {
 
             AmountText(
                 amount,
-                font: .size(.headline, weight: .bold),
+                font: .size(.title3, weight: .bold),
                 color: Palette.accentStrong
             )
             .lineLimit(1)
@@ -90,7 +90,7 @@ private extension RecordsItemReceipt {
 
     func itemLine(
         _ item: EntryItem,
-        style: Font.TextStyle,
+        style: FontSize,
         fitsName: Bool
     ) -> some View {
         let color = Palette.signed(item.amount, otherwise: Palette.text)
@@ -115,7 +115,7 @@ private extension RecordsItemReceipt {
 
             EntryReceiptLeader()
 
-            AmountText(item.amount, font: .style(style), color: color)
+            AmountText(item.amount, font: .size(style), color: color)
                 .fixedSize()
         }
         .textFont(style)
@@ -131,7 +131,7 @@ private extension RecordsItemReceipt {
 
             Spacer()
 
-            AmountText(amount, font: .style(.caption))
+            AmountText(amount, font: .size(.caption))
         }
         .textFont(.caption)
         .foregroundStyle(color)

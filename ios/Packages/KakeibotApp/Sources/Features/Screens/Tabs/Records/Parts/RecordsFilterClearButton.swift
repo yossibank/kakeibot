@@ -10,7 +10,7 @@ struct RecordsFilterClearButton: View {
         Button(action: action) {
             HStack(spacing: Spacing.xs) {
                 Image(systemName: "xmark")
-                    .sansFont(.small, weight: .semibold)
+                    .sansFont(.footnote, weight: .semibold)
 
                 Text(title)
                     .textFont(.subheadline)

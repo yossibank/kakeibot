@@ -144,10 +144,10 @@ private extension EntrySheet {
         Button(action: action) {
             VStack(spacing: Spacing.xs) {
                 Image(systemName: systemImage)
-                    .sansFont(.body, weight: .ultraLight)
+                    .sansFont(.callout, weight: .ultraLight)
 
                 Text(title)
-                    .textFont(size: .caption)
+                    .textFont(.caption2)
             }
             .foregroundStyle(Palette.accent)
             .frame(maxWidth: .infinity, maxHeight: .infinity)

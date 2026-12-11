@@ -66,7 +66,7 @@ private extension ReviewProgressView {
                         .minimumScaleFactor(0.5)
 
                     Text("に届きます")
-                        .displayFont(.body, weight: .bold)
+                        .displayFont(.callout, weight: .bold)
                         .foregroundStyle(Palette.text)
                         .fixedSize()
                 }
@@ -143,7 +143,7 @@ private extension ReviewProgressView {
     ) -> some View {
         HStack(spacing: Spacing.m) {
             Image(systemName: systemImage)
-                .sansFont(.body, weight: .semibold)
+                .sansFont(.callout, weight: .semibold)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 40, height: 40)
                 .background(Palette.cardTop, in: .rect(cornerRadius: ReviewReportRadius.block))
@@ -154,7 +154,7 @@ private extension ReviewProgressView {
                 .shadow(color: Palette.accent.opacity(.subtle), radius: 3, y: 2)
                 .overlay(alignment: .topTrailing) {
                     Text("\(number)")
-                        .sansFont(.micro, weight: .heavy)
+                        .sansFont(.caption2, weight: .heavy)
                         .foregroundStyle(Palette.cardBottom)
                         .frame(width: 16, height: 16)
                         .background(Palette.gold, in: Circle())
@@ -163,7 +163,7 @@ private extension ReviewProgressView {
 
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(title)
-                    .displayFont(style: .subheadline, weight: .bold)
+                    .displayFont(.subheadline, weight: .bold)
                     .foregroundStyle(Palette.text)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)

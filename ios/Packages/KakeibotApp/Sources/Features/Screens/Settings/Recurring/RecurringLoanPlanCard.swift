@@ -24,7 +24,7 @@ struct RecurringLoanPlanCard: View {
 
                     AmountText(
                         finalAmount,
-                        font: .style(.subheadline, weight: .semibold),
+                        font: .size(.subheadline, weight: .semibold),
                         color: Palette.text
                     )
                 }

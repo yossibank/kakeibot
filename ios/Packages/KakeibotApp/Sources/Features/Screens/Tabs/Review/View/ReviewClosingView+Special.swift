@@ -28,7 +28,7 @@ private extension ReviewClosingView {
 
         return HStack(spacing: Spacing.m) {
             Image(systemName: "sparkles")
-                .sansFont(.small, weight: .bold)
+                .sansFont(.footnote, weight: .bold)
                 .foregroundStyle(Palette.cardBottom)
                 .frame(width: 32, height: 32)
                 .background(Self.specialFill, in: .rect(cornerRadius: ReviewReportRadius.block))
@@ -40,7 +40,7 @@ private extension ReviewClosingView {
                     .foregroundStyle(Palette.caution)
 
                 Text(special.name)
-                    .displayFont(style: .subheadline, weight: .bold)
+                    .displayFont(.subheadline, weight: .bold)
                     .foregroundStyle(Palette.text)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
@@ -76,11 +76,11 @@ private extension ReviewClosingView {
 
             HStack(alignment: .lastTextBaseline, spacing: Spacing.xxs) {
                 Text(amount)
-                    .displayFont(.headline, weight: .bold)
+                    .displayFont(.title3, weight: .bold)
                     .monospacedDigit()
 
                 Text("円")
-                    .displayFont(.small, weight: .bold)
+                    .displayFont(.footnote, weight: .bold)
             }
             .foregroundStyle(Palette.caution)
             .fixedSize()

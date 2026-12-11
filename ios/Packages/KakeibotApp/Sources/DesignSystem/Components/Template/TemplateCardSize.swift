@@ -22,17 +22,17 @@ public extension TemplateCardSize {
     }
 
     func nameFont(in style: ThemeStyle) -> Font {
-        let size: FontSize = self == .regular ? .body : .headline
+        let size: FontSize = self == .regular ? .callout : .title3
         return display(size, weight: .medium, in: style)
     }
 
     func amountFont(in style: ThemeStyle) -> Font {
-        let size: FontSize = self == .regular ? .headline : .largeTitle
+        let size: FontSize = self == .regular ? .title3 : .largeTitle
         return display(size, weight: .medium, in: style)
     }
 
     func emptyAmountFont(in style: ThemeStyle) -> Font {
-        let size: FontSize = self == .regular ? .small : .body
+        let size: FontSize = self == .regular ? .footnote : .callout
         return display(size, weight: .regular, in: style)
     }
 }
@@ -99,8 +99,8 @@ extension TemplateCardSize {
         let scale = style.textSize.scale
 
         switch self {
-        case .regular: return .text(size: .caption, in: font, scale: scale)
-        case .large: return .text(.caption, in: font, scale: scale)
+        case .regular: return .themed(.caption2, in: font, scale: scale)
+        case .large: return .themed(.caption, in: font, scale: scale)
         }
     }
 }
@@ -111,6 +111,6 @@ private extension TemplateCardSize {
         weight: Font.Weight,
         in style: ThemeStyle
     ) -> Font {
-        .display(size, weight: weight, in: style.displayFont, scale: style.textSize.scale)
+        .themed(size, weight: weight, in: style.displayFont, scale: style.textSize.scale)
     }
 }

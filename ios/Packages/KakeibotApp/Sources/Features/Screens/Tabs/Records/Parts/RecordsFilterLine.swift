@@ -9,7 +9,7 @@ struct RecordsFilterLine: View {
     var body: some View {
         HStack(spacing: Spacing.s) {
             Image(systemName: "line.3.horizontal.decrease")
-                .sansFont(.caption, weight: .semibold)
+                .sansFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.accent)
 
             Text(title)

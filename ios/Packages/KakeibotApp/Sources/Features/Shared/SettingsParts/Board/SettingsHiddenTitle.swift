@@ -19,7 +19,7 @@ struct SettingsHiddenTitle: View {
                 } label: {
                     HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                         Image(systemName: "chevron.right")
-                            .sansFont(.caption, weight: .semibold)
+                            .sansFont(.caption2, weight: .semibold)
                             .foregroundStyle(Palette.accent)
                             .rotationEffect(chevronAngle)
 

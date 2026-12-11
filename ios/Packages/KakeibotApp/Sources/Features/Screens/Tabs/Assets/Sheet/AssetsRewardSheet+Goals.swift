@@ -67,7 +67,7 @@ private extension AssetsRewardSheet {
 
         return HStack(spacing: Spacing.m) {
             Image(systemName: "bag.fill")
-                .sansFont(.body)
+                .sansFont(.callout)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 36)
 
@@ -84,7 +84,7 @@ private extension AssetsRewardSheet {
 
             Spacer(minLength: 8)
 
-            AmountText(-goal.targetAmount, font: .style(.footnote), color: Palette.subtext)
+            AmountText(-goal.targetAmount, font: .size(.footnote), color: Palette.subtext)
 
             Button {
                 model.perform {

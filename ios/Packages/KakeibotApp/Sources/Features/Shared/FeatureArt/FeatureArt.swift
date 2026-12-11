@@ -102,7 +102,7 @@ private extension FeatureArt {
             VStack(alignment: .leading, spacing: Spacing.s) {
                 HStack {
                     Text("家族の財布")
-                        .textFont(size: .caption, weight: .semibold)
+                        .textFont(.caption2, weight: .semibold)
                         .foregroundStyle(Palette.accentStrong)
 
                     Spacer(minLength: 4)
@@ -112,7 +112,7 @@ private extension FeatureArt {
                         .foregroundStyle(Palette.accent)
                 }
 
-                AmountText(32400, font: .size(.headline, weight: .bold), color: Palette.text)
+                AmountText(32400, font: .size(.title3, weight: .bold), color: Palette.text)
 
                 VStack(spacing: Spacing.xs) {
                     sharedRow("自", title: "スーパー", amount: 2180)

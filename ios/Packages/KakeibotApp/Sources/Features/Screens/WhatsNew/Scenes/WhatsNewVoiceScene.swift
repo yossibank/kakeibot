@@ -31,7 +31,7 @@ private extension WhatsNewVoiceScene {
     var amountRow: some View {
         HStack(spacing: Spacing.xs) {
             Text("金額")
-                .textFont(size: .micro, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.subtext)
 
             Spacer(minLength: 2)
@@ -58,7 +58,7 @@ private extension WhatsNewVoiceScene {
             .frame(height: 32)
 
             Text("ランチ 980円\nカードで")
-                .textFont(size: .caption, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.accentStrong)
                 .multilineTextAlignment(.center)
         }
@@ -80,12 +80,12 @@ private extension WhatsNewVoiceScene {
 
             HStack(spacing: Spacing.xs) {
                 Text("金額")
-                    .textFont(size: .micro, weight: .semibold)
+                    .textFont(.caption2, weight: .semibold)
                     .foregroundStyle(Palette.subtext)
 
                 Spacer(minLength: 2)
 
-                AmountText(980, font: .size(.headline, weight: .bold), color: Palette.accentStrong)
+                AmountText(980, font: .size(.title3, weight: .bold), color: Palette.accentStrong)
             }
             .frame(height: 32)
         }
@@ -96,7 +96,7 @@ private extension WhatsNewVoiceScene {
 
     func circle(_ systemImage: String) -> some View {
         Image(systemName: systemImage)
-            .textFont(size: .caption, weight: .semibold)
+            .textFont(.caption2, weight: .semibold)
             .foregroundStyle(Palette.accent)
             .frame(width: 26, height: 26)
             .overlay {
@@ -120,7 +120,7 @@ private extension WhatsNewVoiceScene {
                 .foregroundStyle(Palette.text)
                 .underline(isMarked, color: Palette.accent.opacity(.medium))
         }
-        .textFont(size: .micro, weight: .semibold)
+        .textFont(.caption2, weight: .semibold)
         .frame(height: 28)
     }
 }

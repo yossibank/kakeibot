@@ -89,7 +89,7 @@ private extension EntryVoiceCard {
                     Text(spoken)
                 }
             }
-            .displayFont(style: transcriptStyle)
+            .displayFont(transcriptStyle)
             .lineSpacing(2)
             .frame(maxWidth: .infinity, alignment: .leading)
             .fixedSize(horizontal: false, vertical: true)
@@ -138,7 +138,7 @@ private extension EntryVoiceCard {
     var denied: some View {
         VStack(spacing: Spacing.m) {
             Image(systemName: "mic.slash")
-                .sansFont(.headline, weight: .light)
+                .sansFont(.title3, weight: .light)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 52, height: 52)
                 .overlay {
@@ -147,7 +147,7 @@ private extension EntryVoiceCard {
                 }
 
             Text("マイクが使えません")
-                .displayFont(.headline, weight: .medium)
+                .displayFont(.title3, weight: .medium)
                 .foregroundStyle(Palette.accentStrong)
 
             Text("声で記録するには、\(DeviceName.current) の設定で\nかけいぼっとの「マイク」と「音声認識」を入にしてください")
@@ -177,7 +177,7 @@ private extension EntryVoiceCard {
 
         return HStack(spacing: Spacing.xs) {
             Image(systemName: systemImage)
-                .sansFont(.micro, weight: .semibold)
+                .sansFont(.caption2, weight: .semibold)
 
             Text(value ?? label)
                 .textFont(.caption2, weight: isRead ? .semibold : .regular)
@@ -212,7 +212,7 @@ private extension EntryVoiceCard {
         flow.state.presented.step == .reading
     }
 
-    var transcriptStyle: Font.TextStyle {
+    var transcriptStyle: FontSize {
         switch flow.input.transcript.text.count {
         case ..<Self.largeTextLimit: .title3
         case ..<Self.mediumTextLimit: .body

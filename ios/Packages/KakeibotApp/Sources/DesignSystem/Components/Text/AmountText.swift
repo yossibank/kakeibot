@@ -39,8 +39,7 @@ public struct AmountText: View {
 
 public extension AmountText {
     enum FontSpec {
-        case size(FontSize, weight: Font.Weight = .regular)
-        case style(Font.TextStyle, weight: Font.Weight? = nil)
+        case size(FontSize, weight: Font.Weight? = nil)
         case fixed(Font)
     }
 
@@ -79,7 +78,7 @@ private extension AmountText {
 
         return .display(
             size: points * Self.compactUnitRatio,
-            weight: weight,
+            weight: weight ?? .regular,
             in: displayFont
         )
     }
@@ -102,9 +101,6 @@ private struct AmountFont: ViewModifier {
         case let .size(size, weight):
             content.displayFont(size, weight: weight)
 
-        case let .style(style, weight):
-            content.displayFont(style: style, weight: weight)
-
         case let .fixed(font):
             content.font(font)
         }
@@ -125,12 +121,12 @@ private struct AmountTint: ViewModifier {
 
 #Preview {
     VStack(alignment: .trailing) {
-        AmountText(980, type: .expense, font: .size(.body))
-        AmountText(250_000, type: .income, font: .size(.body))
-        AmountText(3000, type: .transfer, font: .size(.body))
-        AmountText(1_234_567, font: .style(.subheadline, weight: .semibold))
-        AmountText(-24800, font: .style(.subheadline))
-        AmountText(1200, font: .style(.footnote), sign: .plus, color: Palette.accent)
+        AmountText(980, type: .expense, font: .size(.callout))
+        AmountText(250_000, type: .income, font: .size(.callout))
+        AmountText(3000, type: .transfer, font: .size(.callout))
+        AmountText(1_234_567, font: .size(.subheadline, weight: .semibold))
+        AmountText(-24800, font: .size(.subheadline))
+        AmountText(1200, font: .size(.footnote), sign: .plus, color: Palette.accent)
     }
     .padding()
     .background(Palette.background)

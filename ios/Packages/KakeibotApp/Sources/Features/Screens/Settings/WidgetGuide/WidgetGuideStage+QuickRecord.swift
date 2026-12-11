@@ -25,14 +25,14 @@ extension WidgetGuideStage {
             VStack(alignment: .leading, spacing: Spacing.s) {
                 HStack(alignment: .firstTextBaseline) {
                     Text("今日の記録 3 件")
-                        .textFont(size: .micro)
+                        .textFont(.caption2)
                         .tracking(1)
                         .foregroundStyle(Palette.accent)
 
                     Spacer(minLength: 4)
 
                     Text("ほか 1 件")
-                        .textFont(size: .micro)
+                        .textFont(.caption2)
                         .foregroundStyle(Palette.subtext)
                 }
                 .frame(height: 14)
@@ -53,12 +53,12 @@ extension WidgetGuideStage {
     var quickRecordHeader: some View {
         HStack(spacing: Spacing.s) {
             Text("すぐ記録")
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .tracking(1)
                 .foregroundStyle(Palette.accent)
 
             Label("レシート", systemImage: "doc.text.viewfinder")
-                .textFont(size: .micro, weight: .medium)
+                .textFont(.caption2, weight: .medium)
                 .foregroundStyle(Palette.accent)
                 .lineLimit(1)
                 .fixedSize()
@@ -72,7 +72,7 @@ extension WidgetGuideStage {
             Spacer(minLength: 4)
 
             Text("今日の支出 \(Yen.text(FeatureArtSample.todayExpense))")
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .monospacedDigit()
                 .foregroundStyle(Palette.subtext)
         }
@@ -108,12 +108,12 @@ extension WidgetGuideStage {
     ) -> some View {
         HStack(alignment: .firstTextBaseline) {
             Text(title)
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
 
             Spacer(minLength: 6)
 
-            AmountText(amount, font: .size(.small, weight: .medium), color: Palette.text)
+            AmountText(amount, font: .size(.footnote, weight: .medium), color: Palette.text)
         }
     }
 
@@ -133,17 +133,17 @@ private extension WidgetGuideStage {
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(record.title)
-                    .textFont(size: .caption, weight: .medium)
+                    .textFont(.caption2, weight: .medium)
                     .foregroundStyle(Palette.text)
 
                 Text(record.detail)
-                    .textFont(size: .micro)
+                    .textFont(.caption2)
                     .foregroundStyle(Palette.subtext)
             }
 
             Spacer(minLength: 8)
 
-            AmountText(record.amount, type: .expense, font: .size(.small, weight: .medium))
+            AmountText(record.amount, type: .expense, font: .size(.footnote, weight: .medium))
         }
     }
 
@@ -156,14 +156,14 @@ private extension WidgetGuideStage {
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(tile.name)
-                    .textFont(size: .caption, weight: .medium)
+                    .textFont(.caption2, weight: .medium)
                     .foregroundStyle(Palette.accentStrong)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
 
                 if isLarge {
                     Text(tile.detail)
-                        .textFont(size: .micro)
+                        .textFont(.caption2)
                         .foregroundStyle(Palette.subtext)
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
@@ -172,14 +172,14 @@ private extension WidgetGuideStage {
                 if let amount = tile.amount {
                     AmountText(
                         amount,
-                        font: .size(.body, weight: .medium),
+                        font: .size(.callout, weight: .medium),
                         color: Palette.accentStrong
                     )
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
                 } else {
                     Text("毎回入れる")
-                        .textFont(size: .micro)
+                        .textFont(.caption2)
                         .foregroundStyle(Palette.hint)
                 }
             }

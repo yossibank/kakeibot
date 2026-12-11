@@ -74,7 +74,7 @@ extension RecordsView {
 
         return HStack(spacing: Spacing.m) {
             Image(systemName: "repeat")
-                .sansFont(.small, weight: .light)
+                .sansFont(.footnote, weight: .light)
                 .foregroundStyle(Palette.hint)
 
             Text(model.output.title(of: recurring))
@@ -84,7 +84,7 @@ extension RecordsView {
 
             Spacer()
 
-            AmountText(amount, type: recurring.type, font: .style(.subheadline))
+            AmountText(amount, type: recurring.type, font: .size(.subheadline))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
                 .layoutPriority(1)

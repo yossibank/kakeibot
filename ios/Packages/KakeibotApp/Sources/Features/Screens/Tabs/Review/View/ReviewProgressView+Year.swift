@@ -37,7 +37,7 @@ private extension ReviewProgressView {
                         .minimumScaleFactor(0.5)
 
                     Text("円")
-                        .displayFont(.small, weight: .bold)
+                        .displayFont(.footnote, weight: .bold)
                         .foregroundStyle(Palette.accent)
                         .fixedSize()
                 }

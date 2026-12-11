@@ -29,7 +29,7 @@ private extension RecurringBoard {
                 .tracking(2)
                 .foregroundStyle(Palette.accent)
 
-            AmountText(model.output.monthTotal, font: .size(.headline), color: Palette.accentStrong)
+            AmountText(model.output.monthTotal, font: .size(.title3), color: Palette.accentStrong)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
         }

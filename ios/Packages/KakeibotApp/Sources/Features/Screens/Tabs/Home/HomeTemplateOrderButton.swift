@@ -13,7 +13,7 @@ struct HomeTemplateOrderButton: View {
         } label: {
             HStack(spacing: Spacing.xs) {
                 Image(systemName: "arrow.up.arrow.down")
-                    .sansFont(.caption, weight: .light)
+                    .sansFont(.caption2, weight: .light)
 
                 Text(title)
                     .textFont(.caption2)

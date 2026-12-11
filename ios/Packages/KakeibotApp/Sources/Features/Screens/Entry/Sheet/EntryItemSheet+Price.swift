@@ -17,7 +17,7 @@ extension EntryItemSheet {
                     remove(editing.index)
                 } label: {
                     Image(systemName: "trash")
-                        .sansFont(.body, weight: .medium)
+                        .sansFont(.callout, weight: .medium)
                         .foregroundStyle(Palette.negative)
                         .frame(width: Self.priceHeight, height: Self.priceHeight)
                         .background(Palette.faint, in: slotShape)
@@ -83,7 +83,7 @@ extension EntryItemSheet {
                 items.select(.quantity)
             } label: {
                 Text("\(draft.quantityValue)")
-                    .displayFont(style: .subheadline, weight: .bold)
+                    .displayFont(.subheadline, weight: .bold)
                     .monospacedDigit()
                     .foregroundStyle(draft.target == .quantity
                         ? Palette.accentStrong
@@ -118,7 +118,7 @@ extension EntryItemSheet {
             items.changeQuantity(by: step)
         } label: {
             Image(systemName: systemImage)
-                .sansFont(.small, weight: .semibold)
+                .sansFont(.footnote, weight: .semibold)
                 .foregroundStyle(isEnabled ? Palette.text : Palette.hint)
                 .frame(width: 40, height: Self.priceHeight)
                 .contentShape(.rect)

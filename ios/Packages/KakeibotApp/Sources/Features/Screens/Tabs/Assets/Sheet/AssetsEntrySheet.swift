@@ -71,7 +71,7 @@ private extension AssetsEntrySheet {
             if let title = group.title {
                 HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                     Text(title)
-                        .textFont(.headline)
+                        .textFont(.body)
                         .foregroundStyle(Palette.text)
                         .lineLimit(1)
 
@@ -80,7 +80,7 @@ private extension AssetsEntrySheet {
                     if let amount = group.amount {
                         AmountText(
                             amount,
-                            font: .style(.headline, weight: .semibold),
+                            font: .size(.body, weight: .semibold),
                             color: Palette.accentStrong
                         )
                         .lineLimit(1)
@@ -143,7 +143,7 @@ private extension AssetsEntrySheet {
             if let amount = section.amount {
                 AmountText(
                     amount,
-                    font: .style(.subheadline, weight: .semibold),
+                    font: .size(.subheadline, weight: .semibold),
                     color: section.bill?.isOpen == true ? Palette.subtext : Palette.accentStrong
                 )
                 .lineLimit(1)

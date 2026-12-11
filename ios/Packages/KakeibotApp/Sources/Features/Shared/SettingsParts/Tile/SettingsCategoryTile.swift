@@ -18,7 +18,7 @@ struct SettingsCategoryTile: View {
                 IconImage(icon, size: 17)
 
                 Text(category.name)
-                    .textFont(size: .caption)
+                    .textFont(.caption2)
                     .lineLimit(1)
                     .minimumScaleFactor(TextScale.floor)
             }

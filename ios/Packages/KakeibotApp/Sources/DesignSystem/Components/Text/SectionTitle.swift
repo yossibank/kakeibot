@@ -9,7 +9,7 @@ public struct SectionTitle: View {
 
     public var body: some View {
         Text(title)
-            .textFont(size: .caption, weight: .medium)
+            .textFont(.caption2, weight: .medium)
             .tracking(3)
             .foregroundStyle(Palette.accent)
     }

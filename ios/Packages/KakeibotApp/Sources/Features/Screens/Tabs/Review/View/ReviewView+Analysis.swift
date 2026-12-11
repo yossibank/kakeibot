@@ -25,7 +25,7 @@ extension ReviewView {
         } label: {
             HStack(spacing: Spacing.m) {
                 Image(systemName: bannerSymbol)
-                    .sansFont(.body, weight: .semibold)
+                    .sansFont(.callout, weight: .semibold)
                     .foregroundStyle(Palette.accent)
                     .frame(width: 40, height: 40)
                     .background(
@@ -39,7 +39,7 @@ extension ReviewView {
 
                 if model.output.hasNewReport {
                     Text("NEW")
-                        .sansFont(.micro, weight: .bold)
+                        .sansFont(.caption2, weight: .bold)
                         .tracking(1)
                         .foregroundStyle(Palette.backgroundBottom)
                         .padding(.horizontal, Spacing.s)
@@ -73,7 +73,7 @@ extension ReviewView {
                 model.state.presented.sheet.closeAll()
             } title: {
                 Text("ふりかえり")
-                    .displayFont(.body)
+                    .displayFont(.callout)
                     .foregroundStyle(Palette.accent)
             }
             .padding(.horizontal, Spacing.xl)
@@ -143,7 +143,7 @@ private extension ReviewView {
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
-            .displayFont(style: .subheadline, weight: .bold)
+            .displayFont(.subheadline, weight: .bold)
             .foregroundStyle(Palette.text)
             .contentTransition(periodTextTransition)
         }

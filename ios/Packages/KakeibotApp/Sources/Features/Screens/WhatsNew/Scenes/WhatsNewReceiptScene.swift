@@ -41,9 +41,9 @@ private extension WhatsNewReceiptScene {
 
             Text("品目 \(FeatureArtSample.items.count)件")
 
-            AmountText(FeatureArtSample.total, font: .size(.caption, weight: .semibold))
+            AmountText(FeatureArtSample.total, font: .size(.caption2, weight: .semibold))
         }
-        .textFont(size: .caption, weight: .semibold)
+        .textFont(.caption2, weight: .semibold)
         .foregroundStyle(Palette.accentStrong)
         .padding(.horizontal, Spacing.s)
         .frame(height: 24)

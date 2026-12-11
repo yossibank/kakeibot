@@ -64,7 +64,7 @@ private extension RecordsView {
             .frame(maxWidth: .infinity, alignment: .leading)
 
             Image(systemName: isOpen ? "chevron.up" : "chevron.down")
-                .sansFont(.small, weight: .semibold)
+                .sansFont(.footnote, weight: .semibold)
                 .foregroundStyle(Palette.accent)
         }
         .padding(.vertical, Spacing.m)
@@ -74,7 +74,7 @@ private extension RecordsView {
     func planTitle(_ plan: RecordsModel.UpcomingPlan) -> some View {
         HStack(spacing: Spacing.s) {
             Image(systemName: "repeat")
-                .sansFont(.small, weight: .medium)
+                .sansFont(.footnote, weight: .medium)
                 .foregroundStyle(Palette.accent)
 
             Text("予定の固定費")
@@ -116,7 +116,7 @@ private extension RecordsView {
                 .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
 
-            AmountText(amount, type: type, font: .style(.subheadline, weight: .bold))
+            AmountText(amount, type: type, font: .size(.subheadline, weight: .bold))
         }
     }
 
@@ -124,7 +124,7 @@ private extension RecordsView {
         HStack(alignment: .top, spacing: Spacing.m) {
             VStack(spacing: 0) {
                 Text("\(day.date.day)")
-                    .displayFont(style: .title3)
+                    .displayFont(.title3)
                     .monospacedDigit()
                     .foregroundStyle(Palette.text)
 
@@ -161,7 +161,7 @@ private extension RecordsView {
     ) -> some View {
         HStack(spacing: Spacing.s) {
             Image(systemName: recurring.type == .transfer ? "arrow.left.arrow.right" : "repeat")
-                .sansFont(.micro, weight: .medium)
+                .sansFont(.caption2, weight: .medium)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 16)
 
@@ -175,7 +175,7 @@ private extension RecordsView {
             AmountText(
                 model.output.amount(of: recurring, on: date),
                 type: recurring.type,
-                font: .style(.subheadline)
+                font: .size(.subheadline)
             )
             .lineLimit(1)
             .minimumScaleFactor(0.8)

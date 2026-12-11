@@ -69,7 +69,7 @@ private extension EntryItemSheet {
         if draft.hasPrice {
             AmountText(
                 draft.lineAmount,
-                font: .style(.body, weight: .bold),
+                font: .size(.body, weight: .bold),
                 color: draft.isDiscount ? Palette.negative : Palette.accentStrong
             )
             .contentTransition(.numericText())

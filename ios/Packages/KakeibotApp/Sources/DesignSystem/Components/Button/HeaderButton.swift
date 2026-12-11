@@ -19,11 +19,11 @@ public struct HeaderButton: View {
         Button(action: action) {
             HStack(spacing: Spacing.s) {
                 Image(systemName: systemImage)
-                    .sansFont(.body, weight: .light)
+                    .sansFont(.callout, weight: .light)
 
                 if let title {
                     Text(title)
-                        .displayFont(.body)
+                        .displayFont(.callout)
                         .tracking(2)
                 }
             }

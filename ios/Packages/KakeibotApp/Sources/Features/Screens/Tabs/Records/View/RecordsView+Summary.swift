@@ -72,7 +72,7 @@ private extension RecordsView {
 
             AmountText(
                 balance,
-                font: .style(.subheadline, weight: .semibold),
+                font: .size(.subheadline, weight: .semibold),
                 sign: .plus,
                 color: ReviewText.balanceColor(balance)
             )
@@ -113,7 +113,7 @@ private extension RecordsView {
                 .lineLimit(1)
                 .fixedSize()
 
-            AmountText(amount, type: type, font: .size(.body))
+            AmountText(amount, type: type, font: .size(.callout))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }

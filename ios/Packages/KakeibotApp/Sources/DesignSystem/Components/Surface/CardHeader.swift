@@ -25,7 +25,7 @@ public struct CardHeader<Accessory: View>: View {
         HStack(spacing: Spacing.s) {
             if let systemImage {
                 Image(systemName: systemImage)
-                    .sansFont(.small, weight: .semibold)
+                    .sansFont(.footnote, weight: .semibold)
                     .foregroundStyle(Palette.accent)
                     .frame(width: Self.iconSize, height: Self.iconSize)
                     .background(Palette.lit.opacity(.subtle), in: Circle())

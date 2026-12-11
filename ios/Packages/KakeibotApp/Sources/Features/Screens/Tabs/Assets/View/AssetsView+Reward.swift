@@ -164,7 +164,7 @@ private extension AssetsView {
 
             Spacer(minLength: 8)
 
-            AmountText(log.amount, font: .style(.footnote), sign: .plus, color: Palette.accent)
+            AmountText(log.amount, font: .size(.footnote), sign: .plus, color: Palette.accent)
         }
     }
 }

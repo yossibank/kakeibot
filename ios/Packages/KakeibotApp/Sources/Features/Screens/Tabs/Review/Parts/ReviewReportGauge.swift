@@ -67,7 +67,7 @@ private extension ReviewReportGauge {
                 .minimumScaleFactor(0.8)
 
             Text(percentText)
-                .displayFont(.headline, weight: .bold)
+                .displayFont(.title3, weight: .bold)
                 .foregroundStyle(Palette.text)
                 .monospacedDigit()
                 .lineLimit(1)

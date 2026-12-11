@@ -59,10 +59,10 @@ private extension EntryTransferPanel {
     var flow: some View {
         HStack(spacing: Spacing.xs) {
             Image(systemName: "arrow.down")
-                .sansFont(.micro, weight: .heavy)
+                .sansFont(.caption2, weight: .heavy)
 
             if model.output.amount > 0 {
-                AmountText(model.output.amount, font: .style(.caption), color: Palette.accentStrong)
+                AmountText(model.output.amount, font: .size(.caption), color: Palette.accentStrong)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                     .contentTransition(.numericText())
@@ -225,7 +225,7 @@ private extension EntryTransferPanel {
         GridRow {
             Text(line.title)
 
-            AmountText(line.amount, font: .style(.footnote))
+            AmountText(line.amount, font: .size(.footnote))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
                 .contentTransition(.numericText())

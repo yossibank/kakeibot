@@ -36,7 +36,7 @@ struct WhatsNewMoveList: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             Text(title)
-                .textFont(size: .micro, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .tracking(1)
                 .foregroundStyle(Palette.accent)
 
@@ -64,11 +64,11 @@ private extension WhatsNewMoveList {
 
             Spacer(minLength: 2)
 
-            AmountText(move.amount, font: .size(.micro, weight: .semibold), color: color)
+            AmountText(move.amount, font: .size(.caption2, weight: .semibold), color: color)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
         }
-        .textFont(size: .micro, weight: .semibold)
+        .textFont(.caption2, weight: .semibold)
         .frame(height: 20)
     }
 }

@@ -14,7 +14,7 @@ struct CategoryTileFace: View {
             IconBadge(icon, size: 40)
 
             Text(name)
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.text)
                 .lineLimit(1)
                 .minimumScaleFactor(TextScale.floor)

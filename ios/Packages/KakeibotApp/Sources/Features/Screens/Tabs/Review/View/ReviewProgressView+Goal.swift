@@ -12,7 +12,7 @@ extension ReviewProgressView {
 
             ReviewEmphasisText(
                 parts: item.titleParts(unit: unit),
-                face: .display(.headline),
+                face: .display(.title3),
                 weight: .bold,
                 numberFace: .display(.title),
                 color: Palette.text
@@ -51,7 +51,7 @@ private extension ReviewProgressView {
             parts: Self.goalNote(item),
             face: .text(.caption),
             weight: nil,
-            numberFace: .display(.body),
+            numberFace: .display(.callout),
             color: Palette.subtext
         )
         .fixedSize()

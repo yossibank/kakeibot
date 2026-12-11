@@ -9,7 +9,7 @@ public struct SelectionMark: View {
 
     public var body: some View {
         Image(systemName: systemImage)
-            .sansFont(.headline)
+            .sansFont(.title3)
             .foregroundStyle(Palette.accent)
             .contentTransition(.symbolEffect(.replace))
     }

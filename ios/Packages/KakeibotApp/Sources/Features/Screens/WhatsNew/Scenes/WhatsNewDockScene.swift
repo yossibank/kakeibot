@@ -37,12 +37,12 @@ private extension WhatsNewDockScene {
     var storeForm: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
             Text("店名")
-                .textFont(size: .micro)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
 
             HStack(spacing: 1) {
                 Text("スーパー")
-                    .textFont(size: .small, weight: .semibold)
+                    .textFont(.footnote, weight: .semibold)
                     .foregroundStyle(Palette.text)
 
                 Rectangle()
@@ -69,13 +69,13 @@ private extension WhatsNewDockScene {
             slot("金額") {
                 AmountText(
                     Self.added.amount,
-                    font: .size(.caption, weight: .semibold),
+                    font: .size(.caption2, weight: .semibold),
                     color: Palette.text
                 )
             }
 
             Image(systemName: "plus")
-                .textFont(size: .caption, weight: .bold)
+                .textFont(.caption2, weight: .bold)
                 .foregroundStyle(.white)
                 .frame(width: 28, height: 34)
                 .goldBackground(in: RoundedRectangle(cornerRadius: Radius.s))
@@ -89,11 +89,11 @@ private extension WhatsNewDockScene {
     ) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(title)
-                .textFont(size: .micro)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.hint)
 
             value()
-                .textFont(size: .caption, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }

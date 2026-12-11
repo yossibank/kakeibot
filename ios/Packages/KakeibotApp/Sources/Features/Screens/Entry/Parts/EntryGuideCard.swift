@@ -123,7 +123,7 @@ private extension EntryGuideCard {
             EntryReceiptArt(kind: art)
         } else {
             Image(systemName: step.systemImage)
-                .sansFont(.caption, weight: .semibold)
+                .sansFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.accent)
                 .frame(width: Self.markSize, height: Self.markSize)
                 .overlay {

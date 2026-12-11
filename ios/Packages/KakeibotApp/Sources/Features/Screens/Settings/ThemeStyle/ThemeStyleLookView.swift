@@ -85,7 +85,7 @@ private extension ThemeStyleLookView {
             HStack(spacing: Spacing.m) {
                 HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                     Text("10/30")
-                        .displayFont(.headline)
+                        .displayFont(.title3)
                         .foregroundStyle(Palette.accentStrong)
 
                     Text("（木）")
@@ -94,7 +94,7 @@ private extension ThemeStyleLookView {
 
                     Spacer(minLength: 8)
 
-                    AmountText(1340, type: .expense, font: .style(.body))
+                    AmountText(1340, type: .expense, font: .size(.body))
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
                 }

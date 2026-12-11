@@ -34,7 +34,7 @@ public struct ThemeStyleTextView: View {
                 label: \.title
             ) { size in
                 Text("あ")
-                    .font(.text(.headline, in: model.output.style.textFont, scale: size.scale))
+                    .font(.themed(.body, in: model.output.style.textFont, scale: size.scale))
                     .foregroundStyle(Palette.text)
                     .frame(height: Self.sizeSampleHeight)
             } choose: { size in
@@ -62,7 +62,7 @@ private extension ThemeStyleTextView {
         VStack(spacing: Spacing.m) {
             VStack(spacing: Spacing.xs) {
                 Text("今月あといくら")
-                    .textFont(size: .caption)
+                    .textFont(.caption2)
                     .tracking(4)
                     .foregroundStyle(Palette.accent)
                     .minimumScaleFactor(0.8)
@@ -132,7 +132,7 @@ private extension ThemeStyleTextView {
         ) { font in
             fontSample(
                 Yen.text(Self.sampleAmount),
-                font: .display(.headline, in: font, scale: 1),
+                font: .themed(.title3, in: font, scale: 1),
                 of: font,
                 scale: 0.5
             )
@@ -152,7 +152,7 @@ private extension ThemeStyleTextView {
         ) { font in
             fontSample(
                 Self.sampleText,
-                font: .text(.subheadline, in: font, scale: 1),
+                font: .themed(.subheadline, in: font, scale: 1),
                 of: font,
                 scale: 0.8
             )
@@ -198,7 +198,7 @@ private extension ThemeStyleTextView {
         case .notLoaded:
             HStack(spacing: Spacing.xs) {
                 Image(systemName: "arrow.down.circle")
-                    .sansFont(.caption)
+                    .sansFont(.caption2)
                     .foregroundStyle(Palette.accent)
 
                 Text("押して読み込む")

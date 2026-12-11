@@ -33,12 +33,12 @@ private extension WhatsNewWalletScene {
     var kinds: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
             Text("手持ち")
-                .textFont(size: .micro, weight: .bold)
+                .textFont(.caption2, weight: .bold)
                 .foregroundStyle(Palette.hint)
 
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text("後で払う・返す")
-                    .textFont(size: .micro, weight: .bold)
+                    .textFont(.caption2, weight: .bold)
                     .foregroundStyle(Palette.text)
 
                 HStack(spacing: Spacing.xs) {
@@ -49,7 +49,7 @@ private extension WhatsNewWalletScene {
             }
 
             Text("値動きがある")
-                .textFont(size: .micro, weight: .bold)
+                .textFont(.caption2, weight: .bold)
                 .foregroundStyle(Palette.hint)
         }
         .padding(Spacing.s)
@@ -68,9 +68,9 @@ private extension WhatsNewWalletScene {
 
             Spacer(minLength: 2)
 
-            AmountText(0, font: .size(.micro, weight: .semibold), color: Palette.text)
+            AmountText(0, font: .size(.caption2, weight: .semibold), color: Palette.text)
         }
-        .textFont(size: .micro, weight: .semibold)
+        .textFont(.caption2, weight: .semibold)
         .monospacedDigit()
         .frame(height: 24)
     }
@@ -87,18 +87,18 @@ private extension WhatsNewWalletScene {
                 }
                 .overlay {
                     Image(systemName: "plus")
-                        .textFont(size: .micro, weight: .semibold)
+                        .textFont(.caption2, weight: .semibold)
                         .foregroundStyle(Palette.accent)
                 }
                 .frame(width: 20, height: 20)
 
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("新しい口座を追加")
-                    .textFont(size: .micro, weight: .semibold)
+                    .textFont(.caption2, weight: .semibold)
                     .foregroundStyle(Palette.accentStrong)
 
                 Text("カード・借入")
-                    .textFont(size: .micro)
+                    .textFont(.caption2)
                     .foregroundStyle(Palette.subtext)
             }
             .lineLimit(1)
@@ -113,7 +113,7 @@ private extension WhatsNewWalletScene {
         let stroke = isSelected ? Palette.accent : Palette.accent.opacity(.soft)
 
         return Text(kind.title)
-            .textFont(size: .micro, weight: .semibold)
+            .textFont(.caption2, weight: .semibold)
             .foregroundStyle(textColor)
             .frame(maxWidth: .infinity)
             .frame(height: 24)
@@ -127,7 +127,7 @@ private extension WhatsNewWalletScene {
     func debtCard(isMade: Bool) -> some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
             Text("負債")
-                .textFont(size: .micro, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .tracking(1)
                 .foregroundStyle(Palette.accent)
 

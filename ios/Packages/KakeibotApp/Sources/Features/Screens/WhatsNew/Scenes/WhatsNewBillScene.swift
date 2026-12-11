@@ -62,14 +62,14 @@ private extension WhatsNewBillScene {
 
                 AmountText(
                     Self.unpaidTotal,
-                    font: .size(.caption, weight: .semibold),
+                    font: .size(.caption2, weight: .semibold),
                     color: Palette.text
                 )
             }
-            .textFont(size: .caption, weight: .semibold)
+            .textFont(.caption2, weight: .semibold)
 
             Text("11/27 引き落とし")
-                .textFont(size: .micro)
+                .textFont(.caption2)
                 .monospacedDigit()
                 .foregroundStyle(Palette.subtext)
                 .padding(.horizontal, Spacing.s)
@@ -83,7 +83,7 @@ private extension WhatsNewBillScene {
 
     var unpaidButton: some View {
         Label("未払いの記録を見る", systemImage: "list.bullet")
-            .textFont(size: .caption, weight: .semibold)
+            .textFont(.caption2, weight: .semibold)
             .foregroundStyle(Palette.accent)
             .padding(.horizontal, Spacing.m)
             .frame(height: 30)
@@ -96,12 +96,12 @@ private extension WhatsNewBillScene {
     var unpaidList: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("11/27 に引き落とし")
-                .textFont(size: .micro)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
 
             AmountText(
                 Self.unpaidTotal,
-                font: .size(.headline, weight: .bold),
+                font: .size(.title3, weight: .bold),
                 color: Palette.accentStrong
             )
 
@@ -112,9 +112,9 @@ private extension WhatsNewBillScene {
 
                     Spacer(minLength: 4)
 
-                    AmountText(entry.amount, font: .size(.caption), color: Palette.subtext)
+                    AmountText(entry.amount, font: .size(.caption2), color: Palette.subtext)
                 }
-                .textFont(size: .caption)
+                .textFont(.caption2)
             }
         }
         .monospacedDigit()
@@ -124,7 +124,7 @@ private extension WhatsNewBillScene {
     var shiftWallet: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
             Text("支払い元")
-                .textFont(size: .micro, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .tracking(1)
                 .foregroundStyle(Palette.accent)
 
@@ -142,7 +142,7 @@ private extension WhatsNewBillScene {
     var shiftChoice: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("請求")
-                .textFont(size: .micro, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.accent)
 
             ForEach(Array(Recurring.billShiftTitles.enumerated()), id: \.offset) { index, title in
@@ -155,7 +155,7 @@ private extension WhatsNewBillScene {
     var shiftBill: some View {
         VStack(spacing: Spacing.xs) {
             Text("引き落とし")
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
 
             HStack(spacing: Spacing.xs) {
@@ -170,10 +170,10 @@ private extension WhatsNewBillScene {
                     .bold()
                     .foregroundStyle(Palette.accentStrong)
             }
-            .textFont(size: .caption)
+            .textFont(.caption2)
 
             Text("12月の請求に入る")
-                .textFont(size: .caption, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.accentStrong)
                 .padding(.horizontal, Spacing.s)
                 .padding(.vertical, Spacing.xxs)
@@ -188,7 +188,7 @@ private extension WhatsNewBillScene {
         height: CGFloat
     ) -> some View {
         Text(title)
-            .textFont(size: .caption, weight: isSelected ? .semibold : .regular)
+            .textFont(.caption2, weight: isSelected ? .semibold : .regular)
             .foregroundStyle(isSelected ? Palette.accentStrong : Palette.subtext)
             .frame(maxWidth: .infinity)
             .frame(height: height)

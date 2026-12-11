@@ -56,18 +56,18 @@ private extension WhatsNewAnalysisScene {
     var reason: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
             Text("いちばん増えたカテゴリ")
-                .textFont(size: .micro)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
 
             HStack(alignment: .firstTextBaseline) {
                 Text("食費")
-                    .textFont(size: .small, weight: .bold)
+                    .textFont(.footnote, weight: .bold)
                     .foregroundStyle(Palette.text)
 
                 Spacer(minLength: 4)
 
                 Text("+18%")
-                    .displayFont(.headline, weight: .bold)
+                    .displayFont(.title3, weight: .bold)
                     .foregroundStyle(Palette.increase)
             }
 
@@ -87,19 +87,19 @@ private extension WhatsNewAnalysisScene {
         VStack(alignment: .leading, spacing: Spacing.s) {
             HStack(spacing: Spacing.xs) {
                 Image(systemName: "sparkle")
-                    .textFont(size: .micro, weight: .bold)
+                    .textFont(.caption2, weight: .bold)
                     .foregroundStyle(Palette.backgroundBottom)
                     .frame(width: 18, height: 18)
                     .background(Palette.gold, in: Circle())
 
                 Text("AI のまとめ")
-                    .textFont(size: .micro, weight: .bold)
+                    .textFont(.caption2, weight: .bold)
                     .tracking(1)
                     .foregroundStyle(Palette.accent)
             }
 
             Text("外食の回数が増えて、食費が先月より多くなりました")
-                .textFont(size: .caption, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.text)
                 .lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
@@ -119,7 +119,7 @@ private extension WhatsNewAnalysisScene {
 
             Text(title)
         }
-        .textFont(size: .caption, weight: .bold)
+        .textFont(.caption2, weight: .bold)
         .foregroundStyle(isSelected ? Palette.backgroundBottom : Palette.subtext)
         .frame(maxWidth: .infinity)
         .frame(height: 32)
@@ -147,7 +147,7 @@ private extension WhatsNewAnalysisScene {
             .frame(height: 28, alignment: .bottom)
 
             Text(metric.title)
-                .textFont(size: .micro)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
         }
     }

@@ -33,7 +33,7 @@ private extension WhatsNewMonthStartScene {
     var day: some View {
         VStack(spacing: Spacing.s) {
             Text("月の始まり")
-                .textFont(size: .micro, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .tracking(1)
                 .foregroundStyle(Palette.accent)
 
@@ -42,7 +42,7 @@ private extension WhatsNewMonthStartScene {
                     let isSelected = day == 25
 
                     Text("\(day)")
-                        .textFont(size: .caption, weight: isSelected ? .bold : .regular)
+                        .textFont(.caption2, weight: isSelected ? .bold : .regular)
                         .monospacedDigit()
                         .foregroundStyle(isSelected ? Palette.backgroundTop : Palette.text)
                         .frame(width: 22, height: 22)
@@ -51,7 +51,7 @@ private extension WhatsNewMonthStartScene {
             }
 
             Text("毎月 25 日")
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
         }
         .padding(.vertical, Spacing.m)
@@ -63,14 +63,14 @@ private extension WhatsNewMonthStartScene {
     var shift: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("土日・祝日のとき")
-                .textFont(size: .micro, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.accent)
 
             ForEach(HolidayShift.allCases, id: \.self) { shift in
                 let isSelected = shift == .previous
 
                 Text(shift.title)
-                    .textFont(size: .caption, weight: isSelected ? .semibold : .regular)
+                    .textFont(.caption2, weight: isSelected ? .semibold : .regular)
                     .foregroundStyle(isSelected ? Palette.accentStrong : Palette.subtext)
                     .frame(maxWidth: .infinity)
                     .frame(height: 24)
@@ -87,7 +87,7 @@ private extension WhatsNewMonthStartScene {
     var period: some View {
         VStack(spacing: Spacing.xs) {
             Text("11月の始まり")
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
 
             HStack(spacing: Spacing.xs) {
@@ -102,10 +102,10 @@ private extension WhatsNewMonthStartScene {
                     .bold()
                     .foregroundStyle(Palette.accentStrong)
             }
-            .textFont(size: .caption)
+            .textFont(.caption2)
 
             Text("10/23〜11/24")
-                .displayFont(.body, weight: .bold)
+                .displayFont(.callout, weight: .bold)
                 .foregroundStyle(Palette.accentStrong)
                 .padding(.horizontal, Spacing.s)
                 .padding(.vertical, Spacing.xxs)

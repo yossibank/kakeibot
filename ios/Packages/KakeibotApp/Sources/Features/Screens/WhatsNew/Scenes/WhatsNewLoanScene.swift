@@ -42,7 +42,7 @@ private extension WhatsNewLoanScene {
             Text("\(Self.count - 1) 回")
                 .foregroundStyle(Palette.subtext)
         }
-        .textFont(size: .caption, weight: .semibold)
+        .textFont(.caption2, weight: .semibold)
         .padding(.horizontal, Spacing.m)
         .frame(height: 40)
         .card(cornerRadius: Radius.m)
@@ -52,7 +52,7 @@ private extension WhatsNewLoanScene {
     var finalAmount: some View {
         VStack(spacing: Spacing.s) {
             Text("\(Self.count) 回")
-                .displayFont(.headline, weight: .bold)
+                .displayFont(.title3, weight: .bold)
                 .foregroundStyle(Palette.accentStrong)
 
             HStack {
@@ -63,11 +63,11 @@ private extension WhatsNewLoanScene {
 
                 AmountText(
                     Self.lastAmount,
-                    font: .size(.caption, weight: .semibold),
+                    font: .size(.caption2, weight: .semibold),
                     color: Palette.text
                 )
             }
-            .textFont(size: .caption, weight: .semibold)
+            .textFont(.caption2, weight: .semibold)
         }
         .monospacedDigit()
         .padding(Spacing.m)
@@ -80,13 +80,13 @@ private extension WhatsNewLoanScene {
 
         return VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("返す総額")
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
 
-            AmountText(sum, font: .size(.body, weight: .bold), color: Palette.accentStrong)
+            AmountText(sum, font: .size(.callout, weight: .bold), color: Palette.accentStrong)
 
             Text("終わり 2029年10月")
-                .textFont(size: .caption, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.text)
         }
         .monospacedDigit()

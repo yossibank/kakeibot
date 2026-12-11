@@ -34,7 +34,7 @@ public struct FlipDate: View {
                 .frame(width: 20, height: 1)
 
             Text("\(date.day)")
-                .displayFont(isCompact ? .headline : .title)
+                .displayFont(isCompact ? .title3 : .title)
                 .monospacedDigit()
                 .foregroundStyle(Palette.text)
 

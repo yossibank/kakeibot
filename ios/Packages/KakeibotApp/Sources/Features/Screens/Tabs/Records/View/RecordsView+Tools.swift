@@ -85,7 +85,7 @@ extension RecordsView {
         return Button(action: action) {
             VStack(spacing: Spacing.xxs) {
                 Image(systemName: systemImage)
-                    .sansFont(.small, weight: .semibold)
+                    .sansFont(.footnote, weight: .semibold)
                     .foregroundStyle(Palette.accent)
                     .frame(width: 36, height: 36)
                     .background(fill, in: Circle())
@@ -96,7 +96,7 @@ extension RecordsView {
 
                 if let title {
                     Text(title)
-                        .textFont(size: .micro)
+                        .textFont(.caption2)
                         .foregroundStyle(Palette.subtext)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)

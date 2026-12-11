@@ -18,7 +18,7 @@ struct PeriodStepper: View {
 
             VStack(spacing: 1) {
                 Text(title)
-                    .displayFont(.body)
+                    .displayFont(.callout)
                     .foregroundStyle(Palette.accentStrong)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
@@ -27,7 +27,7 @@ struct PeriodStepper: View {
                 HStack(spacing: Spacing.xs) {
                     if let subtitle {
                         Text(subtitle)
-                            .textFont(size: .caption)
+                            .textFont(.caption2)
                             .monospacedDigit()
                             .foregroundStyle(Palette.subtext)
                             .lineLimit(1)
@@ -58,7 +58,7 @@ private extension PeriodStepper {
             onMove(count)
         } label: {
             Image(systemName: systemImage)
-                .sansFont(.small, weight: .semibold)
+                .sansFont(.footnote, weight: .semibold)
                 .foregroundStyle(Palette.subtext)
                 .frame(width: 40, height: 44)
                 .contentShape(.rect)

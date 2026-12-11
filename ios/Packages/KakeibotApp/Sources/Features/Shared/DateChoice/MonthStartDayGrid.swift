@@ -30,7 +30,7 @@ private extension MonthStartDayGrid {
             onSelect(day)
         } label: {
             Text(Self.title(for: day))
-                .displayFont(.body)
+                .displayFont(.callout)
                 .monospacedDigit()
                 .foregroundStyle(textColor)
                 .lineLimit(1)

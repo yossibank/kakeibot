@@ -92,7 +92,7 @@ private extension ReminderView {
     var hero: some View {
         VStack(spacing: Spacing.m) {
             Image(systemName: bellImage)
-                .sansFont(.headline, weight: .light)
+                .sansFont(.title3, weight: .light)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 48, height: 48)
                 .background(Palette.lit.opacity(.subtle), in: Circle())

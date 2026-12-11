@@ -17,7 +17,7 @@ extension ReviewView {
             HStack(spacing: Spacing.s) {
                 if model.output.hasPreviousEntries {
                     Image(systemName: Self.changeImage(model.output.change))
-                        .sansFont(.caption)
+                        .sansFont(.caption2)
                         .foregroundStyle(selectedChangeColor)
                 }
 
@@ -170,7 +170,7 @@ private extension ReviewView {
 
                 Spacer()
 
-                AmountText(amount, type: type, font: .size(.body))
+                AmountText(amount, type: type, font: .size(.callout))
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
             }

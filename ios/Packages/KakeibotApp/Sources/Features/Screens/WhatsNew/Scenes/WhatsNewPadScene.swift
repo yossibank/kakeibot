@@ -106,12 +106,12 @@ private extension WhatsNewPadScene {
         VStack(spacing: Spacing.s) {
             HStack(spacing: Spacing.xs) {
                 Text("金額")
-                    .textFont(size: .micro, weight: .semibold)
+                    .textFont(.caption2, weight: .semibold)
                     .foregroundStyle(Palette.subtext)
 
                 Spacer(minLength: 2)
 
-                AmountText(1280, font: .size(.headline, weight: .bold), color: Palette.accentStrong)
+                AmountText(1280, font: .size(.title3, weight: .bold), color: Palette.accentStrong)
             }
             .padding(.horizontal, Spacing.s)
             .frame(height: 36)
@@ -120,7 +120,7 @@ private extension WhatsNewPadScene {
             HStack(spacing: Spacing.xs) {
                 ForEach(Self.keys, id: \.self) { key in
                     Text(key)
-                        .textFont(size: .caption, weight: .semibold)
+                        .textFont(.caption2, weight: .semibold)
                         .foregroundStyle(Palette.text)
                         .frame(width: 26, height: 26)
                         .background(Palette.card, in: .rect(cornerRadius: Radius.xs))

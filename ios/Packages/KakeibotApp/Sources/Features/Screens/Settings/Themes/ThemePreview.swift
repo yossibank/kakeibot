@@ -15,7 +15,7 @@ struct ThemePreview: View {
                     .frame(width: 24, height: 3)
 
                 Text("¥1,280")
-                    .displayFont(.small)
+                    .displayFont(.footnote)
                     .foregroundStyle(Palette.accentStrong)
 
                 Capsule()

@@ -27,7 +27,7 @@ private extension ReviewClosingView {
         return HStack(alignment: .top, spacing: Spacing.m) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("答え合わせ")
-                    .displayFont(.headline, weight: .bold)
+                    .displayFont(.title3, weight: .bold)
                     .foregroundStyle(Palette.text)
 
                 Text("「\(item.title(unit: unit))」")
@@ -162,7 +162,7 @@ private extension ReviewClosingView {
                 }
 
             Text(value)
-                .displayFont(style: .subheadline, weight: .bold)
+                .displayFont(.subheadline, weight: .bold)
                 .foregroundStyle(valueColor)
                 .monospacedDigit()
                 .fixedSize()
@@ -174,7 +174,7 @@ private extension ReviewClosingView {
         let color = isAchieved ? Palette.accent : Palette.subtext
 
         return Text(isAchieved ? "達成" : "あと\n少し")
-            .displayFont(.headline, weight: .bold)
+            .displayFont(.title3, weight: .bold)
             .foregroundStyle(color)
             .multilineTextAlignment(.center)
             .frame(width: 72, height: 72)

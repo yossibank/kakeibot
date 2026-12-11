@@ -69,7 +69,7 @@ extension WalletEditSheet {
 
             Spacer(minLength: 8)
 
-            AmountText(valuation.amount, font: .size(.body), color: Palette.accentStrong)
+            AmountText(valuation.amount, font: .size(.callout), color: Palette.accentStrong)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
         }

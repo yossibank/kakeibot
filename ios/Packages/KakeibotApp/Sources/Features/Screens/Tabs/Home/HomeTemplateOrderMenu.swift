@@ -28,7 +28,7 @@ public struct HomeTemplateOrderMenu: View {
                 MenuPanel(width: Self.width) {
                     MenuHeader("並べ替え") {
                         Image(systemName: "arrow.up.arrow.down")
-                            .sansFont(.small, weight: .light)
+                            .sansFont(.footnote, weight: .light)
                     }
 
                     ForEach(TemplateOrder.allCases) { order in

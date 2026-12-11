@@ -56,7 +56,7 @@ private extension AssetsView {
                 if section.rows.count > 1 {
                     AmountText(
                         section.total,
-                        font: .style(.footnote, weight: .semibold),
+                        font: .size(.footnote, weight: .semibold),
                         color: Palette.subtext
                     )
                     .lineLimit(1)
@@ -155,7 +155,7 @@ private extension AssetsView {
     func walletBalance(_ row: AssetsModel.WalletRow) -> some View {
         AmountText(
             row.balance,
-            font: .style(.subheadline, weight: .semibold),
+            font: .size(.subheadline, weight: .semibold),
             color: Self.amountColor(of: row)
         )
     }
@@ -176,7 +176,7 @@ private extension AssetsView {
                     }
                     .overlay {
                         Image(systemName: "plus")
-                            .sansFont(.small, weight: .semibold)
+                            .sansFont(.footnote, weight: .semibold)
                             .foregroundStyle(Palette.accent)
                     }
                     .frame(width: 32, height: 32)

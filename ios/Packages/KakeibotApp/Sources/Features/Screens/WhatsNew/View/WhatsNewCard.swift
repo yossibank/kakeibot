@@ -68,13 +68,13 @@ private extension WhatsNewCard {
     var header: some View {
         HStack(spacing: Spacing.m) {
             Image(systemName: feature.systemImage)
-                .sansFont(.small, weight: .medium)
+                .sansFont(.footnote, weight: .medium)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 38, height: 38)
                 .background(Palette.lit.opacity(.subtle), in: Circle())
 
             Text(feature.title)
-                .displayFont(.body, weight: .semibold)
+                .displayFont(.callout, weight: .semibold)
                 .foregroundStyle(Palette.text)
                 .fixedSize(horizontal: false, vertical: true)
         }

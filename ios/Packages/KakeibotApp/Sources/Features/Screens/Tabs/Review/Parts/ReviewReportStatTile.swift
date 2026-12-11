@@ -21,7 +21,7 @@ struct ReviewReportStatTile: View {
                     Spacer(minLength: 4)
 
                     Image(systemName: systemImage)
-                        .sansFont(.small, weight: .semibold)
+                        .sansFont(.footnote, weight: .semibold)
                         .foregroundStyle(Palette.accent)
                         .frame(width: 24, height: 24)
                         .background(
@@ -37,7 +37,7 @@ struct ReviewReportStatTile: View {
 
             HStack(alignment: .lastTextBaseline, spacing: Spacing.xxs) {
                 Text(value)
-                    .displayFont(style: .title2, weight: .bold)
+                    .displayFont(.title2, weight: .bold)
                     .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)

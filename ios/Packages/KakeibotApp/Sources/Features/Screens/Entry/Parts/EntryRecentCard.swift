@@ -25,7 +25,7 @@ struct EntryRecentCard<Mark: View>: View {
                         HStack(spacing: Spacing.xs) {
                             if isPinned {
                                 Image(systemName: "pin.fill")
-                                    .sansFont(.micro, weight: .bold)
+                                    .sansFont(.caption2, weight: .bold)
                                     .foregroundStyle(Palette.accent)
                             }
 
@@ -68,7 +68,7 @@ private extension EntryRecentCard {
     @ViewBuilder
     var amountLabel: some View {
         if let amount {
-            AmountText(amount, font: .style(.footnote))
+            AmountText(amount, font: .size(.footnote))
                 .foregroundStyle(Palette.accentStrong)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)

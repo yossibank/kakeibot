@@ -76,7 +76,7 @@ private extension WhatsNewUpcomingScene {
             Hairline(thickness: 1)
 
             Text("予定の固定費")
-                .textFont(size: .micro)
+                .textFont(.caption2)
                 .tracking(1)
                 .foregroundStyle(Palette.hint)
 
@@ -99,9 +99,9 @@ private extension WhatsNewUpcomingScene {
 
                 Spacer(minLength: 4)
 
-                AmountText(850, type: .expense, font: .size(.caption, weight: .medium))
+                AmountText(850, type: .expense, font: .size(.caption2, weight: .medium))
             }
-            .textFont(size: .caption)
+            .textFont(.caption2)
             .frame(height: 24)
         }
         .padding(Spacing.s)
@@ -116,7 +116,7 @@ private extension WhatsNewUpcomingScene {
                     .foregroundStyle(Palette.accent)
 
                 Text("予定の固定費")
-                    .textFont(size: .caption, weight: .semibold)
+                    .textFont(.caption2, weight: .semibold)
                     .foregroundStyle(Palette.text)
                     .fixedSize()
 
@@ -125,7 +125,7 @@ private extension WhatsNewUpcomingScene {
                 Image(systemName: isOpen ? "chevron.up" : "chevron.down")
                     .foregroundStyle(Palette.accent)
             }
-            .textFont(size: .micro, weight: .semibold)
+            .textFont(.caption2, weight: .semibold)
 
             if isOpen {
                 ForEach(Self.recurrings, id: \.name) { recurring in
@@ -136,12 +136,12 @@ private extension WhatsNewUpcomingScene {
             } else {
                 HStack(spacing: Spacing.xs) {
                     Text("\(Self.recurrings.count) 件")
-                        .textFont(size: .micro, weight: .semibold)
+                        .textFont(.caption2, weight: .semibold)
                         .foregroundStyle(Palette.accentStrong)
 
                     Spacer(minLength: 4)
 
-                    AmountText(Self.total, type: .expense, font: .size(.caption, weight: .bold))
+                    AmountText(Self.total, type: .expense, font: .size(.caption2, weight: .bold))
                 }
             }
         }
@@ -152,7 +152,7 @@ private extension WhatsNewUpcomingScene {
 
     func caption(_ title: String) -> some View {
         Text(title)
-            .textFont(size: .micro, weight: .semibold)
+            .textFont(.caption2, weight: .semibold)
             .tracking(2)
             .foregroundStyle(Palette.accent)
     }
@@ -181,16 +181,16 @@ private extension WhatsNewUpcomingScene {
     ) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.xxs) {
             Text(title)
-                .textFont(size: .small, weight: .semibold)
+                .textFont(.footnote, weight: .semibold)
                 .foregroundStyle(Palette.accentStrong)
 
             Text(weekday)
-                .textFont(size: .micro)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
 
             if isToday {
                 Text("今日")
-                    .textFont(size: .micro, weight: .semibold)
+                    .textFont(.caption2, weight: .semibold)
                     .foregroundStyle(Palette.accent)
             }
         }
@@ -206,13 +206,13 @@ private extension WhatsNewUpcomingScene {
 
             Spacer(minLength: 4)
 
-            AmountText(recurring.amount, type: .expense, font: .size(.caption, weight: .medium))
+            AmountText(recurring.amount, type: .expense, font: .size(.caption2, weight: .medium))
                 .opacity(0.6)
 
             Image(systemName: "chevron.right")
                 .foregroundStyle(Palette.hint)
         }
-        .textFont(size: .caption)
+        .textFont(.caption2)
         .frame(height: 28)
     }
 }

@@ -58,7 +58,7 @@ struct WalletRowCard<Leading: View>: View {
                         .foregroundStyle(Palette.subtext)
                 }
 
-                AmountText(amount, font: .size(.body), color: amountColor)
+                AmountText(amount, font: .size(.callout), color: amountColor)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
             }

@@ -9,7 +9,7 @@ struct WhatsNewItemsScene: View {
         switch step {
         case .add:
             Label("品目", systemImage: "plus")
-                .textFont(size: .caption, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.accent)
                 .padding(.horizontal, Spacing.m)
                 .frame(height: 30)
@@ -41,11 +41,11 @@ private extension WhatsNewItemsScene {
     var itemForm: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
             Text("品名")
-                .textFont(size: .micro)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
 
             Text("牛乳")
-                .textFont(size: .small, weight: .semibold)
+                .textFont(.footnote, weight: .semibold)
                 .foregroundStyle(Palette.text)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, Spacing.s)
@@ -53,7 +53,7 @@ private extension WhatsNewItemsScene {
                 .background(Palette.card, in: .rect(cornerRadius: Radius.xs))
 
             HStack(spacing: Spacing.xs) {
-                AmountText(198, font: .size(.caption, weight: .medium))
+                AmountText(198, font: .size(.caption2, weight: .medium))
 
                 Text("×")
                     .foregroundStyle(Palette.hint)
@@ -63,10 +63,14 @@ private extension WhatsNewItemsScene {
                 Text("=")
                     .foregroundStyle(Palette.hint)
 
-                AmountText(396, font: .size(.caption, weight: .medium), color: Palette.accentStrong)
-                    .bold()
+                AmountText(
+                    396,
+                    font: .size(.caption2, weight: .medium),
+                    color: Palette.accentStrong
+                )
+                .bold()
             }
-            .textFont(size: .caption, weight: .medium)
+            .textFont(.caption2, weight: .medium)
             .monospacedDigit()
             .foregroundStyle(Palette.text)
         }

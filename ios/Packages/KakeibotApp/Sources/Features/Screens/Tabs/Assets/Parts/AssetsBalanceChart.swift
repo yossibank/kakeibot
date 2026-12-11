@@ -161,7 +161,7 @@ private extension AssetsBalanceChart {
     func bubbleCard(_ month: AssetsModel.MonthTotal) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             Text(title(of: month))
-                .textFont(size: .micro, weight: .bold)
+                .textFont(.caption2, weight: .bold)
                 .foregroundStyle(Palette.accent)
 
             bubbleRow(month.total, color: Palette.accent, isDotted: false)
@@ -188,7 +188,7 @@ private extension AssetsBalanceChart {
         HStack(spacing: Spacing.s) {
             swatch(color: color, isDotted: isDotted)
 
-            AmountText(amount, font: .size(.small), color: Palette.text)
+            AmountText(amount, font: .size(.footnote), color: Palette.text)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }
@@ -203,7 +203,7 @@ private extension AssetsBalanceChart {
             swatch(color: color, isDotted: isDotted)
 
             Text(title)
-                .textFont(size: .micro)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
                 .lineLimit(1)
                 .fixedSize()

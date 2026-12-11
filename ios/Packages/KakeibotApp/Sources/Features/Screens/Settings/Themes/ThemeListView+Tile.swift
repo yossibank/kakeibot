@@ -64,7 +64,7 @@ extension ThemeListView {
             .overlay(alignment: .bottomTrailing) {
                 if isCurrent {
                     Image(systemName: "checkmark.circle.fill")
-                        .sansFont(.headline)
+                        .sansFont(.title3)
                         .foregroundStyle(Palette.accent, Palette.background)
                         .offset(x: 6, y: 6)
                         .transition(.scale.combined(with: .opacity))

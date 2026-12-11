@@ -41,7 +41,7 @@ private extension WhatsNewPagerScene {
             }
             .overlay(alignment: .bottom) {
                 Image(systemName: "arrow.left")
-                    .textFont(size: .small, weight: .bold)
+                    .textFont(.footnote, weight: .bold)
                     .foregroundStyle(Palette.accent)
                     .offset(y: -4)
             }
@@ -73,10 +73,10 @@ private extension WhatsNewPagerScene {
 
         return VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(title)
-                .textFont(size: .micro, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .foregroundStyle(note)
 
-            AmountText(total, font: .size(.micro, weight: .bold), color: label)
+            AmountText(total, font: .size(.caption2, weight: .bold), color: label)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
         }
@@ -102,9 +102,9 @@ private extension WhatsNewPagerScene {
 
             Spacer(minLength: 2)
 
-            AmountText(total, font: .size(.micro, weight: .semibold), color: Palette.text)
+            AmountText(total, font: .size(.caption2, weight: .semibold), color: Palette.text)
         }
-        .textFont(size: .micro, weight: .semibold)
+        .textFont(.caption2, weight: .semibold)
         .frame(height: 20)
     }
 }

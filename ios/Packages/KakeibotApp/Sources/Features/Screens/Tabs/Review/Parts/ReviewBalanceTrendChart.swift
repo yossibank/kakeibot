@@ -59,7 +59,7 @@ private extension ReviewBalanceTrendChart {
 
         return VStack(spacing: Spacing.xs) {
             Text(Yen.compactText(point.balance, sign: .plus))
-                .textFont(size: .micro, weight: isCurrent ? .bold : .regular)
+                .textFont(.caption2, weight: isCurrent ? .bold : .regular)
                 .monospacedDigit()
                 .foregroundStyle(label)
                 .lineLimit(1)
@@ -72,7 +72,7 @@ private extension ReviewBalanceTrendChart {
             .frame(height: Self.height, alignment: .bottom)
 
             Text(point.period.shortName)
-                .textFont(size: .micro, weight: isCurrent ? .bold : .regular)
+                .textFont(.caption2, weight: isCurrent ? .bold : .regular)
                 .foregroundStyle(isCurrent ? Palette.accentStrong : Palette.hint)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
@@ -111,7 +111,7 @@ private extension ReviewBalanceTrendChart {
                 .frame(width: 8, height: 8)
 
             Text(title)
-                .textFont(size: .micro)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
         }
     }

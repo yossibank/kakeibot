@@ -16,7 +16,7 @@ struct SyncChoiceCard: View {
             VStack(spacing: Spacing.xl) {
                 VStack(spacing: Spacing.m) {
                     Image(systemName: "icloud")
-                        .sansFont(.headline, weight: .ultraLight)
+                        .sansFont(.title3, weight: .ultraLight)
                         .foregroundStyle(Palette.accent)
                         .frame(width: 52, height: 52)
                         .overlay {
@@ -25,7 +25,7 @@ struct SyncChoiceCard: View {
                         }
 
                     Text("iCloud にも\nデータがあります")
-                        .displayFont(.headline, weight: .medium)
+                        .displayFont(.title3, weight: .medium)
                         .foregroundStyle(Palette.accentStrong)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)

@@ -112,8 +112,8 @@ private extension SettingsIconEditor {
             SettingsField(
                 "3 文字まで",
                 text: textBinding,
-                font: .display(
-                    .headline,
+                font: .themed(
+                    .title3,
                     in: themeFont,
                     scale: textScale
                 ),

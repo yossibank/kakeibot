@@ -85,7 +85,7 @@ private extension AssetsAdjustmentSheet {
 
                     AmountText(
                         model.input.balance,
-                        font: .style(.subheadline, weight: .semibold),
+                        font: .size(.subheadline, weight: .semibold),
                         color: Palette.subtext
                     )
                     .strikethrough(model.output.canSave, color: Palette.subtext)
@@ -149,7 +149,7 @@ private extension AssetsAdjustmentSheet {
 
         return HStack(spacing: Spacing.m) {
             Image(systemName: model.output.isSame ? "checkmark" : RecordsAdjustmentRow.systemImage)
-                .sansFont(.small, weight: .light)
+                .sansFont(.footnote, weight: .light)
                 .foregroundStyle(model.output.isTyped ? Palette.accent : Palette.hint)
                 .frame(width: Self.iconSize, height: Self.iconSize)
 
@@ -199,7 +199,7 @@ private extension AssetsAdjustmentSheet {
         if model.output.canSave {
             AmountText(
                 model.output.difference,
-                font: .style(.body, weight: .semibold),
+                font: .size(.body, weight: .semibold),
                 sign: .plus,
                 color: differenceColor
             )

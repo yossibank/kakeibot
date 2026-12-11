@@ -11,20 +11,20 @@ public struct DisclosureMark: View {
         switch style {
         case .row:
             image
-                .sansFont(.small)
+                .sansFont(.footnote)
                 .foregroundStyle(Palette.hint)
 
         case .link:
             image
-                .sansFont(.micro, weight: .semibold)
+                .sansFont(.caption2, weight: .semibold)
 
         case .strongLink:
             image
-                .sansFont(.micro, weight: .bold)
+                .sansFont(.caption2, weight: .bold)
 
         case .band:
             image
-                .sansFont(.small, weight: .bold)
+                .sansFont(.footnote, weight: .bold)
         }
     }
 }

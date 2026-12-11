@@ -9,7 +9,7 @@ struct AssetsBalanceMonthLine: View {
         HStack(spacing: 0) {
             ForEach(months.indices, id: \.self) { index in
                 Text("\(months[index])月")
-                    .textFont(size: .micro, weight: .medium)
+                    .textFont(.caption2, weight: .medium)
                     .foregroundStyle(index == shown ? Palette.accentStrong : Palette.hint)
                     .lineLimit(1)
                     .fixedSize()

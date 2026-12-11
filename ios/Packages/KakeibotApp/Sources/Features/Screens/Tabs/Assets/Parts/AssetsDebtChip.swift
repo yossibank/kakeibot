@@ -32,7 +32,7 @@ private extension AssetsDebtChip {
     func chip(_ text: String) -> some View {
         HStack(spacing: Spacing.xs) {
             Image(systemName: systemImage)
-                .sansFont(.small)
+                .sansFont(.footnote)
                 .foregroundStyle(Palette.accent)
 
             Text(text)

@@ -22,7 +22,7 @@ struct PeriodCurrentLink: View {
             }
             .buttonStyle(.plain)
         }
-        .textFont(size: .caption)
+        .textFont(.caption2)
         .lineLimit(1)
         .fixedSize()
         .transition(.opacity)

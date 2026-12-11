@@ -131,7 +131,7 @@ private extension RecordsView {
     func dayTitle(_ date: LocalDate) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             Text(PeriodText.day(date, today: model.input.today))
-                .displayFont(.headline)
+                .displayFont(.title3)
                 .foregroundStyle(Palette.accentStrong)
                 .fixedSize()
 
@@ -212,7 +212,7 @@ private extension RecordsView {
     func rewardButtonLabel(on date: LocalDate) -> some View {
         if model.output.rewardTotal(on: date) > 0 {
             Image(systemName: "gift.fill")
-                .sansFont(.small)
+                .sansFont(.footnote)
                 .foregroundStyle(Palette.background)
                 .frame(width: 26, height: 26)
                 .background(Palette.accent, in: .circle)
@@ -223,7 +223,7 @@ private extension RecordsView {
 
     func emptyButtonLabel(_ systemImage: String) -> some View {
         Image(systemName: systemImage)
-            .sansFont(.small)
+            .sansFont(.footnote)
             .foregroundStyle(Palette.subtext)
             .frame(width: 26, height: 26)
             .overlay {
@@ -249,13 +249,13 @@ private extension RecordsView {
             if day.expenseTotal > 0 {
                 HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
                     Text("支出")
-                        .textFont(size: .micro)
+                        .textFont(.caption2)
                         .foregroundStyle(Palette.hint)
 
                     AmountText(
                         day.expenseTotal,
                         type: .expense,
-                        font: .style(.footnote),
+                        font: .size(.footnote),
                         isCompact: isCompact
                     )
                 }
@@ -264,13 +264,13 @@ private extension RecordsView {
             if day.incomeTotal > 0 {
                 HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
                     Text("収入")
-                        .textFont(size: .micro)
+                        .textFont(.caption2)
                         .foregroundStyle(Palette.hint)
 
                     AmountText(
                         day.incomeTotal,
                         type: .income,
-                        font: .style(.footnote),
+                        font: .size(.footnote),
                         isCompact: isCompact
                     )
                 }

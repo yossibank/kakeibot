@@ -85,7 +85,7 @@ private extension ChipButton {
         switch size {
         case .regular:
             content
-                .textFont(size: .caption)
+                .textFont(.caption2)
 
         case .large:
             content

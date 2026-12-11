@@ -48,7 +48,7 @@ private extension ReminderView {
     var notificationCard: some View {
         HStack(alignment: .top, spacing: Spacing.m) {
             Image(systemName: "yensign")
-                .sansFont(.body, weight: .medium)
+                .sansFont(.callout, weight: .medium)
                 .foregroundStyle(Palette.cardBottom)
                 .frame(width: 38, height: 38)
                 .background(
@@ -114,7 +114,7 @@ private extension ReminderView {
             showPreview(by: step)
         } label: {
             Image(systemName: systemImage)
-                .sansFont(.micro, weight: .semibold)
+                .sansFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 24, height: 32)
                 .contentShape(.rect)

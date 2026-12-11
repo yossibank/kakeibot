@@ -51,7 +51,7 @@ extension ReviewClosingView {
 
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("\(content.averagePeriods) \(periodsUnit)の平均と")
-                    .displayFont(.headline, weight: .bold)
+                    .displayFont(.title3, weight: .bold)
                     .foregroundStyle(Palette.text)
 
                 Text("◆ が平均、● が\(name)です")
@@ -117,7 +117,7 @@ private extension ReviewClosingView {
                 Spacer(minLength: 8)
 
                 Text(ReviewYen.text(row.amount))
-                    .displayFont(.body, weight: .bold)
+                    .displayFont(.callout, weight: .bold)
                     .foregroundStyle(Palette.text)
                     .monospacedDigit()
                     .fixedSize()
@@ -160,14 +160,14 @@ private extension ReviewClosingView {
         } label: {
             HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 Image(systemName: "sparkles")
-                    .sansFont(.micro, weight: .bold)
+                    .sansFont(.caption2, weight: .bold)
                     .foregroundStyle(Palette.gold)
 
                 ReviewEmphasisText(
                     parts: ReviewEmphasisText.parts(of: why),
                     face: .text(.caption),
                     weight: nil,
-                    numberFace: .display(.body),
+                    numberFace: .display(.callout),
                     color: Palette.text
                 )
                 .fixedSize(horizontal: false, vertical: true)
@@ -232,7 +232,7 @@ private extension ReviewClosingView {
     ) -> some View {
         HStack(spacing: Spacing.m) {
             Image(systemName: item.systemImage)
-                .sansFont(.small, weight: .bold)
+                .sansFont(.footnote, weight: .bold)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 36, height: 36)
                 .background(
@@ -258,7 +258,7 @@ private extension ReviewClosingView {
             Spacer(minLength: 8)
 
             Text(item.value)
-                .displayFont(.body, weight: .bold)
+                .displayFont(.callout, weight: .bold)
                 .foregroundStyle(Palette.accent)
                 .monospacedDigit()
                 .fixedSize()

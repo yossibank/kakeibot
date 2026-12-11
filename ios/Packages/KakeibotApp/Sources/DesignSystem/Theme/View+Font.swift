@@ -4,16 +4,9 @@ import SwiftUI
 public extension View {
     func displayFont(
         _ size: FontSize,
-        weight: Font.Weight = .regular
-    ) -> some View {
-        modifier(RoleFont(role: .display, spec: .size(size, weight)))
-    }
-
-    func displayFont(
-        style: Font.TextStyle,
         weight: Font.Weight? = nil
     ) -> some View {
-        modifier(RoleFont(role: .display, spec: .style(style, weight)))
+        modifier(RoleFont(role: .display, size: size, weight: weight))
     }
 
     func sansFont(
@@ -24,17 +17,10 @@ public extension View {
     }
 
     func textFont(
-        _ style: Font.TextStyle,
+        _ size: FontSize,
         weight: Font.Weight? = nil
     ) -> some View {
-        modifier(RoleFont(role: .text, spec: .style(style, weight)))
-    }
-
-    func textFont(
-        size: FontSize,
-        weight: Font.Weight = .regular
-    ) -> some View {
-        modifier(RoleFont(role: .text, spec: .size(size, weight)))
+        modifier(RoleFont(role: .text, size: size, weight: weight))
     }
 }
 
@@ -45,11 +31,21 @@ private struct RoleFont: ViewModifier {
     @Environment(\.sharedTextScale) private var shared
 
     let role: Role
-    let spec: Spec
+    let size: FontSize
+    let weight: Font.Weight?
 
     func body(content: Content) -> some View {
         let font = role == .display ? displayFont : textFont
-        return content.font(spec.font(in: font, scale: textSize, shared: shared))
+
+        return content.font(
+            .themed(
+                size,
+                weight: weight,
+                in: font,
+                scale: textSize,
+                shared: shared
+            )
+        )
     }
 }
 
@@ -57,39 +53,6 @@ private extension RoleFont {
     enum Role {
         case display
         case text
-    }
-
-    enum Spec {
-        case style(Font.TextStyle, Font.Weight?)
-        case size(FontSize, Font.Weight)
-    }
-}
-
-private extension RoleFont.Spec {
-    func font(
-        in font: ThemeFont,
-        scale: Double,
-        shared: Double
-    ) -> Font {
-        switch self {
-        case let .style(style, weight):
-            .text(
-                style,
-                weight: weight,
-                in: font,
-                scale: scale,
-                shared: shared
-            )
-
-        case let .size(size, weight):
-            .display(
-                size,
-                weight: weight,
-                in: font,
-                scale: scale,
-                shared: shared
-            )
-        }
     }
 }
 

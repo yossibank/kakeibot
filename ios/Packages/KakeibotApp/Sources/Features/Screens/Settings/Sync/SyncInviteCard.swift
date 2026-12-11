@@ -33,7 +33,7 @@ private extension SyncInviteCard {
     var heading: some View {
         VStack(spacing: Spacing.m) {
             Image(systemName: "person.2")
-                .sansFont(.headline, weight: .ultraLight)
+                .sansFont(.title3, weight: .ultraLight)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 52, height: 52)
                 .overlay {
@@ -48,7 +48,7 @@ private extension SyncInviteCard {
                 .lineLimit(2)
 
             Text("この口座を\nほかの人と共有します")
-                .displayFont(.headline, weight: .medium)
+                .displayFont(.title3, weight: .medium)
                 .foregroundStyle(Palette.accentStrong)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
@@ -91,7 +91,7 @@ private extension SyncInviteCard {
     ) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.m) {
             Image(systemName: systemImage)
-                .sansFont(.caption, weight: .medium)
+                .sansFont(.caption2, weight: .medium)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 22)
 

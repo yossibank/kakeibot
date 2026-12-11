@@ -154,7 +154,7 @@ private extension ReviewClosingView {
             ReviewReportTitle(title: "AI のひとこと")
 
             Text(summary)
-                .displayFont(.headline, weight: .bold)
+                .displayFont(.title3, weight: .bold)
                 .foregroundStyle(Palette.text)
                 .lineSpacing(4)
                 .fixedSize(horizontal: false, vertical: true)

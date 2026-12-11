@@ -237,7 +237,7 @@ private extension EntryItemSheet {
         } label: {
             HStack(spacing: Spacing.xs) {
                 Image(systemName: "checkmark")
-                    .sansFont(.micro, weight: .bold)
+                    .sansFont(.caption2, weight: .bold)
 
                 Text("完了")
                     .textFont(.subheadline, weight: .bold)

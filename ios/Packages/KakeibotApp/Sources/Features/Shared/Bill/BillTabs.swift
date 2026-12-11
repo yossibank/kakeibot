@@ -43,7 +43,7 @@ private extension BillTabs {
 
             AmountText(
                 page.total,
-                font: .size(.headline, weight: .bold),
+                font: .size(.title3, weight: .bold),
                 color: label
             )
             .minimumScaleFactor(0.5)

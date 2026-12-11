@@ -37,7 +37,7 @@ public struct MonthCalendar: View {
                 Spacer()
 
                 Text(monthTitle)
-                    .displayFont(.headline, weight: .medium)
+                    .displayFont(.title3, weight: .medium)
                     .foregroundStyle(Palette.accentStrong)
 
                 Spacer()
@@ -92,7 +92,7 @@ private extension MonthCalendar {
             move(months: months)
         } label: {
             Image(systemName: systemImage)
-                .sansFont(.small, weight: .semibold)
+                .sansFont(.footnote, weight: .semibold)
                 .foregroundStyle(Palette.subtext)
                 .frame(width: 44, height: Self.headerHeight)
                 .contentShape(.rect)
@@ -119,14 +119,14 @@ private extension MonthCalendar {
             } label: {
                 VStack(spacing: 1) {
                     Text(String(date.day))
-                        .displayFont(.body, weight: weight)
+                        .displayFont(.callout, weight: weight)
                         .foregroundStyle(foreground(for: date))
                         .frame(width: dayWidth, height: dayWidth)
                         .background(fill, in: Circle())
                         .overlay(Circle().stroke(ring, lineWidth: 1))
 
                     Text(holiday ?? "")
-                        .textFont(size: .micro)
+                        .textFont(.caption2)
                         .foregroundStyle(Palette.holiday)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)

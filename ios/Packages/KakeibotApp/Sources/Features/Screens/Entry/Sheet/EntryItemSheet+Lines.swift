@@ -56,7 +56,7 @@ extension EntryItemSheet {
 
                 AmountText(
                     item.amount,
-                    font: .style(.subheadline),
+                    font: .size(.subheadline),
                     color: amountColor
                 )
                 .layoutPriority(2)

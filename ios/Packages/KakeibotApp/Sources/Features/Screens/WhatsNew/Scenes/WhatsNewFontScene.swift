@@ -79,12 +79,12 @@ private extension WhatsNewFontScene {
 
         case .loading:
             Image(systemName: "hourglass")
-                .sansFont(.caption)
+                .sansFont(.caption2)
                 .foregroundStyle(Palette.accent)
 
         case .notLoaded, .checking:
             Image(systemName: "arrow.down.circle")
-                .sansFont(.caption)
+                .sansFont(.caption2)
                 .foregroundStyle(Palette.accent)
         }
     }
