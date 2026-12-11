@@ -117,7 +117,7 @@ extension RecordsView {
                 HStack(spacing: Spacing.m) {
                     SelectionMark(isSelected: isSelected)
 
-                    entryRow(row)
+                    EntryRow(row)
                 }
                 .contentShape(.rect)
             }
@@ -127,7 +127,7 @@ extension RecordsView {
             Button {
                 onOpenEntry(row.id)
             } label: {
-                entryRow(row)
+                EntryRow(row)
             }
             .buttonStyle(.plain)
             .topHairline()
@@ -161,22 +161,6 @@ extension RecordsView {
         withAnimation(.snappy(duration: 0.2)) {
             model.closeMarkMenu()
         }
-    }
-}
-
-private extension RecordsView {
-    func entryRow(_ row: EntryRowItem) -> some View {
-        EntryRow(
-            icon: row.icon,
-            title: row.title,
-            tag: row.tag,
-            detail: row.detail,
-            route: row.route.map(EntryRow.Route.init),
-            memo: row.memo,
-            amount: row.amount,
-            type: row.type,
-            isRecurring: row.isRecurring
-        )
     }
 }
 

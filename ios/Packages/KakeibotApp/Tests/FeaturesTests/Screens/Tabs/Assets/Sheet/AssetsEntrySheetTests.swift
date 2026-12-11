@@ -102,7 +102,6 @@ private extension AssetsEntrySheetTests {
             tag: nil,
             detail: nil,
             route: nil,
-            memo: nil,
             amount: amount,
             type: .expense,
             isRecurring: false,

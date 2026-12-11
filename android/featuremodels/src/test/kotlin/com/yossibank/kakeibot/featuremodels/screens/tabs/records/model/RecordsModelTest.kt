@@ -197,8 +197,8 @@ class RecordsModelTest {
         val day = checkNotNull(model.output.day(on = date("2026-10-12")))
         val rows = model.output.rows(of = day)
 
-        assertEquals(listOf("財布", "財布"), rows.map { it.detail })
-        assertEquals(listOf(null, "ランチ"), rows.map { it.memo })
+        assertEquals(listOf("食費", "ランチ"), rows.map { it.title })
+        assertEquals(listOf("財布", "食費・財布"), rows.map { it.detail })
         assertEquals(listOf(Entry.Kind.expense, Entry.Kind.expense), rows.map { it.type })
         assertNull(model.output.day(on = date("2026-10-13")))
     }

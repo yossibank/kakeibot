@@ -29,18 +29,8 @@ struct ReviewSharesSheet: View {
                         Button {
                             onOpen(row.id)
                         } label: {
-                            EntryRow(
-                                icon: row.icon,
-                                title: row.title,
-                                tag: row.tag,
-                                detail: row.detail,
-                                route: row.route.map(EntryRow.Route.init),
-                                memo: row.memo,
-                                amount: row.amount,
-                                type: row.type,
-                                isRecurring: row.isRecurring
-                            )
-                            .contentShape(.rect)
+                            EntryRow(row)
+                                .contentShape(.rect)
                         }
                         .buttonStyle(.plain)
                         .topHairline()

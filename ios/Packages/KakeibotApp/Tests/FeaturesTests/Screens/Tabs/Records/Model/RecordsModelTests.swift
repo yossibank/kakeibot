@@ -269,8 +269,8 @@ struct RecordsModelTests {
         let day = try #require(model.output.days.first)
         let rows = model.output.rows(for: day)
 
-        #expect(rows.map(\.detail) == ["財布", "財布"])
-        #expect(rows.map(\.memo) == [nil, "ランチ"])
+        #expect(rows.map(\.title) == ["食費", "ランチ"])
+        #expect(rows.map(\.detail) == ["財布", "食費・財布"])
         #expect(rows.map(\.type) == [.expense, .expense])
     }
 

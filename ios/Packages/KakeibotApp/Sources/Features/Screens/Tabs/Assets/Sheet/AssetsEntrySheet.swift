@@ -105,17 +105,7 @@ private extension AssetsEntrySheet {
                         onOpen(item.id)
                         dismiss()
                     } label: {
-                        EntryRow(
-                            icon: item.icon,
-                            title: item.title,
-                            tag: item.tag,
-                            detail: item.detail,
-                            route: item.route.map(EntryRow.Route.init),
-                            memo: item.memo,
-                            amount: item.amount,
-                            type: item.type,
-                            isRecurring: item.isRecurring
-                        )
+                        EntryRow(item)
                     }
                     .buttonStyle(.plain)
                     .overlay(alignment: .top) {

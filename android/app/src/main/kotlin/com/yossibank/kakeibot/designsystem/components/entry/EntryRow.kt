@@ -47,7 +47,6 @@ fun EntryRow(
     modifier: Modifier = Modifier,
     tag: String? = null,
     route: EntryRowItem.Route? = null,
-    memo: String? = null,
     isRecurring: Boolean = false,
 ) {
     Row(
@@ -67,7 +66,6 @@ fun EntryRow(
             detail = detail,
             tag = tag,
             route = route,
-            memo = memo,
             isRecurring = isRecurring,
         )
 
@@ -109,11 +107,8 @@ private fun RowScope.Texts(
     detail: String?,
     tag: String?,
     route: EntryRowItem.Route?,
-    memo: String?,
     isRecurring: Boolean,
 ) {
-    val showsMemo = tag != null || detail == null || route != null
-
     Column(
         modifier = Modifier
             .weight(1f)
@@ -145,7 +140,6 @@ private fun RowScope.Texts(
         Details(
             tag = tag,
             detail = detail,
-            memo = memo.takeIf { route == null },
         )
 
         if (route != null) {
@@ -154,10 +148,6 @@ private fun RowScope.Texts(
                 destination = route.destination,
             )
         }
-
-        if (memo != null && showsMemo) {
-            EntryMemoText(text = memo)
-        }
     }
 }
 
@@ -165,7 +155,6 @@ private fun RowScope.Texts(
 private fun Details(
     tag: String?,
     detail: String?,
-    memo: String?,
 ) {
     if (tag != null) {
         HorizontalFit(
@@ -184,26 +173,6 @@ private fun Details(
                     Note(text = detail)
 
                     SmallTag(title = tag)
-                }
-            },
-        )
-    } else if (detail != null && memo != null) {
-        HorizontalFit(
-            wide = {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Note(text = detail)
-
-                    EntryMemoText(text = memo)
-                }
-            },
-            narrow = {
-                Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    Note(text = detail)
-
-                    EntryMemoText(text = memo)
                 }
             },
         )

@@ -162,7 +162,6 @@ class HomeModelTest {
         assertEquals(listOf(100, 101, 102, 103, 104), rows.map { it.amount })
         assertEquals("メモ0", rows.first().title)
         assertEquals("食費・財布", rows.first().detail)
-        assertEquals(null, rows.first().memo)
         assertEquals(
             listOf("今日 10/12", "昨日 10/11", "10/10", "10/9", "10/8"),
             days.map { it.title },

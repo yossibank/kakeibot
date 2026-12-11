@@ -16,7 +16,6 @@ data class EntryRowItem(
     val tag: String?,
     val detail: String?,
     val route: Route?,
-    val memo: String?,
     val amount: Int,
     val type: Entry.Kind,
     val isRecurring: Boolean,
@@ -51,38 +50,21 @@ data class EntryRowItem(
                 null
             }
 
-            val detail = listOfNotNull(dayLabel, wallet).joinToString("・")
+            val memo = entry.memo?.takeIf { it.isNotEmpty() }
+            val name = list.title(of = entry)
+            val kind = if (memo == null) null else name
+            val detail = listOfNotNull(kind, dayLabel, wallet).joinToString("・")
 
             return EntryRowItem(
                 id = entry.id,
                 icon = category?.let { list.icons[it.iconId] },
-                title = list.title(of = entry),
+                title = memo ?: name,
                 tag = entry.tagId?.let { list.tags[it] }?.name,
                 detail = detail.takeIf { it.isNotEmpty() },
                 route = route,
-                memo = entry.memo?.takeIf { it.isNotEmpty() },
                 amount = entry.amount,
                 type = entry.type,
                 isRecurring = entry.recurringId != null,
-            )
-        }
-
-        fun memoFirst(
-            entry: Entry,
-            list: EntryList,
-        ): EntryRowItem {
-            val row = of(
-                entry = entry,
-                list = list,
-            )
-
-            val memo = row.memo ?: return row
-            val detail = listOfNotNull(row.title, row.detail).joinToString("・")
-
-            return row.copy(
-                title = memo,
-                detail = detail,
-                memo = null,
             )
         }
 

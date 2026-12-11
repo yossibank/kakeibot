@@ -61,7 +61,7 @@ public extension HomeModel.Output {
         for day in list.days where count < HomeModel.recentLimit {
             let rows = day.entries
                 .prefix(HomeModel.recentLimit - count)
-                .map { EntryRowItem.memoFirst($0, in: list) }
+                .map { EntryRowItem($0, in: list) }
 
             guard !rows.isEmpty else {
                 continue

@@ -60,7 +60,7 @@ class HomeModelOutput(
                 HomeRecentDay(
                     date = date,
                     title = dayTitle(date),
-                    rows = entries.map { EntryRowItem.memoFirst(entry = it, list = list) },
+                    rows = entries.map { EntryRowItem.of(entry = it, list = list) },
                 )
             }
     }

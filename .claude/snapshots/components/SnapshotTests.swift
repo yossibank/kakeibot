@@ -61,42 +61,37 @@ struct SnapshotTests {
         let entryRows = VStack(spacing: 0) {
             EntryRow(
                 icon: nil,
-                title: "食費",
-                detail: "今日・財布",
-                memo: "コーヒー",
+                title: "コーヒー",
+                detail: "食費・今日・財布",
                 amount: 380,
                 type: .expense
             )
             EntryRow(
                 icon: nil,
-                title: "食費",
-                detail: "今日・財布",
-                memo: longMemo,
+                title: longMemo,
+                detail: "食費・今日・財布",
                 amount: 1200,
                 type: .expense
             )
             EntryRow(
                 icon: nil,
-                title: "食費",
-                detail: "11/10・\(longWallet)",
-                memo: "スーパー",
+                title: "スーパー",
+                detail: "食費・11/10・\(longWallet)",
                 amount: 3300,
                 type: .expense
             )
             EntryRow(
                 icon: nil,
-                title: "食費",
-                detail: "11/10・\(longWallet)",
-                memo: longMemo,
+                title: longMemo,
+                detail: "食費・11/10・\(longWallet)",
                 amount: 9_876_543,
                 type: .expense
             )
             EntryRow(
                 icon: nil,
-                title: "食費",
+                title: "コーヒー",
                 tag: names[0],
-                detail: "今日・財布",
-                memo: "コーヒー",
+                detail: "食費・今日・財布",
                 amount: 380,
                 type: .expense
             )
