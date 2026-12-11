@@ -11,12 +11,12 @@ struct HomeSectionPreview: View {
         content
             .padding(Spacing.xs)
             .frame(width: Self.size.width, height: Self.size.height, alignment: .topLeading)
-            .background(Palette.card, in: .rect(cornerRadius: corner.radius(8)))
+            .background(Palette.card, in: .rect(cornerRadius: corner.radius(Radius.s)))
             .overlay {
-                RoundedRectangle(cornerRadius: corner.radius(8))
+                RoundedRectangle(cornerRadius: corner.radius(Radius.s))
                     .stroke(Palette.outline, lineWidth: 0.8)
             }
-            .shadow(color: Palette.shadow.opacity(0.3), radius: 3, y: 1)
+            .shadow(color: Palette.shadow.opacity(.muted), radius: 3, y: 1)
     }
 }
 

@@ -40,7 +40,7 @@ struct SyncSharedCard: View {
                     members
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, Spacing.m)
-                        .background(Palette.faint, in: .rect(cornerRadius: corner.radius(16)))
+                        .background(Palette.faint, in: .rect(cornerRadius: corner.radius(Radius.l)))
                 }
 
                 Text("招待した人は、リンクを開くと参加中になります")

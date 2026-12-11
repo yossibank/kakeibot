@@ -152,7 +152,7 @@ private extension EntrySheet {
             .foregroundStyle(Palette.accent)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay {
-                RoundedRectangle(cornerRadius: corner.radius(12))
+                RoundedRectangle(cornerRadius: corner.radius(Radius.m))
                     .stroke(Palette.accent.opacity(.medium), style: .dashed)
             }
             .padding(Self.actionInset)
@@ -274,14 +274,14 @@ private extension EntrySheet {
         for category: EntryCategory,
         at frame: CGRect
     ) {
-        withAnimation(.snappy(duration: 0.25)) {
+        withAnimation(Motion.quick) {
             layout.menuFrame = frame
             model.openMenu(for: category)
         }
     }
 
     func closeCategoryMenu() {
-        withAnimation(.snappy(duration: 0.2)) {
+        withAnimation(Motion.quick) {
             model.closeMenu()
         }
     }

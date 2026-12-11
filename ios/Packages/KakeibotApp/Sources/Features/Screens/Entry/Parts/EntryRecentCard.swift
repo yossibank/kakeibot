@@ -14,7 +14,7 @@ struct EntryRecentCard<Mark: View>: View {
     @ViewBuilder let mark: Mark
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(16))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.l))
 
         Button(action: onUse) {
             CappedWidthLayout(maxWidth: Self.maxWidth) {

@@ -26,10 +26,10 @@ struct SettingsCategoryTile: View {
             .frame(maxWidth: .infinity, minHeight: 54)
             .background(
                 SettingsTileStyle.fill(isSelected: isSelected),
-                in: .rect(cornerRadius: corner.radius(12))
+                in: .rect(cornerRadius: corner.radius(Radius.m))
             )
             .overlay {
-                RoundedRectangle(cornerRadius: corner.radius(12))
+                RoundedRectangle(cornerRadius: corner.radius(Radius.m))
                     .stroke(SettingsTileStyle.stroke(isSelected: isSelected), lineWidth: 1)
             }
             .contentShape(.rect)

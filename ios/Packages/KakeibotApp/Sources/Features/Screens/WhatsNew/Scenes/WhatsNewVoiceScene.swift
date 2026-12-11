@@ -42,7 +42,7 @@ private extension WhatsNewVoiceScene {
         }
         .padding(.horizontal, Spacing.s)
         .frame(height: 40)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 
@@ -64,7 +64,7 @@ private extension WhatsNewVoiceScene {
         }
         .padding(Spacing.s)
         .frame(maxWidth: .infinity)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 
@@ -90,7 +90,7 @@ private extension WhatsNewVoiceScene {
             .frame(height: 32)
         }
         .padding(.horizontal, Spacing.s)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 

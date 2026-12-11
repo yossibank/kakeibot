@@ -174,7 +174,7 @@ private extension CapsulePicker {
 
     static var sheen: LinearGradient {
         LinearGradient(
-            colors: [.white.opacity(0.06), .white.opacity(0)],
+            colors: [.white.opacity(.faint), .white.opacity(0)],
             startPoint: .top,
             endPoint: .center
         )

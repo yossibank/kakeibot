@@ -51,7 +51,7 @@ private extension SettingsLiftLayer {
         return tile(floating.id)
             .frame(width: tileSize.width, height: tileSize.height)
             .scaleEffect(tileScale)
-            .shadow(color: Palette.shadow.opacity(0.5), radius: 16, y: 8)
+            .shadow(color: Palette.shadow.opacity(.medium), radius: 16, y: 8)
             .position(center)
             .animation(.spring(duration: 0.4, bounce: 0.2), value: isDocked)
             .transition(.identity)

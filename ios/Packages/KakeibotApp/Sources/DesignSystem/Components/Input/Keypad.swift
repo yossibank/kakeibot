@@ -135,7 +135,7 @@ private extension Keypad {
     }
 
     func accessoryButton(_ accessory: Accessory) -> some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(16))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.l))
         let fill = accessory.isActive ? Palette.lit.opacity(.subtle) : Color.clear
         let rim = accessory.isActive ? Palette.accent : Palette.accent.opacity(.muted)
 
@@ -166,10 +166,10 @@ private extension Keypad {
                 .frame(maxWidth: .infinity, minHeight: 40, idealHeight: 50, maxHeight: maxKeyHeight)
                 .background(
                     background(for: key, isActive: isActive),
-                    in: .rect(cornerRadius: corner.radius(16))
+                    in: .rect(cornerRadius: corner.radius(Radius.l))
                 )
                 .overlay {
-                    RoundedRectangle(cornerRadius: corner.radius(16))
+                    RoundedRectangle(cornerRadius: corner.radius(Radius.l))
                         .stroke(stroke(for: key, isActive: isActive), lineWidth: 0.75)
                 }
                 .contentShape(.rect)

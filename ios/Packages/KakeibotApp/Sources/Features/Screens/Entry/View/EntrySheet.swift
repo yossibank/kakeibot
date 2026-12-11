@@ -132,7 +132,7 @@ extension EntrySheet {
             isMemoFocused = false
         }
 
-        withAnimation(.snappy(duration: 0.25)) {
+        withAnimation(Motion.quick) {
             model.editMemo(isEditing)
         }
     }

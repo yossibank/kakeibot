@@ -23,7 +23,7 @@ extension EntryItemSheet {
         .background {
             receiptShape
                 .fill(Palette.paper)
-                .shadow(color: Palette.shadow.opacity(0.6), radius: 12, y: 4)
+                .shadow(color: Palette.shadow.opacity(.medium), radius: 12, y: 4)
         }
         .overlay {
             receiptShape
@@ -57,7 +57,7 @@ private extension EntryItemSheet {
             }
             .background {
                 if model.state.fields.store.isEmpty {
-                    RoundedRectangle(cornerRadius: corner.radius(8))
+                    RoundedRectangle(cornerRadius: corner.radius(Radius.s))
                         .strokeBorder(
                             Palette.outline,
                             style: StrokeStyle(lineWidth: 1, dash: [5, 4])

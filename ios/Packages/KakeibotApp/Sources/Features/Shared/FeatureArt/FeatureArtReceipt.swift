@@ -36,7 +36,7 @@ struct FeatureArtReceipt: View {
         .background {
             EntryReceiptShape(tooth: 6, hasTopEdge: true)
                 .fill(Self.paper)
-                .shadow(color: .black.opacity(0.18), radius: 4, y: 2)
+                .shadow(color: .black.opacity(.soft), radius: 4, y: 2)
         }
         .overlay {
             if showsViewfinder {
@@ -67,7 +67,7 @@ private extension FeatureArtReceipt {
 private extension FeatureArtReceipt {
     var rule: some View {
         Line()
-            .stroke(Self.ink.opacity(0.4), style: StrokeStyle(lineWidth: 0.6, dash: [2, 2]))
+            .stroke(Self.ink.opacity(.muted), style: StrokeStyle(lineWidth: 0.6, dash: [2, 2]))
             .frame(height: 1)
     }
 
@@ -94,7 +94,7 @@ private extension FeatureArtReceipt {
         LinearGradient(
             colors: [
                 Palette.accent.opacity(0),
-                Palette.accent.opacity(0.35),
+                Palette.accent.opacity(.muted),
                 Palette.accent.opacity(0)
             ],
             startPoint: .top,

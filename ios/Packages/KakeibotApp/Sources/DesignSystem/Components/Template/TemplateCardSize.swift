@@ -89,8 +89,8 @@ extension TemplateCardSize {
 
     var cornerRadius: CGFloat {
         switch self {
-        case .regular: 20
-        case .large: 24
+        case .regular: Radius.xl
+        case .large: Radius.xxl
         }
     }
 

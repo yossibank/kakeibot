@@ -30,7 +30,7 @@ private extension EntryTypeSwitch {
 private extension EntryTypeSwitch {
     func key(_ kind: Entry.Kind) -> some View {
         let isSelected = selection == kind
-        let shape = RoundedRectangle(cornerRadius: corner.radius(12))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.m))
         let color = isSelected ? Palette.backgroundBottom : Palette.subtext
         let weight: Font.Weight = isSelected ? .bold : .medium
         let press: CGFloat = isSelected ? 2 : 0
@@ -129,7 +129,7 @@ private extension EntryTypeSwitch {
     static var shine: LinearGradient {
         LinearGradient(
             stops: [
-                .init(color: .white.opacity(0.4), location: 0),
+                .init(color: .white.opacity(.muted), location: 0),
                 .init(color: .clear, location: 0.4)
             ],
             startPoint: .top,

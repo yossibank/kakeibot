@@ -148,7 +148,7 @@ private extension RewardRuleEditSheet {
                 .frame(width: 172, height: 156)
                 .overlay {
                     if model.state.submodels.icon.isPresented {
-                        RoundedRectangle(cornerRadius: corner.radius(16))
+                        RoundedRectangle(cornerRadius: corner.radius(Radius.l))
                             .stroke(Palette.accent, lineWidth: 2)
                     }
                 }

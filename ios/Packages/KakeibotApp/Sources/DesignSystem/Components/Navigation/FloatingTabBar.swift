@@ -163,7 +163,7 @@ private extension FloatingTabBar {
                     TabBarAddHint(shape: Circle())
                 }
             }
-            .animation(.easeOut(duration: 0.3), value: isAddHinted)
+            .animation(Motion.hint, value: isAddHinted)
             .contentShape(Circle())
         }
         .buttonStyle(PressStyle())

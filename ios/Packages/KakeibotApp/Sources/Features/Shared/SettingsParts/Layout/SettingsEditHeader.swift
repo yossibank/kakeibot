@@ -128,7 +128,7 @@ private extension SettingsEditHeader {
             return
         }
 
-        withAnimation(.snappy(duration: 0.25)) {
+        withAnimation(Motion.quick) {
             isMenuOpen = isOpen
         }
     }

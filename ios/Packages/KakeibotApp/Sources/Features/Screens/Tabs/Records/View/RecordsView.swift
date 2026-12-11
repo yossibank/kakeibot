@@ -160,11 +160,11 @@ private extension RecordsView {
     var markMenuOverlay: some View {
         if let date = model.state.markMenuDate {
             RecordsMarkMenu(anchor: layout.markAnchor) {
-                withAnimation(.snappy(duration: 0.2)) {
+                withAnimation(Motion.quick) {
                     model.present(.stamp(date))
                 }
             } onReward: {
-                withAnimation(.snappy(duration: 0.2)) {
+                withAnimation(Motion.quick) {
                     model.present(.reward(date))
                 }
             } onClose: {

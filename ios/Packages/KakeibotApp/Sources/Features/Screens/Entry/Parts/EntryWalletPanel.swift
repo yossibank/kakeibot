@@ -96,7 +96,7 @@ private extension EntryWalletPanel {
     func tile(_ wallet: Wallet) -> some View {
         let isSelected = selectedId == wallet.id
         let isLocked = takenId == wallet.id && !shown.isEditing
-        let shape = RoundedRectangle(cornerRadius: corner.radius(16))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.l))
         let fill = isSelected ? Palette.lit.opacity(.subtle) : Palette.tile.opacity(.strong)
         let ring = isSelected ? Palette.accent : Palette.line
 

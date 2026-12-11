@@ -50,7 +50,7 @@ struct FeatureArtSlip: View {
         .background {
             EntryReceiptShape(tooth: Self.tooth, hasTopEdge: false)
                 .fill(Palette.paper)
-                .shadow(color: Palette.shadow.opacity(0.4), radius: 3, y: 1)
+                .shadow(color: Palette.shadow.opacity(.muted), radius: 3, y: 1)
         }
         .overlay {
             EntryReceiptShape(tooth: Self.tooth, hasTopEdge: false)

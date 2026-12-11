@@ -33,7 +33,7 @@ struct ProHeroCard: View {
             RoundedRectangle(cornerRadius: radius)
                 .stroke(Self.gold, lineWidth: 1)
         }
-        .shadow(color: .black.opacity(0.25), radius: 12, y: 6)
+        .shadow(color: .black.opacity(.soft), radius: 12, y: 6)
     }
 }
 
@@ -59,7 +59,7 @@ private extension ProHeroCard {
 
             Text("毎日の家計簿を、もっと手軽に、自分らしく")
                 .textFont(.caption)
-                .foregroundStyle(.white.opacity(0.75))
+                .foregroundStyle(.white.opacity(.strong))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -88,7 +88,7 @@ private extension ProHeroCard {
         ForEach(Self.promiseTitles, id: \.self) { title in
             Label(title, systemImage: "checkmark")
                 .textFont(.caption2, weight: .semibold)
-                .foregroundStyle(.white.opacity(0.9))
+                .foregroundStyle(.white.opacity(.strong))
                 .labelStyle(PromiseLabelStyle())
         }
     }
@@ -127,7 +127,7 @@ private extension ProHeroCard {
     }
 
     var radius: CGFloat {
-        corner.radius(24)
+        corner.radius(Radius.xxl)
     }
 
     var innerRadius: CGFloat {

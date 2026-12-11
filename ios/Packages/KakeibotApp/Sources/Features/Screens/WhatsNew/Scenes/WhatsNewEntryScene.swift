@@ -62,7 +62,7 @@ private extension WhatsNewEntryScene {
             .frame(height: 32)
         }
         .padding(.horizontal, Spacing.s)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 
@@ -76,7 +76,7 @@ private extension WhatsNewEntryScene {
                             .foregroundStyle(Palette.text)
                             .frame(maxWidth: .infinity)
                             .frame(height: 26)
-                            .card(cornerRadius: 8)
+                            .card(cornerRadius: Radius.s)
                     }
                 }
             }
@@ -126,7 +126,7 @@ private extension WhatsNewEntryScene {
                 .textFont(size: .caption, weight: .semibold)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 24, height: 24)
-                .background(Palette.lit.opacity(.subtle), in: .rect(cornerRadius: 8))
+                .background(Palette.lit.opacity(.subtle), in: .rect(cornerRadius: Radius.s))
 
             VStack(alignment: .leading, spacing: 0) {
                 Text(shortcut.name)
@@ -150,7 +150,7 @@ private extension WhatsNewEntryScene {
         }
         .padding(.horizontal, Spacing.s)
         .frame(height: 40)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
     }
 }
 

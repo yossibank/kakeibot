@@ -164,7 +164,7 @@ private extension SettingsIconEditor {
     ) -> some View {
         let stroke = isSelected ? markColor : Palette.line
 
-        return RoundedRectangle(cornerRadius: corner.radius(12), style: .continuous)
+        return RoundedRectangle(cornerRadius: corner.radius(Radius.m), style: .continuous)
             .strokeBorder(stroke, lineWidth: 1)
             .aspectRatio(1, contentMode: .fit)
             .overlay {

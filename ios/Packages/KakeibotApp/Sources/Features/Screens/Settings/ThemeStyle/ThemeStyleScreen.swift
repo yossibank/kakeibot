@@ -19,7 +19,7 @@ struct ThemeStyleScreen<Preview: View, Content: View>: View {
             SettingsBackHeader(title, hint: hint)
 
             preview
-                .animation(.snappy(duration: 0.25), value: model.output.style)
+                .animation(Motion.quick, value: model.output.style)
                 .themeStyle(model.output.style)
 
             ScrollView {

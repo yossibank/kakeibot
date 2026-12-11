@@ -104,7 +104,7 @@ extension WidgetGuideStage {
                         .background(.white, in: Circle())
                         .overlay {
                             Circle()
-                                .stroke(.white.opacity(0.5), lineWidth: 2)
+                                .stroke(.white.opacity(.medium), lineWidth: 2)
                                 .padding(-5)
                         }
 
@@ -143,7 +143,7 @@ extension WidgetGuideStage {
     var lockCircle: some View {
         ZStack {
             Circle()
-                .stroke(.white.opacity(0.3), lineWidth: 6)
+                .stroke(.white.opacity(.muted), lineWidth: 6)
 
             Circle()
                 .trim(from: 0, to: 0.62)
@@ -161,7 +161,7 @@ extension WidgetGuideStage {
         }
         .padding(Spacing.xs)
         .frame(width: 72, height: 72)
-        .background(.white.opacity(0.14), in: Circle())
+        .background(.white.opacity(.subtle), in: Circle())
     }
 
     var lockRectangle: some View {
@@ -188,7 +188,7 @@ extension WidgetGuideStage {
         }
         .padding(.horizontal, Spacing.m)
         .frame(width: 176, height: 72)
-        .background(.white.opacity(0.14), in: .rect(cornerRadius: 16))
+        .background(.white.opacity(.subtle), in: .rect(cornerRadius: Radius.l))
     }
 
     static func icon(
@@ -237,9 +237,9 @@ private extension WidgetGuideStage {
         VStack(spacing: Spacing.xs) {
             Image(systemName: symbol)
                 .font(.system(size: 20))
-                .foregroundStyle(.white.opacity(0.85))
+                .foregroundStyle(.white.opacity(.strong))
                 .frame(width: 62, height: 62)
-                .background(.white.opacity(0.14), in: Circle())
+                .background(.white.opacity(.subtle), in: Circle())
 
             Text(" ")
                 .font(.system(size: 11))

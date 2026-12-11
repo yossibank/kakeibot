@@ -37,7 +37,7 @@ private extension ThemeStyleMarkLine {
     }
 
     var backdropMark: some View {
-        let shape = RoundedRectangle(cornerRadius: 4)
+        let shape = RoundedRectangle(cornerRadius: Radius.xs)
 
         return Backdrop(scale: 0.3)
             .frame(width: Self.size, height: Self.size)

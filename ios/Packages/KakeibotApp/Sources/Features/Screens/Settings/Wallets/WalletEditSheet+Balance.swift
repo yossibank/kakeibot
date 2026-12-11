@@ -57,9 +57,9 @@ extension WalletEditSheet {
                 .padding(.leading, Spacing.l)
                 .padding(.trailing, Spacing.m)
                 .frame(height: 46)
-                .background(Palette.field, in: .rect(cornerRadius: corner.radius(16)))
+                .background(Palette.field, in: .rect(cornerRadius: corner.radius(Radius.l)))
                 .overlay {
-                    RoundedRectangle(cornerRadius: corner.radius(16))
+                    RoundedRectangle(cornerRadius: corner.radius(Radius.l))
                         .stroke(amountStroke, lineWidth: 1)
                 }
                 .contentShape(.rect)
@@ -137,7 +137,7 @@ extension WalletEditSheet {
         let strength = colorScheme == .light ? 0.5 : 1
         let fill = isSelected ? tint.opacity(.subtle).opacity(strength) : Color.clear
         let stroke = isSelected ? tint : Palette.accent.opacity(.soft)
-        let shape = RoundedRectangle(cornerRadius: corner.radius(16))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.l))
 
         return Button {
             withAnimation(.snappy) {

@@ -50,7 +50,7 @@ struct EntryDeletionBanner: View {
             timeLine
         }
         .noticeCapsule(.error)
-        .shadow(color: Palette.shadow.opacity(0.5), radius: 20, y: 10)
+        .shadow(color: Palette.shadow.opacity(.medium), radius: 20, y: 10)
         .onAppear {
             withAnimation(.linear(duration: Double(seconds))) {
                 layout.remaining = 0
@@ -106,7 +106,7 @@ private extension EntryDeletionBanner {
 
     var timeLine: some View {
         Capsule()
-            .fill(Palette.rose.opacity(0.7))
+            .fill(Palette.rose.opacity(.strong))
             .frame(height: 2)
             .scaleEffect(x: layout.remaining, anchor: .leading)
             .padding(.horizontal, 28)

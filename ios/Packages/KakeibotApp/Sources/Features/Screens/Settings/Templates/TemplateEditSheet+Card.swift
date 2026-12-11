@@ -144,7 +144,7 @@ private extension TemplateEditSheet {
         .glow(Palette.glow.opacity(.subtle), radius: 30)
         .background(alignment: .bottom) {
             Ellipse()
-                .fill(Palette.softShadow.opacity(0.55))
+                .fill(Palette.softShadow.opacity(.medium))
                 .frame(width: 260, height: 22)
                 .blur(radius: 14)
                 .offset(y: 26)

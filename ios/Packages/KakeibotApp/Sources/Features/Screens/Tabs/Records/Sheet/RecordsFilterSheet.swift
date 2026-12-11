@@ -141,7 +141,7 @@ private extension RecordsFilterSheet {
     func choice(_ item: Item) -> some View {
         let ring = item.isOn ? Palette.accent : Palette.line
         let fill = item.isOn ? Palette.lit.opacity(.subtle) : Color.clear
-        let shape = RoundedRectangle(cornerRadius: corner.radius(16))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.l))
 
         return Button {
             withAnimation(.snappy) {

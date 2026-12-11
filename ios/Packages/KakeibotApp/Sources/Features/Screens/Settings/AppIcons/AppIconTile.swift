@@ -26,7 +26,7 @@ struct AppIconTile: View {
                 preview
                     .padding(Spacing.xs)
                     .overlay {
-                        RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        RoundedRectangle(cornerRadius: Radius.xxl, style: .continuous)
                             .stroke(ring, lineWidth: 2)
                     }
                     .overlay(alignment: .bottomTrailing) {
@@ -38,7 +38,7 @@ struct AppIconTile: View {
                                 .transition(.scale.combined(with: .opacity))
                         }
                     }
-                    .animation(.spring(duration: 0.3), value: isCurrent)
+                    .animation(Motion.pick, value: isCurrent)
 
                 Text(choice.title)
                     .textFont(.footnote)
@@ -70,7 +70,7 @@ private extension AppIconTile {
                 content
                     .scaleEffect(pop.scale)
                     .background {
-                        RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        RoundedRectangle(cornerRadius: Radius.xxl, style: .continuous)
                             .stroke(Palette.accent, lineWidth: 2)
                             .scaleEffect(pop.ring)
                             .opacity(pop.glow)

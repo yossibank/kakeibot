@@ -54,7 +54,7 @@ private extension WhatsNewWalletScene {
         }
         .padding(Spacing.s)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 
@@ -76,7 +76,7 @@ private extension WhatsNewWalletScene {
     }
 
     var addRow: some View {
-        let shape = RoundedRectangle(cornerRadius: 4)
+        let shape = RoundedRectangle(cornerRadius: Radius.xs)
 
         return HStack(spacing: Spacing.xs) {
             shape
@@ -138,7 +138,7 @@ private extension WhatsNewWalletScene {
             addRow
         }
         .padding(Spacing.s)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 }

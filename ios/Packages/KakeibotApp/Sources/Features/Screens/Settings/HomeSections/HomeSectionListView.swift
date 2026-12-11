@@ -199,7 +199,7 @@ private extension HomeSectionListView {
     }
 
     var zoneShape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(16))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.l))
     }
 
     var hint: SettingsFold {

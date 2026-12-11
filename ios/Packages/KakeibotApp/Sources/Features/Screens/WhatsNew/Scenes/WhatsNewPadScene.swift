@@ -115,7 +115,7 @@ private extension WhatsNewPadScene {
             }
             .padding(.horizontal, Spacing.s)
             .frame(height: 36)
-            .card(cornerRadius: 12)
+            .card(cornerRadius: Radius.m)
 
             HStack(spacing: Spacing.xs) {
                 ForEach(Self.keys, id: \.self) { key in
@@ -123,9 +123,9 @@ private extension WhatsNewPadScene {
                         .textFont(size: .caption, weight: .semibold)
                         .foregroundStyle(Palette.text)
                         .frame(width: 26, height: 26)
-                        .background(Palette.card, in: .rect(cornerRadius: 4))
+                        .background(Palette.card, in: .rect(cornerRadius: Radius.xs))
                         .overlay {
-                            RoundedRectangle(cornerRadius: 4)
+                            RoundedRectangle(cornerRadius: Radius.xs)
                                 .stroke(Palette.hairline, lineWidth: 1)
                         }
                 }
@@ -146,9 +146,9 @@ private extension WhatsNewPadScene {
         }
         .padding(Spacing.s)
         .frame(width: 128, height: 92)
-        .background(Palette.card, in: .rect(cornerRadius: 8))
+        .background(Palette.card, in: .rect(cornerRadius: Radius.s))
         .overlay {
-            RoundedRectangle(cornerRadius: 8)
+            RoundedRectangle(cornerRadius: Radius.s)
                 .stroke(Palette.text.opacity(.medium), lineWidth: 3)
         }
     }
@@ -160,7 +160,7 @@ private extension WhatsNewPadScene {
         content()
             .frame(maxWidth: .infinity)
             .frame(height: height)
-            .background(Palette.faint, in: .rect(cornerRadius: 4))
+            .background(Palette.faint, in: .rect(cornerRadius: Radius.xs))
     }
 
     func lines(_ count: Int) -> some View {

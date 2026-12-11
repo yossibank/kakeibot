@@ -67,6 +67,6 @@ struct LaunchScreenOption: View {
 
 private extension LaunchScreenOption {
     var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(20))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.xl))
     }
 }

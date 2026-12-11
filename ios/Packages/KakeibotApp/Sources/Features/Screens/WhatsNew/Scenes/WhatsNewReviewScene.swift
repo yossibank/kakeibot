@@ -83,7 +83,7 @@ private extension WhatsNewReviewScene {
             .fixedSize()
         }
         .padding(Spacing.s)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 
@@ -137,7 +137,7 @@ private extension WhatsNewReviewScene {
             }
             .padding(Spacing.s)
         }
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 }

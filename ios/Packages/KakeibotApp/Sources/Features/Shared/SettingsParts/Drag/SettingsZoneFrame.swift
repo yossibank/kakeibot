@@ -9,7 +9,7 @@ struct SettingsZoneFrame: View {
     let fill: Color
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(16))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.l))
 
         shape
             .fill(Palette.backgroundBottom.opacity(.strong))
@@ -19,7 +19,7 @@ struct SettingsZoneFrame: View {
             }
             .overlay {
                 shape
-                    .stroke(color.opacity(0.6), style: .dashed)
+                    .stroke(color.opacity(.medium), style: .dashed)
             }
     }
 }

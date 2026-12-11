@@ -62,7 +62,7 @@ private extension GoldBackground {
 
     static var sheen: LinearGradient {
         LinearGradient(
-            colors: [.white.opacity(0.22), .white.opacity(0)],
+            colors: [.white.opacity(.soft), .white.opacity(0)],
             startPoint: .top,
             endPoint: .center
         )

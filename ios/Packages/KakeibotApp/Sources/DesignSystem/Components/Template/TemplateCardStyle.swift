@@ -46,9 +46,9 @@ private struct TemplateCardBackground: ViewModifier {
                 ZStack {
                     shape
                         .fill(TemplateCardStyle.fill)
-                        .shadow(color: Palette.shadow.opacity(0.35), radius: 3, y: 2)
+                        .shadow(color: Palette.shadow.opacity(.muted), radius: 3, y: 2)
                         .shadow(
-                            color: Palette.shadow.opacity(0.55),
+                            color: Palette.shadow.opacity(.medium),
                             radius: shadowRadius,
                             y: shadowRadius * 0.7
                         )

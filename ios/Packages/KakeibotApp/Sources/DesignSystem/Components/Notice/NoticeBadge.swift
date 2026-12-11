@@ -20,10 +20,10 @@ public struct NoticeBadge: View {
             .sansFont(.caption, weight: .semibold)
             .foregroundStyle(tone.color)
             .frame(width: size, height: size)
-            .background(tone.color.opacity(0.12), in: Circle())
+            .background(tone.color.opacity(.subtle), in: Circle())
             .overlay {
                 Circle()
-                    .strokeBorder(tone.color.opacity(0.45), lineWidth: 0.6)
+                    .strokeBorder(tone.color.opacity(.muted), lineWidth: 0.6)
             }
     }
 }

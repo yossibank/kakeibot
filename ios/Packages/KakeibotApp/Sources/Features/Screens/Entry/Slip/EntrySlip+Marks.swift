@@ -23,7 +23,7 @@ extension EntrySlip {
     }
 
     var dateMark: some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(8))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.s))
 
         return VStack(spacing: 0) {
             Self.gold
@@ -52,7 +52,7 @@ extension EntrySlip {
         return IconImage(icon, size: 12)
             .frame(width: Self.markSize, height: Self.markSize)
             .overlay {
-                RoundedRectangle(cornerRadius: corner.radius(8))
+                RoundedRectangle(cornerRadius: corner.radius(Radius.s))
                     .strokeBorder(color, lineWidth: 1.5)
             }
     }
@@ -63,7 +63,7 @@ extension EntrySlip {
             .foregroundStyle(Palette.accent)
             .frame(width: Self.markSize, height: Self.markSize)
             .overlay {
-                RoundedRectangle(cornerRadius: corner.radius(8))
+                RoundedRectangle(cornerRadius: corner.radius(Radius.s))
                     .strokeBorder(Palette.accent.opacity(.strong), lineWidth: 1.5)
             }
     }

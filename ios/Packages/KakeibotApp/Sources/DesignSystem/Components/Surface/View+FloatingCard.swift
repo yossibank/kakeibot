@@ -12,11 +12,11 @@ private struct FloatingCardBackground: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .background(Palette.field, in: .rect(cornerRadius: corner.radius(20)))
+            .background(Palette.field, in: .rect(cornerRadius: corner.radius(Radius.xl)))
             .overlay {
-                RoundedRectangle(cornerRadius: corner.radius(20))
+                RoundedRectangle(cornerRadius: corner.radius(Radius.xl))
                     .stroke(Palette.outline, lineWidth: 1)
             }
-            .shadow(color: Palette.shadow.opacity(0.45), radius: 20, y: 10)
+            .shadow(color: Palette.shadow.opacity(.muted), radius: 20, y: 10)
     }
 }

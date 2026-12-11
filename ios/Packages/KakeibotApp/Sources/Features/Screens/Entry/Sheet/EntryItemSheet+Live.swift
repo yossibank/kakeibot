@@ -84,7 +84,7 @@ private extension EntryItemSheet {
 
 private extension EntryItemSheet {
     var liveShape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(8))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.s))
     }
 
     var liveNameColor: Color {

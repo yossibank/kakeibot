@@ -12,9 +12,9 @@ struct WhatsNewScene: View {
             content
         }
         .padding(Spacing.xxs)
-        .background(Palette.faint, in: .rect(cornerRadius: corner.radius(12)))
+        .background(Palette.faint, in: .rect(cornerRadius: corner.radius(Radius.m)))
         .overlay {
-            RoundedRectangle(cornerRadius: corner.radius(12))
+            RoundedRectangle(cornerRadius: corner.radius(Radius.m))
                 .stroke(Palette.hairline, lineWidth: 1)
         }
     }

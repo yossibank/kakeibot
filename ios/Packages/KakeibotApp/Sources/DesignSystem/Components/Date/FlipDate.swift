@@ -19,7 +19,7 @@ public struct FlipDate: View {
     }
 
     public var body: some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(12))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.m))
         let ring = isSelected ? Palette.accent : Palette.outline
         let width: CGFloat = isSelected ? 1.5 : 1
 
@@ -68,7 +68,7 @@ private extension FlipDate {
             .frame(width: 3, height: 9)
             .overlay {
                 Capsule()
-                    .stroke(Palette.backgroundBottom.opacity(0.5), lineWidth: 0.5)
+                    .stroke(Palette.backgroundBottom.opacity(.medium), lineWidth: 0.5)
             }
     }
 }

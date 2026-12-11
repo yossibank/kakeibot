@@ -88,7 +88,7 @@ private extension CategoryTagCard {
                 .fill(Palette.outline)
                 .frame(width: 120, height: 0.8)
         }
-        .animation(.snappy(duration: 0.2), value: name)
+        .animation(Motion.quick, value: name)
     }
 }
 

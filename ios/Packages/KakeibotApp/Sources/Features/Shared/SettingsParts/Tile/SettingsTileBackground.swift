@@ -36,7 +36,7 @@ private extension SettingsTileBackground {
 
 private extension SettingsTileBackground {
     var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(16))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.l))
     }
 }
 

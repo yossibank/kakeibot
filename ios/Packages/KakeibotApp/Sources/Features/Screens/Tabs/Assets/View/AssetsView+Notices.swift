@@ -12,7 +12,7 @@ extension AssetsView {
     )
 
     func adjustNotice(of row: AssetsModel.WalletRow) -> some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(12))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.m))
 
         return Button {
             model.present(.adjustment(row))

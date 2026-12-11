@@ -131,11 +131,11 @@ private extension EntryReceiptArt {
 
             VStack(spacing: 1) {
                 Rectangle()
-                    .fill(Palette.text.opacity(0.5))
+                    .fill(Palette.text.opacity(.medium))
                     .frame(height: 1)
 
                 Rectangle()
-                    .fill(Palette.text.opacity(0.5))
+                    .fill(Palette.text.opacity(.medium))
                     .frame(height: 1)
             }
 
@@ -151,7 +151,7 @@ private extension EntryReceiptArt {
         .background {
             EntryReceiptShape(tooth: tooth, hasTopEdge: true)
                 .fill(Palette.card)
-                .shadow(color: Palette.shadow.opacity(0.5), radius: 3, y: 1)
+                .shadow(color: Palette.shadow.opacity(.medium), radius: 3, y: 1)
         }
         .overlay {
             EntryReceiptShape(tooth: tooth, hasTopEdge: true)

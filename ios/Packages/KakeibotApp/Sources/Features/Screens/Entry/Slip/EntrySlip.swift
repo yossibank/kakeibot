@@ -21,7 +21,7 @@ struct EntrySlip: View {
     let onVoice: (() -> Void)?
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(20))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.xl))
 
         VStack(spacing: 0) {
             fields

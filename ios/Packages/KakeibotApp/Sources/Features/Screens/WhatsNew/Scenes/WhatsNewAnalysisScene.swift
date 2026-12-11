@@ -43,11 +43,11 @@ private extension WhatsNewAnalysisScene {
             segment("分析", systemImage: "sparkles", isSelected: true)
         }
         .padding(Spacing.xs)
-        .background(Palette.lit.opacity(.faint), in: .rect(cornerRadius: 12))
+        .background(Palette.lit.opacity(.faint), in: .rect(cornerRadius: Radius.m))
         .padding(Spacing.xs)
-        .background(Palette.card, in: .rect(cornerRadius: 16))
+        .background(Palette.card, in: .rect(cornerRadius: Radius.l))
         .overlay {
-            RoundedRectangle(cornerRadius: 16)
+            RoundedRectangle(cornerRadius: Radius.l)
                 .strokeBorder(Palette.accent.opacity(.medium))
         }
         .padding(.horizontal, Spacing.xs)
@@ -79,7 +79,7 @@ private extension WhatsNewAnalysisScene {
         }
         .monospacedDigit()
         .padding(Spacing.s)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 
@@ -105,7 +105,7 @@ private extension WhatsNewAnalysisScene {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(Spacing.s)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 
@@ -125,7 +125,7 @@ private extension WhatsNewAnalysisScene {
         .frame(height: 32)
         .background {
             if isSelected {
-                RoundedRectangle(cornerRadius: 8)
+                RoundedRectangle(cornerRadius: Radius.s)
                     .fill(Palette.gold)
             }
         }

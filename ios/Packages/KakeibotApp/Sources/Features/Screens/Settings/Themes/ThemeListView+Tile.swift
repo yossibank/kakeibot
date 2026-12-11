@@ -17,7 +17,7 @@ extension ThemeListView {
         return VStack(spacing: Spacing.s) {
             preview(palette, isCurrent: isCurrent)
                 .scaleEffect(scale)
-                .animation(.snappy(duration: 0.2), value: scale)
+                .animation(Motion.quick, value: scale)
                 .overlay {
                     GeometryReader { proxy in
                         Color.clear
@@ -58,7 +58,7 @@ extension ThemeListView {
         return content
             .padding(Spacing.xs)
             .overlay {
-                RoundedRectangle(cornerRadius: corner.radius(20))
+                RoundedRectangle(cornerRadius: corner.radius(Radius.xl))
                     .stroke(ring, lineWidth: 2)
             }
             .overlay(alignment: .bottomTrailing) {
@@ -70,7 +70,7 @@ extension ThemeListView {
                         .transition(.scale.combined(with: .opacity))
                 }
             }
-            .animation(.spring(duration: 0.3), value: isCurrent)
+            .animation(Motion.pick, value: isCurrent)
     }
 }
 

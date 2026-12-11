@@ -33,11 +33,11 @@ extension EntryItemSheet {
         }
         .background {
             UnevenRoundedRectangle(
-                topLeadingRadius: corner.radius(24),
-                topTrailingRadius: corner.radius(24)
+                topLeadingRadius: corner.radius(Radius.xxl),
+                topTrailingRadius: corner.radius(Radius.xxl)
             )
             .fill(Palette.paper)
-            .shadow(color: Palette.shadow.opacity(0.5), radius: 14, y: -3)
+            .shadow(color: Palette.shadow.opacity(.medium), radius: 14, y: -3)
             .ignoresSafeArea(edges: .bottom)
         }
     }

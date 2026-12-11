@@ -54,7 +54,7 @@ private extension WhatsNewCarryoverScene {
             }
         }
         .padding(Spacing.m)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 

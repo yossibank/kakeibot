@@ -26,7 +26,7 @@ public struct PageDots: View {
                     .frame(width: width, height: 6)
             }
         }
-        .animation(.easeOut(duration: 0.2), value: current)
+        .animation(Motion.page, value: current)
         .opacity(opacity)
     }
 }

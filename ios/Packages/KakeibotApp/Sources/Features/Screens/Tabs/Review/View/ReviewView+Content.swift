@@ -171,10 +171,10 @@ private extension ReviewView {
             .padding(.vertical, Spacing.m)
             .background(
                 fill,
-                in: RoundedRectangle(cornerRadius: corner.radius(16))
+                in: RoundedRectangle(cornerRadius: corner.radius(Radius.l))
             )
             .overlay {
-                RoundedRectangle(cornerRadius: corner.radius(16))
+                RoundedRectangle(cornerRadius: corner.radius(Radius.l))
                     .strokeBorder(rim, lineWidth: 1)
             }
             .contentShape(.rect)

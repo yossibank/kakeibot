@@ -50,7 +50,7 @@ private extension WhatsNewItemsScene {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, Spacing.s)
                 .frame(height: 26)
-                .background(Palette.card, in: .rect(cornerRadius: 4))
+                .background(Palette.card, in: .rect(cornerRadius: Radius.xs))
 
             HStack(spacing: Spacing.xs) {
                 AmountText(198, font: .size(.caption, weight: .medium))

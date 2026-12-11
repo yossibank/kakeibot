@@ -36,7 +36,7 @@ private extension ThemeStyleChoiceSection {
         let ring = isSelected ? Palette.accent : Palette.line
         let titleColor = isSelected ? Palette.accentStrong : Palette.subtext
         let ringWidth: CGFloat = isSelected ? 1.5 : 1
-        let shape = RoundedRectangle(cornerRadius: corner.radius(16))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.l))
 
         return Button {
             choose(option)

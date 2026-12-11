@@ -169,7 +169,7 @@ private extension MainView {
                     selection: templateOrderBinding,
                     anchor: orderMenuAnchor
                 ) {
-                    withAnimation(.snappy(duration: 0.2)) {
+                    withAnimation(Motion.quick) {
                         layout.orderMenuAnchor = nil
                     }
                 }

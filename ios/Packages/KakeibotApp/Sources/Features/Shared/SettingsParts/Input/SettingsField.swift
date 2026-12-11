@@ -68,12 +68,12 @@ struct SettingsField<Field: Hashable>: View {
         .padding(.leading, Spacing.l)
         .padding(.trailing, Spacing.xs)
         .frame(height: 46)
-        .background(Palette.field, in: .rect(cornerRadius: corner.radius(16)))
+        .background(Palette.field, in: .rect(cornerRadius: corner.radius(Radius.l)))
         .overlay {
-            RoundedRectangle(cornerRadius: corner.radius(16))
+            RoundedRectangle(cornerRadius: corner.radius(Radius.l))
                 .stroke(stroke, lineWidth: 1)
         }
-        .animation(.snappy(duration: 0.2), value: isFocused)
+        .animation(Motion.quick, value: isFocused)
     }
 }
 

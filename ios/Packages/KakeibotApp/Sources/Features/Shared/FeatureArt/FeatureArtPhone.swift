@@ -10,7 +10,7 @@ struct FeatureArtPhone<Content: View>: View {
     var body: some View {
         VStack(spacing: Spacing.xs) {
             Capsule()
-                .fill(Palette.text.opacity(0.7))
+                .fill(Palette.text.opacity(.strong))
                 .frame(width: 22, height: 5)
 
             content
@@ -20,11 +20,11 @@ struct FeatureArtPhone<Content: View>: View {
         .padding(.top, Spacing.xs)
         .padding(.bottom, Spacing.s)
         .frame(width: 84, height: 150)
-        .background(Palette.background, in: .rect(cornerRadius: 16))
+        .background(Palette.background, in: .rect(cornerRadius: Radius.l))
         .overlay {
-            RoundedRectangle(cornerRadius: 16)
-                .stroke(Palette.text.opacity(0.75), lineWidth: 2.5)
+            RoundedRectangle(cornerRadius: Radius.l)
+                .stroke(Palette.text.opacity(.strong), lineWidth: 2.5)
         }
-        .shadow(color: Palette.shadow.opacity(0.5), radius: 5, y: 2)
+        .shadow(color: Palette.shadow.opacity(.medium), radius: 5, y: 2)
     }
 }

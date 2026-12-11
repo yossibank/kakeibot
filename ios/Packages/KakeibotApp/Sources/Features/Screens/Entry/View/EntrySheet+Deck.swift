@@ -273,7 +273,7 @@ private extension EntrySheet {
     }
 
     var panelShape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(20))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.xl))
     }
 
     func slipGrowth(forPanel height: CGFloat) -> CGFloat {

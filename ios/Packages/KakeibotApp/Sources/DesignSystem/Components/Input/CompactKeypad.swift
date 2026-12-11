@@ -255,7 +255,7 @@ private extension CompactKeypad {
     }
 
     var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(12))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.m))
     }
 
     static func accepts(_ key: AmountCalculator.Key) -> Bool {

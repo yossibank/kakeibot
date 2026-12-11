@@ -118,11 +118,11 @@ extension EntryItemSheet {
     }
 
     var slotShape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(12))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.m))
     }
 
     var doneShape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(12))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.m))
     }
 
     var receiptShape: EntryReceiptShape {

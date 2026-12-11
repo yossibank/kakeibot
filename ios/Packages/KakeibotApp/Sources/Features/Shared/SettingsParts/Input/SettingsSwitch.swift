@@ -32,7 +32,7 @@ struct SettingsSwitch: View {
                     .foregroundStyle(Palette.subtext)
             }
         }
-        .background(Palette.field, in: .rect(cornerRadius: corner.radius(16)))
+        .background(Palette.field, in: .rect(cornerRadius: corner.radius(Radius.l)))
     }
 }
 

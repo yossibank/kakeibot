@@ -89,7 +89,7 @@ private extension RecordsBatchSheet {
 
 private extension RecordsBatchSheet {
     var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(16))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.l))
     }
 
     var names: [String] {
