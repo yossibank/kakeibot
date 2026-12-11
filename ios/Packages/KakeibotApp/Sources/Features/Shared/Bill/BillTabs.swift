@@ -23,7 +23,7 @@ struct BillTabs: View {
                 .buttonStyle(.plain)
             }
         }
-        .animation(.easeOut(duration: 0.2), value: current)
+        .animation(Motion.page, value: current)
     }
 }
 
@@ -32,7 +32,7 @@ private extension BillTabs {
         _ page: BillPage,
         isSelected: Bool
     ) -> some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(16), style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.l), style: .continuous)
         let label = isSelected ? Palette.accentStrong : Palette.text
         let note = isSelected ? Palette.accent : Palette.subtext
 

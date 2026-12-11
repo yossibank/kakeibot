@@ -193,7 +193,7 @@ private extension RecordsView {
     static let planTileHeight: CGFloat = 48
 
     var planTileShape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: 12)
+        RoundedRectangle(cornerRadius: Radius.m)
     }
 
     func nextText(of plan: RecordsModel.UpcomingPlan) -> String {

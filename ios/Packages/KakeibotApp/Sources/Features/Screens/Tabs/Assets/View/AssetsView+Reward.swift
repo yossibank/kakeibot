@@ -37,7 +37,7 @@ extension AssetsView {
         .card()
         .overlay {
             if model.output.isRewardGoalReached {
-                RoundedRectangle(cornerRadius: corner.radius(24))
+                RoundedRectangle(cornerRadius: corner.radius(Radius.xxl))
                     .strokeBorder(Palette.accent, lineWidth: 1.5)
                     .glow(Palette.accent, radius: 10)
                     .phaseAnimator([false, true]) { content, isLit in

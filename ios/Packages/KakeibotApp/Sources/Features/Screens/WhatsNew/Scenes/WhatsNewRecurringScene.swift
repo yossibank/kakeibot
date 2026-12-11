@@ -54,7 +54,7 @@ private extension WhatsNewRecurringScene {
         .textFont(size: .caption, weight: .semibold)
         .padding(.horizontal, Spacing.m)
         .frame(height: 40)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 
@@ -99,7 +99,7 @@ private extension WhatsNewRecurringScene {
                         .foregroundStyle(Palette.subtext)
                 }
                 .padding(Spacing.s)
-                .card(cornerRadius: 8)
+                .card(cornerRadius: Radius.s)
             }
         }
         .padding(.horizontal, Spacing.s)

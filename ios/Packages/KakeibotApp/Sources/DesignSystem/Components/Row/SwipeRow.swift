@@ -168,14 +168,14 @@ private extension SwipeRow {
 
     static var sheen: LinearGradient {
         LinearGradient(
-            colors: [.white.opacity(0.18), .white.opacity(0)],
+            colors: [.white.opacity(.soft), .white.opacity(0)],
             startPoint: .top,
             endPoint: .center
         )
     }
 
     var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(16))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.l))
     }
 
     var isOpen: Bool {
@@ -213,7 +213,7 @@ private extension SwipeRow {
     }
 
     static func gradient(_ color: Color) -> LinearGradient {
-        LinearGradient(colors: [color, color.opacity(0.78)], startPoint: .top, endPoint: .bottom)
+        LinearGradient(colors: [color, color.opacity(.strong)], startPoint: .top, endPoint: .bottom)
     }
 
     func peek(_ isPeeking: Bool) {

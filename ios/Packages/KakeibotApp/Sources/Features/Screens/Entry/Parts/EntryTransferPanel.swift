@@ -77,7 +77,7 @@ private extension EntryTransferPanel {
 
     func card(_ role: EntryWalletPanel.Role) -> some View {
         let wallet = roleWallet(role)
-        let shape = RoundedRectangle(cornerRadius: corner.radius(20))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.xl))
 
         return Button {
             onPick(role)
@@ -128,7 +128,7 @@ private extension EntryTransferPanel {
 
     func cardIcon(_ wallet: Wallet?) -> some View {
         let icon = wallet.flatMap { model.output.icon(for: $0) }
-        let iconShape = RoundedRectangle(cornerRadius: corner.radius(12))
+        let iconShape = RoundedRectangle(cornerRadius: corner.radius(Radius.m))
         let tint = icon.flatMap { Color(hex: $0.color) } ?? Palette.accent
 
         return IconImage(icon, size: 22)

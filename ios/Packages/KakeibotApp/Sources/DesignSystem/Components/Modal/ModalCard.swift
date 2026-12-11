@@ -36,13 +36,13 @@ public struct ModalCard<Content: View>: View {
                     RoundedRectangle(cornerRadius: corner.radius(28))
                         .stroke(Palette.accent.opacity(.medium), lineWidth: 0.8)
                 }
-                .shadow(color: Palette.shadow.opacity(0.5), radius: 30, y: 14)
+                .shadow(color: Palette.shadow.opacity(.medium), radius: 30, y: 14)
                 .padding(.horizontal, Spacing.l)
                 .scaleEffect(scale)
         }
         .transition(.opacity)
         .onAppear {
-            withAnimation(.snappy(duration: 0.25)) {
+            withAnimation(Motion.quick) {
                 isShown = true
             }
         }

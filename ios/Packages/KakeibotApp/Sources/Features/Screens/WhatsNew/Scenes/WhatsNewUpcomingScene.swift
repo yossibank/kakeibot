@@ -13,7 +13,7 @@ struct WhatsNewUpcomingScene: View {
         case .open:
             row(Self.recurrings[0])
                 .padding(.horizontal, Spacing.s)
-                .card(cornerRadius: 12)
+                .card(cornerRadius: Radius.m)
                 .padding(.horizontal, Spacing.xs)
                 .whatsNewTapped()
 
@@ -85,7 +85,7 @@ private extension WhatsNewUpcomingScene {
             }
         }
         .padding(Spacing.s)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 
@@ -105,7 +105,7 @@ private extension WhatsNewUpcomingScene {
             .frame(height: 24)
         }
         .padding(Spacing.s)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 
@@ -146,7 +146,7 @@ private extension WhatsNewUpcomingScene {
             }
         }
         .padding(Spacing.s)
-        .card(cornerRadius: 12, isDashed: true)
+        .card(cornerRadius: Radius.m, isDashed: true)
         .padding(.horizontal, Spacing.xs)
     }
 
@@ -171,7 +171,7 @@ private extension WhatsNewUpcomingScene {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Spacing.s)
-        .card(cornerRadius: 8)
+        .card(cornerRadius: Radius.s)
     }
 
     func dayTitle(

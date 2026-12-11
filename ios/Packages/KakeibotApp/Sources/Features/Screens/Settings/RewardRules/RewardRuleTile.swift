@@ -57,7 +57,7 @@ struct RewardRuleTile: View {
         .background(alignment: .topTrailing) {
             glow
         }
-        .clipShape(RoundedRectangle(cornerRadius: corner.radius(16)))
+        .clipShape(RoundedRectangle(cornerRadius: corner.radius(Radius.l)))
         .settingsTileBackground(isHidden: isHidden)
         .opacity(opacity)
     }
@@ -68,7 +68,7 @@ private extension RewardRuleTile {
         let color = icon.flatMap { Color(hex: $0.color) } ?? Palette.accent
 
         return Circle()
-            .fill(color.opacity(0.18))
+            .fill(color.opacity(.soft))
             .frame(width: 120, height: 120)
             .blur(radius: 24)
             .offset(x: 36, y: -36)

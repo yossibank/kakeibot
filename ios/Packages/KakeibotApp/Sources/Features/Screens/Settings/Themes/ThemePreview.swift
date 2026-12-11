@@ -24,9 +24,9 @@ struct ThemePreview: View {
             }
             .padding(Spacing.s)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Palette.card, in: .rect(cornerRadius: corner.radius(8)))
+            .background(Palette.card, in: .rect(cornerRadius: corner.radius(Radius.s)))
             .overlay {
-                RoundedRectangle(cornerRadius: corner.radius(8))
+                RoundedRectangle(cornerRadius: corner.radius(Radius.s))
                     .stroke(Palette.outline, lineWidth: 0.5)
             }
 
@@ -52,7 +52,7 @@ struct ThemePreview: View {
         }
         .padding(Spacing.s)
         .frame(height: 132)
-        .background(Palette.background, in: .rect(cornerRadius: corner.radius(16)))
+        .background(Palette.background, in: .rect(cornerRadius: corner.radius(Radius.l)))
         .environment(\.palette, palette)
     }
 }

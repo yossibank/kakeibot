@@ -241,7 +241,7 @@ private extension PanoramaPage {
         image: UIImage
     ) -> some View {
         PhoneFrame(shot: image, width: phone.width)
-            .shadow(color: .black.opacity(0.5), radius: 30, y: 30)
+            .shadow(color: .black.opacity(.medium), radius: 30, y: 30)
             .rotationEffect(.degrees(phone.angle), anchor: phone.anchor)
             .offset(x: phone.x, y: phone.y)
     }
@@ -590,7 +590,7 @@ private extension StorePage {
         .padding(.bottom, 24)
         .frame(width: 164)
         .background(.white, in: ReceiptPaper())
-        .shadow(color: .black.opacity(0.18), radius: 12, y: 6)
+        .shadow(color: .black.opacity(.soft), radius: 12, y: 6)
         .padding(16)
         .overlay {
             ViewfinderCorners()
@@ -602,7 +602,7 @@ private extension StorePage {
                 .foregroundStyle(StoreInk.ground)
                 .frame(width: 52, height: 52)
                 .background(StoreInk.accent, in: .circle)
-                .shadow(color: .black.opacity(0.2), radius: 8, y: 4)
+                .shadow(color: .black.opacity(.soft), radius: 8, y: 4)
                 .offset(x: -16, y: -16)
         }
     }
@@ -618,7 +618,7 @@ private extension StorePage {
         width: CGFloat
     ) -> some View {
         PhoneFrame(shot: shot, width: width, corner: canvas == .pad ? 18 : 44)
-            .shadow(color: .black.opacity(0.5), radius: 24, y: 16)
+            .shadow(color: .black.opacity(.medium), radius: 24, y: 16)
     }
 
     func fan(
@@ -644,7 +644,7 @@ private extension StorePage {
                         .foregroundStyle(StoreInk.title)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 4)
-                        .background(StoreInk.accent.opacity(0.2), in: .capsule)
+                        .background(StoreInk.accent.opacity(.soft), in: .capsule)
                 }
             }
             .offset(y: 8)
@@ -674,9 +674,9 @@ private extension StorePage {
                         Image(uiImage: part)
                             .resizable()
                             .aspectRatio(contentMode: .fit)
-                            .clipShape(.rect(cornerRadius: 20))
+                            .clipShape(.rect(cornerRadius: Radius.xl))
                             .frame(width: 300)
-                            .shadow(color: .black.opacity(0.18), radius: 16, y: 8)
+                            .shadow(color: .black.opacity(.soft), radius: 16, y: 8)
                     }
                 }
             }
@@ -795,7 +795,7 @@ private extension StoreBanner {
         width: CGFloat
     ) -> some View {
         PhoneFrame(shot: shot, width: width)
-            .shadow(color: .black.opacity(0.5), radius: 20, y: 14)
+            .shadow(color: .black.opacity(.medium), radius: 20, y: 14)
     }
 
     func rings(height: CGFloat) -> [StoreRings.Ring] {

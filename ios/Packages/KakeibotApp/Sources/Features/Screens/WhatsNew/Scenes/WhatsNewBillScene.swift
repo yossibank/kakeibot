@@ -77,7 +77,7 @@ private extension WhatsNewBillScene {
                 .background(Palette.faint, in: .capsule)
         }
         .padding(Spacing.m)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 
@@ -135,7 +135,7 @@ private extension WhatsNewBillScene {
             }
         }
         .padding(Spacing.m)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 

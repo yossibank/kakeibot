@@ -141,6 +141,6 @@ private extension RecordsRewardSheet {
     }
 
     var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(16))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.l))
     }
 }

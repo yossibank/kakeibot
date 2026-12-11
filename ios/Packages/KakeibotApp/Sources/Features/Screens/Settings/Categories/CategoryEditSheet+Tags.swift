@@ -73,7 +73,7 @@ extension CategoryEditSheet {
     func closeTag() {
         isTagFocused = nil
 
-        withAnimation(.snappy(duration: 0.2)) {
+        withAnimation(Motion.quick) {
             model.closeTag()
         }
     }
@@ -102,7 +102,7 @@ extension CategoryEditSheet {
         focus = nil
         model.setIgnoresKeyboard(true)
 
-        withAnimation(.snappy(duration: 0.25)) {
+        withAnimation(Motion.quick) {
             model.showTag(target)
         }
     }

@@ -43,14 +43,14 @@ struct EntryGuideCard: View {
             .background {
                 EntryReceiptShape(tooth: 12, hasTopEdge: true)
                     .fill(Palette.card)
-                    .shadow(color: Palette.shadow.opacity(0.5), radius: 30, y: 14)
+                    .shadow(color: Palette.shadow.opacity(.medium), radius: 30, y: 14)
             }
             .padding(.horizontal, Spacing.xxl)
             .scaleEffect(layout.scale)
         }
         .transition(.opacity)
         .onAppear {
-            withAnimation(.snappy(duration: 0.25)) {
+            withAnimation(Motion.quick) {
                 layout.scale = 1
             }
         }

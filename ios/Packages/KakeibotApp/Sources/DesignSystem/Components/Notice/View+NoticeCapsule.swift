@@ -30,7 +30,7 @@ private struct NoticeCapsule: ViewModifier {
 private extension NoticeCapsule {
     static var sheen: LinearGradient {
         LinearGradient(
-            colors: [.white.opacity(0.06), .white.opacity(0)],
+            colors: [.white.opacity(.faint), .white.opacity(0)],
             startPoint: .top,
             endPoint: .center
         )
@@ -38,7 +38,7 @@ private extension NoticeCapsule {
 
     var rim: LinearGradient {
         LinearGradient(
-            colors: [tone.color.opacity(0.8), tone.color.opacity(0.2)],
+            colors: [tone.color.opacity(.strong), tone.color.opacity(.soft)],
             startPoint: .top,
             endPoint: .bottom
         )

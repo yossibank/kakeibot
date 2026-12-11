@@ -164,9 +164,9 @@ private extension WhatsNewSheet {
             }
         }
         .padding(Spacing.l)
-        .background(Palette.lit.opacity(.subtle), in: .rect(cornerRadius: 20))
+        .background(Palette.lit.opacity(.subtle), in: .rect(cornerRadius: Radius.xl))
         .overlay {
-            RoundedRectangle(cornerRadius: 20)
+            RoundedRectangle(cornerRadius: Radius.xl)
                 .stroke(Palette.outline, lineWidth: 1)
         }
     }

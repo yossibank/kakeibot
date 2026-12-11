@@ -29,7 +29,7 @@ extension MainView {
                     model.state.presented.sheet.show(.templates)
                 },
                 onOpenOrderMenu: { frame in
-                    withAnimation(.snappy(duration: 0.25)) {
+                    withAnimation(Motion.quick) {
                         layout.orderMenuAnchor = frame
                     }
                 },

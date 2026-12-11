@@ -45,7 +45,7 @@ private extension WhatsNewLoanScene {
         .textFont(size: .caption, weight: .semibold)
         .padding(.horizontal, Spacing.m)
         .frame(height: 40)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 
@@ -71,7 +71,7 @@ private extension WhatsNewLoanScene {
         }
         .monospacedDigit()
         .padding(Spacing.m)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 
@@ -92,7 +92,7 @@ private extension WhatsNewLoanScene {
         .monospacedDigit()
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Spacing.m)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 }

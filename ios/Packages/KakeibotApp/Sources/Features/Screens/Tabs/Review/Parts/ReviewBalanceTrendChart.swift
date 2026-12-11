@@ -82,7 +82,7 @@ private extension ReviewBalanceTrendChart {
         .frame(maxWidth: .infinity)
         .background(
             Palette.lit.opacity(.subtle).opacity(isCurrent ? 1 : 0),
-            in: .rect(cornerRadius: 12)
+            in: .rect(cornerRadius: Radius.m)
         )
     }
 

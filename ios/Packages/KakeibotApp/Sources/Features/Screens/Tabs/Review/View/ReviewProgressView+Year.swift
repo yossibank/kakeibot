@@ -165,17 +165,17 @@ private extension ReviewProgressView {
 
             switch month.state {
             case .closed:
-                UnevenRoundedRectangle(topLeadingRadius: 4, topTrailingRadius: 4)
+                UnevenRoundedRectangle(topLeadingRadius: Radius.xs, topTrailingRadius: Radius.xs)
                     .fill(Palette.gold)
                     .frame(height: height)
 
             case .current:
-                UnevenRoundedRectangle(topLeadingRadius: 4, topTrailingRadius: 4)
+                UnevenRoundedRectangle(topLeadingRadius: Radius.xs, topTrailingRadius: Radius.xs)
                     .fill(Palette.accent.opacity(.medium))
                     .frame(height: height)
 
             case .upcoming:
-                UnevenRoundedRectangle(topLeadingRadius: 4, topTrailingRadius: 4)
+                UnevenRoundedRectangle(topLeadingRadius: Radius.xs, topTrailingRadius: Radius.xs)
                     .fill(Palette.lit.opacity(.faint))
                     .frame(height: 4)
             }

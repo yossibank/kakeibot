@@ -62,7 +62,7 @@ private extension AssetsView {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             Palette.lit.opacity(.faint),
-            in: .rect(cornerRadius: corner.radius(16))
+            in: .rect(cornerRadius: corner.radius(Radius.l))
         )
     }
 

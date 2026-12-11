@@ -53,7 +53,7 @@ private extension ReminderView {
                 .frame(width: 38, height: 38)
                 .background(
                     Palette.accent,
-                    in: .rect(cornerRadius: corner.radius(8))
+                    in: .rect(cornerRadius: corner.radius(Radius.s))
                 )
 
             VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -158,11 +158,11 @@ private extension ReminderView {
     ]
 
     var cardShape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(24))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.xxl))
     }
 
     var bubbleShape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(16))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.l))
     }
 
     var wallpaper: LinearGradient {

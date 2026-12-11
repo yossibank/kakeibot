@@ -56,7 +56,7 @@ private extension WhatsNewMonthStartScene {
         }
         .padding(.vertical, Spacing.m)
         .frame(maxWidth: .infinity)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 

@@ -92,7 +92,7 @@ private extension SideTabBar {
                     TabBarAddHint(shape: Capsule())
                 }
             }
-            .animation(.easeOut(duration: 0.3), value: isAddHinted)
+            .animation(Motion.hint, value: isAddHinted)
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -108,7 +108,7 @@ private extension SideTabBar {
         let rimOpacity: Double = isSelected ? 1 : 0
 
         return Button {
-            withAnimation(.snappy(duration: 0.25)) {
+            withAnimation(Motion.quick) {
                 selection = item.value
             }
         } label: {

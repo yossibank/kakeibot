@@ -138,7 +138,7 @@ private extension BillRow {
         .padding(Spacing.m)
         .background(
             Palette.lit.opacity(.faint),
-            in: .rect(cornerRadius: corner.radius(20))
+            in: .rect(cornerRadius: corner.radius(Radius.xl))
         )
         .contentShape(.rect)
     }

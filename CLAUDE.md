@@ -23,6 +23,12 @@ VoiceOver などのアクセシビリティの対応は入れない。`accessibi
 
 余白と間隔は、`Spacing` の名前（`xxs`=2〜`xxl`=24）で書く。0・1 と、目盛りに無い値だけを数字で書く。
 
+角の丸みは、`Radius` の名前（`xs`=4〜`xxl`=24）で書く。0〜2 と、目盛りに無い値だけを数字で書く。
+
+色の透明度は、`Emphasis` の名前で書く。View を薄くする `.opacity` と、0・1 は数字で書く。
+
+2 か所以上で同じ役目に使う動きは、`Motion` の名前で書く。
+
 ## 構成
 
 ファイルとフォルダの置き場所と名前は、[architecture-naming](docs/architecture-naming.md) に従う。共通の構成は、claude-config の `docs/app/ios-architecture.md` にある。

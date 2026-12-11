@@ -111,7 +111,7 @@ private extension AssetsAdjustmentSheet {
     }
 
     var actualField: some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(12))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.m))
 
         return HStack(spacing: Spacing.xs) {
             if model.output.isTyped {
@@ -144,7 +144,7 @@ private extension AssetsAdjustmentSheet {
     }
 
     var outcome: some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(16))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.l))
         let isReady = model.output.canSave
 
         return HStack(spacing: Spacing.m) {

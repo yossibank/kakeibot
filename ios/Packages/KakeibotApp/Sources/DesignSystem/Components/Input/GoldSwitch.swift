@@ -42,7 +42,7 @@ public struct GoldSwitch<Label: View>: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .animation(.snappy(duration: 0.25), value: isOn)
+        .animation(Motion.quick, value: isOn)
         .haptic(.impact(weight: .light), trigger: isOn)
     }
 }
@@ -150,7 +150,7 @@ private extension GoldSwitch {
 
     static var sheen: LinearGradient {
         LinearGradient(
-            colors: [.white.opacity(0.22), .white.opacity(0)],
+            colors: [.white.opacity(.soft), .white.opacity(0)],
             startPoint: .top,
             endPoint: .center
         )

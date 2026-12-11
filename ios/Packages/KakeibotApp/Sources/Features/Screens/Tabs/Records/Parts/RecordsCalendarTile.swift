@@ -31,7 +31,7 @@ struct RecordsCalendarTile: View {
         .frame(maxWidth: .infinity, minHeight: 66)
         .background {
             if heat > 0 {
-                RoundedRectangle(cornerRadius: corner.radius(12))
+                RoundedRectangle(cornerRadius: corner.radius(Radius.m))
                     .fill(Palette.accent.opacity(Self.heatFloor + Self.heatRange * heat))
                     .padding(Spacing.xxs)
             }

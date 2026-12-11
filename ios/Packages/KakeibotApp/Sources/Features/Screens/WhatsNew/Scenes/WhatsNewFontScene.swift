@@ -56,9 +56,9 @@ private extension WhatsNewFontScene {
                 .minimumScaleFactor(0.8)
         }
         .frame(width: 60, height: 52)
-        .background(Palette.field, in: .rect(cornerRadius: 12))
+        .background(Palette.field, in: .rect(cornerRadius: Radius.m))
         .overlay {
-            RoundedRectangle(cornerRadius: 12)
+            RoundedRectangle(cornerRadius: Radius.m)
                 .stroke(border, lineWidth: isChosen ? 1.5 : 1)
         }
     }

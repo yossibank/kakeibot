@@ -58,7 +58,7 @@ extension EntrySlip {
     static var shine: LinearGradient {
         LinearGradient(
             stops: [
-                .init(color: .white.opacity(0.3), location: 0),
+                .init(color: .white.opacity(.muted), location: 0),
                 .init(color: .clear, location: 0.3)
             ],
             startPoint: .top,

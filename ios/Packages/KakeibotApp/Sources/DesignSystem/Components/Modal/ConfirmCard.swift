@@ -151,7 +151,7 @@ public extension View {
                 )
             }
         }
-        .animation(.snappy(duration: 0.25), value: isPresented.wrappedValue)
+        .animation(Motion.quick, value: isPresented.wrappedValue)
         .haptic(feedback, trigger: isPresented.wrappedValue) { _, new in
             new
         }

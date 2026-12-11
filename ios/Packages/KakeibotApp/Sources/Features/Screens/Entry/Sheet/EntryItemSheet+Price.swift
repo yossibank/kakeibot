@@ -132,7 +132,7 @@ private extension EntryItemSheet {
     static let taxRates: [EntryItem.TaxRate?] = [nil, .reduced, .standard]
 
     var innerShape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(8))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.s))
     }
 
     static func taxTitle(of rate: EntryItem.TaxRate?) -> String {

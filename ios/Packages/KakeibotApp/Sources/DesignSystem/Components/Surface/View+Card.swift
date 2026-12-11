@@ -3,7 +3,7 @@ import SwiftUI
 
 public extension View {
     func card(
-        cornerRadius: CGFloat = 24,
+        cornerRadius: CGFloat = Radius.xxl,
         isDashed: Bool = false
     ) -> some View {
         modifier(CardBackground(cornerRadius: cornerRadius, isDashed: isDashed))

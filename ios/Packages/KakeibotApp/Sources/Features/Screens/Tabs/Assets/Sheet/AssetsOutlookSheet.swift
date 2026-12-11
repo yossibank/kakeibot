@@ -157,7 +157,7 @@ private extension AssetsOutlookSheet {
         .padding(.horizontal, Spacing.l)
         .background(
             Palette.faint,
-            in: .rect(cornerRadius: corner.radius(16))
+            in: .rect(cornerRadius: corner.radius(Radius.l))
         )
     }
 

@@ -19,7 +19,7 @@ private extension AssetsView {
 
 extension AssetsView {
     var outlookButton: some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(12))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.m))
 
         return Button {
             model.present(.outlook)

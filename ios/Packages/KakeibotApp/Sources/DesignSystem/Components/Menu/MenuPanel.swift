@@ -20,12 +20,12 @@ public struct MenuPanel<Content: View>: View {
             content
         }
         .frame(width: width)
-        .background(Palette.panel, in: .rect(cornerRadius: corner.radius(20)))
+        .background(Palette.panel, in: .rect(cornerRadius: corner.radius(Radius.xl)))
         .overlay {
-            RoundedRectangle(cornerRadius: corner.radius(20))
+            RoundedRectangle(cornerRadius: corner.radius(Radius.xl))
                 .stroke(Palette.accent.opacity(.medium), lineWidth: 0.8)
         }
-        .shadow(color: Palette.shadow.opacity(0.5), radius: 24, y: 12)
+        .shadow(color: Palette.shadow.opacity(.medium), radius: 24, y: 12)
     }
 }
 

@@ -172,9 +172,9 @@ private extension AssetsBalanceChart {
         }
         .padding(.horizontal, Spacing.m)
         .padding(.vertical, Spacing.s)
-        .background(Palette.cardTop, in: .rect(cornerRadius: 12))
+        .background(Palette.cardTop, in: .rect(cornerRadius: Radius.m))
         .overlay {
-            RoundedRectangle(cornerRadius: 12)
+            RoundedRectangle(cornerRadius: Radius.m)
                 .strokeBorder(Palette.hairline)
         }
         .shadow(color: Palette.softShadow, radius: 10, y: 4)

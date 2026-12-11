@@ -53,7 +53,7 @@ private extension WhatsNewDockScene {
             }
             .padding(.horizontal, Spacing.s)
             .frame(height: 26)
-            .background(Palette.card, in: .rect(cornerRadius: 4))
+            .background(Palette.card, in: .rect(cornerRadius: Radius.xs))
         }
         .padding(Spacing.s)
         .whatsNewPaper()
@@ -78,7 +78,7 @@ private extension WhatsNewDockScene {
                 .textFont(size: .caption, weight: .bold)
                 .foregroundStyle(.white)
                 .frame(width: 28, height: 34)
-                .goldBackground(in: RoundedRectangle(cornerRadius: 8))
+                .goldBackground(in: RoundedRectangle(cornerRadius: Radius.s))
                 .whatsNewTapped()
         }
     }
@@ -100,9 +100,9 @@ private extension WhatsNewDockScene {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Spacing.xs)
         .frame(height: 34)
-        .background(Palette.card, in: .rect(cornerRadius: 8))
+        .background(Palette.card, in: .rect(cornerRadius: Radius.s))
         .overlay {
-            RoundedRectangle(cornerRadius: 8)
+            RoundedRectangle(cornerRadius: Radius.s)
                 .stroke(Palette.hairline, lineWidth: 1)
         }
     }

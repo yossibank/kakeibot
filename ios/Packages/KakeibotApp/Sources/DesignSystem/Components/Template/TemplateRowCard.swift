@@ -54,7 +54,7 @@ public struct TemplateRowCard: View {
         .padding(.horizontal, fit.padding)
         .frame(maxWidth: fit.maxWidth)
         .frame(height: fit.height)
-        .card(cornerRadius: 20)
+        .card(cornerRadius: Radius.xl)
     }
 }
 

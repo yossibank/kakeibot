@@ -21,9 +21,9 @@ struct EntryCategoryFace: View {
         }
         .foregroundStyle(isLit ? Palette.accentStrong : Palette.subtext)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(fill, in: .rect(cornerRadius: corner.radius(12)))
+        .background(fill, in: .rect(cornerRadius: corner.radius(Radius.m)))
         .overlay {
-            RoundedRectangle(cornerRadius: corner.radius(12))
+            RoundedRectangle(cornerRadius: corner.radius(Radius.m))
                 .stroke(isLit ? Palette.outline : Color.clear, lineWidth: isLifted ? 1.2 : 1)
         }
         .contentShape(.rect)

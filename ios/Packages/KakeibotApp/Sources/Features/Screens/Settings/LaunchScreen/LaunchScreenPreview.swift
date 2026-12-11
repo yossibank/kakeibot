@@ -14,6 +14,6 @@ struct LaunchScreenPreview: View {
             onAdd: {}
         )
         .allowsHitTesting(false)
-        .animation(.snappy(duration: 0.25), value: selection)
+        .animation(Motion.quick, value: selection)
     }
 }

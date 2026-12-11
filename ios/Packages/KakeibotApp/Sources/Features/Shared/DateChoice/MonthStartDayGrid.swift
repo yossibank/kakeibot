@@ -45,7 +45,7 @@ private extension MonthStartDayGrid {
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
-        .animation(.snappy(duration: 0.2), value: isSelected)
+        .animation(Motion.quick, value: isSelected)
     }
 }
 

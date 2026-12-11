@@ -36,7 +36,7 @@ private extension ReviewClosingView {
         }
         .padding(Spacing.xl)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .card(cornerRadius: 24)
+        .card(cornerRadius: Radius.xxl)
     }
 
     func ticket(

@@ -27,7 +27,7 @@ public struct BandLinkButton: View {
             .foregroundStyle(Palette.accent)
             .padding(.horizontal, Spacing.l)
             .padding(.vertical, Spacing.m)
-            .background(Palette.lit.opacity(.faint), in: .rect(cornerRadius: 16))
+            .background(Palette.lit.opacity(.faint), in: .rect(cornerRadius: Radius.l))
             .contentShape(.rect)
         }
         .buttonStyle(.plain)

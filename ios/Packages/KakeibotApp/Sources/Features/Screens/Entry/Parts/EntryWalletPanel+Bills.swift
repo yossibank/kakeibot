@@ -5,7 +5,7 @@ import SwiftUI
 
 extension EntryWalletPanel {
     var billSection: some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(16))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.l))
         let ring = shown.isBillOpen ? Palette.accent : Palette.line
 
         return VStack(alignment: .leading, spacing: 0) {
@@ -92,7 +92,7 @@ private extension EntryWalletPanel {
         let titleColor = isSelected ? Palette.accentStrong : Palette.subtext
         let fill = isSelected ? Palette.lit.opacity(.subtle) : Color.clear
         let ring = isSelected ? Palette.accent : Palette.line
-        let shape = RoundedRectangle(cornerRadius: corner.radius(16))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.l))
 
         return Button {
             withAnimation(.snappy) {

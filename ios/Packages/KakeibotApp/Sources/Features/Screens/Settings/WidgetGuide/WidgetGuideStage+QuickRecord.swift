@@ -122,7 +122,7 @@ extension WidgetGuideStage {
             .font(.system(size: 24))
             .foregroundStyle(Palette.accent)
             .frame(width: Self.appSize, height: Self.appSize)
-            .background(Palette.card.opacity(0.8), in: .rect(cornerRadius: 16))
+            .background(Palette.card.opacity(0.8), in: .rect(cornerRadius: Radius.l))
     }
 }
 

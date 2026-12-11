@@ -41,7 +41,7 @@ public struct DonutChart<ID: Hashable>: View {
                             segment.color.opacity(.strong),
                             style: StrokeStyle(lineWidth: width, lineCap: .butt)
                         )
-                        .glow(glow.opacity(0.7), radius: 8)
+                        .glow(glow.opacity(.strong), radius: 8)
                         .rotationEffect(.degrees(-90))
                 }
             }

@@ -11,7 +11,7 @@ struct SettingsAmountButton: View {
     let action: () -> Void
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(16), style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.l), style: .continuous)
 
         Button(action: action) {
             HStack(spacing: Spacing.s) {

@@ -75,7 +75,7 @@ extension WalletEditSheet {
         }
         .padding(.horizontal, Spacing.l)
         .frame(height: 48)
-        .card(cornerRadius: 16)
+        .card(cornerRadius: Radius.l)
     }
 
     func openValuation() {

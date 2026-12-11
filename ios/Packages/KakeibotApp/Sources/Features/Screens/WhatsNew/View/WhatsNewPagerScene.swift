@@ -58,7 +58,7 @@ private extension WhatsNewPagerScene {
         }
         .monospacedDigit()
         .padding(Spacing.s)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 
@@ -83,7 +83,7 @@ private extension WhatsNewPagerScene {
         .padding(.horizontal, Spacing.xs)
         .frame(maxWidth: .infinity, alignment: .leading)
         .frame(height: 36)
-        .background(fill, in: .rect(cornerRadius: 8))
+        .background(fill, in: .rect(cornerRadius: Radius.s))
     }
 
     func billRow(isNext: Bool) -> some View {

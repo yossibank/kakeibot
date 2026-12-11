@@ -18,7 +18,7 @@ struct SettingsFormCard<Content: View>: View {
     }
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(20))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.xl))
 
         VStack(alignment: .leading, spacing: spacing) {
             content()

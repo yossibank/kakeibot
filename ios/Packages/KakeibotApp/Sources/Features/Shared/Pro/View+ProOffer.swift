@@ -71,7 +71,7 @@ private struct ProOfferLayer: ViewModifier {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
-            .animation(.snappy(duration: 0.25), value: feature)
+            .animation(Motion.quick, value: feature)
             .onChange(of: isPro) { _, isPro in
                 guard
                     isPro,

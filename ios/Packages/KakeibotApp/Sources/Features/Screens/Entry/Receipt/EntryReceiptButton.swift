@@ -30,7 +30,7 @@ struct EntryReceiptButton: View {
             .background {
                 paper
                     .fill(Palette.card)
-                    .shadow(color: Palette.shadow.opacity(0.5), radius: 3, y: 1)
+                    .shadow(color: Palette.shadow.opacity(.medium), radius: 3, y: 1)
             }
             .overlay {
                 paper

@@ -43,7 +43,7 @@ struct RecordsItemReceipt: View {
         .background {
             paper
                 .fill(Palette.paper)
-                .shadow(color: Palette.shadow.opacity(0.4), radius: 6, y: 2)
+                .shadow(color: Palette.shadow.opacity(.muted), radius: 6, y: 2)
         }
         .overlay {
             paper

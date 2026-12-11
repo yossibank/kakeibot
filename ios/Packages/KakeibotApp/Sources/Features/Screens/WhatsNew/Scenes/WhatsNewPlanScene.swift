@@ -37,12 +37,12 @@ private extension WhatsNewPlanScene {
             tab("資産", systemImage: "building.columns", isSelected: true)
         }
         .padding(Spacing.xs)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 
     var planButton: some View {
-        let shape = RoundedRectangle(cornerRadius: 8)
+        let shape = RoundedRectangle(cornerRadius: Radius.s)
 
         return VStack(alignment: .leading, spacing: Spacing.s) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
@@ -84,7 +84,7 @@ private extension WhatsNewPlanScene {
         }
         .monospacedDigit()
         .padding(Spacing.s)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.xs)
     }
 
@@ -106,6 +106,6 @@ private extension WhatsNewPlanScene {
         .foregroundStyle(color)
         .frame(maxWidth: .infinity)
         .frame(height: 40)
-        .background(fill, in: .rect(cornerRadius: 8))
+        .background(fill, in: .rect(cornerRadius: Radius.s))
     }
 }

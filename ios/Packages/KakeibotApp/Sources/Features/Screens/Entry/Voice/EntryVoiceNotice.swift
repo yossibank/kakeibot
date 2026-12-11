@@ -48,7 +48,7 @@ struct EntryVoiceNotice: View {
             shape
                 .stroke(tint.opacity(.medium), lineWidth: 1)
         }
-        .shadow(color: Palette.shadow.opacity(0.4), radius: 12, y: 6)
+        .shadow(color: Palette.shadow.opacity(.muted), radius: 12, y: 6)
         .contentShape(shape)
         .onTapGesture(perform: onClose)
     }
@@ -60,6 +60,6 @@ private extension EntryVoiceNotice {
     }
 
     var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(16))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.l))
     }
 }

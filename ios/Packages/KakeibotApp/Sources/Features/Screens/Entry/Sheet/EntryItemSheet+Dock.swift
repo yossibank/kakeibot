@@ -268,7 +268,7 @@ private extension EntryItemSheet {
     }
 
     var trackShape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(16))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.l))
     }
 
     var keypadHeight: CGFloat {

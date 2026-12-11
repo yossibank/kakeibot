@@ -82,7 +82,7 @@ extension ThemeListView {
         model.press(nil)
         layout.menuFrame = frame
 
-        withAnimation(.snappy(duration: 0.25)) {
+        withAnimation(Motion.quick) {
             model.present(.menu(choice))
         }
     }
@@ -94,7 +94,7 @@ private extension ThemeListView {
     static let menuGap: CGFloat = 12
 
     func closeMenu() {
-        withAnimation(.snappy(duration: 0.2)) {
+        withAnimation(Motion.quick) {
             model.close(model.state.menu.map { .menu($0) })
         }
     }

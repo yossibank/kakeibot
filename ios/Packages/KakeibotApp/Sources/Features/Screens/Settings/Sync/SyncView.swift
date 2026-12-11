@@ -41,9 +41,9 @@ public struct SyncView: View {
             .overlay {
                 cardOverlay
             }
-            .animation(.snappy(duration: 0.25), value: model.output.choice)
-            .animation(.snappy(duration: 0.25), value: model.output.invitation)
-            .animation(.snappy(duration: 0.25), value: model.output.opened)
+            .animation(Motion.quick, value: model.output.choice)
+            .animation(Motion.quick, value: model.output.invitation)
+            .animation(Motion.quick, value: model.output.opened)
             .proOffer(presented?.offer?.feature) {
                 close(presented)
             } onUnlock: {

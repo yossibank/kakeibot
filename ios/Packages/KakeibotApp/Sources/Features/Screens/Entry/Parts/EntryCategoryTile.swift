@@ -20,8 +20,8 @@ struct EntryCategoryTile: View {
         )
         .glow(isSelected ? Palette.glow.opacity(.muted) : Color.clear, radius: 8)
         .scaleEffect(layout.scale)
-        .animation(.snappy(duration: 0.2), value: layout.scale)
-        .animation(.snappy(duration: 0.25), value: isSelected)
+        .animation(Motion.quick, value: layout.scale)
+        .animation(Motion.quick, value: isSelected)
         .onGeometryChange(for: CGRect.self) { proxy in
             proxy.frame(in: .named(EntrySheet.coordinateSpace))
         } action: { rect in

@@ -94,9 +94,9 @@ private extension SyncChoiceCard {
         }
         .padding(Spacing.m)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Palette.faint, in: .rect(cornerRadius: corner.radius(16)))
+        .background(Palette.faint, in: .rect(cornerRadius: corner.radius(Radius.l)))
         .overlay {
-            RoundedRectangle(cornerRadius: corner.radius(16))
+            RoundedRectangle(cornerRadius: corner.radius(Radius.l))
                 .stroke(rim, lineWidth: 1)
         }
         .overlay(alignment: .top) {

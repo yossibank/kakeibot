@@ -14,9 +14,9 @@ struct FeatureArt: View {
         }
         .padding(.vertical, Spacing.m)
         .padding(.horizontal, Spacing.s)
-        .background(Palette.faint, in: .rect(cornerRadius: corner.radius(16)))
+        .background(Palette.faint, in: .rect(cornerRadius: corner.radius(Radius.l)))
         .overlay {
-            RoundedRectangle(cornerRadius: corner.radius(16))
+            RoundedRectangle(cornerRadius: corner.radius(Radius.l))
                 .stroke(Palette.hairline, lineWidth: 1)
         }
     }
@@ -122,7 +122,7 @@ private extension FeatureArt {
             }
             .padding(Spacing.m)
             .frame(width: 168)
-            .card(cornerRadius: 12)
+            .card(cornerRadius: Radius.m)
 
             member("家族", systemImage: "person.fill")
         }
@@ -153,7 +153,7 @@ private extension FeatureArt {
                 .foregroundStyle(Palette.accent)
                 .frame(width: Self.themeWidth, height: 132)
                 .overlay {
-                    RoundedRectangle(cornerRadius: 12)
+                    RoundedRectangle(cornerRadius: Radius.m)
                         .stroke(Palette.accent, style: StrokeStyle(lineWidth: 1.2, dash: [4, 3]))
                 }
 
@@ -183,7 +183,7 @@ private extension FeatureArt {
                 }
                 .padding(.horizontal, Spacing.m)
                 .padding(.vertical, Spacing.xs)
-                .background(Palette.card, in: .rect(cornerRadius: 8))
+                .background(Palette.card, in: .rect(cornerRadius: Radius.s))
             }
         }
     }

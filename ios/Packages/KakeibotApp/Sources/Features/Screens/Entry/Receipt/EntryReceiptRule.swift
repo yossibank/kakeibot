@@ -9,7 +9,7 @@ struct EntryReceiptRule: View {
         case .dashed:
             EntryRuleShape()
                 .stroke(
-                    Palette.subtext.opacity(0.6),
+                    Palette.subtext.opacity(.medium),
                     style: StrokeStyle(lineWidth: 1, dash: [4, 3])
                 )
                 .frame(height: 1)
@@ -17,11 +17,11 @@ struct EntryReceiptRule: View {
         case .double:
             VStack(spacing: Spacing.xxs) {
                 Rectangle()
-                    .fill(Palette.text.opacity(0.6))
+                    .fill(Palette.text.opacity(.medium))
                     .frame(height: 1)
 
                 Rectangle()
-                    .fill(Palette.text.opacity(0.6))
+                    .fill(Palette.text.opacity(.medium))
                     .frame(height: 1)
             }
         }

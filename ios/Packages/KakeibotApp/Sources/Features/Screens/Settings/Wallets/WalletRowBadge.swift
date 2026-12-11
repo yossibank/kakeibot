@@ -16,7 +16,7 @@ struct WalletRowBadge: View {
             .foregroundStyle(Palette.accent)
             .frame(width: 48, height: 48)
             .overlay {
-                RoundedRectangle(cornerRadius: corner.radius(12), style: .continuous)
+                RoundedRectangle(cornerRadius: corner.radius(Radius.m), style: .continuous)
                     .strokeBorder(color, lineWidth: strokeWidth)
             }
     }

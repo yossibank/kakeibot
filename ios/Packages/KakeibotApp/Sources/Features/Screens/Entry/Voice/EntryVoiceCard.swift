@@ -23,9 +23,9 @@ struct EntryVoiceCard: View {
         }
         .padding(Spacing.l)
         .frame(maxWidth: .infinity, minHeight: Self.minHeight, alignment: .top)
-        .background(Palette.card, in: .rect(cornerRadius: corner.radius(20)))
+        .background(Palette.card, in: .rect(cornerRadius: corner.radius(Radius.xl)))
         .overlay {
-            RoundedRectangle(cornerRadius: corner.radius(20))
+            RoundedRectangle(cornerRadius: corner.radius(Radius.xl))
                 .stroke(Palette.outline, lineWidth: 1)
         }
     }
@@ -233,7 +233,7 @@ private extension EntryVoiceCard {
     }
 
     var slotShape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(16))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.l))
     }
 }
 

@@ -25,7 +25,7 @@ struct EntryReceiptReadingCard: View {
             .background {
                 EntryReceiptShape(tooth: 12, hasTopEdge: true)
                     .fill(Palette.card)
-                    .shadow(color: Palette.shadow.opacity(0.5), radius: 30, y: 14)
+                    .shadow(color: Palette.shadow.opacity(.medium), radius: 30, y: 14)
             }
         }
         .transition(.opacity)

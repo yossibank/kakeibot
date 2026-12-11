@@ -86,7 +86,7 @@ private extension RecordsStampSheet {
             IconBadge(icon, size: 52)
                 .padding(Spacing.xs)
                 .overlay {
-                    RoundedRectangle(cornerRadius: corner.radius(20))
+                    RoundedRectangle(cornerRadius: corner.radius(Radius.xl))
                         .stroke(ring, lineWidth: 1.5)
                 }
                 .frame(maxWidth: .infinity)

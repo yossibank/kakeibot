@@ -119,7 +119,7 @@ private extension TagLine {
             if let item {
                 face(.tag(item), at: index, tilt: 0)
                     .scaleEffect(1.12, anchor: .top)
-                    .shadow(color: Palette.shadow.opacity(0.5), radius: 10, y: 6)
+                    .shadow(color: Palette.shadow.opacity(.medium), radius: 10, y: 6)
                     .padding(.top, Self.inset)
                     .frame(width: frame.width, height: frame.height, alignment: .top)
                     .position(x: lift.start + lift.translation, y: frame.midY)
@@ -209,7 +209,7 @@ private extension TagLine {
         if lift == nil {
             let start = frames[id]?.midX ?? 0
 
-            withAnimation(.snappy(duration: 0.2)) {
+            withAnimation(Motion.quick) {
                 lift = Lift(id: id, start: start, origin: x, translation: 0)
             }
 

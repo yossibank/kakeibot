@@ -125,6 +125,6 @@ private extension SettingsRowList {
     }
 
     var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(20))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.xl))
     }
 }

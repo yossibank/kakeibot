@@ -45,7 +45,7 @@ public struct NoticeBanner: View {
         .padding(.trailing, Spacing.s)
         .frame(minHeight: 54)
         .noticeCapsule(tone)
-        .shadow(color: Palette.shadow.opacity(0.5), radius: 20, y: 10)
+        .shadow(color: Palette.shadow.opacity(.medium), radius: 20, y: 10)
     }
 }
 

@@ -1,3 +1,4 @@
+import DesignSystem
 import Observation
 import SwiftUI
 
@@ -126,7 +127,7 @@ extension SettingsDrag {
         onScroll: @escaping (CGPoint) -> Void
     ) -> CGPoint? {
         if lift == nil {
-            withAnimation(.snappy(duration: 0.2)) {
+            withAnimation(Motion.quick) {
                 lift = Lift(id: id, location: start)
             }
 
@@ -188,7 +189,7 @@ extension SettingsDrag {
         to location: CGPoint
     ) {
         if hiddenLift == nil {
-            withAnimation(.snappy(duration: 0.2)) {
+            withAnimation(Motion.quick) {
                 hiddenLift = HiddenLift(
                     id: id,
                     start: location,

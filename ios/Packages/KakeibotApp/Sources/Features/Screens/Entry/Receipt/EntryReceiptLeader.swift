@@ -6,7 +6,7 @@ struct EntryReceiptLeader: View {
         ViewThatFits(in: .horizontal) {
             EntryRuleShape()
                 .stroke(
-                    Palette.hint.opacity(0.8),
+                    Palette.hint.opacity(.strong),
                     style: StrokeStyle(lineWidth: 1.2, lineCap: .round, dash: [0.1, 4])
                 )
                 .frame(minWidth: Self.minWidth, maxWidth: .infinity)

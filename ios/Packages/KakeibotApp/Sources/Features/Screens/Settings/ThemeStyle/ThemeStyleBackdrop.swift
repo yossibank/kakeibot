@@ -8,7 +8,7 @@ struct ThemeStyleBackdrop: View {
     let backdrop: ThemeBackdrop
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(12))
+        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.m))
 
         Backdrop()
             .overlay {
@@ -42,7 +42,7 @@ private extension ThemeStyleBackdrop {
         }
         .padding(Spacing.m)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .card(cornerRadius: 12)
+        .card(cornerRadius: Radius.m)
         .padding(.horizontal, Spacing.m)
     }
 }

@@ -44,7 +44,7 @@ private extension WhatsNewWidgetScene {
             }
         }
         .padding(Spacing.s)
-        .card(cornerRadius: 16)
+        .card(cornerRadius: Radius.l)
         .padding(.horizontal, Spacing.xxs)
     }
 
@@ -67,7 +67,7 @@ private extension WhatsNewWidgetScene {
                 .whatsNewTapped()
         }
         .padding(Spacing.m)
-        .card(cornerRadius: 16)
+        .card(cornerRadius: Radius.l)
     }
 
     func tile(_ tile: WidgetGuideStage.Tile) -> some View {

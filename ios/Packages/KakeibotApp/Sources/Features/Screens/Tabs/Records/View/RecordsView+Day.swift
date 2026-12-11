@@ -152,13 +152,13 @@ extension RecordsView {
     func openMarkMenu(on date: LocalDate, anchor: CGRect) {
         layout.markAnchor = anchor
 
-        withAnimation(.snappy(duration: 0.25)) {
+        withAnimation(Motion.quick) {
             model.present(.markMenu(date))
         }
     }
 
     func closeMarkMenu() {
-        withAnimation(.snappy(duration: 0.2)) {
+        withAnimation(Motion.quick) {
             model.closeMarkMenu()
         }
     }
