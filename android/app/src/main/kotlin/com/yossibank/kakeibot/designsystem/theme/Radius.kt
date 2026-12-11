@@ -9,4 +9,5 @@ object Radius {
     val l = 16.dp
     val xl = 20.dp
     val xxl = 24.dp
+    val xxxl = 28.dp
 }

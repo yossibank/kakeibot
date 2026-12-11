@@ -60,7 +60,7 @@ public struct ThemeStyleLookView: View {
 
 private extension ThemeStyleLookView {
     var preview: some View {
-        let shape = RoundedRectangle(cornerRadius: model.output.style.corner.radius(28))
+        let shape = RoundedRectangle(cornerRadius: model.output.style.corner.radius(Radius.xxxl))
 
         return VStack(spacing: Spacing.s) {
             dayCard
