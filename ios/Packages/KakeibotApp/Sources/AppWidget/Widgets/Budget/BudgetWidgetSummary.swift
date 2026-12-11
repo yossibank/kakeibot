@@ -27,7 +27,7 @@ extension BudgetWidgetSummary {
         let weekExpense = overview.expense(in: week)
 
         let next = overview.nextRecurringExpense.map { item in
-            let title = overview.list?.title(of: item.recurring) ?? "固定費"
+            let title = overview.list?.title(of: item.recurring) ?? Recurring.defaultTitle
 
             return NextRecurring(
                 title: title,

@@ -85,7 +85,7 @@ object NotificationPlan {
     ): List<PlannedNotification> {
         val daysBefore = of.remindDaysBefore ?: return emptyList()
         val category = of.categoryId?.let { names[it] }
-        val name = of.title(categoryName = category) ?: "固定費"
+        val name = of.title(categoryName = category) ?: Recurring.defaultTitle
         val start = today.adding(days = daysBefore)
         val span = recurringDays - 1
         val end = start.adding(days = span)

@@ -28,6 +28,7 @@ public final class HomeModel: ScreenModel {
 
 public extension HomeModel {
     static let recentLimit = 5
+    static let loadFailedMessage = "記録を読めませんでした"
 
     func run() async {
         await loadTemplateOrder()
@@ -168,12 +169,6 @@ public extension HomeModel {
         state.presented.customized = nil
         state.presented.glow.show(customized)
     }
-}
-
-extension HomeModel {
-    public static let loadFailedMessage = "記録を読めませんでした"
-
-    static let recurringTitle = "固定費"
 }
 
 private extension HomeModel {

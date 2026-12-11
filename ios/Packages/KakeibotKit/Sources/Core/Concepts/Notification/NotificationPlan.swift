@@ -95,7 +95,7 @@ public enum NotificationPlan {
         }
 
         let category = recurring.categoryId.flatMap { names[$0] }
-        let name = recurring.title(categoryName: category) ?? "固定費"
+        let name = recurring.title(categoryName: category) ?? Recurring.defaultTitle
         let start = today.adding(days: daysBefore)
         let span = recurringDays - 1
         let end = start.adding(days: span)

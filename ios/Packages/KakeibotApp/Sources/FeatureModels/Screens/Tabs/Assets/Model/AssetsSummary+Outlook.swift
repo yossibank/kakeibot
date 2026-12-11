@@ -139,7 +139,7 @@ private extension AssetsSummary.Input {
                 return OutlookDraft(
                     source: .recurring(item.recurring.id, item.date),
                     date: item.date,
-                    title: list.title(of: item.recurring) ?? "固定費",
+                    title: list.title(of: item.recurring) ?? Recurring.defaultTitle,
                     wallet: list.place(of: item.recurring),
                     change: change
                 )
