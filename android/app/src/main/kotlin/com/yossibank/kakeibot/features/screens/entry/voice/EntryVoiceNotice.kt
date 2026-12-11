@@ -47,7 +47,7 @@ fun EntryVoiceNotice(
         modifier = modifier,
         detail = notice.message,
         hint = notice.hint,
-        tint = if (notice.canUndo) Palette.accent else Palette.amber,
+        tint = if (notice.canUndo) Palette.accent else Palette.caution,
         onTap = onClose,
         onUndo = onUndo.takeIf { notice.canUndo },
     )

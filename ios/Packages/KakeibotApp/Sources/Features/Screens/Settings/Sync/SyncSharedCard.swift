@@ -51,7 +51,7 @@ struct SyncSharedCard: View {
 
                 VStack(spacing: Spacing.m) {
                     CardButton("ほかの人も誘う", style: .filled, action: onInvite)
-                    CardButton("共有を終える", style: .outlined(Palette.rose), action: onStop)
+                    CardButton("共有を終える", style: .outlined(Palette.negative), action: onStop)
                     CardButton("閉じる", style: .outlined(Palette.subtext), action: onClose)
                 }
             }
@@ -75,7 +75,7 @@ private extension SyncSharedCard {
         } else if isFailed {
             Text("参加している人を読めませんでした")
                 .textFont(.footnote)
-                .foregroundStyle(Palette.rose)
+                .foregroundStyle(Palette.negative)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.vertical, Spacing.m)
         } else {

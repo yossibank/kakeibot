@@ -263,12 +263,12 @@ private extension AssetsBalanceChart {
                     path.move(to: CGPoint(x: 0, y: zero))
                     path.addLine(to: CGPoint(x: size.width, y: zero))
                 }
-                .stroke(Palette.rose.opacity(.medium), lineWidth: 1)
+                .stroke(Palette.negative.opacity(.medium), lineWidth: 1)
 
                 Text("0")
                     .textFont(.caption2)
                     .monospacedDigit()
-                    .foregroundStyle(Palette.rose)
+                    .foregroundStyle(Palette.negative)
                     .position(x: 8, y: zero - 8)
             }
         }

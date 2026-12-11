@@ -104,7 +104,7 @@ private extension WhatsNewSheet {
 
                 if model.output.isNew(release.version) {
                     Circle()
-                        .fill(isSelected ? Palette.backgroundTop : Palette.rose)
+                        .fill(isSelected ? Palette.backgroundTop : Palette.negative)
                         .frame(width: 8, height: 8)
                 }
             }

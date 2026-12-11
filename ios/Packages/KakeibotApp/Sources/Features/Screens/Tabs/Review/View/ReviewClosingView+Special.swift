@@ -16,7 +16,7 @@ extension ReviewClosingView {
                 .fill(Self.specialGlow)
                 .overlay {
                     RoundedRectangle(cornerRadius: ReviewReportRadius.panel)
-                        .strokeBorder(Palette.amber.opacity(.muted))
+                        .strokeBorder(Palette.caution.opacity(.muted))
                 }
         }
     }
@@ -37,7 +37,7 @@ private extension ReviewClosingView {
                 Text("特別な支出")
                     .textFont(.caption2, weight: .bold)
                     .tracking(1.5)
-                    .foregroundStyle(Palette.amber)
+                    .foregroundStyle(Palette.caution)
 
                 Text(special.name)
                     .displayFont(style: .subheadline, weight: .bold)
@@ -50,13 +50,13 @@ private extension ReviewClosingView {
 
             Text(date)
                 .textFont(.caption2, weight: .bold)
-                .foregroundStyle(Palette.amber)
+                .foregroundStyle(Palette.caution)
                 .monospacedDigit()
                 .padding(.horizontal, Spacing.s)
                 .padding(.vertical, Spacing.xxs)
                 .overlay {
                     Capsule()
-                        .strokeBorder(Palette.amber.opacity(.medium))
+                        .strokeBorder(Palette.caution.opacity(.medium))
                 }
                 .fixedSize()
         }
@@ -82,13 +82,13 @@ private extension ReviewClosingView {
                 Text("円")
                     .displayFont(.small, weight: .bold)
             }
-            .foregroundStyle(Palette.amber)
+            .foregroundStyle(Palette.caution)
             .fixedSize()
         }
         .padding(.top, Spacing.m)
         .overlay(alignment: .top) {
             Rectangle()
-                .fill(Palette.amber.opacity(.soft))
+                .fill(Palette.caution.opacity(.soft))
                 .frame(height: 1)
         }
     }
@@ -97,7 +97,7 @@ private extension ReviewClosingView {
 private extension ReviewClosingView {
     static var specialFill: LinearGradient {
         LinearGradient(
-            colors: [Palette.amber.opacity(.medium), Palette.amber],
+            colors: [Palette.caution.opacity(.medium), Palette.caution],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
         )
@@ -105,7 +105,7 @@ private extension ReviewClosingView {
 
     static var specialGlow: LinearGradient {
         LinearGradient(
-            colors: [Palette.amber.opacity(.subtle), Palette.amber.opacity(.faint)],
+            colors: [Palette.caution.opacity(.subtle), Palette.caution.opacity(.faint)],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
         )

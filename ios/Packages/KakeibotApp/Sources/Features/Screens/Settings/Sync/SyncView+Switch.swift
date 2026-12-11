@@ -62,7 +62,7 @@ extension SyncView {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .textFont(.footnote)
-        .foregroundStyle(Palette.rose)
+        .foregroundStyle(Palette.negative)
         .padding(.vertical, Spacing.m)
     }
 

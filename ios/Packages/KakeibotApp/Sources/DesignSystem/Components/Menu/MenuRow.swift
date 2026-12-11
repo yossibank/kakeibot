@@ -63,12 +63,12 @@ public struct MenuRow: View {
 
 private extension MenuRow {
     var iconColor: Color {
-        isDestructive ? Palette.rose : Palette.accent
+        isDestructive ? Palette.negative : Palette.accent
     }
 
     var titleColor: Color {
         switch (isDestructive, isSelected) {
-        case (true, _): Palette.rose
+        case (true, _): Palette.negative
         case (false, true): Palette.accentStrong
         case (false, false): Palette.text
         }

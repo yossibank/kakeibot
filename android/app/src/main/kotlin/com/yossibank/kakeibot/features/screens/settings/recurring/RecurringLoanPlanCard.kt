@@ -138,7 +138,7 @@ private fun Note(
         Text(
             text = note,
             modifier = Modifier.weight(1f),
-            color = if (model.output.balanceGap == null) Palette.subtext else Palette.amber,
+            color = if (model.output.balanceGap == null) Palette.subtext else Palette.caution,
             style = textFont(style = FontTextStyle.caption),
         )
 

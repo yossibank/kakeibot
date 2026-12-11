@@ -143,12 +143,12 @@ private fun DeleteAllButton(onDeleteAll: () -> Unit) {
             painter = painterResource(R.drawable.ic_trash),
             contentDescription = null,
             modifier = Modifier.size(14.dp),
-            tint = Palette.rose,
+            tint = Palette.negative,
         )
 
         Text(
             text = "まとめて削除",
-            color = Palette.rose,
+            color = Palette.negative,
             style = textFont(style = FontTextStyle.caption),
         )
     }

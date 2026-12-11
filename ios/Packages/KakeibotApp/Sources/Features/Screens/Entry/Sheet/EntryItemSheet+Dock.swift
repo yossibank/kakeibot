@@ -67,7 +67,7 @@ extension EntryItemSheet {
             } else {
                 Text(draft.trimmedName)
                     .textFont(.subheadline, weight: .bold)
-                    .foregroundStyle(draft.isDiscount ? Palette.rose : Palette.text)
+                    .foregroundStyle(draft.isDiscount ? Palette.negative : Palette.text)
                     .lineLimit(1)
             }
         }
@@ -83,7 +83,7 @@ extension EntryItemSheet {
                     AmountText(
                         draft.unit.amount,
                         font: .style(.subheadline, weight: .bold),
-                        color: draft.isDiscount ? Palette.rose : Palette.text
+                        color: draft.isDiscount ? Palette.negative : Palette.text
                     )
                     .contentTransition(.numericText())
 

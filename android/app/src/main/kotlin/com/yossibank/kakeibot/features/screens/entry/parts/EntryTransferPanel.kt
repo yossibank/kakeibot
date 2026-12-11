@@ -298,7 +298,7 @@ private fun CardBalances(
         horizontalAlignment = Alignment.End,
         verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {
-        val color = if (isOver) Palette.rose else Palette.subtext
+        val color = if (isOver) Palette.negative else Palette.subtext
 
         current?.let { BalanceText(line = it, color = color) }
 

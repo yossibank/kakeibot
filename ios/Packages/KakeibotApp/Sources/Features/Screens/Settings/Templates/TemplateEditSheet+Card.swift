@@ -174,7 +174,7 @@ private extension TemplateEditSheet {
     var nameLine: Color {
         if model.state.notices.error.message != nil,
            model.state.fields.name.isEmpty {
-            Palette.rose
+            Palette.negative
         } else if focus == .name {
             Palette.accent
         } else {

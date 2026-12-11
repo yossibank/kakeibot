@@ -31,7 +31,7 @@ struct RecordsItemReceipt: View {
             }
 
             if adjustment != 0 {
-                summaryLine("差額", amount: adjustment, color: Palette.amber)
+                summaryLine("差額", amount: adjustment, color: Palette.caution)
             }
 
             EntryReceiptRule(style: .double)

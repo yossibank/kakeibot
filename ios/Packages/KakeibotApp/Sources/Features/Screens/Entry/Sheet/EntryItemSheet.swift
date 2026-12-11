@@ -276,7 +276,7 @@ private extension EntryItemSheet {
                 .contentTransition(.numericText())
                 .foregroundStyle(Palette.paper)
                 .frame(minWidth: Self.countSize, minHeight: Self.countSize)
-                .background(Palette.rose, in: .capsule)
+                .background(Palette.negative, in: .capsule)
                 .offset(x: 4, y: -4)
                 .allowsHitTesting(false)
         }

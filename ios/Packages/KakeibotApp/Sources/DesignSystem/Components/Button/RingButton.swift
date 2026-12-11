@@ -70,7 +70,7 @@ private extension RingButton {
         case (false, _): Palette.hint
         case (true, .plain): Palette.subtext
         case (true, .prominent): Palette.accentStrong
-        case (true, .destructive): Palette.rose
+        case (true, .destructive): Palette.negative
         }
     }
 
@@ -79,7 +79,7 @@ private extension RingButton {
         case (false, _): Palette.line
         case (true, .plain): Palette.accent.opacity(.muted)
         case (true, .prominent): Palette.accent
-        case (true, .destructive): Palette.rose.opacity(.medium)
+        case (true, .destructive): Palette.negative.opacity(.medium)
         }
     }
 

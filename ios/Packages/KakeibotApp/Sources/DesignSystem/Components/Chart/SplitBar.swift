@@ -52,7 +52,7 @@ private extension SplitBar {
 }
 
 #Preview {
-    SplitBar(0.7, leading: Palette.accent, trailing: Palette.rose)
+    SplitBar(0.7, leading: Palette.accent, trailing: Palette.negative)
         .padding()
         .background(Palette.background)
 }

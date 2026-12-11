@@ -103,7 +103,7 @@ private fun ItemButton(
     onOpen: () -> Unit,
 ) {
     val adjustment = model.output.itemAdjustment
-    val tint = if (adjustment == 0L) Palette.accent else Palette.amber
+    val tint = if (adjustment == 0L) Palette.accent else Palette.caution
     val fill = tint.opacity(Emphasis.subtle)
 
     val style = textFont(
@@ -136,7 +136,7 @@ private fun ItemButton(
         if (adjustment != 0L) {
             Text(
                 text = "差額 ${AmountText.text(adjustment.toInt())}",
-                color = Palette.amber,
+                color = Palette.caution,
                 style = style,
             )
         }

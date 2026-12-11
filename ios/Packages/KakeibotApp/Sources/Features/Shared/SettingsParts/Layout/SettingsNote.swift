@@ -41,7 +41,7 @@ private extension SettingsNote {
     var color: Color {
         switch kind {
         case .info: Palette.subtext
-        case .caution: Palette.rose
+        case .caution: Palette.negative
         }
     }
 }

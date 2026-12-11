@@ -206,7 +206,7 @@ private extension SyncView {
                 pill(
                     "抜ける",
                     systemImage: nil,
-                    color: Palette.rose,
+                    color: Palette.negative,
                     isFilled: false,
                     isWorking: model.state.task.isRunning(.sharing(item.wallet.id))
                 )

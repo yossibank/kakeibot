@@ -89,8 +89,8 @@ fun RecurringHideTarget(
     lift: RecurringLift,
     modifier: Modifier = Modifier,
 ) {
-    val fill = if (lift.isOverHide) Palette.amber else Palette.amber.opacity(Emphasis.soft)
-    val text = if (lift.isOverHide) Palette.backgroundTop else Palette.amber
+    val fill = if (lift.isOverHide) Palette.caution else Palette.caution.opacity(Emphasis.soft)
+    val text = if (lift.isOverHide) Palette.backgroundTop else Palette.caution
 
     Row(
         modifier = modifier

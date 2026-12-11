@@ -25,7 +25,7 @@ extension WalletEditSheet {
     }
 
     var signColor: Color {
-        model.state.isNegative ? Palette.rose : Palette.accentStrong
+        model.state.isNegative ? Palette.negative : Palette.accentStrong
     }
 
     var amountStroke: Color {
@@ -132,7 +132,7 @@ extension WalletEditSheet {
 
     func signButton(isNegative: Bool) -> some View {
         let isSelected = model.state.isNegative == isNegative
-        let tint = isNegative ? Palette.rose : Palette.accent
+        let tint = isNegative ? Palette.negative : Palette.accent
         let color = isSelected ? tint : Palette.subtext
         let strength = colorScheme == .light ? 0.5 : 1
         let fill = isSelected ? tint.opacity(.subtle).opacity(strength) : Color.clear

@@ -187,7 +187,7 @@ private extension AssetsView {
 
         return OutlookNote(
             text: "\(day) に \(Yen.text(abs(lowest.balance))) 足りなくなります",
-            color: Palette.rose
+            color: Palette.negative
         )
     }
 }

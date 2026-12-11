@@ -70,12 +70,12 @@ object Palette {
         @ReadOnlyComposable
         get() = themed { hint }
 
-    val rose: Color
+    val negative: Color
         @Composable
         @ReadOnlyComposable
         get() = semantic(ThemePalette.Semantic.rose)
 
-    val amber: Color
+    val caution: Color
         @Composable
         @ReadOnlyComposable
         get() = semantic(ThemePalette.Semantic.amber)
@@ -149,7 +149,7 @@ object Palette {
     fun signed(
         amount: Long,
         otherwise: Color = accentStrong,
-    ): Color = if (amount < 0) rose else otherwise
+    ): Color = if (amount < 0) negative else otherwise
 
     fun background(of: ThemePalette): Brush = Brush.verticalGradient(
         colors = listOf(

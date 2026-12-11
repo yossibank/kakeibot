@@ -122,7 +122,7 @@ private fun UnsavedHideDialog(
                 TextButton(onClick = onDiscard) {
                     Text(
                         text = "捨てて$verb",
-                        color = Palette.rose,
+                        color = Palette.negative,
                     )
                 }
 

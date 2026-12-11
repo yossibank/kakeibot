@@ -9,6 +9,6 @@ import com.yossibank.kakeibot.featuremodels.screens.tabs.review.parts.ReviewText
 @Composable
 fun ReviewText.balanceColor(amount: Long): Color = when {
     amount > 0 -> Palette.accent
-    amount < 0 -> Palette.rose
+    amount < 0 -> Palette.negative
     else -> Palette.accentStrong
 }

@@ -18,7 +18,7 @@ struct EntryReceiptButton: View {
                     Text("あと\(freeLeft)回")
                         .textFont(.caption2)
                         .monospacedDigit()
-                        .foregroundStyle(freeLeft == 0 ? Palette.amber : Palette.subtext)
+                        .foregroundStyle(freeLeft == 0 ? Palette.caution : Palette.subtext)
                 }
             }
             .textFont(.caption, weight: .semibold)

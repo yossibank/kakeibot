@@ -169,7 +169,7 @@ private extension ReminderView {
         LinearGradient(
             colors: [
                 Palette.lit.opacity(.muted),
-                Palette.rose.opacity(.soft),
+                Palette.negative.opacity(.soft),
                 Palette.accentDeep.opacity(.soft)
             ],
             startPoint: .topLeading,

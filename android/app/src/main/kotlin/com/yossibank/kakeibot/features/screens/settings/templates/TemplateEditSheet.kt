@@ -310,7 +310,7 @@ private fun SaveButton(
     FittedText(
         text = model.state.notices.error.message,
         modifier = Modifier.clickable(onClick = model.state.notices.error::clear),
-        color = Palette.rose,
+        color = Palette.negative,
         style = textFont(size = FontSize.caption),
     )
 

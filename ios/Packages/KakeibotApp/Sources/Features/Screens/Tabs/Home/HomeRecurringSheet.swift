@@ -266,7 +266,7 @@ private extension HomeRecurringSheet {
         case .missing:
             Label("記録がありません", systemImage: "exclamationmark.circle")
                 .textFont(.caption2)
-                .foregroundStyle(Palette.amber)
+                .foregroundStyle(Palette.caution)
         }
     }
 }

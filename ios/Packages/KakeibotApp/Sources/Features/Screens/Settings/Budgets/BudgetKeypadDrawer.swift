@@ -68,7 +68,7 @@ private extension BudgetKeypadDrawer {
                     } label: {
                         Text("予算をなくす")
                             .textFont(.footnote)
-                            .foregroundStyle(Palette.rose)
+                            .foregroundStyle(Palette.negative)
                             .padding(.horizontal, Spacing.l)
                             .frame(minHeight: 44)
                             .contentShape(.rect)

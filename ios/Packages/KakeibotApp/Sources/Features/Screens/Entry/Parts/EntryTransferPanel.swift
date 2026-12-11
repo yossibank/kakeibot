@@ -163,7 +163,7 @@ private extension EntryTransferPanel {
         wallet: Wallet?
     ) -> some View {
         let isOver = role == .source && model.output.isOverSourceBalance
-        let balanceColor = isOver ? Palette.rose : Palette.subtext
+        let balanceColor = isOver ? Palette.negative : Palette.subtext
         let current = wallet.flatMap(model.output.currentLine)
 
         let after = wallet.flatMap { wallet in

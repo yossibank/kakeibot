@@ -50,7 +50,7 @@ struct SettingsMenuSyncRow: View {
 private extension SettingsMenuSyncRow {
     var troubleDot: some View {
         Circle()
-            .fill(Palette.amber)
+            .fill(Palette.caution)
             .frame(width: 9, height: 9)
     }
 
@@ -67,6 +67,6 @@ private extension SettingsMenuSyncRow {
 
             troubleDot
         }
-        .foregroundStyle(Palette.amber)
+        .foregroundStyle(Palette.caution)
     }
 }

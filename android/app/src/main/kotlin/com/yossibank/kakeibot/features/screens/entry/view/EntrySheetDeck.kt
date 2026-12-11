@@ -125,7 +125,7 @@ private fun EntryHeader(
                 onClick = { model.perform { it.delete() } },
                 size = 36.dp,
                 iconSize = 20.dp,
-                tint = Palette.rose,
+                tint = Palette.negative,
             )
 
             Spacer(modifier = Modifier.width(8.dp))
@@ -183,7 +183,7 @@ private fun ColumnScope.EntryDeckContent(
     FittedText(
         text = model.state.notices.error.message,
         modifier = Modifier.clickable(onClick = model.state.notices.error::clear),
-        color = if (isInfo) Palette.accent else Palette.rose,
+        color = if (isInfo) Palette.accent else Palette.negative,
         style = textFont(size = FontSize.caption),
     )
 

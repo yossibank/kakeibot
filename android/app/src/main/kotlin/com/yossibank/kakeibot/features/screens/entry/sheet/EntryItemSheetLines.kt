@@ -69,7 +69,7 @@ internal fun ItemRow(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Palette.rose),
+                    .background(Palette.negative),
                 contentAlignment = Alignment.CenterEnd,
             ) {
                 Icon(
@@ -122,7 +122,7 @@ internal fun AdjustmentLine(model: EntryModel) {
     ) {
         Text(
             text = "差額",
-            color = Palette.amber,
+            color = Palette.caution,
             style = textFont(size = FontSize.small),
         )
 
@@ -154,7 +154,7 @@ internal fun AdjustmentLine(model: EntryModel) {
 
         Text(
             text = AmountText.text(model.output.itemAdjustment.toInt()),
-            color = Palette.amber,
+            color = Palette.caution,
             style = textFont(size = FontSize.small),
         )
     }
@@ -204,7 +204,7 @@ private fun ItemLine(
 
         Text(
             text = AmountText.text(item.amount),
-            color = if (isNegative) Palette.rose else Palette.text,
+            color = if (isNegative) Palette.negative else Palette.text,
             style = textFont(size = FontSize.small),
         )
     }

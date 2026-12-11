@@ -22,7 +22,7 @@ fun EntryNoticeBanner(
                 title = notice.message,
                 icon = if (isDeletion) R.drawable.ic_trash else R.drawable.ic_check,
                 modifier = modifier,
-                tint = if (isDeletion) Palette.rose else Palette.accent,
+                tint = if (isDeletion) Palette.negative else Palette.accent,
                 onTap = model::clearOnTap,
                 onUndo = { model.perform { it.undo() } },
             )
@@ -42,7 +42,7 @@ fun EntryNoticeBanner(
                 title = notice.message,
                 icon = R.drawable.ic_close,
                 modifier = modifier,
-                tint = Palette.rose,
+                tint = Palette.negative,
                 onTap = model::clearOnTap,
             )
         }

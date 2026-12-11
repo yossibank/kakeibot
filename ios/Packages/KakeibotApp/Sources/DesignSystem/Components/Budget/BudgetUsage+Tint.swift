@@ -4,10 +4,10 @@ import SwiftUI
 public extension BudgetUsage {
     var tint: Color {
         if isOver {
-            return Palette.rose
+            return Palette.negative
         }
 
-        return isNearLimit ? Palette.amber : Palette.accent
+        return isNearLimit ? Palette.caution : Palette.accent
     }
 
     var amountTint: Color {

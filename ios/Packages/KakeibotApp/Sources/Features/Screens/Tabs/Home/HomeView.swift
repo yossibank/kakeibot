@@ -126,7 +126,7 @@ private extension HomeView {
                 HeaderButton(systemImage: "bell", action: onOpenNews)
                     .overlay(alignment: .topTrailing) {
                         if setup.output.hasUnreadNews {
-                            headerDot(Palette.rose)
+                            headerDot(Palette.negative)
                         }
                     }
                     .animation(.snappy, value: setup.output.hasUnreadNews)
@@ -134,7 +134,7 @@ private extension HomeView {
                 HeaderButton(systemImage: "gearshape", action: onOpenSettings)
                     .overlay(alignment: .topTrailing) {
                         if model.input.syncStatus.hasTrouble {
-                            headerDot(Palette.amber)
+                            headerDot(Palette.caution)
                         }
                     }
                     .animation(.snappy, value: model.input.syncStatus.hasTrouble)

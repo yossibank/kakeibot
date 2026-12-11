@@ -68,5 +68,5 @@ private fun changeColor(
 
     val isGood = if (kind == ReviewKind.expense) change < 0 else change > 0
 
-    return if (isGood) Palette.accent else Palette.rose
+    return if (isGood) Palette.accent else Palette.negative
 }

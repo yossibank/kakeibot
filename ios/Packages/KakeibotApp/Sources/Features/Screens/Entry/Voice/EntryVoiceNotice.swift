@@ -56,7 +56,7 @@ struct EntryVoiceNotice: View {
 
 private extension EntryVoiceNotice {
     var tint: Color {
-        notice.canUndo ? Palette.accent : Palette.rose
+        notice.canUndo ? Palette.accent : Palette.negative
     }
 
     var shape: RoundedRectangle {

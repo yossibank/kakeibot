@@ -201,7 +201,7 @@ private fun RecurringNotices(
                     .card()
                     .clickable(onClick = model.state.notices.error::clear)
                     .padding(Spacing.m),
-                color = Palette.rose,
+                color = Palette.negative,
                 style = textFont(style = FontTextStyle.caption),
             )
         }

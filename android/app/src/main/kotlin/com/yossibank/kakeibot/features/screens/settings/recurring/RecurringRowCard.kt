@@ -119,12 +119,12 @@ private fun PlaceLine(
                     painter = painterResource(R.drawable.ic_pause),
                     contentDescription = null,
                     modifier = Modifier.size(12.dp),
-                    tint = Palette.amber,
+                    tint = Palette.caution,
                 )
 
                 Text(
                     text = "止めています",
-                    color = Palette.amber,
+                    color = Palette.caution,
                     style = textFont(style = FontTextStyle.caption2),
                 )
             }

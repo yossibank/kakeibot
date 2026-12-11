@@ -70,7 +70,7 @@ private extension EntryItemSheet {
             AmountText(
                 draft.lineAmount,
                 font: .style(.body, weight: .bold),
-                color: draft.isDiscount ? Palette.rose : Palette.accentStrong
+                color: draft.isDiscount ? Palette.negative : Palette.accentStrong
             )
             .contentTransition(.numericText())
             .animation(.snappy, value: draft.lineAmount)
@@ -92,6 +92,6 @@ private extension EntryItemSheet {
             return Palette.hint
         }
 
-        return draft.isDiscount ? Palette.rose : Palette.text
+        return draft.isDiscount ? Palette.negative : Palette.text
     }
 }
