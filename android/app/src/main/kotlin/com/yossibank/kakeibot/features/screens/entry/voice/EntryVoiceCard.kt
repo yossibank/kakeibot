@@ -38,6 +38,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Radius
 import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.radius
@@ -56,7 +57,7 @@ fun EntryVoiceCard(
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val shape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(16.dp))
+    val shape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(Radius.l))
 
     Column(
         modifier = modifier

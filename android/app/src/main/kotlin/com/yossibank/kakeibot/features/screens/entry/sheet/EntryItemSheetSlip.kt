@@ -39,6 +39,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Radius
 import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
@@ -229,7 +230,7 @@ private fun SubmitButton(
 @Composable
 private fun NameField(items: EntryItemModel) {
     val focus = LocalFocusManager.current
-    val shape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(12.dp))
+    val shape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(Radius.m))
 
     PlaceholderTextField(
         value = items.state.fields.draft.name,
@@ -296,7 +297,7 @@ private fun Token(
     isSelected: Boolean,
     onSelect: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(8.dp))
+    val shape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(Radius.s))
     val fill = if (isSelected) Palette.accent.opacity(Emphasis.subtle) else Color.Transparent
 
     Row(

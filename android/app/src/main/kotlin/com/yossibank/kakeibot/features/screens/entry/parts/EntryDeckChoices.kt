@@ -36,6 +36,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Radius
 import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.radius
@@ -163,7 +164,7 @@ internal fun ChoiceCell(
 
 @Composable
 internal fun Modifier.choice(isSelected: Boolean): Modifier {
-    val shape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(16.dp))
+    val shape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(Radius.l))
     val fill = if (isSelected) Palette.accent.opacity(Emphasis.subtle) else Color.Transparent
     val rim = if (isSelected) Palette.accent else Palette.accent.opacity(Emphasis.soft)
 

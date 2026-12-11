@@ -26,6 +26,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Radius
 import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.radius
@@ -38,7 +39,7 @@ fun EntryTypeSwitch(
     modifier: Modifier = Modifier,
     hasTransfer: Boolean = true,
 ) {
-    val shape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(12.dp))
+    val shape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(Radius.m))
     val shown = types.filter { hasTransfer || it.first != Entry.Kind.transfer }
 
     Row(

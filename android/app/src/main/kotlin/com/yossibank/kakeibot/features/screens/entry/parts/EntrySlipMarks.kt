@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Radius
 import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
@@ -69,7 +70,7 @@ fun EntrySlipActiveRow(
 
 @Composable
 internal fun SymbolTile(icon: Int) {
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(Radius.s)
 
     Box(
         modifier = Modifier
@@ -91,7 +92,7 @@ internal fun SymbolTile(icon: Int) {
 
 @Composable
 internal fun DayTile(day: Int) {
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(Radius.s)
 
     Box(
         modifier = Modifier

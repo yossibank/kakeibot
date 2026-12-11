@@ -43,6 +43,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Radius
 import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.colorOf
 import com.yossibank.kakeibot.designsystem.theme.displayFont
@@ -180,7 +181,7 @@ private fun WalletCard(
     val wallet = if (isSource) model.output.wallet else model.output.toWallet
     val icon = wallet?.let { model.output.icon(of = it.iconId) }
     val corner = LocalThemeStyle.current.corner
-    val shape = RoundedCornerShape(corner.radius(20.dp))
+    val shape = RoundedCornerShape(corner.radius(Radius.xl))
     val isOver = isSource && model.output.isOverSourceBalance
     val current = wallet?.let(model.output::currentLine)
     val after = wallet?.let { model.output.afterLine(of = it, isSource = isSource) }
@@ -234,7 +235,7 @@ private fun WalletCard(
 
 @Composable
 private fun CardIcon(icon: EntryIcon?) {
-    val iconShape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(12.dp))
+    val iconShape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(Radius.m))
     val tint = icon?.let { colorOf(hex = it.color) } ?: Palette.accent
 
     Box(

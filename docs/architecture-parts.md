@@ -76,8 +76,8 @@
 | `themeStyle(_:)` | 文字と見た目を下の画面に渡す modifier。落とす字体を読み込み、済むまでは明朝かゴシックを渡す | `DesignSystem/Theme/` |
 | `ThemeFontLoader` | iOS が配るフォントを落とす口。字体ごとに、まだ・読み込み中・済みを持つ | `DesignSystem/Theme/` |
 | `Spacing` | 余白と間隔の目盛り | `DesignSystem/Theme/`・`designsystem/theme/` |
-| `Radius` | 角の丸みの目盛り | `DesignSystem/Theme/` |
-| `Emphasis` | 色の透明度の目盛り | `DesignSystem/Theme/` |
+| `Radius` | 角の丸みの目盛り | `DesignSystem/Theme/`・`designsystem/theme/` |
+| `Emphasis` | 色の透明度の目盛り | `DesignSystem/Theme/`・`designsystem/theme/` |
 | `Motion` | 2 か所以上で同じ役目に使う動き | `DesignSystem/Theme/` |
 | `EntryRow(_:)` | `EntryRowItem` から記録の行を作る口。Kotlin は `EntryItemRow` | `Features/Shared/EntryList/`・`features/shared/entrylist/` |
 | `Palette.signed` | 金額の色。マイナスなら `rose`、ほかは渡した色を返す | `DesignSystem/Theme/`・`designsystem/theme/` |
