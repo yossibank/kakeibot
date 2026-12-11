@@ -28,7 +28,7 @@ fun NoticeBanner(
             .card()
             .clickable(onClick = onClose)
             .padding(Spacing.m),
-        color = Palette.rose,
+        color = Palette.negative,
         style = textFont(style = FontTextStyle.caption),
     )
 }

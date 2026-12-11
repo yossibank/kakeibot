@@ -14,9 +14,9 @@ public enum Palette {
     public static let text = Color(themed: \.text)
     public static let subtext = Color(themed: \.subtext)
     public static let hint = Color(themed: \.hint)
-    public static let rose = Color(semantic: .rose)
+    public static let negative = Color(semantic: .rose)
     public static let increase = Color(semantic: .rose, rose: 0xC2410C)
-    public static let amber = Color(semantic: .amber)
+    public static let caution = Color(semantic: .amber)
     public static let holiday = Color(semantic: .holiday)
     public static let saturday = Color(semantic: .saturday)
     public static let shadow = Color(rgb: 0x000000, lightOpacity: 0.18)
@@ -94,7 +94,7 @@ public enum Palette {
         _ amount: Int,
         otherwise color: Color = accentStrong
     ) -> Color {
-        amount < 0 ? rose : color
+        amount < 0 ? negative : color
     }
 
     public static func background(of palette: ThemePalette) -> LinearGradient {

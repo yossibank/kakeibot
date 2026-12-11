@@ -35,7 +35,7 @@ val BudgetUsage.carryoverText: String
 val BudgetUsage.tint: Color
     @Composable
     get() = when {
-        isOver -> Palette.rose
-        isNearLimit -> Palette.amber
+        isOver -> Palette.negative
+        isNearLimit -> Palette.caution
         else -> Palette.accent
     }

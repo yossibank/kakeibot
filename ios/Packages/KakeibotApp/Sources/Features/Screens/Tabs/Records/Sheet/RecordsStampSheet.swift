@@ -46,7 +46,7 @@ struct RecordsStampSheet: View {
                     } label: {
                         Label("スタンプを外す", systemImage: "xmark.circle")
                             .textFont(.subheadline)
-                            .foregroundStyle(Palette.rose)
+                            .foregroundStyle(Palette.negative)
                             .frame(maxWidth: .infinity, minHeight: 44)
                             .contentShape(.rect)
                     }

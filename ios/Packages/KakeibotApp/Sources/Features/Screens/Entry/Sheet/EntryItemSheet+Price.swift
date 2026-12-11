@@ -18,12 +18,12 @@ extension EntryItemSheet {
                 } label: {
                     Image(systemName: "trash")
                         .sansFont(.body, weight: .medium)
-                        .foregroundStyle(Palette.rose)
+                        .foregroundStyle(Palette.negative)
                         .frame(width: Self.priceHeight, height: Self.priceHeight)
                         .background(Palette.faint, in: slotShape)
                         .overlay {
                             slotShape
-                                .strokeBorder(Palette.rose.opacity(.muted), lineWidth: 1)
+                                .strokeBorder(Palette.negative.opacity(.muted), lineWidth: 1)
                         }
                         .contentShape(.rect)
                 }

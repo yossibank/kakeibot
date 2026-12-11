@@ -127,7 +127,7 @@ private extension RecordsView {
                 systemImage: "trash",
                 block: model.output.batchDeleteBlock(of: selection),
                 isStacked: isStacked,
-                tint: Palette.rose
+                tint: Palette.negative
             ) {
                 model.requestDelete(Array(selection)) { ids in
                     onDeleteEntries(ids)

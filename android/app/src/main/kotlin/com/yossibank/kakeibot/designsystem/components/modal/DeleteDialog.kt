@@ -22,7 +22,7 @@ fun DeleteDialog(
             TextButton(onClick = onConfirm) {
                 Text(
                     text = "削除する",
-                    color = Palette.rose,
+                    color = Palette.negative,
                 )
             }
         },

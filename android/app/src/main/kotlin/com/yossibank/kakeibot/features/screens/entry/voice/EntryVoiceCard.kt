@@ -246,7 +246,7 @@ private fun ColumnScope.Denied(
             painter = painterResource(R.drawable.ic_mic),
             contentDescription = null,
             modifier = Modifier.size(32.dp),
-            tint = Palette.rose,
+            tint = Palette.negative,
         )
 
         Text(

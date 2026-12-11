@@ -20,7 +20,7 @@ fun DiscardDialog(
             TextButton(onClick = onDiscard) {
                 Text(
                     text = "保存せずに閉じる",
-                    color = Palette.rose,
+                    color = Palette.negative,
                 )
             }
         },

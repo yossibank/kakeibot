@@ -189,7 +189,7 @@ private extension BillRow {
         Text(BillText.shortage(bill.shortage))
             .textFont(.caption2)
             .monospacedDigit()
-            .foregroundStyle(Palette.rose)
+            .foregroundStyle(Palette.negative)
             .lineLimit(1)
             .minimumScaleFactor(0.8)
     }
@@ -231,7 +231,7 @@ private extension BillRow {
             HStack(alignment: .firstTextBaseline) {
                 Text(isShort ? "不足" : "引き落とし後")
                     .textFont(.caption, weight: .semibold)
-                    .foregroundStyle(isShort ? Palette.rose : Palette.text)
+                    .foregroundStyle(isShort ? Palette.negative : Palette.text)
                     .fixedSize()
 
                 Spacer(minLength: 8)
@@ -239,7 +239,7 @@ private extension BillRow {
                 AmountText(
                     isShort ? bill.shortage : bill.balanceAfter,
                     font: .style(.headline, weight: .bold),
-                    color: isShort ? Palette.rose : Palette.accentStrong
+                    color: isShort ? Palette.negative : Palette.accentStrong
                 )
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -313,7 +313,7 @@ private extension BillRow {
     }
 
     var balanceColor: Color {
-        isShort ? Palette.rose : Palette.accent
+        isShort ? Palette.negative : Palette.accent
     }
 
     var daysText: String {

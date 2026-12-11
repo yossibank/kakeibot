@@ -46,7 +46,7 @@ private extension RecurringLoanPlanCard {
                     .textFont(.caption)
                     .foregroundStyle(model.output.balanceGap == nil
                         ? Palette.subtext
-                        : Palette.amber)
+                        : Palette.caution)
                         .fixedSize(horizontal: false, vertical: true)
 
                 Spacer(minLength: 0)

@@ -63,7 +63,7 @@ extension ReviewView {
 
         let isGood = kind == .expense ? change < 0 : change > 0
 
-        return isGood ? Palette.accent : Palette.rose
+        return isGood ? Palette.accent : Palette.negative
     }
 
     static func title(of kind: ReviewKind) -> String {

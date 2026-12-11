@@ -84,7 +84,7 @@ private extension ConfirmCard {
                 if let alternateTitle {
                     CardButton(alternateTitle, style: .filled, action: onAlternate)
 
-                    CardButton(confirmTitle, style: .outlined(Palette.rose), action: onConfirm)
+                    CardButton(confirmTitle, style: .outlined(Palette.negative), action: onConfirm)
 
                     CardButton(keepTitle, style: .outlined(Palette.subtext), action: onKeep)
                 } else {
@@ -100,7 +100,7 @@ private extension ConfirmCard {
         case .destructive:
             CardButton(keepTitle, style: .filled, action: onKeep)
 
-            CardButton(confirmTitle, style: .outlined(Palette.rose), action: onConfirm)
+            CardButton(confirmTitle, style: .outlined(Palette.negative), action: onConfirm)
 
         case .suggestion:
             CardButton(confirmTitle, style: .filled, action: onConfirm)

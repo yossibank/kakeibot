@@ -73,7 +73,7 @@ private extension EntrySlipMemoRow {
     }
 
     func receiptBadge(_ left: Int) -> some View {
-        let fill = left > 0 ? Palette.goldFace : Palette.amber
+        let fill = left > 0 ? Palette.goldFace : Palette.caution
 
         return Text("\(left)")
             .sansFont(.micro, weight: .bold)

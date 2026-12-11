@@ -43,7 +43,7 @@ private extension EntryItemSheet {
         HStack(spacing: Spacing.s) {
             Text("差額")
                 .textFont(.subheadline)
-                .foregroundStyle(Palette.amber)
+                .foregroundStyle(Palette.caution)
 
             Button {
                 model.adjustToItems()
@@ -68,7 +68,7 @@ private extension EntryItemSheet {
             AmountText(
                 model.output.itemAdjustment,
                 font: .style(.subheadline),
-                color: Palette.amber
+                color: Palette.caution
             )
         }
     }
@@ -103,7 +103,7 @@ private extension EntryItemSheet {
             Spacer(minLength: 0)
         }
         .textFont(.caption)
-        .foregroundStyle(Palette.amber)
+        .foregroundStyle(Palette.caution)
     }
 
     func summaryLine(

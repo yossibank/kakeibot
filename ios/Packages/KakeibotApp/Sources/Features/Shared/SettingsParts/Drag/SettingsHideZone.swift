@@ -14,7 +14,7 @@ struct SettingsHideZone: View {
                 SettingsZoneCard(
                     isOn: isArmed,
                     closedHeight: SettingsDropZones.hideHeight,
-                    tint: Palette.rose,
+                    tint: Palette.negative,
                     offLabel: .init(
                         systemImage: "eye.slash",
                         title: "ここに置くと非表示にできます"

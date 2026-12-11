@@ -88,7 +88,7 @@ private extension SettingsField {
 
     var stroke: Color {
         if isInvalid {
-            return Palette.rose
+            return Palette.negative
         }
 
         return isFocused ? Palette.accent : Palette.accent.opacity(.muted)

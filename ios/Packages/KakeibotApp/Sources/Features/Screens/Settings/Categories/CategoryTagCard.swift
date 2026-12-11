@@ -111,6 +111,6 @@ private extension CategoryTagCard {
     }
 
     var noteColor: Color {
-        errorMessage == nil ? Palette.subtext : Palette.rose
+        errorMessage == nil ? Palette.subtext : Palette.negative
     }
 }

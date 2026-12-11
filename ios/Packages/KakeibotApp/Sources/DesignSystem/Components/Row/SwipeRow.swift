@@ -122,7 +122,7 @@ private extension SwipeRow {
     }
 
     var deleteButton: some View {
-        let roseFill = Self.gradient(Palette.rose)
+        let roseFill = Self.gradient(Palette.negative)
 
         return Button {
             delete()
@@ -207,7 +207,7 @@ private extension SwipeRow {
 
     var fill: LinearGradient {
         switch role {
-        case .delete: Self.gradient(Palette.rose)
+        case .delete: Self.gradient(Palette.negative)
         case .hide: Self.gradient(Palette.accent)
         }
     }

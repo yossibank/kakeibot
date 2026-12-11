@@ -41,10 +41,10 @@ extension AssetsView {
                 }
             }
             .padding(Spacing.m)
-            .background(Palette.rose.opacity(.faint), in: shape)
+            .background(Palette.negative.opacity(.faint), in: shape)
             .overlay {
                 shape
-                    .strokeBorder(Palette.rose.opacity(.soft), lineWidth: 1)
+                    .strokeBorder(Palette.negative.opacity(.soft), lineWidth: 1)
             }
             .contentShape(shape)
         }
@@ -65,12 +65,12 @@ extension AssetsView {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             Image(systemName: "exclamationmark.circle.fill")
                 .sansFont(.body)
-                .foregroundStyle(Palette.rose)
+                .foregroundStyle(Palette.negative)
 
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text("手持ちがマイナスです")
                     .textFont(.caption, weight: .bold)
-                    .foregroundStyle(Palette.rose)
+                    .foregroundStyle(Palette.negative)
 
                 if showsReason {
                     Text("記録と手元のお金がずれています")

@@ -105,7 +105,7 @@ private extension HomeSectionPreview {
 
                     Spacer(minLength: 0)
 
-                    line(Palette.rose, width: 8, opacity: 0.8)
+                    line(Palette.negative, width: 8, opacity: 0.8)
                 }
             }
         }
@@ -193,7 +193,7 @@ private extension HomeSectionPreview {
     static let dialStroke = StrokeStyle(lineWidth: 3, lineCap: .round)
     static let recentWidths: [CGFloat] = [18, 12, 16]
     static let billWidths: [CGFloat] = [16, 20]
-    static let dots: [Color] = [Palette.rose, Palette.amber, Palette.saturday, Palette.accent]
+    static let dots: [Color] = [Palette.negative, Palette.caution, Palette.saturday, Palette.accent]
 
     static var dialGradient: LinearGradient {
         LinearGradient(

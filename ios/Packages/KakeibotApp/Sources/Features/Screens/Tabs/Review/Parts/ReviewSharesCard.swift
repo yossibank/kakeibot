@@ -139,7 +139,7 @@ private extension ReviewSharesCard {
                 Text(ReviewText.budget(usage))
                     .textFont(.caption2)
                     .monospacedDigit()
-                    .foregroundStyle(usage.isOver ? Palette.rose : Palette.subtext)
+                    .foregroundStyle(usage.isOver ? Palette.negative : Palette.subtext)
                     .lineLimit(1)
                     .fixedSize()
             }

@@ -62,7 +62,7 @@ private extension EntryReceiptArt {
             .overlay(alignment: .topTrailing) {
                 Image(systemName: "sun.max.fill")
                     .sansFont(.small)
-                    .foregroundStyle(Palette.amber)
+                    .foregroundStyle(Palette.caution)
                     .offset(x: 14, y: -10)
             }
             .frame(width: 56, height: 56)

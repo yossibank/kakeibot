@@ -228,7 +228,7 @@ extension SettingsMenuSheet {
                     await $0.prepare()
                 }
             } label: {
-                row("記録をすべて削除", systemImage: "trash", tint: Palette.rose)
+                row("記録をすべて削除", systemImage: "trash", tint: Palette.negative)
             }
         }
     }

@@ -106,7 +106,7 @@ private extension EntryDeletionBanner {
 
     var timeLine: some View {
         Capsule()
-            .fill(Palette.rose.opacity(.strong))
+            .fill(Palette.negative.opacity(.strong))
             .frame(height: 2)
             .scaleEffect(x: layout.remaining, anchor: .leading)
             .padding(.horizontal, 28)

@@ -42,7 +42,7 @@ private extension Backdrop {
 
 private extension Backdrop {
     static let ink = Palette.accent.opacity(.soft)
-    static let marginInk = Palette.rose.opacity(.soft)
+    static let marginInk = Palette.negative.opacity(.soft)
     static let gridStep: CGFloat = 20
     static let ruleStep: CGFloat = 32
     static let marginX: CGFloat = 40

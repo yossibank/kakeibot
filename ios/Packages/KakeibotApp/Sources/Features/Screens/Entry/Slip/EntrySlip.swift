@@ -185,7 +185,7 @@ private extension EntrySlip {
         let isSelected = isSelected(target)
         let titleColor = isSelected ? Palette.accent : Palette.subtext
         let arrowColor = isSelected ? Palette.accent : Palette.hint
-        let valueColor = isChanged ? Palette.amber : Palette.text
+        let valueColor = isChanged ? Palette.caution : Palette.text
 
         return Button {
             onSelect(target)

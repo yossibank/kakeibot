@@ -26,7 +26,7 @@ private extension BudgetUsageBar {
                     .frame(width: proxy.size.width * budgetRatio)
 
                 Rectangle()
-                    .fill(RatioBar.fill(of: Palette.rose))
+                    .fill(RatioBar.fill(of: Palette.negative))
             }
             .clipShape(Capsule())
         }

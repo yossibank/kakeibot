@@ -281,7 +281,11 @@ private fun Equation(items: EntryItemModel) {
 
         FittedText(
             text = AmountText.text(items.state.fields.draft.lineAmount.toInt()),
-            color = if (items.state.fields.draft.isDiscount) Palette.rose else Palette.accentStrong,
+            color = if (items.state.fields.draft.isDiscount) {
+                Palette.negative
+            } else {
+                Palette.accentStrong
+            },
             style = displayFont(
                 size = FontSize.body,
                 weight = FontWeight.Bold,

@@ -83,7 +83,7 @@ private fun ColumnScope.Drawer(model: BudgetListModel) {
         Text(
             text = model.state.notices.error.message,
             modifier = Modifier.clickable(onClick = model.state.notices.error::clear),
-            color = Palette.rose,
+            color = Palette.negative,
             style = textFont(style = FontTextStyle.caption),
         )
     }
@@ -106,7 +106,7 @@ private fun ColumnScope.Drawer(model: BudgetListModel) {
                     horizontal = Spacing.l,
                     vertical = Spacing.m,
                 ),
-            color = Palette.rose,
+            color = Palette.negative,
             style = textFont(style = FontTextStyle.footnote),
         )
     }

@@ -36,7 +36,7 @@ extension EntryItemSheet {
         let isAdded = items.output.isAdded(index)
         let isStruck = items.output.isStruck(index)
         let amountColor = isSuspect
-            ? Palette.amber
+            ? Palette.caution
             : Palette.signed(item.amount, otherwise: Palette.text)
 
         return SwipeRow(
@@ -64,7 +64,7 @@ extension EntryItemSheet {
             .opacity(isStruck ? Emphasis.medium.rawValue : 1)
             .overlay {
                 Rectangle()
-                    .fill(Palette.rose)
+                    .fill(Palette.negative)
                     .frame(height: 1)
                     .scaleEffect(x: isStruck ? 1 : 0, anchor: .leading)
             }
@@ -90,7 +90,7 @@ private extension EntryItemSheet {
 
                 Text(item.trimmedName)
                     .textFont(.subheadline)
-                    .foregroundStyle(isNegative ? Palette.rose : Palette.text)
+                    .foregroundStyle(isNegative ? Palette.negative : Palette.text)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
 
@@ -123,10 +123,10 @@ private extension EntryItemSheet {
                     .fill(Palette.lit.opacity(.subtle))
             } else if isSuspect {
                 Rectangle()
-                    .fill(Palette.amber.opacity(.subtle))
+                    .fill(Palette.caution.opacity(.subtle))
                     .overlay(alignment: .leading) {
                         Rectangle()
-                            .fill(Palette.amber)
+                            .fill(Palette.caution)
                             .frame(width: 2)
                     }
             }

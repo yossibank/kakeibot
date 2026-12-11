@@ -26,19 +26,19 @@ struct NotificationDeniedBanner: View {
                 }
                 .padding(.horizontal, Spacing.m)
                 .frame(minHeight: 30)
-                .background(Palette.rose.opacity(.subtle), in: Capsule())
+                .background(Palette.negative.opacity(.subtle), in: Capsule())
                 .contentShape(Capsule())
             }
             .buttonStyle(.plain)
         }
-        .foregroundStyle(Palette.rose)
+        .foregroundStyle(Palette.negative)
         .padding(.leading, Spacing.l)
         .padding(.trailing, Spacing.s)
         .padding(.vertical, Spacing.s)
-        .background(Palette.rose.opacity(.faint), in: Capsule())
+        .background(Palette.negative.opacity(.faint), in: Capsule())
         .overlay {
             Capsule()
-                .stroke(Palette.rose.opacity(.muted), lineWidth: 1)
+                .stroke(Palette.negative.opacity(.muted), lineWidth: 1)
         }
     }
 }

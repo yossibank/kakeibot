@@ -59,7 +59,7 @@ struct RecurringRowCard: View {
                     if isPaused {
                         Label("止めています", systemImage: "pause.circle")
                             .textFont(.caption2)
-                            .foregroundStyle(Palette.amber)
+                            .foregroundStyle(Palette.caution)
                     } else {
                         Text(nextText)
                             .textFont(.caption2)

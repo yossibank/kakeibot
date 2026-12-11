@@ -307,7 +307,7 @@ private extension HomeView {
             return nil
         }
 
-        return Palette.rose
+        return Palette.negative
     }
 
     var dialDays: Int {

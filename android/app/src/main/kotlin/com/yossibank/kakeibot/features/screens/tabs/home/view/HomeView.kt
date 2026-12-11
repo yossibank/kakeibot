@@ -225,7 +225,7 @@ private fun Dial(
     isFailed: Boolean,
 ) {
     val isOver = usage?.isOver ?: false
-    val color = if (isOver) Palette.rose else Palette.accentStrong
+    val color = if (isOver) Palette.negative else Palette.accentStrong
 
     Box(
         modifier = Modifier
@@ -235,7 +235,7 @@ private fun Dial(
     ) {
         HalfDial(
             progress = if (isFailed) 0.0 else usage?.progress ?: 0.0,
-            color = if (isOver) Palette.rose else Palette.accent,
+            color = if (isOver) Palette.negative else Palette.accent,
         )
 
         Column(

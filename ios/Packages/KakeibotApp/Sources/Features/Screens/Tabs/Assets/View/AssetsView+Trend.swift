@@ -71,7 +71,7 @@ private extension AssetsView {
             SplitBar(
                 model.output.sections.ownedShare,
                 leading: Palette.accent,
-                trailing: Palette.rose.opacity(.medium)
+                trailing: Palette.negative.opacity(.medium)
             )
 
             HStack {
@@ -82,7 +82,7 @@ private extension AssetsView {
                 share(
                     "負債",
                     amount: -model.output.owedSections.total,
-                    color: Palette.rose.opacity(.medium)
+                    color: Palette.negative.opacity(.medium)
                 )
             }
         }

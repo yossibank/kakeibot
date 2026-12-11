@@ -121,7 +121,7 @@ private fun BoxScope.SwipeActions(
         Action(
             title = "削除",
             icon = R.drawable.ic_trash,
-            color = Palette.rose,
+            color = Palette.negative,
             onSelect = {
                 onClose()
                 onDelete()
@@ -131,7 +131,7 @@ private fun BoxScope.SwipeActions(
         Action(
             title = "非表示",
             icon = R.drawable.ic_pause,
-            color = Palette.amber,
+            color = Palette.caution,
             onSelect = {
                 onClose()
                 onHide()

@@ -65,7 +65,7 @@ extension NoticeBanner.Tone {
     var color: Color {
         switch self {
         case .info: Palette.accent
-        case .error: Palette.rose
+        case .error: Palette.negative
         }
     }
 }

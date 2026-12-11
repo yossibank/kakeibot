@@ -95,7 +95,7 @@ internal fun DeniedBanner(onOpen: () -> Unit) {
             painter = painterResource(R.drawable.ic_bell),
             contentDescription = null,
             modifier = Modifier.size(20.dp),
-            tint = Palette.amber,
+            tint = Palette.caution,
         )
 
         Text(

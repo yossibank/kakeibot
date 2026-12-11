@@ -28,7 +28,7 @@ struct EntryItemButton: View {
                 if adjustment != 0 {
                     Text("差額 \(Yen.text(adjustment))")
                         .monospacedDigit()
-                        .foregroundStyle(Palette.amber)
+                        .foregroundStyle(Palette.caution)
                 }
 
                 Image(systemName: "chevron.right")
@@ -60,7 +60,7 @@ private extension EntryItemButton {
     )
 
     var fill: Color {
-        adjustment == 0 ? Palette.lit.opacity(.subtle) : Palette.amber.opacity(.subtle)
+        adjustment == 0 ? Palette.lit.opacity(.subtle) : Palette.caution.opacity(.subtle)
     }
 }
 

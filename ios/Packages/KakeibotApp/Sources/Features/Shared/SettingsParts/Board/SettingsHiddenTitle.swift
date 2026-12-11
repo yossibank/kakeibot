@@ -37,7 +37,7 @@ struct SettingsHiddenTitle: View {
                     Button(action: onDeleteAll) {
                         Label("まとめて削除", systemImage: "trash")
                             .textFont(.caption)
-                            .foregroundStyle(Palette.rose)
+                            .foregroundStyle(Palette.negative)
                             .frame(minHeight: 32)
                             .contentShape(.rect)
                     }
