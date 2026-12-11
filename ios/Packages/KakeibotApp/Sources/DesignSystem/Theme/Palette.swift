@@ -30,6 +30,8 @@ public enum Palette {
     public static let hairline = accent.opacity(.subtle)
     public static let outline = accent.opacity(.medium)
     public static let faint = lit.opacity(.faint)
+    public static let proInk = Color(rgb: 0x1F1A14)
+    public static let proMark = Color(rgb: 0xE6C27A)
 
     public static let field = Color(
         light: \.cardTop,
@@ -87,6 +89,26 @@ public enum Palette {
             colors: [goldFace, goldShade],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
+        )
+    }
+
+    public static var proGold: LinearGradient {
+        LinearGradient(
+            colors: [
+                Color(rgb: 0xF5DE9E),
+                Color(rgb: 0xCC9E52),
+                Color(rgb: 0xFAE6AD)
+            ],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
+    }
+
+    public static var proNight: LinearGradient {
+        LinearGradient(
+            colors: [Color(rgb: 0x29241F), Color(rgb: 0x0D0D0D)],
+            startPoint: .top,
+            endPoint: .bottom
         )
     }
 
