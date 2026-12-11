@@ -31,9 +31,9 @@ public struct ModalCard<Content: View>: View {
             content
                 .padding(Spacing.xxl)
                 .frame(maxWidth: maxWidth)
-                .background(Palette.panel, in: .rect(cornerRadius: corner.radius(28)))
+                .background(Palette.panel, in: .rect(cornerRadius: corner.radius(Radius.xxxl)))
                 .overlay {
-                    RoundedRectangle(cornerRadius: corner.radius(28))
+                    RoundedRectangle(cornerRadius: corner.radius(Radius.xxxl))
                         .stroke(Palette.accent.opacity(.medium), lineWidth: 0.8)
                 }
                 .shadow(color: Palette.shadow.opacity(.medium), radius: 30, y: 14)

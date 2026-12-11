@@ -34,8 +34,8 @@ import com.yossibank.kakeibot.designsystem.components.button.CircleIconButton
 import com.yossibank.kakeibot.designsystem.components.text.FittedText
 import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
-import com.yossibank.kakeibot.designsystem.theme.Metrics
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Radius
 import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
@@ -143,6 +143,6 @@ private fun DrawerHeader(
 }
 
 private val drawerShape = RoundedCornerShape(
-    topStart = Metrics.drawerCorner,
-    topEnd = Metrics.drawerCorner,
+    topStart = Radius.xxxl,
+    topEnd = Radius.xxxl,
 )

@@ -14,9 +14,9 @@ struct WidgetGuideStage: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .padding(Spacing.m)
-        .background(wallpaper, in: .rect(cornerRadius: 28))
+        .background(wallpaper, in: .rect(cornerRadius: Radius.xxxl))
         .overlay {
-            RoundedRectangle(cornerRadius: 28)
+            RoundedRectangle(cornerRadius: Radius.xxxl)
                 .stroke(Palette.outline, lineWidth: 1)
         }
     }

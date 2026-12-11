@@ -7,4 +7,5 @@ public enum Radius {
     public static let l: CGFloat = 16
     public static let xl: CGFloat = 20
     public static let xxl: CGFloat = 24
+    public static let xxxl: CGFloat = 28
 }

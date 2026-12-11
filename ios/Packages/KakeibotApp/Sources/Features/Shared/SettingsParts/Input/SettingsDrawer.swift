@@ -59,7 +59,7 @@ struct SettingsDrawer<Content: View>: View {
 
 private extension SettingsDrawer {
     var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: corner.radius(28))
+        RoundedRectangle(cornerRadius: corner.radius(Radius.xxxl))
     }
 }
 
