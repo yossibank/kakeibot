@@ -34,6 +34,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Radius
 import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.radius
@@ -198,7 +199,7 @@ private fun DeckPanel(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val shape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(24.dp))
+    val shape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(Radius.xxl))
 
     Column(
         modifier = modifier

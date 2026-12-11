@@ -11,11 +11,12 @@ import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Radius
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.radius
 
 @Composable
-fun Modifier.card(cornerRadius: Dp = 24.dp): Modifier {
+fun Modifier.card(cornerRadius: Dp = Radius.xxl): Modifier {
     val shape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(cornerRadius))
 
     return clip(shape)

@@ -28,6 +28,7 @@ import com.yossibank.kakeibot.designsystem.components.text.FittedText
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Radius
 import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.radius
@@ -47,7 +48,7 @@ fun EntryItemReceipt(
     items: EntryItemModel,
 ) {
     val totals = model.output.itemTotals
-    val shape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(8.dp))
+    val shape = RoundedCornerShape(LocalThemeStyle.current.corner.radius(Radius.s))
 
     Column(
         modifier = Modifier

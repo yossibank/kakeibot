@@ -104,6 +104,7 @@ iOS は、`AppModel` だけが Store を import する。Android は、その口
 | 置き文字付きの入力欄 | `designsystem/components/input/` の `PlaceholderTextField` |
 | ボタンの高さなどの寸法 | `designsystem/theme/` の `Metrics` |
 | 余白と間隔の目盛り | `designsystem/theme/` の `Spacing` |
+| 角の丸みの目盛り | `designsystem/theme/` の `Radius` |
 | 設定の画面の枠 | `features/shared/settingsparts/layout/` の `SettingsFrame` |
 | 期間を前後に送る見出し | `features/shared/period/` の `PeriodStepper` |
 | 通知の許可 | `features/shared/notification/`。窓口は `:featuremodels` |

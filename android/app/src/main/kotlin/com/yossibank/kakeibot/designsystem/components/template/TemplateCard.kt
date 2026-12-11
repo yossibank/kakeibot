@@ -26,6 +26,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.FontTextStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Radius
 import com.yossibank.kakeibot.designsystem.theme.displayFont
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.textFont
@@ -49,7 +50,7 @@ enum class TemplateCardSize(
         textSpacing = 4.dp,
         badge = 32.dp,
         amountHeight = 26.dp,
-        cornerRadius = 20.dp,
+        cornerRadius = Radius.xl,
         nameLines = 2,
     ),
     large(
@@ -60,7 +61,7 @@ enum class TemplateCardSize(
         textSpacing = 8.dp,
         badge = 44.dp,
         amountHeight = 42.dp,
-        cornerRadius = 24.dp,
+        cornerRadius = Radius.xxl,
         nameLines = 1,
     ),
     ;

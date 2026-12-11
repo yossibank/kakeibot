@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.yossibank.kakeibot.R
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Radius
 import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.textFont
 import kotlinx.coroutines.launch
@@ -150,7 +151,7 @@ private fun Action(
         modifier = Modifier
             .width(actionWidth)
             .fillMaxHeight()
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(Radius.xl))
             .background(color)
             .clickable(onClick = onSelect)
             .padding(Spacing.xs),

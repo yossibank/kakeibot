@@ -24,6 +24,7 @@ import com.yossibank.kakeibot.designsystem.theme.Emphasis
 import com.yossibank.kakeibot.designsystem.theme.FontSize
 import com.yossibank.kakeibot.designsystem.theme.LocalThemeStyle
 import com.yossibank.kakeibot.designsystem.theme.Palette
+import com.yossibank.kakeibot.designsystem.theme.Radius
 import com.yossibank.kakeibot.designsystem.theme.Spacing
 import com.yossibank.kakeibot.designsystem.theme.opacity
 import com.yossibank.kakeibot.designsystem.theme.radius
@@ -68,7 +69,7 @@ fun TagCard(
     modifier: Modifier = Modifier,
     size: TagCardSize = TagCardSize.regular,
 ) {
-    val radius = LocalThemeStyle.current.corner.radius(4.dp)
+    val radius = LocalThemeStyle.current.corner.radius(Radius.xs)
     val shape = RoundedCornerShape(radius)
     val stroke = style.stroke
 
