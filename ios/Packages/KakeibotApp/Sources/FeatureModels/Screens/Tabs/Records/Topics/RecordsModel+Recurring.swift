@@ -162,12 +162,11 @@ public extension RecordsModel.Output {
     }
 
     func title(of recurring: Recurring) -> String {
-        input.list.value?.title(of: recurring) ?? Self.recurringTitle
+        input.list.value?.title(of: recurring) ?? Recurring.defaultTitle
     }
 }
 
 private extension RecordsModel.Output {
-    static let recurringTitle = "固定費"
     static let futureCaption = "これから"
     static let pastCaption = "これまで"
 }

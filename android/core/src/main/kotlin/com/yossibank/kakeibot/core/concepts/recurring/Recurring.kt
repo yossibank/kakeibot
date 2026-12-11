@@ -52,7 +52,9 @@ data class Recurring(
         val date: LocalDate,
     )
 
-    companion object
+    companion object {
+        const val defaultTitle = "固定費"
+    }
 }
 
 fun Recurring.title(categoryName: String?): String? =

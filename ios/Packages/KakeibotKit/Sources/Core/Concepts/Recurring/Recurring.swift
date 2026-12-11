@@ -87,6 +87,8 @@ public extension Recurring {
 }
 
 public extension Recurring {
+    static let defaultTitle = "固定費"
+
     func title(categoryName: String?) -> String? {
         let note = memo.flatMap { $0.isEmpty ? nil : $0 }
         return note ?? categoryName

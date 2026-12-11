@@ -151,7 +151,7 @@ public extension HomeModel.Output {
     }
 
     func title(of recurring: Recurring) -> String {
-        input.list.value?.title(of: recurring) ?? HomeModel.recurringTitle
+        input.list.value?.title(of: recurring) ?? Recurring.defaultTitle
     }
 
     func place(of recurring: Recurring) -> String? {
