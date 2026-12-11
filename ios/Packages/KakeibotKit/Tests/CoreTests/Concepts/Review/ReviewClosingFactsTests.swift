@@ -32,12 +32,6 @@ struct ReviewClosingFactsTests {
     }
 
     @Test
-    func opensWithTheVerdict() {
-        #expect(Self.facts(.overBudget).opening(unit: "月") == "予算を超えました。")
-        #expect(Self.facts(nil).opening(unit: "週") == "この週を締めました。")
-    }
-
-    @Test
     func writesTheDetail() {
         let facts = ReviewClosingFacts(
             verdict: .overBudget,

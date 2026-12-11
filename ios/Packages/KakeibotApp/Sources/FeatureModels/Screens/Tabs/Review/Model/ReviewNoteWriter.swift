@@ -38,7 +38,7 @@ enum ReviewNoteWriter {
                 continue
             }
 
-            return facts.opening(unit: scale.unitName) + sentence
+            return sentence
         }
 
         return nil

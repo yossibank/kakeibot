@@ -55,17 +55,6 @@ public extension ReviewClosingFacts {
         return lines.compactMap(\.self).joined(separator: "\n")
     }
 
-    func opening(unit: String) -> String {
-        switch verdict {
-        case .withinBudget: "予算内で締めました。"
-        case .overBudget: "予算を超えました。"
-        case .more: "いつもより多めでした。"
-        case .less: "いつもより少なめでした。"
-        case .usual: "いつもどおりでした。"
-        case nil: "この\(unit)を締めました。"
-        }
-    }
-
     func accepts(
         _ sentence: String,
         categories: [String]
