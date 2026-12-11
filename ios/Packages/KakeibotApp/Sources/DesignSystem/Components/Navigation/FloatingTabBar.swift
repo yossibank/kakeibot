@@ -146,7 +146,7 @@ private extension FloatingTabBar {
                     .padding(Spacing.s)
 
                 Image(systemName: "plus")
-                    .sansFont(.headline, weight: .ultraLight)
+                    .sansFont(.title3, weight: .ultraLight)
                     .foregroundStyle(Palette.accentStrong)
             }
             .frame(width: Self.height, height: Self.height)
@@ -183,13 +183,13 @@ private extension FloatingTabBar {
 
         return VStack(spacing: Spacing.xs) {
             Image(systemName: item.systemImage)
-                .sansFont(.headline, weight: .light)
+                .sansFont(.title3, weight: .light)
                 .imageScale(iconScale)
                 .foregroundStyle(iconColor)
 
             if showsTitles {
                 Text(item.title)
-                    .textFont(size: .caption)
+                    .textFont(.caption2)
                     .tracking(0.6)
                     .foregroundStyle(titleColor)
             }

@@ -40,7 +40,7 @@ struct RewardRuleTile: View {
 
                 AmountText(
                     amount,
-                    font: .size(.headline),
+                    font: .size(.title3),
                     sign: .plus,
                     color: Palette.accent
                 )

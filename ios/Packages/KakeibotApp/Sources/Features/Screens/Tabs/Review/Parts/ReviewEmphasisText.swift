@@ -21,7 +21,7 @@ struct ReviewEmphasisText: View {
 
 extension ReviewEmphasisText {
     enum Face {
-        case text(Font.TextStyle)
+        case text(FontSize)
         case display(FontSize)
     }
 }
@@ -66,9 +66,9 @@ private extension ReviewEmphasisText {
         let scale = themeStyle.textSize.scale
 
         switch face {
-        case let .text(style):
-            return .text(
-                style,
+        case let .text(size):
+            return .themed(
+                size,
                 weight: weight,
                 in: themeStyle.textFont,
                 scale: scale,
@@ -76,9 +76,9 @@ private extension ReviewEmphasisText {
             )
 
         case let .display(size):
-            return .display(
+            return .themed(
                 size,
-                weight: weight ?? .regular,
+                weight: weight,
                 in: themeStyle.displayFont,
                 scale: scale,
                 shared: shared

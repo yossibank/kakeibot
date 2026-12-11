@@ -37,11 +37,11 @@ extension TemplateEditSheet {
                     .truncationMode(.tail)
 
                 Text(amountValue)
-                    .displayFont(.caption)
+                    .displayFont(.caption2)
                     .foregroundStyle(Palette.accentStrong)
                     .layoutPriority(1)
             }
-            .textFont(size: .caption)
+            .textFont(.caption2)
             .lineLimit(1)
             .minimumScaleFactor(0.8)
             .padding(.leading, Spacing.s)

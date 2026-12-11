@@ -64,7 +64,7 @@ private extension RecordsSearchHistory {
                 } label: {
                     HStack(spacing: Spacing.m) {
                         Image(systemName: "clock.arrow.circlepath")
-                            .sansFont(.small)
+                            .sansFont(.footnote)
                             .foregroundStyle(Palette.subtext)
 
                         Text(word)

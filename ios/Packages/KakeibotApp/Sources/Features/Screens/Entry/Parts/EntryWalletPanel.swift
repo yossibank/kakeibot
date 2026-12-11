@@ -86,7 +86,7 @@ extension EntryWalletPanel {
 private extension EntryWalletPanel {
     var editBadge: some View {
         Image(systemName: "pencil")
-            .sansFont(.micro, weight: .heavy)
+            .sansFont(.caption2, weight: .heavy)
             .foregroundStyle(Palette.backgroundBottom)
             .frame(width: Self.badgeSize, height: Self.badgeSize)
             .background(Palette.goldFace, in: .circle)

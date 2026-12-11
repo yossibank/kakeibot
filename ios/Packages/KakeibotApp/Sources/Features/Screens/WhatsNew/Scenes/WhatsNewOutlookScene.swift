@@ -32,7 +32,7 @@ private extension WhatsNewOutlookScene {
     var block: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             Label("今月これから", systemImage: "calendar")
-                .textFont(size: .micro, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.subtext)
 
             totalRow("入る", amount: WhatsNewMove.income, color: Palette.accentStrong)
@@ -44,7 +44,7 @@ private extension WhatsNewOutlookScene {
                 .frame(height: 1)
 
             Text("月末の見込み")
-                .textFont(size: .micro, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.subtext)
 
             HStack(spacing: Spacing.xxs) {
@@ -52,14 +52,14 @@ private extension WhatsNewOutlookScene {
 
                 AmountText(
                     WhatsNewMove.outlook,
-                    font: .size(.caption, weight: .bold),
+                    font: .size(.caption2, weight: .bold),
                     color: Palette.text
                 )
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
 
                 Image(systemName: "chevron.right")
-                    .textFont(size: .micro, weight: .semibold)
+                    .textFont(.caption2, weight: .semibold)
                     .foregroundStyle(Palette.hint)
             }
         }
@@ -80,10 +80,10 @@ private extension WhatsNewOutlookScene {
 
             Spacer(minLength: 2)
 
-            AmountText(amount, font: .size(.micro, weight: .semibold), color: color)
+            AmountText(amount, font: .size(.caption2, weight: .semibold), color: color)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
         }
-        .textFont(size: .micro, weight: .semibold)
+        .textFont(.caption2, weight: .semibold)
     }
 }

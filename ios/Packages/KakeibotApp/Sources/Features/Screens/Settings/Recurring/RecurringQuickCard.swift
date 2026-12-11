@@ -147,7 +147,7 @@ private extension RecurringQuickCard {
                     .minimumScaleFactor(0.8)
 
                     Image(systemName: "chevron.down")
-                        .sansFont(.small)
+                        .sansFont(.footnote)
                         .rotationEffect(.degrees(model.state.fields.schedule.isOpen ? 180 : 0))
                 }
                 .foregroundStyle(Palette.accentStrong)

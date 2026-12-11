@@ -46,7 +46,7 @@ private extension ReviewReportLead {
                 .minimumScaleFactor(0.5)
 
             Text("円")
-                .displayFont(.small, weight: .bold)
+                .displayFont(.footnote, weight: .bold)
                 .fixedSize()
         }
     }

@@ -40,7 +40,7 @@ private extension RecordsMarkMenu {
         MenuPanel(width: Self.width) {
             MenuHeader("この日に付けるもの") {
                 Image(systemName: "plus")
-                    .sansFont(.small, weight: .light)
+                    .sansFont(.footnote, weight: .light)
             }
 
             MenuDivider()

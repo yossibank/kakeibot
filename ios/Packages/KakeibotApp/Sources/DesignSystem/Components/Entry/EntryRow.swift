@@ -42,7 +42,7 @@ public struct EntryRow: View {
 
             Spacer(minLength: 8)
 
-            AmountText(amount, type: type, font: .size(.body))
+            AmountText(amount, type: type, font: .size(.callout))
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
                 .layoutPriority(2)
@@ -73,7 +73,7 @@ private extension EntryRow {
         if icon == nil,
            type == .transfer {
             Image(systemName: "arrow.left.arrow.right")
-                .sansFont(.small, weight: .light)
+                .sansFont(.footnote, weight: .light)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 28, height: 28)
         } else if let icon {
@@ -96,7 +96,7 @@ private extension EntryRow {
 
                 if isRecurring {
                     Image(systemName: "repeat")
-                        .sansFont(.caption, weight: .semibold)
+                        .sansFont(.caption2, weight: .semibold)
                         .foregroundStyle(Palette.accent.opacity(.strong))
                 }
             }

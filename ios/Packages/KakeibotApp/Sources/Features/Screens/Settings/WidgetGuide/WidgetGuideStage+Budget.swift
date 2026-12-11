@@ -11,13 +11,13 @@ extension WidgetGuideStage {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .firstTextBaseline) {
                     Text("今日の支出")
-                        .textFont(size: .caption)
+                        .textFont(.caption2)
                         .foregroundStyle(Palette.subtext)
 
                     Spacer(minLength: 4)
 
                     Text("あと 12 日")
-                        .textFont(size: .micro)
+                        .textFont(.caption2)
                         .foregroundStyle(Palette.subtext)
                 }
 
@@ -52,7 +52,7 @@ extension WidgetGuideStage {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .firstTextBaseline) {
                     Text("今月あといくら")
-                        .textFont(size: .caption)
+                        .textFont(.caption2)
                         .tracking(1)
                         .foregroundStyle(Palette.accent)
                         .lineLimit(1)
@@ -61,7 +61,7 @@ extension WidgetGuideStage {
                     Spacer(minLength: 4)
 
                     Text("あと 12 日")
-                        .textFont(size: .micro)
+                        .textFont(.caption2)
                         .foregroundStyle(Palette.subtext)
                         .fixedSize()
                 }
@@ -74,14 +74,14 @@ extension WidgetGuideStage {
 
                 HStack(alignment: .firstTextBaseline) {
                     Text("今日の支出")
-                        .textFont(size: .caption)
+                        .textFont(.caption2)
                         .foregroundStyle(Palette.subtext)
 
                     Spacer(minLength: 4)
 
                     AmountText(
                         FeatureArtSample.todayExpense,
-                        font: .size(.small, weight: .semibold),
+                        font: .size(.footnote, weight: .semibold),
                         color: Palette.text
                     )
                 }
@@ -108,7 +108,7 @@ extension WidgetGuideStage {
     var budgetRest: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("今月あといくら")
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .tracking(1)
                 .foregroundStyle(Palette.accent)
 
@@ -119,7 +119,7 @@ extension WidgetGuideStage {
             Spacer(minLength: 4)
 
             Text("予算 \(Yen.text(200_000))")
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .monospacedDigit()
                 .foregroundStyle(Palette.subtext)
                 .frame(maxWidth: .infinity)
@@ -133,7 +133,7 @@ extension WidgetGuideStage {
 
             AmountText(
                 FeatureArtSample.remaining,
-                font: .size(.headline, weight: .bold),
+                font: .size(.title3, weight: .bold),
                 color: Palette.accentStrong
             )
             .lineLimit(1)

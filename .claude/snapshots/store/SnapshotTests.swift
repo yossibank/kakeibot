@@ -552,10 +552,10 @@ private extension StorePage {
     var scannedReceipt: some View {
         VStack(spacing: 6) {
             Text("スーパー青葉")
-                .textFont(size: .small, weight: .semibold)
+                .textFont(.footnote, weight: .semibold)
 
             Text("2026/11/10 18:24")
-                .textFont(size: .micro)
+                .textFont(.caption2)
                 .foregroundStyle(Color(rgb: 0x8A8A8A))
 
             receiptRule
@@ -569,7 +569,7 @@ private extension StorePage {
                     Text(line.amount)
                         .monospacedDigit()
                 }
-                .textFont(size: .micro)
+                .textFont(.caption2)
             }
 
             receiptRule
@@ -582,7 +582,7 @@ private extension StorePage {
                 Text("¥2,100")
                     .monospacedDigit()
             }
-            .textFont(size: .small, weight: .bold)
+            .textFont(.footnote, weight: .bold)
         }
         .foregroundStyle(Color(rgb: 0x333333))
         .padding(.horizontal, 12)
@@ -640,7 +640,7 @@ private extension StorePage {
             HStack(spacing: 12) {
                 ForEach(labels, id: \.self) { label in
                     Text(label)
-                        .textFont(size: .small, weight: .semibold)
+                        .textFont(.footnote, weight: .semibold)
                         .foregroundStyle(StoreInk.title)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 4)
@@ -665,7 +665,7 @@ private extension StorePage {
                 ForEach(Array(zip(parts, labels)), id: \.1) { part, label in
                     VStack(alignment: .leading, spacing: 8) {
                         Text(label)
-                            .textFont(size: .body, weight: .semibold)
+                            .textFont(.callout, weight: .semibold)
                             .foregroundStyle(StoreInk.ground)
                             .padding(.horizontal, 16)
                             .padding(.vertical, 4)

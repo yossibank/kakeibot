@@ -19,7 +19,7 @@ struct SettingsAmountButton: View {
                     .layoutPriority(1)
 
                 Image(systemName: "pencil")
-                    .sansFont(.micro, weight: .semibold)
+                    .sansFont(.caption2, weight: .semibold)
                     .foregroundStyle(Palette.accent)
                     .frame(width: 24, height: 24)
                     .overlay {
@@ -44,7 +44,7 @@ private extension SettingsAmountButton {
     var value: some View {
         if let text {
             Text(text)
-                .displayFont(.headline, weight: .bold)
+                .displayFont(.title3, weight: .bold)
                 .foregroundStyle(Palette.accentStrong)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)

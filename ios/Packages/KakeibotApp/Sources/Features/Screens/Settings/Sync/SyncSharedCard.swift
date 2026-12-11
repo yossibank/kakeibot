@@ -26,7 +26,7 @@ struct SyncSharedCard: View {
                         .lineLimit(2)
 
                     Text("ほかの人と共有しています")
-                        .displayFont(.headline, weight: .medium)
+                        .displayFont(.title3, weight: .medium)
                         .foregroundStyle(Palette.accentStrong)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)

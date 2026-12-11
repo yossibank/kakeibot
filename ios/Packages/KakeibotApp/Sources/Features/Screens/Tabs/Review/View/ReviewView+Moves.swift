@@ -12,7 +12,7 @@ extension ReviewView {
         return VStack(alignment: .leading, spacing: Spacing.m) {
             VStack(alignment: .leading, spacing: 0) {
                 CardHeader("返済と積立", systemImage: "arrow.left.arrow.right") {
-                    AmountText(total, font: .size(.headline), color: Palette.accentStrong)
+                    AmountText(total, font: .size(.title3), color: Palette.accentStrong)
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
                 }
@@ -106,7 +106,7 @@ private extension ReviewView {
 
             Spacer(minLength: 8)
 
-            AmountText(move.amount, font: .style(.subheadline), color: Palette.accentStrong)
+            AmountText(move.amount, font: .size(.subheadline), color: Palette.accentStrong)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
 

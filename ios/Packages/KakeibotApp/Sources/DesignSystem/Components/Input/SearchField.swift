@@ -23,7 +23,7 @@ public struct SearchField: View {
     public var body: some View {
         HStack(spacing: Spacing.s) {
             Image(systemName: "magnifyingglass")
-                .sansFont(.small, weight: .semibold)
+                .sansFont(.footnote, weight: .semibold)
                 .foregroundStyle(Palette.subtext)
 
             TextField(

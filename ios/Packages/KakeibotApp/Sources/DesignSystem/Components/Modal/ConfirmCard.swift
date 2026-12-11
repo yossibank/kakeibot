@@ -56,7 +56,7 @@ private extension ConfirmCard {
         VStack(spacing: Spacing.xl) {
             VStack(spacing: Spacing.m) {
                 Image(systemName: systemImage)
-                    .sansFont(.headline, weight: .ultraLight)
+                    .sansFont(.title3, weight: .ultraLight)
                     .foregroundStyle(Palette.accent)
                     .frame(width: 52, height: 52)
                     .overlay {
@@ -65,7 +65,7 @@ private extension ConfirmCard {
                     }
 
                 Text(title)
-                    .displayFont(.headline, weight: .medium)
+                    .displayFont(.title3, weight: .medium)
                     .foregroundStyle(Palette.accentStrong)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)

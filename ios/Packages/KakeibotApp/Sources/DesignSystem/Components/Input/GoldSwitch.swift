@@ -91,7 +91,7 @@ private extension GoldSwitch {
             }
             .overlay {
                 Image(systemName: systemImage)
-                    .sansFont(.small, weight: .semibold)
+                    .sansFont(.footnote, weight: .semibold)
                     .foregroundStyle(iconColor)
             }
             .frame(width: Self.knobSize, height: Self.knobSize)

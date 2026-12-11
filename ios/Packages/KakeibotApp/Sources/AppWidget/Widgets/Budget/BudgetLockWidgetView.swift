@@ -35,7 +35,7 @@ private extension BudgetLockWidgetView {
                 AccessoryWidgetBackground()
 
                 Image(systemName: "yensign")
-                    .sansFont(.headline)
+                    .sansFont(.title3)
             }
         } else {
             Text("アプリを開くと出ます")
@@ -51,7 +51,7 @@ private extension BudgetLockWidgetView {
                 Text("あと")
             } currentValueLabel: {
                 Text(shortAmount(usage.remaining))
-                    .displayFont(.body, weight: .bold)
+                    .displayFont(.callout, weight: .bold)
                     .monospacedDigit()
                     .minimumScaleFactor(0.5)
                     .privacySensitive()
@@ -68,7 +68,7 @@ private extension BudgetLockWidgetView {
                         .minimumScaleFactor(0.5)
 
                     Text(shortAmount(mainAmount(of: summary)))
-                        .displayFont(.body, weight: .bold)
+                        .displayFont(.callout, weight: .bold)
                         .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
@@ -96,7 +96,7 @@ private extension BudgetLockWidgetView {
                 }
             }
 
-            AmountText(mainAmount(of: summary), font: .size(.headline, weight: .bold))
+            AmountText(mainAmount(of: summary), font: .size(.title3, weight: .bold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
                 .widgetAccentable()

@@ -51,7 +51,7 @@ private extension WhatsNewRecurringScene {
             Image(systemName: "chevron.right")
                 .foregroundStyle(Palette.hint)
         }
-        .textFont(size: .caption, weight: .semibold)
+        .textFont(.caption2, weight: .semibold)
         .padding(.horizontal, Spacing.m)
         .frame(height: 40)
         .card(cornerRadius: Radius.m)
@@ -64,7 +64,7 @@ private extension WhatsNewRecurringScene {
                 let isSelected = kind == "収入"
 
                 Text(kind)
-                    .textFont(size: .caption, weight: isSelected ? .semibold : .regular)
+                    .textFont(.caption2, weight: isSelected ? .semibold : .regular)
                     .foregroundStyle(isSelected ? Palette.accentStrong : Palette.subtext)
                     .frame(maxWidth: .infinity)
                     .frame(height: 26)
@@ -88,14 +88,14 @@ private extension WhatsNewRecurringScene {
 
                         AmountText(
                             income.amount,
-                            font: .size(.caption, weight: .semibold),
+                            font: .size(.caption2, weight: .semibold),
                             color: Palette.accentStrong
                         )
                     }
-                    .textFont(size: .caption, weight: .semibold)
+                    .textFont(.caption2, weight: .semibold)
 
                     Text(income.day)
-                        .textFont(size: .micro)
+                        .textFont(.caption2)
                         .foregroundStyle(Palette.subtext)
                 }
                 .padding(Spacing.s)

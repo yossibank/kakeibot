@@ -30,7 +30,7 @@ extension EntrySlip {
                 .frame(height: 5)
 
             Text("\(model.state.payment.date.day)")
-                .displayFont(.caption, weight: .bold)
+                .displayFont(.caption2, weight: .bold)
                 .monospacedDigit()
                 .foregroundStyle(Palette.accentStrong)
                 .lineLimit(1)
@@ -59,7 +59,7 @@ extension EntrySlip {
 
     func symbolMark(_ systemImage: String) -> some View {
         Image(systemName: systemImage)
-            .sansFont(.caption, weight: .bold)
+            .sansFont(.caption2, weight: .bold)
             .foregroundStyle(Palette.accent)
             .frame(width: Self.markSize, height: Self.markSize)
             .overlay {

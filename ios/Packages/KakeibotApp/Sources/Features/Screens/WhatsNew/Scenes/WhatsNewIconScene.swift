@@ -46,7 +46,7 @@ private extension WhatsNewIconScene {
             Image(systemName: "chevron.right")
                 .foregroundStyle(Palette.hint)
         }
-        .textFont(size: .caption, weight: .semibold)
+        .textFont(.caption2, weight: .semibold)
         .padding(.horizontal, Spacing.m)
         .frame(height: 40)
         .card(cornerRadius: Radius.m)

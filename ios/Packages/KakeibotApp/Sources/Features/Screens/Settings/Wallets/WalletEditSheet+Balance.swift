@@ -44,7 +44,7 @@ extension WalletEditSheet {
             } label: {
                 HStack(spacing: Spacing.s) {
                     Text(model.output.balanceText)
-                        .displayFont(.headline)
+                        .displayFont(.title3)
                         .monospacedDigit()
                         .foregroundStyle(signColor)
                         .lineLimit(1)
@@ -147,7 +147,7 @@ extension WalletEditSheet {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 HStack(spacing: Spacing.xs) {
                     Image(systemName: isNegative ? "minus.circle.fill" : "plus.circle.fill")
-                        .sansFont(.small)
+                        .sansFont(.footnote)
 
                     Text(isNegative ? "払う・返す分" : "お金がある")
                         .textFont(.footnote, weight: .semibold)

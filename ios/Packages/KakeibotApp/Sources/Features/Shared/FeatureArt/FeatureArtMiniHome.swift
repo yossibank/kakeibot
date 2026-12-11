@@ -15,7 +15,7 @@ private extension FeatureArtMiniHome {
         VStack(spacing: Spacing.m) {
             HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 Text("11月")
-                    .displayFont(.body)
+                    .displayFont(.callout)
                     .tracking(3)
                     .foregroundStyle(Palette.accent)
 
@@ -27,7 +27,7 @@ private extension FeatureArtMiniHome {
 
                 ForEach(["bell", "gearshape"], id: \.self) { symbol in
                     Image(systemName: symbol)
-                        .sansFont(.body, weight: .light)
+                        .sansFont(.callout, weight: .light)
                         .foregroundStyle(Palette.accent)
                         .frame(width: 36, height: 36)
                         .overlay {
@@ -54,7 +54,7 @@ private extension FeatureArtMiniHome {
 
                 VStack(spacing: Spacing.xxs) {
                     Text("今月あといくら")
-                        .textFont(size: .caption)
+                        .textFont(.caption2)
                         .tracking(4)
                         .foregroundStyle(Palette.accent)
 
@@ -106,7 +106,7 @@ private extension FeatureArtMiniHome {
 
                     AmountText(
                         item.amount,
-                        font: .size(.body, weight: .medium),
+                        font: .size(.callout, weight: .medium),
                         color: Palette.text
                     )
                 }
@@ -123,10 +123,10 @@ private extension FeatureArtMiniHome {
     ) -> some View {
         VStack(spacing: Spacing.xxs) {
             Text(title)
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
 
-            AmountText(amount, font: .size(.body, weight: .bold), color: Palette.text)
+            AmountText(amount, font: .size(.callout, weight: .bold), color: Palette.text)
         }
         .frame(maxWidth: .infinity)
     }

@@ -39,7 +39,7 @@ private extension SetupList {
     func row(_ item: SetupItem) -> some View {
         HStack(spacing: Spacing.m) {
             Image(systemName: item.systemImage)
-                .sansFont(.body, weight: .light)
+                .sansFont(.callout, weight: .light)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 22)
 
@@ -53,7 +53,7 @@ private extension SetupList {
 
             if model.output.isDone(item) {
                 Image(systemName: "checkmark")
-                    .sansFont(.small, weight: .semibold)
+                    .sansFont(.footnote, weight: .semibold)
                     .foregroundStyle(Palette.accent)
                     .transition(.scale.combined(with: .opacity))
             }

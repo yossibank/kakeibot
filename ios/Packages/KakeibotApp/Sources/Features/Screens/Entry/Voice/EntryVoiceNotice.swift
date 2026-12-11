@@ -13,7 +13,7 @@ struct EntryVoiceNotice: View {
     var body: some View {
         HStack(alignment: .top, spacing: Spacing.m) {
             Image(systemName: notice.canUndo ? "checkmark.circle" : "exclamationmark.circle")
-                .sansFont(.body)
+                .sansFont(.callout)
                 .foregroundStyle(tint)
 
             VStack(alignment: .leading, spacing: Spacing.xs) {

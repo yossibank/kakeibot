@@ -31,13 +31,13 @@ private extension WhatsNewCarryoverScene {
     var toggle: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
             Text("予算")
-                .textFont(size: .micro, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .tracking(1)
                 .foregroundStyle(Palette.accent)
 
             HStack {
                 Text("残りを\n繰り越す")
-                    .textFont(size: .caption)
+                    .textFont(.caption2)
                     .foregroundStyle(Palette.text)
 
                 Spacer(minLength: 4)
@@ -61,7 +61,7 @@ private extension WhatsNewCarryoverScene {
     var left: some View {
         VStack(spacing: Spacing.xs) {
             Text("11月の残り")
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
 
             ZStack(alignment: .bottom) {
@@ -69,7 +69,7 @@ private extension WhatsNewCarryoverScene {
 
                 AmountText(
                     FeatureArtSample.carryover,
-                    font: .size(.body, weight: .bold),
+                    font: .size(.callout, weight: .bold),
                     color: Palette.accentStrong
                 )
             }
@@ -82,21 +82,21 @@ private extension WhatsNewCarryoverScene {
 
         return VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("12月")
-                .textFont(size: .caption, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.accent)
 
             Text("予算 \(Yen.text(FeatureArtSample.budget))")
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.text)
 
             Text("＋ 繰越 \(Yen.text(FeatureArtSample.carryover))")
-                .textFont(size: .caption, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.accentStrong)
                 .padding(.horizontal, Spacing.xs)
                 .padding(.vertical, Spacing.xxs)
                 .background(Palette.lit.opacity(.subtle), in: .capsule)
 
-            AmountText(total, font: .size(.headline, weight: .bold), color: Palette.accentStrong)
+            AmountText(total, font: .size(.title3, weight: .bold), color: Palette.accentStrong)
         }
         .monospacedDigit()
         .frame(maxWidth: .infinity, alignment: .leading)

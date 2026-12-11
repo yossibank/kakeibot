@@ -96,7 +96,7 @@ private extension QuickRecordWidgetView {
                 NoticeBadge(systemImage: "checkmark", size: Self.badgeSize)
 
                 Text("\(recorded.name) \(Yen.text(recorded.amount)) を記録しました")
-                    .textFont(size: .caption)
+                    .textFont(.caption2)
                     .foregroundStyle(Palette.text)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
@@ -106,7 +106,7 @@ private extension QuickRecordWidgetView {
 
                 Button(intent: QuickRecordUndoIntent(recorded.id)) {
                     NoticeActionLabel("取り消す", height: nil)
-                        .textFont(size: .caption, weight: .semibold)
+                        .textFont(.caption2, weight: .semibold)
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
                         .fixedSize(horizontal: true, vertical: false)
@@ -120,7 +120,7 @@ private extension QuickRecordWidgetView {
         } else {
             HStack(spacing: Spacing.s) {
                 Text("すぐ記録")
-                    .textFont(size: .caption)
+                    .textFont(.caption2)
                     .tracking(1)
                     .foregroundStyle(Palette.accent)
 
@@ -129,7 +129,7 @@ private extension QuickRecordWidgetView {
                 Spacer(minLength: 4)
 
                 Text("今日の支出 \(Yen.text(summary.todayExpense))")
-                    .textFont(size: .caption)
+                    .textFont(.caption2)
                     .monospacedDigit()
                     .foregroundStyle(Palette.subtext)
                     .lineLimit(1)
@@ -198,7 +198,7 @@ private extension QuickRecordWidgetView {
         return VStack(alignment: .leading, spacing: Self.todaySpacing) {
             HStack(alignment: .firstTextBaseline) {
                 Text("今日の記録 \(summary.todayCount) 件")
-                    .textFont(size: .micro)
+                    .textFont(.caption2)
                     .tracking(1)
                     .foregroundStyle(Palette.accent)
 
@@ -206,7 +206,7 @@ private extension QuickRecordWidgetView {
 
                 if others > 0 {
                     Text("ほか \(others) 件")
-                        .textFont(size: .micro)
+                        .textFont(.caption2)
                         .foregroundStyle(Palette.subtext)
                 }
             }
@@ -221,7 +221,7 @@ private extension QuickRecordWidgetView {
             .overlay(alignment: .leading) {
                 if records.isEmpty {
                     Text("今日はまだ記録していません")
-                        .textFont(size: .caption)
+                        .textFont(.caption2)
                         .foregroundStyle(Palette.hint)
                 }
             }
@@ -247,13 +247,13 @@ private extension QuickRecordWidgetView {
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(record.title)
-                    .textFont(size: .caption, weight: .medium)
+                    .textFont(.caption2, weight: .medium)
                     .foregroundStyle(Palette.text)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
 
                 Text(record.detail)
-                    .textFont(size: .micro)
+                    .textFont(.caption2)
                     .foregroundStyle(Palette.subtext)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
@@ -261,7 +261,7 @@ private extension QuickRecordWidgetView {
 
             Spacer(minLength: 8)
 
-            AmountText(record.amount, type: record.type, font: .size(.small, weight: .medium))
+            AmountText(record.amount, type: record.type, font: .size(.footnote, weight: .medium))
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
                 .privacySensitive()

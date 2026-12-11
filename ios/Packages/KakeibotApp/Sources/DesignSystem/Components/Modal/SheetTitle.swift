@@ -31,7 +31,7 @@ private extension SheetTitle {
         tracking: CGFloat
     ) -> some View {
         Text(text)
-            .displayFont(.body)
+            .displayFont(.callout)
             .tracking(tracking)
             .multilineTextAlignment(.center)
             .foregroundStyle(Palette.accentStrong)

@@ -8,7 +8,7 @@ struct ProFeatureCard: View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             HStack(spacing: Spacing.m) {
                 Image(systemName: feature.systemImage)
-                    .sansFont(.small, weight: .medium)
+                    .sansFont(.footnote, weight: .medium)
                     .foregroundStyle(Palette.accent)
                     .frame(width: 38, height: 38)
                     .background(Palette.lit.opacity(.subtle), in: Circle())
@@ -20,7 +20,7 @@ struct ProFeatureCard: View {
                         .foregroundStyle(Palette.accent)
 
                     Text(feature.headline)
-                        .displayFont(.body, weight: .semibold)
+                        .displayFont(.callout, weight: .semibold)
                         .foregroundStyle(Palette.text)
                         .fixedSize(horizontal: false, vertical: true)
                 }

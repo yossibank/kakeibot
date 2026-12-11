@@ -67,7 +67,7 @@ private extension EntryItemSheet {
 
             AmountText(
                 model.output.itemAdjustment,
-                font: .style(.subheadline),
+                font: .size(.subheadline),
                 color: Palette.caution
             )
         }
@@ -117,7 +117,7 @@ private extension EntryItemSheet {
 
             Spacer()
 
-            AmountText(amount, font: .style(.subheadline), color: Palette.text)
+            AmountText(amount, font: .size(.subheadline), color: Palette.text)
         }
     }
 }

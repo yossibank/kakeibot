@@ -7,13 +7,13 @@ extension QuickRecordWidgetView {
     var emptyTemplateGuide: some View {
         VStack(spacing: Spacing.s) {
             Text("よく使う支出を 1 回で記録できます")
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
                 .multilineTextAlignment(.center)
                 .minimumScaleFactor(0.5)
 
             Label("テンプレートを作る", systemImage: "plus")
-                .textFont(size: .caption, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .foregroundStyle(Palette.backgroundTop)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
@@ -31,7 +31,7 @@ extension QuickRecordWidgetView {
         if let url = PlannedNotification.Route.receipt.url {
             Link(destination: url) {
                 Label("レシート", systemImage: "doc.text.viewfinder")
-                    .textFont(size: .micro, weight: .medium)
+                    .textFont(.caption2, weight: .medium)
                     .foregroundStyle(Palette.accent)
                     .lineLimit(1)
                     .fixedSize()
@@ -74,21 +74,21 @@ private extension QuickRecordWidgetView {
 
             VStack(alignment: .leading, spacing: 1) {
                 Text("記録する")
-                    .textFont(size: .caption, weight: .medium)
+                    .textFont(.caption2, weight: .medium)
                     .foregroundStyle(Palette.accent)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
 
                 if isLarge {
                     Text("入力の画面を開きます")
-                        .textFont(size: .micro)
+                        .textFont(.caption2)
                         .foregroundStyle(Palette.subtext)
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
                 }
 
                 Text("金額を入れる")
-                    .textFont(size: .micro)
+                    .textFont(.caption2)
                     .foregroundStyle(Palette.hint)
             }
 

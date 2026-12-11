@@ -146,7 +146,7 @@ private extension ThemeEditSheet {
                 .overlay {
                     if !isAvailable {
                         Image(systemName: "line.diagonal")
-                            .sansFont(.body, weight: .light)
+                            .sansFont(.callout, weight: .light)
                             .foregroundStyle(Palette.hint)
                     }
                 }

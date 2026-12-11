@@ -20,7 +20,7 @@ struct AssetsRewardGoalCard: View {
 
                 Spacer(minLength: 8)
 
-                AmountText(targetAmount, font: .style(.footnote), color: Palette.subtext)
+                AmountText(targetAmount, font: .size(.footnote), color: Palette.subtext)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }

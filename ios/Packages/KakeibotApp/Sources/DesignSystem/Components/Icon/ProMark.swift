@@ -5,7 +5,7 @@ public struct ProMark: View {
 
     public var body: some View {
         Image(systemName: "sparkles")
-            .sansFont(.caption, weight: .semibold)
+            .sansFont(.caption2, weight: .semibold)
             .foregroundStyle(Palette.accent)
     }
 }

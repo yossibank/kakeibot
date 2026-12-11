@@ -101,7 +101,7 @@ private extension CompactKeypad {
             press(.delete)
         } label: {
             Image(systemName: "delete.left")
-                .sansFont(.headline, weight: .light)
+                .sansFont(.title3, weight: .light)
                 .foregroundStyle(Palette.text)
                 .frame(maxWidth: .infinity, minHeight: sideKeyHeight)
                 .background(Palette.faint, in: shape)
@@ -154,7 +154,7 @@ private extension CompactKeypad {
         } label: {
             HStack(spacing: Spacing.xs) {
                 Image(systemName: "arrow.up")
-                    .sansFont(.small, weight: .bold)
+                    .sansFont(.footnote, weight: .bold)
 
                 Text(submit.title)
                     .textFont(.body, weight: .bold)
@@ -189,7 +189,7 @@ private extension CompactKeypad {
             press(key)
         } label: {
             Text(Keypad.digitTitle(of: key))
-                .displayFont(style: .title2)
+                .displayFont(.title2)
                 .foregroundStyle(Palette.text)
                 .frame(maxWidth: .infinity, minHeight: keyHeight)
                 .contentShape(.rect)

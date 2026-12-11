@@ -38,7 +38,7 @@ public struct RingButton: View {
         .overlay(alignment: .bottom) {
             if let label {
                 Text(label)
-                    .textFont(size: .micro)
+                    .textFont(.caption2)
                     .tracking(1)
                     .foregroundStyle(foreground)
                     .fixedSize()
@@ -93,8 +93,8 @@ private extension RingButton {
 private extension RingButton.Size {
     var font: FontSize {
         switch self {
-        case .regular: .body
-        case .small: .caption
+        case .regular: .callout
+        case .small: .caption2
         }
     }
 

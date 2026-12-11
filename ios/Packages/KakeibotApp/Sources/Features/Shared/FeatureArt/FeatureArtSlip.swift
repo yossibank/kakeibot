@@ -21,7 +21,7 @@ struct FeatureArtSlip: View {
 
                     EntryReceiptLeader()
 
-                    AmountText(item.amount, font: .size(.caption), color: Palette.text)
+                    AmountText(item.amount, font: .size(.caption2), color: Palette.text)
                         .fixedSize()
                 }
             }
@@ -37,13 +37,13 @@ struct FeatureArtSlip: View {
 
                     AmountText(
                         FeatureArtSample.total,
-                        font: .size(.small, weight: .bold),
+                        font: .size(.footnote, weight: .bold),
                         color: Palette.accentStrong
                     )
                 }
             }
         }
-        .textFont(size: .caption)
+        .textFont(.caption2)
         .padding(.horizontal, Spacing.s)
         .padding(.top, Spacing.s)
         .padding(.bottom, 8 + Self.tooth / 2)

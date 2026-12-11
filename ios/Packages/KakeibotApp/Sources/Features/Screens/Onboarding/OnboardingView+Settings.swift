@@ -124,7 +124,7 @@ private extension OnboardingView {
     ) -> some View {
         VStack(spacing: Spacing.s) {
             Text(title)
-                .displayFont(.headline)
+                .displayFont(.title3)
                 .tracking(4)
                 .foregroundStyle(Palette.accent)
 

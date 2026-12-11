@@ -141,7 +141,7 @@ private extension Keypad {
 
         return Button(action: accessory.action) {
             Text(accessory.title)
-                .textFont(size: .body, weight: .semibold)
+                .textFont(.callout, weight: .semibold)
                 .foregroundStyle(accessory.isActive ? Palette.accentStrong : Palette.text)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -188,12 +188,12 @@ private extension Keypad {
 
         case .delete:
             Image(systemName: "delete.left")
-                .sansFont(.headline, weight: .light)
+                .sansFont(.title3, weight: .light)
                 .foregroundStyle(Palette.text)
 
         case .clear:
             Text("C")
-                .textFont(size: .headline)
+                .textFont(.title3)
                 .foregroundStyle(Palette.text)
 
         case let .tax(rate):
@@ -201,17 +201,17 @@ private extension Keypad {
 
         case let .operation(operation):
             Text(operation.symbol)
-                .textFont(size: .headline)
+                .textFont(.title3)
                 .foregroundStyle(Palette.accentStrong)
 
         case .equals:
             if !showsDone {
                 Text("＝")
-                    .textFont(size: .headline, weight: .semibold)
+                    .textFont(.title3, weight: .semibold)
                     .foregroundStyle(showsTax ? Palette.backgroundBottom : Palette.accentStrong)
             } else {
                 Image(systemName: "keyboard.chevron.compact.down")
-                    .sansFont(.headline, weight: .light)
+                    .sansFont(.title3, weight: .light)
                     .foregroundStyle(Palette.text)
             }
         }
@@ -223,16 +223,16 @@ private extension Keypad {
     ) -> some View {
         VStack(spacing: 0) {
             Text("税込")
-                .textFont(size: .micro)
+                .textFont(.caption2)
                 .tracking(3)
                 .foregroundStyle(isActive ? Palette.accent : Palette.subtext)
 
             HStack(alignment: .firstTextBaseline, spacing: 1) {
                 Text(String(rate.rawValue))
-                    .displayFont(.headline)
+                    .displayFont(.title3)
 
                 Text("%")
-                    .displayFont(.caption)
+                    .displayFont(.caption2)
             }
             .foregroundStyle(isActive ? Palette.accentStrong : Palette.text)
         }

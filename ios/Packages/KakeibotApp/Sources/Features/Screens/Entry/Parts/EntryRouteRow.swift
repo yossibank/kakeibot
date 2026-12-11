@@ -39,7 +39,7 @@ private extension EntryRouteRow {
                     .sharedTextScale()
 
                 Image(systemName: "arrow.right")
-                    .sansFont(.micro, weight: .semibold)
+                    .sansFont(.caption2, weight: .semibold)
                     .foregroundStyle(Palette.accent)
 
                 Text(destination)

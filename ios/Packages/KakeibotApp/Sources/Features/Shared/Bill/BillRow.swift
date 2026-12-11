@@ -178,7 +178,7 @@ private extension BillRow {
     var amountText: some View {
         AmountText(
             bill.amount,
-            font: .size(.headline),
+            font: .size(.title3),
             color: bill.isOpen ? Palette.accent : Palette.accentStrong
         )
         .lineLimit(1)
@@ -238,7 +238,7 @@ private extension BillRow {
 
                 AmountText(
                     isShort ? bill.shortage : bill.balanceAfter,
-                    font: .style(.headline, weight: .bold),
+                    font: .size(.body, weight: .bold),
                     color: isShort ? Palette.negative : Palette.accentStrong
                 )
                 .lineLimit(1)
@@ -272,7 +272,7 @@ private extension BillRow {
                 .frame(height: 1)
                 .alignmentGuide(.firstTextBaseline) { $0.height + 3 }
 
-            AmountText(amount, font: .style(.caption), color: Palette.text)
+            AmountText(amount, font: .size(.caption), color: Palette.text)
                 .lineLimit(1)
                 .fixedSize()
         }

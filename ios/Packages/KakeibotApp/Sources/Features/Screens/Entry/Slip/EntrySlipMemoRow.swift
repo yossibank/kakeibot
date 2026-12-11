@@ -76,7 +76,7 @@ private extension EntrySlipMemoRow {
         let fill = left > 0 ? Palette.goldFace : Palette.caution
 
         return Text("\(left)")
-            .sansFont(.micro, weight: .bold)
+            .sansFont(.caption2, weight: .bold)
             .monospacedDigit()
             .foregroundStyle(Palette.backgroundBottom)
             .frame(minWidth: Self.badgeSize, minHeight: Self.badgeSize)

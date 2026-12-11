@@ -85,7 +85,7 @@ private extension HomeCustomizeCard {
     func tile(_ item: SetupItem) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             Image(systemName: item.systemImage)
-                .sansFont(.body, weight: .light)
+                .sansFont(.callout, weight: .light)
                 .foregroundStyle(Palette.accent)
 
             Spacer(minLength: 8)

@@ -244,7 +244,7 @@ private extension EntrySheet {
         Button(action: action) {
             VStack(spacing: Spacing.xs) {
                 Image(systemName: systemImage)
-                    .sansFont(.body)
+                    .sansFont(.callout)
 
                 Text(title)
                     .textFont(.caption2, weight: .semibold)

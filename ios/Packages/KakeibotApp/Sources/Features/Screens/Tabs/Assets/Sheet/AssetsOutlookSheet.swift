@@ -127,7 +127,7 @@ private extension AssetsOutlookSheet {
 
             AmountText(
                 model.output.outlook.total,
-                font: .size(.headline, weight: .bold),
+                font: .size(.title3, weight: .bold),
                 color: Palette.signed(model.output.outlook.total)
             )
             .lineLimit(1)
@@ -180,7 +180,7 @@ private extension AssetsOutlookSheet {
                 HStack(spacing: Spacing.xs) {
                     if isRecurring {
                         Image(systemName: "repeat")
-                            .sansFont(.micro, weight: .semibold)
+                            .sansFont(.caption2, weight: .semibold)
                             .foregroundStyle(Palette.accent)
                     }
 
@@ -217,7 +217,7 @@ private extension AssetsOutlookSheet {
         VStack(alignment: .trailing, spacing: Spacing.xs) {
             AmountText(
                 change,
-                font: .size(.body),
+                font: .size(.callout),
                 sign: .plus,
                 color: change > 0 ? Palette.accent : Palette.accentStrong
             )

@@ -43,13 +43,13 @@ private extension WhatsNewReviewScene {
                     Text("1日")
                         .foregroundStyle(Palette.subtext)
 
-                    AmountText(pace.perDay, font: .size(.caption, weight: .bold))
+                    AmountText(pace.perDay, font: .size(.caption2, weight: .bold))
                         .foregroundStyle(Palette.text)
 
                     Text("まで")
                         .foregroundStyle(Palette.subtext)
                 }
-                .textFont(size: .micro, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .padding(.horizontal, Spacing.s)
                 .frame(height: 22)
                 .background(Palette.lit.opacity(.faint), in: .capsule)
@@ -63,7 +63,7 @@ private extension WhatsNewReviewScene {
 
             HStack(spacing: Spacing.xs) {
                 Text("予算内")
-                    .displayFont(.headline, weight: .bold)
+                    .displayFont(.title3, weight: .bold)
                     .foregroundStyle(Palette.text)
 
                 Spacer(minLength: 0)
@@ -74,11 +74,11 @@ private extension WhatsNewReviewScene {
             HStack(spacing: Spacing.xxs) {
                 Text("あと")
 
-                AmountText(4200, font: .size(.micro, weight: .semibold))
+                AmountText(4200, font: .size(.caption2, weight: .semibold))
 
                 Text("残りました")
             }
-            .textFont(size: .micro)
+            .textFont(.caption2)
             .foregroundStyle(Palette.subtext)
             .fixedSize()
         }
@@ -89,7 +89,7 @@ private extension WhatsNewReviewScene {
 
     var seal: some View {
         Text("達成")
-            .textFont(size: .caption, weight: .bold)
+            .textFont(.caption2, weight: .bold)
             .foregroundStyle(Palette.accent)
             .frame(width: 36, height: 36)
             .overlay {
@@ -110,7 +110,7 @@ private extension WhatsNewReviewScene {
                 ReviewReportTitle(title: "11月の一手")
 
                 Text("外食は 4 回まで")
-                    .textFont(size: .small, weight: .bold)
+                    .textFont(.footnote, weight: .bold)
                     .foregroundStyle(Palette.gold)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
@@ -127,12 +127,12 @@ private extension WhatsNewReviewScene {
 
             HStack {
                 Text("浮く金額")
-                    .textFont(size: .micro)
+                    .textFont(.caption2)
                     .foregroundStyle(Palette.subtext)
 
                 Spacer(minLength: 4)
 
-                AmountText(3200, font: .size(.caption, weight: .bold))
+                AmountText(3200, font: .size(.caption2, weight: .bold))
                     .foregroundStyle(Palette.gold)
             }
             .padding(Spacing.s)

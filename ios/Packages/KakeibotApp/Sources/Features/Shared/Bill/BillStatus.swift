@@ -18,7 +18,7 @@ struct BillStatus: View {
                 .foregroundStyle(Palette.accent)
             } else {
                 Image(systemName: "checkmark")
-                    .sansFont(.micro, weight: .heavy)
+                    .sansFont(.caption2, weight: .heavy)
                     .foregroundStyle(Palette.backgroundBottom)
                     .frame(width: 14, height: 14)
                     .background(Palette.goldFace, in: .circle)

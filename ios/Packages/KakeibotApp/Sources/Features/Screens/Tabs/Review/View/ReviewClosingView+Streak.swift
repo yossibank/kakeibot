@@ -21,7 +21,7 @@ extension ReviewClosingView {
 
                 HStack(spacing: Spacing.xs) {
                     Image(systemName: "flame.fill")
-                        .sansFont(.micro, weight: .bold)
+                        .sansFont(.caption2, weight: .bold)
 
                     Text("最長 \(streak.longest) 日")
                         .textFont(.caption2, weight: .bold)
@@ -34,7 +34,7 @@ extension ReviewClosingView {
             }
 
             Text("\(streak.days.count) 日 記録しました")
-                .displayFont(.headline, weight: .bold)
+                .displayFont(.title3, weight: .bold)
                 .foregroundStyle(Palette.text)
 
             if content.scale != .year {
@@ -128,7 +128,7 @@ private extension ReviewClosingView {
     func dayCell(_ day: LocalDate) -> some View {
         dayCircle(mark(on: day), size: Self.circleSize) {
             Text("\(day.day)")
-                .sansFont(.micro, weight: .bold)
+                .sansFont(.caption2, weight: .bold)
         }
         .frame(maxWidth: .infinity)
         .frame(height: Self.dayHeight)
@@ -166,7 +166,7 @@ private extension ReviewClosingView {
                 if mark == .noSpend,
                    size >= Self.circleSize {
                     Image(systemName: "checkmark")
-                        .sansFont(.micro, weight: .black)
+                        .sansFont(.caption2, weight: .black)
                         .imageScale(.small)
                         .foregroundStyle(Palette.cardBottom)
                         .frame(width: 12, height: 12)
@@ -201,13 +201,13 @@ private extension ReviewClosingView {
     ) -> some View {
         VStack(spacing: Spacing.xxs) {
             Image(systemName: systemImage)
-                .sansFont(.small, weight: .semibold)
+                .sansFont(.footnote, weight: .semibold)
                 .foregroundStyle(Palette.accent)
                 .padding(.bottom, Spacing.xxs)
 
             HStack(alignment: .firstTextBaseline, spacing: Spacing.xxs) {
                 Text(value)
-                    .displayFont(.headline, weight: .bold)
+                    .displayFont(.title3, weight: .bold)
                     .foregroundStyle(Palette.text)
                     .monospacedDigit()
 

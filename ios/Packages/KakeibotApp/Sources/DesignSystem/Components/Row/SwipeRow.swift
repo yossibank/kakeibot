@@ -141,7 +141,7 @@ private extension SwipeRow {
         fill: LinearGradient
     ) -> some View {
         Image(systemName: systemImage)
-            .sansFont(.body, weight: .medium)
+            .sansFont(.callout, weight: .medium)
             .foregroundStyle(Palette.cardBottom)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(fill, in: shape)

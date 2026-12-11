@@ -66,7 +66,7 @@ private extension EntrySlip {
         } label: {
             HStack(spacing: Spacing.s) {
                 Image(systemName: "yensign")
-                    .sansFont(.caption, weight: .heavy)
+                    .sansFont(.caption2, weight: .heavy)
                     .foregroundStyle(Palette.backgroundBottom)
                     .frame(width: Self.markSize, height: Self.markSize)
                     .background(Self.gold, in: .circle)

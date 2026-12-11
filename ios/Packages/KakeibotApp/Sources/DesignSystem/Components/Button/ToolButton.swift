@@ -15,7 +15,7 @@ public struct ToolButton: View {
     public var body: some View {
         Button(action: action) {
             Image(systemName: systemImage)
-                .sansFont(.small, weight: .light)
+                .sansFont(.footnote, weight: .light)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 32, height: 32)
                 .overlay {

@@ -8,7 +8,7 @@ struct NotificationDeniedBanner: View {
     var body: some View {
         HStack(spacing: Spacing.s) {
             Image(systemName: "exclamationmark.triangle")
-                .sansFont(.small)
+                .sansFont(.footnote)
 
             Text("通知が届かない状態です")
                 .textFont(.footnote, weight: .semibold)

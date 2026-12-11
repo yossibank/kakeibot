@@ -28,7 +28,7 @@ public struct MenuRow: View {
         Button(action: action) {
             HStack(spacing: Spacing.m) {
                 Image(systemName: systemImage)
-                    .sansFont(.body, weight: .light)
+                    .sansFont(.callout, weight: .light)
                     .foregroundStyle(iconColor)
                     .frame(width: 22)
 
@@ -48,7 +48,7 @@ public struct MenuRow: View {
 
                 if isSelected {
                     Image(systemName: "checkmark")
-                        .sansFont(.small, weight: .semibold)
+                        .sansFont(.footnote, weight: .semibold)
                         .foregroundStyle(Palette.accent)
                 }
             }

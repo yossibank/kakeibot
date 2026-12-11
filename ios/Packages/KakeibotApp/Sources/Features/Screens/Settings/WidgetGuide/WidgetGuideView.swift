@@ -133,7 +133,7 @@ private extension WidgetGuideView {
                 ForEach(place.abilities(for: widget), id: \.self) { ability in
                     HStack(alignment: .top, spacing: Spacing.m) {
                         Image(systemName: ability.systemImage)
-                            .sansFont(.small, weight: .medium)
+                            .sansFont(.footnote, weight: .medium)
                             .foregroundStyle(Palette.accent)
                             .frame(width: 34, height: 34)
                             .background(Palette.lit.opacity(.subtle), in: Circle())

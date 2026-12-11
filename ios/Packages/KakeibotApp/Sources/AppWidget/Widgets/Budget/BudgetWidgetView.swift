@@ -84,7 +84,7 @@ private extension BudgetWidgetView {
             Spacer(minLength: 4)
 
             Text(budgetNote(of: summary))
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .monospacedDigit()
                 .foregroundStyle(noteColor(of: summary))
                 .lineLimit(1)
@@ -98,7 +98,7 @@ private extension BudgetWidgetView {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .firstTextBaseline) {
                 Text("今日の支出")
-                    .textFont(size: .caption)
+                    .textFont(.caption2)
                     .foregroundStyle(Palette.subtext)
 
                 Spacer(minLength: 4)
@@ -124,14 +124,14 @@ private extension BudgetWidgetView {
                 ForEach(rows(of: summary)) { row in
                     HStack(alignment: .firstTextBaseline) {
                         Text(row.title)
-                            .textFont(size: .caption)
+                            .textFont(.caption2)
                             .foregroundStyle(Palette.subtext)
 
                         Spacer(minLength: 8)
 
                         AmountText(
                             row.amount,
-                            font: .size(.body, weight: .medium),
+                            font: .size(.callout, weight: .medium),
                             color: Palette.text
                         )
                         .lineLimit(1)
@@ -147,7 +147,7 @@ private extension BudgetWidgetView {
 
     func title(of summary: BudgetWidgetSummary) -> some View {
         Text(titleText(of: summary))
-            .textFont(size: .caption)
+            .textFont(.caption2)
             .tracking(1)
             .foregroundStyle(Palette.accent)
             .lineLimit(1)
@@ -158,7 +158,7 @@ private extension BudgetWidgetView {
     func days(of summary: BudgetWidgetSummary) -> some View {
         if let usage = summary.usage {
             Text("あと \(usage.daysLeft) 日")
-                .textFont(size: .micro)
+                .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
         }
     }
@@ -189,7 +189,7 @@ private extension BudgetWidgetView {
     func footer(of summary: BudgetWidgetSummary) -> some View {
         if let warning = summary.usage?.warningText {
             Text(warning)
-                .textFont(size: .caption, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
                 .foregroundStyle(noteColor(of: summary))
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
@@ -197,14 +197,14 @@ private extension BudgetWidgetView {
         } else {
             HStack(alignment: .firstTextBaseline) {
                 Text("今日の支出")
-                    .textFont(size: .caption)
+                    .textFont(.caption2)
                     .foregroundStyle(Palette.subtext)
 
                 Spacer(minLength: 4)
 
                 AmountText(
                     summary.todayExpense,
-                    font: .size(.small, weight: .semibold),
+                    font: .size(.footnote, weight: .semibold),
                     color: Palette.text
                 )
                 .lineLimit(1)

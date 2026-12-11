@@ -79,7 +79,7 @@ private extension RecordsRewardSheet {
 
             AmountText(
                 model.output.rewardTotal(on: date),
-                font: .size(.headline),
+                font: .size(.title3),
                 color: Palette.accentStrong
             )
             .lineLimit(1)
@@ -112,13 +112,13 @@ private extension RecordsRewardSheet {
 
                 AmountText(
                     rule.amount,
-                    font: .style(.footnote),
+                    font: .size(.footnote),
                     sign: .plus,
                     color: Palette.accent
                 )
 
                 Image(systemName: mark)
-                    .sansFont(.headline)
+                    .sansFont(.title3)
                     .foregroundStyle(Palette.accent)
                     .contentTransition(.symbolEffect(.replace))
             }

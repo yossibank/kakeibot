@@ -25,7 +25,7 @@ private extension ReviewClosingView {
             ReviewReportTitle(title: "\(goals.nextName)の一手")
 
             Text("一手はお休みです")
-                .displayFont(.headline, weight: .bold)
+                .displayFont(.title3, weight: .bold)
                 .foregroundStyle(Palette.text)
                 .padding(.top, Spacing.xs)
 
@@ -148,7 +148,7 @@ private extension ReviewClosingView {
                     .minimumScaleFactor(0.8)
 
                 Text(item.value(goal.baseline))
-                    .displayFont(.headline, weight: .bold)
+                    .displayFont(.title3, weight: .bold)
                     .monospacedDigit()
                     .fixedSize()
             }
@@ -162,7 +162,7 @@ private extension ReviewClosingView {
 
             VStack(spacing: Spacing.xs) {
                 Image(systemName: "arrow.right")
-                    .sansFont(.small, weight: .bold)
+                    .sansFont(.footnote, weight: .bold)
                     .foregroundStyle(Palette.cardBottom)
                     .frame(width: 28, height: 28)
                     .background(Palette.gold, in: Circle())
@@ -187,7 +187,7 @@ private extension ReviewClosingView {
                 .foregroundStyle(Palette.accent)
 
             Text(item.value(goal.target))
-                .displayFont(.headline, weight: .bold)
+                .displayFont(.title3, weight: .bold)
                 .foregroundStyle(Palette.gold)
                 .monospacedDigit()
                 .fixedSize()

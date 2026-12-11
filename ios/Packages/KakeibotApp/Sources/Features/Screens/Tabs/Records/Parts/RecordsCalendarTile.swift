@@ -44,7 +44,7 @@ struct RecordsCalendarTile: View {
 private extension RecordsCalendarTile {
     var dayNumber: some View {
         Text(String(day))
-            .displayFont(.body)
+            .displayFont(.callout)
             .foregroundStyle(dayColor)
             .frame(width: 30, height: 30)
             .background {
@@ -77,11 +77,11 @@ private extension RecordsCalendarTile {
                     markAmount(expense, type: .expense)
                 } else if isNoSpend {
                     Image(systemName: "leaf.fill")
-                        .sansFont(.micro)
+                        .sansFont(.caption2)
                         .foregroundStyle(Palette.accent)
                 } else if hasUpcoming {
                     Image(systemName: "repeat")
-                        .sansFont(.micro)
+                        .sansFont(.caption2)
                         .foregroundStyle(Palette.hint)
                 }
             }
@@ -106,7 +106,7 @@ private extension RecordsCalendarTile {
         _ amount: Int,
         type: Entry.Kind
     ) -> some View {
-        AmountText(amount, type: type, font: .size(.caption), isCompact: true)
+        AmountText(amount, type: type, font: .size(.caption2), isCompact: true)
             .lineLimit(1)
             .minimumScaleFactor(0.5)
             .padding(.horizontal, Spacing.xxs)

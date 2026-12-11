@@ -32,7 +32,7 @@ private extension HomeView {
 
             VStack(spacing: Spacing.xxs) {
                 Text(dialTitle)
-                    .textFont(size: .caption)
+                    .textFont(.caption2)
                     .tracking(4)
                     .foregroundStyle(Palette.accent)
 
@@ -203,10 +203,10 @@ private extension HomeView {
                     Text(Self.unknownAmount)
                         .foregroundStyle(Palette.subtext)
                 } else {
-                    AmountText(amount, type: type, font: .size(.body))
+                    AmountText(amount, type: type, font: .size(.callout))
                 }
             }
-            .displayFont(.body)
+            .displayFont(.callout)
             .sharedTextScale(floor: 0.5)
             .minimumScaleFactor(0.5)
         }

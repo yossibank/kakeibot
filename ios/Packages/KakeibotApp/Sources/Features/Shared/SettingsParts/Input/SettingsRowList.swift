@@ -63,8 +63,8 @@ extension SettingsRowList {
 private extension SettingsRowList {
     func rowButton(_ item: Item) -> some View {
         let isAmount = item.isAmount && !item.isEmpty
-        let amountFont = Font.display(.headline, in: themeFont, scale: textScale)
-        let textFont = Font.text(.subheadline, in: textFont, scale: textScale)
+        let amountFont = Font.themed(.title3, in: themeFont, scale: textScale)
+        let textFont = Font.themed(.subheadline, in: textFont, scale: textScale)
         let font = isAmount ? amountFont : textFont
         let color = item.isEmpty ? Palette.hint : Palette.accentStrong
 
@@ -74,7 +74,7 @@ private extension SettingsRowList {
             VStack(alignment: .trailing, spacing: Spacing.xxs) {
                 HStack(spacing: Spacing.m) {
                     Image(systemName: item.systemImage)
-                        .sansFont(.small)
+                        .sansFont(.footnote)
                         .foregroundStyle(Palette.accent)
                         .frame(width: 28, height: 28)
                         .background(Palette.lit.opacity(.subtle), in: Circle())
@@ -95,7 +95,7 @@ private extension SettingsRowList {
                         EditBadge(size: Self.markWidth)
                     } else {
                         Image(systemName: "chevron.right")
-                            .sansFont(.small)
+                            .sansFont(.footnote)
                             .foregroundStyle(Palette.accent.opacity(.medium))
                     }
                 }

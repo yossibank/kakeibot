@@ -89,7 +89,7 @@ private extension ReviewSharesCard {
                 .textFont(.caption2)
                 .foregroundStyle(Palette.subtext)
 
-            AmountText(total.amount, type: type, font: .size(.body))
+            AmountText(total.amount, type: type, font: .size(.callout))
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
         }
@@ -132,7 +132,7 @@ private extension ReviewSharesCard {
 
     func labelAmount(_ share: ReviewModel.Share) -> some View {
         VStack(alignment: .trailing, spacing: Spacing.xxs) {
-            AmountText(share.amount, type: type, font: .size(.body))
+            AmountText(share.amount, type: type, font: .size(.callout))
                 .fixedSize()
 
             if let usage = share.usage {

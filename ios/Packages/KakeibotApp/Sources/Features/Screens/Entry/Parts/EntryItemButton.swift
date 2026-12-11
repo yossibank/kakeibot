@@ -19,7 +19,7 @@ struct EntryItemButton: View {
 
                 AmountText(
                     total,
-                    font: .style(.caption, weight: .semibold),
+                    font: .size(.caption, weight: .semibold),
                     color: Palette.text
                 )
 

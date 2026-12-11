@@ -33,7 +33,7 @@ struct LaunchScreenOption: View {
         Button(action: action) {
             HStack(spacing: Spacing.l) {
                 Image(systemName: systemImage)
-                    .sansFont(.headline, weight: .light)
+                    .sansFont(.title3, weight: .light)
                     .foregroundStyle(Palette.accent)
                     .frame(width: 32)
 
@@ -50,7 +50,7 @@ struct LaunchScreenOption: View {
                 Spacer()
 
                 Image(systemName: mark)
-                    .sansFont(.headline)
+                    .sansFont(.title3)
                     .foregroundStyle(Palette.accent)
             }
             .padding(Spacing.l)

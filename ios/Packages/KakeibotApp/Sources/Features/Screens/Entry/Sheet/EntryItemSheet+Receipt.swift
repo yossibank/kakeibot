@@ -40,7 +40,7 @@ private extension EntryItemSheet {
                 text: Bindable(model.state).fields.store,
                 prompt: Text("店名を入れる").foregroundStyle(Palette.hint)
             )
-            .displayFont(style: .title2, weight: .bold)
+            .displayFont(.title2, weight: .bold)
             .foregroundStyle(Palette.text)
             .multilineTextAlignment(.center)
             .tint(Palette.accent)
@@ -50,7 +50,7 @@ private extension EntryItemSheet {
             .padding(.horizontal, Self.storeInset)
             .overlay(alignment: .trailing) {
                 Image(systemName: "pencil")
-                    .sansFont(.small, weight: .semibold)
+                    .sansFont(.footnote, weight: .semibold)
                     .foregroundStyle(Palette.accent)
                     .padding(.trailing, Spacing.m)
                     .allowsHitTesting(false)
@@ -89,7 +89,7 @@ private extension EntryItemSheet {
     var totalLine: some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
             Text("合計")
-                .displayFont(style: .subheadline, weight: .bold)
+                .displayFont(.subheadline, weight: .bold)
                 .tracking(4)
                 .foregroundStyle(Palette.text)
 

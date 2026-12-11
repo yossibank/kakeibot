@@ -47,26 +47,26 @@ private extension WhatsNewPlanScene {
         return VStack(alignment: .leading, spacing: Spacing.s) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("手持ち")
-                    .textFont(size: .micro)
+                    .textFont(.caption2)
                     .foregroundStyle(Palette.subtext)
 
                 AmountText(
                     WhatsNewMove.onHand,
-                    font: .size(.caption, weight: .bold),
+                    font: .size(.caption2, weight: .bold),
                     color: Palette.text
                 )
             }
 
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("予定を含めると \(WhatsNewMove.samples.count) 件")
-                    .textFont(size: .micro)
+                    .textFont(.caption2)
                     .foregroundStyle(Palette.subtext)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
 
                 AmountText(
                     WhatsNewMove.outlook,
-                    font: .size(.caption, weight: .bold),
+                    font: .size(.caption2, weight: .bold),
                     color: Palette.accentStrong
                 )
             }
@@ -98,10 +98,10 @@ private extension WhatsNewPlanScene {
 
         return VStack(spacing: Spacing.xxs) {
             Image(systemName: systemImage)
-                .textFont(size: .small, weight: .semibold)
+                .textFont(.footnote, weight: .semibold)
 
             Text(title)
-                .textFont(size: .micro, weight: .semibold)
+                .textFont(.caption2, weight: .semibold)
         }
         .foregroundStyle(color)
         .frame(maxWidth: .infinity)

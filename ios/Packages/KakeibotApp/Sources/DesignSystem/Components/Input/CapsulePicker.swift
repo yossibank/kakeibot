@@ -258,7 +258,7 @@ private extension CapsulePicker {
 }
 
 extension CapsulePicker.Size {
-    var font: Font.TextStyle {
+    var font: FontSize {
         switch self {
         case .regular, .wide: .footnote
         case .small: .caption

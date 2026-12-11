@@ -143,7 +143,7 @@ private extension HomeSectionListView {
             Spacer(minLength: 0)
 
             Image(systemName: "line.3.horizontal")
-                .sansFont(.body)
+                .sansFont(.callout)
                 .foregroundStyle(Palette.hint)
         }
         .padding(.horizontal, Spacing.l)

@@ -8,7 +8,7 @@ struct ReviewReportChip: View {
     var body: some View {
         HStack(spacing: Spacing.xs) {
             Image(systemName: systemImage)
-                .sansFont(.micro, weight: .bold)
+                .sansFont(.caption2, weight: .bold)
 
             Text(title)
                 .textFont(.caption2, weight: .bold)

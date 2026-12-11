@@ -27,7 +27,7 @@ private extension WhatsNewWidgetScene {
     var widget: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("すぐ記録")
-                .textFont(size: .micro)
+                .textFont(.caption2)
                 .tracking(1)
                 .foregroundStyle(Palette.accent)
 
@@ -51,12 +51,12 @@ private extension WhatsNewWidgetScene {
     var receipt: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
             Text("すぐ記録")
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .tracking(1)
                 .foregroundStyle(Palette.accent)
 
             Label("レシート", systemImage: "doc.text.viewfinder")
-                .textFont(size: .caption, weight: .medium)
+                .textFont(.caption2, weight: .medium)
                 .foregroundStyle(Palette.accent)
                 .padding(.horizontal, Spacing.m)
                 .padding(.vertical, Spacing.s)
@@ -75,7 +75,7 @@ private extension WhatsNewWidgetScene {
             IconTile(WidgetGuideStage.icon(tile.glyph, color: tile.color), size: 20)
 
             Text(tile.name)
-                .textFont(size: .micro, weight: .medium)
+                .textFont(.caption2, weight: .medium)
                 .foregroundStyle(Palette.accentStrong)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)

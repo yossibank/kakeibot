@@ -76,7 +76,7 @@ private extension AssetsBillList {
             if showsAmounts {
                 AmountText(
                     bill.amount,
-                    font: .style(.caption, weight: .semibold),
+                    font: .size(.caption, weight: .semibold),
                     color: bill.isOpen ? Palette.subtext : Palette.text
                 )
                 .fixedSize()

@@ -194,7 +194,7 @@ private extension BudgetListView {
 
                     Spacer()
 
-                    amountValue(amount, size: .body)
+                    amountValue(amount, size: .callout)
 
                     EditBadge(size: 16)
                 }
@@ -244,7 +244,7 @@ private extension BudgetListView {
                 }
 
                 Image(systemName: "plus")
-                    .sansFont(.small)
+                    .sansFont(.footnote)
                     .foregroundStyle(Palette.hint)
                     .frame(width: 16, height: 16)
             }

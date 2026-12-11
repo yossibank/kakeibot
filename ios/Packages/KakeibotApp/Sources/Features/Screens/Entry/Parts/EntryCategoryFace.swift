@@ -15,7 +15,7 @@ struct EntryCategoryFace: View {
             IconImage(icon, size: isLit ? 19 : 17)
 
             Text(category.name)
-                .textFont(size: .caption)
+                .textFont(.caption2)
                 .lineLimit(1)
                 .minimumScaleFactor(TextScale.floor)
         }

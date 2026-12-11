@@ -19,7 +19,7 @@ public struct TabHeader<Accessory: View>: View {
         HStack {
             HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 Text(title)
-                    .displayFont(.headline)
+                    .displayFont(.title3)
                     .tracking(3)
                     .foregroundStyle(Palette.accentStrong)
 
