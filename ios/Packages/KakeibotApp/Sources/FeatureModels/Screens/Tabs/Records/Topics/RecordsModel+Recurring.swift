@@ -29,15 +29,15 @@ public extension RecordsModel.UpcomingPlan {
     }
 }
 
-public extension RecordsModel.ListDay {
-    var id: LocalDate {
-        date
-    }
-}
-
 public extension RecordsModel.UpcomingPlan {
     var count: Int {
         days.reduce(0) { $0 + $1.recurrings.count }
+    }
+}
+
+public extension RecordsModel.ListDay {
+    var id: LocalDate {
+        date
     }
 }
 
