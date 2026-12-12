@@ -40,21 +40,7 @@ struct SnapshotTests {
                 setup: setup,
                 appIcon: appIcon,
                 isSheetOpen: false,
-                onOpenEntry: { _ in },
-                onShowRecords: {},
-                onAddEntry: { _ in },
-                onRetry: {},
-                onOpenSettings: {},
-                onOpenNews: {},
-                onUseTemplate: { _ in },
-                onShowAllTemplates: {},
-                onOpenOrderMenu: { _ in },
-                onAddTemplate: {},
-                onDeleteEntry: { _ in },
-                onOpenRecurrings: {},
-                onOpenRecurring: { _ in },
-                onOpenSetup: { _ in },
-                onOpenDay: { _ in }
+                onAction: { _ in }
             )
 
             let sheet = HomeRecurringSheet(model: model) { _ in }

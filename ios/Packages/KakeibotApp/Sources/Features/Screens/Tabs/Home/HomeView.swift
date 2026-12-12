@@ -7,66 +7,24 @@ public struct HomeView: View {
     @State var layout = Layout()
 
     let model: HomeModel
-    let onUseTemplate: (EntryTemplate) -> Void
-    let onShowAllTemplates: () -> Void
-    let onOpenOrderMenu: (CGRect) -> Void
-    let onAddTemplate: () -> Void
-    let onOpenRecurrings: () -> Void
-    let onOpenRecurring: (Recurring.ID) -> Void
-    let onOpenSetup: (SetupItem) -> Void
-    let onOpenDay: (LocalDate) -> Void
+    let onAction: (HomeAction) -> Void
 
     private let setup: SetupModel
     private let appIcon: AppIconListModel
     private let isSheetOpen: Bool
-    private let onOpenEntry: (Entry.ID) -> Void
-    private let onShowRecords: () -> Void
-    private let onAddEntry: (LocalDate) -> Void
-    private let onRetry: () -> Void
-    private let onOpenSettings: () -> Void
-    private let onOpenNews: () -> Void
-    private let onDeleteEntry: (Entry.ID) -> Void
 
     public init(
         model: HomeModel,
         setup: SetupModel,
         appIcon: AppIconListModel,
         isSheetOpen: Bool,
-        onOpenEntry: @escaping (Entry.ID) -> Void,
-        onShowRecords: @escaping () -> Void,
-        onAddEntry: @escaping (LocalDate) -> Void,
-        onRetry: @escaping () -> Void,
-        onOpenSettings: @escaping () -> Void,
-        onOpenNews: @escaping () -> Void,
-        onUseTemplate: @escaping (EntryTemplate) -> Void,
-        onShowAllTemplates: @escaping () -> Void,
-        onOpenOrderMenu: @escaping (CGRect) -> Void,
-        onAddTemplate: @escaping () -> Void,
-        onDeleteEntry: @escaping (Entry.ID) -> Void,
-        onOpenRecurrings: @escaping () -> Void,
-        onOpenRecurring: @escaping (Recurring.ID) -> Void,
-        onOpenSetup: @escaping (SetupItem) -> Void,
-        onOpenDay: @escaping (LocalDate) -> Void
+        onAction: @escaping (HomeAction) -> Void
     ) {
         self.model = model
         self.setup = setup
         self.appIcon = appIcon
         self.isSheetOpen = isSheetOpen
-        self.onOpenEntry = onOpenEntry
-        self.onShowRecords = onShowRecords
-        self.onAddEntry = onAddEntry
-        self.onRetry = onRetry
-        self.onOpenSettings = onOpenSettings
-        self.onOpenNews = onOpenNews
-        self.onUseTemplate = onUseTemplate
-        self.onShowAllTemplates = onShowAllTemplates
-        self.onOpenOrderMenu = onOpenOrderMenu
-        self.onAddTemplate = onAddTemplate
-        self.onDeleteEntry = onDeleteEntry
-        self.onOpenRecurrings = onOpenRecurrings
-        self.onOpenRecurring = onOpenRecurring
-        self.onOpenSetup = onOpenSetup
-        self.onOpenDay = onOpenDay
+        self.onAction = onAction
     }
 
     public var body: some View {
@@ -123,47 +81,55 @@ private extension HomeView {
     var header: some View {
         TabHeader("\(model.output.month.month)月", subtitle: model.output.headerText) {
             HStack(spacing: Spacing.s) {
-                HeaderButton(systemImage: "bell", action: onOpenNews)
-                    .overlay(alignment: .topTrailing) {
-                        if setup.output.hasUnreadNews {
-                            headerDot(Palette.negative)
-                        }
+                HeaderButton(systemImage: "bell") {
+                    onAction(.openNews)
+                }
+                .overlay(alignment: .topTrailing) {
+                    if setup.output.hasUnreadNews {
+                        headerDot(Palette.negative)
                     }
-                    .animation(.snappy, value: setup.output.hasUnreadNews)
+                }
+                .animation(.snappy, value: setup.output.hasUnreadNews)
 
-                HeaderButton(systemImage: "gearshape", action: onOpenSettings)
-                    .overlay(alignment: .topTrailing) {
-                        if model.input.syncStatus.hasTrouble {
-                            headerDot(Palette.caution)
-                        }
+                HeaderButton(systemImage: "gearshape") {
+                    onAction(.openSettings)
+                }
+                .overlay(alignment: .topTrailing) {
+                    if model.input.syncStatus.hasTrouble {
+                        headerDot(Palette.caution)
                     }
-                    .animation(.snappy, value: model.input.syncStatus.hasTrouble)
+                }
+                .animation(.snappy, value: model.input.syncStatus.hasTrouble)
             }
         }
     }
 
     var setupCard: some View {
-        HomeSetupCard(model: setup, onOpen: onOpenSetup)
+        HomeSetupCard(model: setup, onOpen: openSetup)
             .transition(Self.cardTransition)
     }
 
     var recentCard: some View {
         VStack(alignment: .leading, spacing: 0) {
             CardHeader("最近の記録") {
-                Button("すべて", action: onShowRecords)
-                    .textFont(.caption)
-                    .foregroundStyle(Palette.accent)
-                    .frame(minHeight: 44)
+                Button("すべて") {
+                    onAction(.showRecords)
+                }
+                .textFont(.caption)
+                .foregroundStyle(Palette.accent)
+                .frame(minHeight: 44)
             }
 
             if model.input.list.isFailed {
-                LoadFailedPlaceholder(onRetry: onRetry)
+                LoadFailedPlaceholder {
+                    onAction(.retry)
+                }
             } else if model.output.showsNoRecords {
                 EmptyPlaceholder(
                     systemImage: "square.and.pencil",
                     text: "まだ記録がありません",
                     onRecord: {
-                        onAddEntry(model.input.today)
+                        onAction(.addEntry(model.input.today))
                     }
                 )
             } else {
@@ -178,9 +144,9 @@ private extension HomeView {
 
                     ForEach(day.rows) { row in
                         SwipeRow(id: row.id, openId: Bindable(model.state).presented.row.item) {
-                            onOpenEntry(row.id)
+                            onAction(.openEntry(row.id))
                         } onAction: {
-                            onDeleteEntry(row.id)
+                            onAction(.deleteEntry(row.id))
                         } content: {
                             EntryRow(row)
                         }
@@ -222,7 +188,7 @@ private extension HomeView {
                 model: setup,
                 appIcon: appIcon,
                 isSheetOpen: isSheetOpen,
-                onOpen: onOpenSetup,
+                onOpen: openSetup,
                 onChange: model.customize,
                 onSheetClose: model.finishCustomizing,
                 onClose: {
@@ -269,9 +235,13 @@ private extension HomeView {
         }
     }
 
+    func openSetup(_ item: SetupItem) {
+        onAction(.openSetup(item))
+    }
+
     func openPendingDay() {
         if let date = model.takePendingDay() {
-            onOpenDay(date)
+            onAction(.openDay(date))
         }
     }
 }

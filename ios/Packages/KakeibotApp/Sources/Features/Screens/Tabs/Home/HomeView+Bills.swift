@@ -52,7 +52,7 @@ private extension HomeView {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(page.bills, id: \.recurring.id) { bill in
                 Button {
-                    onOpenRecurring(bill.recurring.id)
+                    onAction(.openRecurring(bill.recurring.id))
                 } label: {
                     BillRow(
                         bill,

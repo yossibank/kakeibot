@@ -12,41 +12,7 @@ extension MainView {
                 setup: setup,
                 appIcon: appIcon,
                 isSheetOpen: model.state.presented.sheet.current != nil,
-                onOpenEntry: openEntry,
-                onShowRecords: {
-                    records.openCurrentMonth()
-
-                    model.select(.records)
-                },
-                onAddEntry: model.addEntry(on:),
-                onRetry: retry,
-                onOpenSettings: {
-                    model.state.presented.sheet.show(.settings)
-                },
-                onOpenNews: openNews,
-                onUseTemplate: useTemplate,
-                onShowAllTemplates: {
-                    model.state.presented.sheet.show(.templates)
-                },
-                onOpenOrderMenu: { frame in
-                    withAnimation(Motion.quick) {
-                        layout.orderMenuAnchor = frame
-                    }
-                },
-                onAddTemplate: {
-                    model.state.presented.sheet.show(.newTemplate)
-                },
-                onDeleteEntry: { id in
-                    notice.perform {
-                        await $0.delete(id, in: home.input.list.value)
-                    }
-                },
-                onOpenRecurrings: openRecurrings,
-                onOpenRecurring: openRecurring,
-                onOpenSetup: { item in
-                    model.state.presented.sheet.show(.setup(item))
-                },
-                onOpenDay: showDay
+                onAction: handle
             )
             .tabScreen(home, round: model.state.round)
             .tabContent()
@@ -108,6 +74,45 @@ extension MainView {
             )
             .tabScreen(assets, round: model.state.round)
             .tabContent()
+        }
+    }
+}
+
+private extension MainView {
+    func handle(_ action: HomeAction) {
+        switch action {
+        case .openSettings: model.state.presented.sheet.show(.settings)
+        case .openNews: openNews()
+        case let .openSetup(item): model.state.presented.sheet.show(.setup(item))
+        case let .openEntry(id): openEntry(id)
+        case let .addEntry(date): model.addEntry(on: date)
+        case let .deleteEntry(id): deleteEntry(id)
+        case .showRecords: showRecords()
+        case let .openDay(date): showDay(date)
+        case .openRecurrings: openRecurrings()
+        case let .openRecurring(id): openRecurring(id)
+        case let .useTemplate(template): useTemplate(template)
+        case .addTemplate: model.state.presented.sheet.show(.newTemplate)
+        case .showAllTemplates: model.state.presented.sheet.show(.templates)
+        case let .openOrderMenu(frame): openOrderMenu(at: frame)
+        case .retry: retry()
+        }
+    }
+
+    func deleteEntry(_ id: Entry.ID) {
+        notice.perform {
+            await $0.delete(id, in: home.input.list.value)
+        }
+    }
+
+    func showRecords() {
+        records.openCurrentMonth()
+        model.select(.records)
+    }
+
+    func openOrderMenu(at frame: CGRect) {
+        withAnimation(Motion.quick) {
+            layout.orderMenuAnchor = frame
         }
     }
 }
