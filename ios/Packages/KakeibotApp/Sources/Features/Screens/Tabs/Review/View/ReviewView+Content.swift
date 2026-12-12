@@ -15,6 +15,18 @@ extension ReviewView {
 
             detailCard
 
+            if model.input.kind == .balance {
+                let moves = model.output.moves
+
+                if !moves.isEmpty {
+                    moveCard(moves)
+                }
+            }
+
+            if model.input.kind != .balance {
+                shareCards
+            }
+
             if let lastYear = model.output.lastYear {
                 ReviewLastYearCard(
                     lastYear: lastYear,
@@ -26,18 +38,6 @@ extension ReviewView {
                         model.state.presented.sheet.show(.pro)
                     }
                 )
-            }
-
-            if model.input.kind == .balance {
-                let moves = model.output.moves
-
-                if !moves.isEmpty {
-                    moveCard(moves)
-                }
-            }
-
-            if model.input.kind != .balance {
-                shareCards
             }
 
             let tallies = model.output.stampTallies
