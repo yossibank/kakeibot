@@ -144,7 +144,7 @@ extension SyncZoneTests {
         let counts = try await setup.sharedCounts(of: walletID)
         let deletion = try await setup.database.deleteWallet(id, at: Date(timeIntervalSince1970: 0))
         let deleted = try await setup.sharedCounts(of: walletID)
-        try await setup.database.restore(deletion, at: Date())
+        try await setup.database.restore(deletion)
         let restored = try await setup.sharedCounts(of: walletID)
         let empty = SyncZoneTests.Counts(categories: 0, tags: 0, icons: 0)
 

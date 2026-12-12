@@ -62,7 +62,6 @@ internal object AppDatabaseChecks : RoomDatabase.Callback() {
             "NEW.amount >= 1 OR NEW.closing_day IS NOT NULL",
         ),
         "entry" to movement + listOf(
-            "NEW.refund_amount >= 0",
             "NEW.amount >= 1",
             "(NEW.recurring_id IS NULL) = (NEW.recurring_date IS NULL)",
         ),

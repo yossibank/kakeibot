@@ -22,9 +22,9 @@ private extension ReviewGoal {
             let divisor = Double(max(periods, 1))
 
             self.count = now.count
-            self.amount = now.reduce(0) { $0 + $1.ownAmount }
+            self.amount = now.reduce(0) { $0 + $1.amount }
             self.pastCount = Double(before.count) / divisor
-            self.pastAmount = Double(before.reduce(0) { $0 + $1.ownAmount }) / divisor
+            self.pastAmount = Double(before.reduce(0) { $0 + $1.amount }) / divisor
         }
     }
 

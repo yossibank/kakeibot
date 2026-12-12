@@ -5,8 +5,6 @@ public extension RecordsModel {
     struct AdjustmentRow: Equatable, Identifiable, Sendable {
         public let adjustment: Adjustment
         public let walletName: String
-
-        public var refundTitle: String?
     }
 }
 
@@ -14,10 +12,7 @@ public extension RecordsModel {
     @discardableResult
     func deleteAdjustment(_ id: Adjustment.ID) async -> Deletion? {
         do {
-            let deletion = try await dependencies.database.deleteAdjustment(
-                id,
-                at: dependencies.clock.now
-            )
+            let deletion = try await dependencies.database.deleteAdjustment(id)
 
             if let deletion {
                 state.outcome.send(deletion)
@@ -56,8 +51,7 @@ public extension RecordsModel.Output {
             .map { adjustment in
                 RecordsModel.AdjustmentRow(
                     adjustment: adjustment,
-                    walletName: list.wallets[adjustment.walletId]?.name ?? Self.walletFallback,
-                    refundTitle: refundTitle(of: adjustment, in: list)
+                    walletName: list.wallets[adjustment.walletId]?.name ?? Self.walletFallback
                 )
             }
     }
@@ -86,14 +80,5 @@ private extension RecordsModel.Output {
 
     var showsAdjustments: Bool {
         state.fields.filter.isEmpty && !state.fields.isSearching
-    }
-
-    func refundTitle(
-        of adjustment: Adjustment,
-        in list: EntryList
-    ) -> String? {
-        list.entries
-            .first { $0.refundAdjustmentId == adjustment.id }
-            .map { EntryRowItem($0, in: list).title }
     }
 }

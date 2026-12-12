@@ -71,15 +71,6 @@ public extension AssetsModel {
         )
     }
 
-    func refundModel(for row: EntryRowItem) -> AssetsRefundModel {
-        AssetsRefundModel(
-            parts: dependencies,
-            row: row,
-            wallets: output.rows.map(\.wallet).filter { $0.kind.role == .onHand },
-            today: output.today
-        )
-    }
-
     func run() async {
         defer {
             stopRefresh()

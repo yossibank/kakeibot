@@ -208,7 +208,7 @@ extension ReviewModel.Output {
         }
 
         let key = ReviewModel.FactorKey(categoryId: categoryId, memo: memo, range: period.range)
-        let amount = factorEntries(of: key).reduce(0) { $0 + $1.ownAmount }
+        let amount = factorEntries(of: key).reduce(0) { $0 + $1.amount }
 
         return ReviewModel.Share(
             id: .factor(key),

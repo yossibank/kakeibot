@@ -12,7 +12,6 @@ public struct EntryRow: View {
     let amount: Int
     let type: Entry.Kind
     let isRecurring: Bool
-    let refund: Refund?
 
     public init(
         icon: Icon?,
@@ -22,8 +21,7 @@ public struct EntryRow: View {
         route: Route? = nil,
         amount: Int,
         type: Entry.Kind,
-        isRecurring: Bool = false,
-        refund: Refund? = nil
+        isRecurring: Bool = false
     ) {
         self.icon = icon
         self.title = title
@@ -33,7 +31,6 @@ public struct EntryRow: View {
         self.amount = amount
         self.type = type
         self.isRecurring = isRecurring
-        self.refund = refund
     }
 
     public var body: some View {
@@ -45,21 +42,10 @@ public struct EntryRow: View {
 
             Spacer(minLength: 8)
 
-            VStack(alignment: .trailing, spacing: Spacing.xxs) {
-                AmountText(amount, type: type, font: .size(.callout))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-
-                if let refund {
-                    Text("払った額 \(Yen.text(refund.paidAmount))")
-                        .textFont(.caption2)
-                        .monospacedDigit()
-                        .foregroundStyle(Palette.subtext)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                }
-            }
-            .layoutPriority(2)
+            AmountText(amount, type: type, font: .size(.callout))
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .layoutPriority(2)
         }
         .frame(minHeight: rowSpacing.minHeight)
         .contentShape(.rect)
@@ -77,22 +63,6 @@ public extension EntryRow {
         ) {
             self.source = source
             self.destination = destination
-        }
-    }
-
-    struct Refund: Equatable, Sendable {
-        public let text: String
-        public let isPending: Bool
-        public let paidAmount: Int
-
-        public init(
-            text: String,
-            isPending: Bool,
-            paidAmount: Int
-        ) {
-            self.text = text
-            self.isPending = isPending
-            self.paidAmount = paidAmount
         }
     }
 }
@@ -132,10 +102,6 @@ private extension EntryRow {
             }
 
             details
-
-            if let refund {
-                RefundTag(refund.text, isPending: refund.isPending)
-            }
 
             if let route {
                 EntryRouteLine(source: route.source, destination: route.destination)

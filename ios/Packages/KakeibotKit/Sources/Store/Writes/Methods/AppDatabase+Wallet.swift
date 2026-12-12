@@ -57,7 +57,7 @@ public extension AppDatabase {
             try Self.deleteRecurrings(recurrings, in: db, at: now)
             try templates.deleteAll(db)
             try valuations.deleteAll(db)
-            try Self.deleteAdjustments(adjustments, in: db, at: now)
+            try adjustments.deleteAll(db)
             try tags.deleteAll(db)
             try categories.deleteAll(db)
             try wallet.delete(db)

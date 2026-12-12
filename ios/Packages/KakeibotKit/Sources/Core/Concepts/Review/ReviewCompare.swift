@@ -21,7 +21,7 @@ public struct ReviewCompare: Hashable, Sendable {
 
         for entry in expenses where recorded.contains(where: { $0.contains(entry.date) }) {
             if let categoryId = entry.categoryId {
-                sums[categoryId, default: 0] += entry.ownAmount
+                sums[categoryId, default: 0] += entry.amount
             }
         }
 
@@ -32,7 +32,7 @@ public struct ReviewCompare: Hashable, Sendable {
 
         for entry in current where entry.id != special?.id {
             if let categoryId = entry.categoryId {
-                totals[categoryId, default: 0] += entry.ownAmount
+                totals[categoryId, default: 0] += entry.amount
             }
         }
 
@@ -150,9 +150,9 @@ private extension ReviewCompare {
         entries
             .filter { entry in
                 let average = entry.categoryId.flatMap { averages[$0] } ?? 0
-                return entry.ownAmount >= specialMinimum && entry.ownAmount >= average * 2
+                return entry.amount >= specialMinimum && entry.amount >= average * 2
             }
-            .max { $0.ownAmount < $1.ownAmount }
+            .max { $0.amount < $1.amount }
     }
 
     static func topMemo(_ entries: [Entry]) -> (name: String, count: Int)? {
@@ -199,8 +199,8 @@ private extension ReviewCompare {
         _ entries: [Entry],
         usual: Int
     ) -> [Why.Part] {
-        let total = entries.reduce(0) { $0 + $1.ownAmount }
-        let largest = entries.map(\.ownAmount).max() ?? 0
+        let total = entries.reduce(0) { $0 + $1.amount }
+        let largest = entries.map(\.amount).max() ?? 0
 
         if entries.count > usual {
             return [

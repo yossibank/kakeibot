@@ -4,18 +4,15 @@ public struct EntryBatch: Hashable, Sendable {
     public let kind: Kind
     public let previous: [Entry]
     public let items: [EntryItem]
-    public let refunds: [Adjustment]
 
     public init(
         kind: Kind,
         previous: [Entry],
-        items: [EntryItem] = [],
-        refunds: [Adjustment] = []
+        items: [EntryItem] = []
     ) {
         self.kind = kind
         self.previous = previous
         self.items = items
-        self.refunds = refunds
     }
 }
 

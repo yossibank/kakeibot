@@ -3,10 +3,7 @@ import Foundation
 import GRDB
 
 public extension AppDatabase {
-    func restore(
-        _ deletion: Deletion,
-        at now: Date
-    ) async throws {
+    func restore(_ deletion: Deletion) async throws {
         try await writer.write { db in
             for record in deletion.records {
                 try record.insert(db)
@@ -14,10 +11,6 @@ public extension AppDatabase {
 
             for entry in deletion.entries where try Entry.exists(db, key: entry.id) {
                 try entry.update(db)
-            }
-
-            for adjustment in deletion.adjustments {
-                try Self.setRefundDate(adjustment.date, by: adjustment, in: db, at: now)
             }
 
             if let choice = deletion.themeChoice {

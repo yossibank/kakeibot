@@ -37,7 +37,7 @@ struct ValuationWriteTests {
 
         let deletion = try #require(try await database.deleteValuation(id))
         let deleted = try await database.entryList().valuations
-        try await database.restore(deletion, at: Date())
+        try await database.restore(deletion)
         let restored = try await database.entryList().valuations
 
         #expect(deleted.isEmpty)

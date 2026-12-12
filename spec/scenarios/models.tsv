@@ -2,7 +2,6 @@ id	ios	android	status	note
 entry.shows-budget-remaining-after-entered-amount	EntryModelTests/showsBudgetRemainingAfterEnteredAmount		未移植	入力画面に予算の残り（budgetText）を出す所が無い
 entry.shows-budget-over-after-entered-amount	EntryModelTests/showsBudgetOverAfterEnteredAmount		未移植	入力画面に予算の残り（budgetText）を出す所が無い
 entry.replaces-edited-amount-in-budget-remaining	EntryModelTests/replacesEditedAmountInBudgetRemaining		未移植	入力画面に予算の残り（budgetText）を出す所が無い
-entry.counts-only-own-share-in-budget-remaining	EntryModelTests/countsOnlyOwnShareInBudgetRemaining		未移植	立て替えの戻る額が無い
 entry.shows-budget-back-within-after-lowering-edited-amount	EntryModelTests/showsBudgetBackWithinAfterLoweringEditedAmount		未移植	入力画面に予算の残り（budgetText）を出す所が無い
 entry.titles-date	EntryModelTests/titlesDate		未移植	日付の見出しは「日付」で固定で、何日前・何日後を添える所が無い
 entry.describes-date	EntryModelTests/describesDate	EntryTextTest/describesDate EntryModelTest/describesDateFromToday	対応	画面の日付の欄は、どちらも短い文に曜日を添えて出す
@@ -120,12 +119,6 @@ entry.selects-added-category	EntryModelTests/selectsAddedCategory		未移植	入
 entry.labels-save-button-by-state	EntryModelTests/labelsSaveButtonByState	EntryModelEditingTest/labelsSaveButtonByState	対応	
 entry.deletes-existing-entry	EntryModelTests/deletesExistingEntry	EntryModelTest/deletesExistingEntry	対応	
 entry.starts-next-entry-keeping-choices	EntryModelTests/startsNextEntryKeepingChoices	EntryModelTest/startsNextEntryKeepingChoices	対応	
-entry.saves-refund-entered-on-its-deck	EntryModelTests/savesRefundEnteredOnItsDeck		未移植	立て替えの戻る額が無い
-entry.blocks-refund-over-amount	EntryModelTests/blocksRefundOverAmount		未移植	立て替えの戻る額が無い
-entry.clears-refund-and-returns-to-amount	EntryModelTests/clearsRefundAndReturnsToAmount		未移植	立て替えの戻る額が無い
-entry.offers-refund-only-for-expense	EntryModelTests/offersRefundOnlyForExpense		未移植	立て替えの戻る額が無い
-entry.returns-to-amount-when-recording-again	EntryModelTests/returnsToAmountWhenRecordingAgain		未移植	立て替えの戻る額が無い
-entry.loads-refund-of-edited-entry	EntryModelTests/loadsRefundOfEditedEntry		未移植	立て替えの戻る額が無い
 entry.clears-tag-when-type-changes		EntryModelTest/clearsTagWhenTypeChanges	Androidのみ	種類を行き来してもカテゴリは残りタグは消える、というテストが iOS に無い
 entry.refuses-missing-category		EntryModelTest/refusesMissingCategory	Androidのみ	カテゴリが無い時に保存を断る文のテストが iOS に無い
 entry.reports-missing-entry-on-save		EntryModelTest/reportsMissingEntryOnSave	Androidのみ	保存の時に記録が消えていた時の文のテストが iOS に無い
@@ -171,6 +164,7 @@ entry-transfer.puts-used-fees-first	EntryModelTransferTests/putsUsedFeesFirst	En
 entry-transfer.counts-fee-in-source-balance	EntryModelTransferTests/countsFeeInSourceBalance	EntryModelTransferTest/countsFeeInSourceBalance	対応	
 entry-transfer.opens-transfer-from-fee	EntryModelTransferTests/opensTransferFromFee	EntryModelTransferTest/opensTransferFromFee	対応	手数料を変えて保存する所と振替後の残高は確かめていない
 entry-transfer.drops-fee-when-recording-again	EntryModelTransferTests/dropsFeeWhenRecordingAgain	EntryModelTransferTest/dropsFeeWhenRecordingAgain	対応	
+entry-transfer.returns-to-amount-when-recording-again	EntryModelTransferTests/returnsToAmountWhenRecordingAgain		未移植	Android にテストが無い
 entry-transfer.caps-loan-payoff-at-largest-amount	EntryModelTransferTests/capsLoanPayoffAtLargestAmount	EntryModelTransferTest/capsLoanPayoffAtLargestAmount	対応	
 entry-transfer.starts-with-two-different-wallets	EntryModelTransferTests/startsWithTwoDifferentWallets	EntryModelTransferTest/startsWithTwoDifferentWallets	対応	口座の見出し（振替元）は確かめていない
 entry-transfer.loaded-draft-switched-to-transfer-matches-fresh-transfer	EntryModelTransferTests/loadedDraftSwitchedToTransferMatchesFreshTransfer	EntryModelTransferTest/startsWithTwoDifferentWallets	対応	種類を指定して開く形が無く、切り替えた後の値と未変更だけを確かめる
@@ -352,7 +346,6 @@ assets.leaves-out-entries-when-today-goes-back		AssetsModelTest/leavesOutEntries
 assets.leaves-out-hidden-wallets		AssetsModelTest/leavesOutHiddenWallets	Androidのみ	非表示の口座を資産に出さない。iOS は口座の編集を通す流れのテストで確かめる
 assets.describes-breakdown-of-total		AssetsModelTest/describesBreakdownOfTotal	Androidのみ	「手持ち・未払い」の内訳の文。iOS は画面で組み立て、テストが無い
 assets-adjustment.*	AssetsAdjustmentModelTests/*		未移植	残高を実際の残高に合わせるモデルと画面が Android に無い
-assets-refund.*	AssetsRefundModelTests/*		未移植	立て替えの戻る額が無い
 assets-reward-goal-edit.*	AssetsRewardGoalEditModelTests/*		未移植	ごほうびの目標を編集するモデルと画面が Android に無い
 assets-entry-sheet.*	AssetsEntrySheetTests/*		未移植	カードごとの未払いの記録を並べるシートが Android に無い
 assets-wallet-section.splits-owned-and-owed-totals	AssetsWalletSectionTests/splitsOwnedAndOwedTotals		未確認	Android も資産と負債に分けるが、合計のテストが無い
@@ -410,7 +403,6 @@ records.describes-fee-row-with-transfer-route	RecordsModelTests/describesFeeRowW
 records.shows-today-until-another-day-is-chosen	RecordsModelTests/showsTodayUntilAnotherDayIsChosen	RecordsModelTest/showsTodayUntilAnotherDayIsChosen	対応	
 records.marks-only-past-days-without-expense	RecordsModelTests/marksOnlyPastDaysWithoutExpense		未移植	使わなかった日の印を付けられるかの判定が無い
 records.starts-week-on-sunday-before-setting-arrives	RecordsModelTests/startsWeekOnSundayBeforeSettingArrives	RecordsModelTest/startsWeekOnSundayBeforeSettingArrives	対応	
-records.names-received-refund	RecordsModelTests/namesReceivedRefund		未移植	立て替えの戻る額が無い
 records.describes-month-and-period		RecordsModelTest/describesMonthAndPeriod	Androidのみ	月の見出し（monthTitle）と期間の文。iOS のモデルに monthTitle は無い
 records.shows-notice-when-list-fails		RecordsModelTest/showsNoticeWhenListFails	Androidのみ	記録の読み込みの失敗で知らせを出す。iOS にこの筋書きのテストは無い
 records.shows-notice-when-settings-fail		RecordsModelTest/showsNoticeWhenSettingsFail	Androidのみ	設定の読み込みの失敗で知らせを出す。iOS にこの筋書きのテストは無い
@@ -492,7 +484,6 @@ budget-list.suggests-only-recurring-without-records	BudgetListModelTests/suggest
 budget-list.tells-when-budgets-cannot-be-read	BudgetListModelTests/tellsWhenBudgetsCannotBeRead	BudgetListModelTest/tellsWhenBudgetsCannotBeRead	対応	設定の表ではなく、共有の記録の一覧を失敗させて確かめる
 budget-list.keeps-notice-when-editing-starts	BudgetListModelTests/keepsNoticeWhenEditingStarts	BudgetListModelTest/keepsNoticeWhenEditingStarts	対応	共有の記録の一覧を失敗させて、知らせを出してから確かめる
 budget-list.splits-categories-by-budget-and-orders-rest-by-spending	BudgetListModelTests/splitsCategoriesByBudgetAndOrdersRestBySpending		未確認	Android の Output に同じ分け方があるが、テストが無い
-budget-list.counts-only-own-share-of-refunded-entry	BudgetListModelTests/countsOnlyOwnShareOfRefundedEntry		未移植	立て替えの戻る額が無い
 recurring-edit.warns-that-reminders-cannot-arrive-when-denied	RecurringEditModelTests/warnsThatRemindersCannotArriveWhenDenied	RecurringEditModelTest/warnsThatRemindersCannotArriveWhenDenied	対応	未回答は、Android 13 以上でアプリがまだ尋ねていない時。12 以下には無い
 recurring-edit.opens-one-panel-at-a-time	RecurringEditModelTests/opensOnePanelAtATime	RecurringEditModelPromptTest/opensOnePanelAtATime	対応	
 recurring-edit.does-not-warn-when-reminders-are-allowed	RecurringEditModelTests/doesNotWarnWhenRemindersAreAllowed	RecurringEditModelTest/doesNotWarnWhenRemindersAreAllowed	対応	
@@ -639,7 +630,6 @@ deletion-notice.falls-back-to-kind-and-count	DeletionNoticeTests/fallsBackToKind
 derived.*	DerivedTests/*		iOSのみ	Swift の Observation 用の計算の覚え置きで、Android は derivedStateOf を使う
 device-name.*	DeviceNameTests/*		iOSのみ	呼び分けと機種名の変換。Android は「端末」と書き、問い合わせのフォームが無い
 entry-list-filter.*	EntryListFilterTests/*		未移植	記録の絞り込み（filterCategories・widened）のモデルと画面が無い
-entry-notice.restores-received-refund	EntryNoticeModelTests/restoresReceivedRefund		未移植	立て替えの戻る額が無い
 entry-notice.undoes-new-entry	EntryNoticeModelTests/undoesNewEntry	EntryNoticeModelTest/undoesNewEntry	対応	
 entry-notice.restores-fee-deleted-from-stale-list	EntryNoticeModelTests/restoresFeeDeletedFromStaleList		未移植	一覧の行から記録を消す操作が無い
 entry-notice.undoes-edit	EntryNoticeModelTests/undoesEdit	EntryNoticeModelTest/undoesEdit	対応	
@@ -660,7 +650,6 @@ entry-notice.clears-change-notice-after-duration	EntryNoticeModelTests/clearsCha
 entry-notice.undoes-before-duration-ends-and-clears-undone-sooner	EntryNoticeModelTests/undoesBeforeDurationEndsAndClearsUndoneSooner	EntryNoticeModelTest/undoesBeforeDurationEndsAndClearsUndoneSooner	対応	
 entry-row-item.shows-tag-name-of-entry	EntryRowItemTests/showsTagNameOfEntry	EntryRowItemTest/showsTagNameOfEntry	対応	
 entry-row-item.shows-bill-date-of-moved-usage	EntryRowItemTests/showsBillDateOfMovedUsage	EntryRowItemTest/showsBillDateOfMovedUsage	対応	
-entry-row-item.shows-own-share-with-refund-state	EntryRowItemTests/showsOwnShareWithRefundState		未移植	立て替えの戻る額が無い
 entry-row-item.keeps-month-when-bill-is-unknown	EntryRowItemTests/keepsMonthWhenBillIsUnknown	EntryRowItemTest/keepsMonthWhenBillIsUnknown	対応	
 entry-row-item.skips-hidden-bill-of-same-card	EntryRowItemTests/skipsHiddenBillOfSameCard	EntryRowItemTest/skipsHiddenBillOfSameCard	対応	
 entry-row-item.keeps-month-when-two-bills-fit	EntryRowItemTests/keepsMonthWhenTwoBillsFit	EntryRowItemTest/keepsMonthWhenTwoBillsFit	対応	

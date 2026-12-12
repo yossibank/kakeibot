@@ -29,17 +29,13 @@ public extension AppDatabase {
         }
     }
 
-    func deleteAdjustment(
-        _ id: Adjustment.ID,
-        at now: Date
-    ) async throws -> Deletion? {
+    func deleteAdjustment(_ id: Adjustment.ID) async throws -> Deletion? {
         try await writer.write { db in
             guard let adjustment = try Adjustment.fetchOne(db, key: id) else {
                 return nil
             }
 
             _ = try adjustment.delete(db)
-            try Self.setRefundDate(nil, by: adjustment, in: db, at: now)
 
             return Deletion(adjustments: [adjustment])
         }

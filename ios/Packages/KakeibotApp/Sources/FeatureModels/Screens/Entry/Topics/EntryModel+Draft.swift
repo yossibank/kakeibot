@@ -7,7 +7,6 @@ extension EntryModel {
         let type: Entry.Kind
         let calculator: AmountCalculator
         let feeCalculator: AmountCalculator
-        let refundCalculator: AmountCalculator
         let payment: EntryPaymentModel.Payment
         let categoryId: EntryCategory.ID?
         let tagId: EntryTag.ID?
@@ -24,7 +23,6 @@ extension EntryModel {
     static func message(for error: any Error) -> String {
         switch error {
         case EntryDraft.Problem.amountNotPositive: "金額を入れてください"
-        case EntryDraft.Problem.refundOutOfRange: "戻る額は、払った額までにしてください"
         case EntryDraft.Problem.missingCategory: "カテゴリを選んでください"
         case EntryDraft.Problem.missingDestination: "振替先を選んでください"
         case EntryDraft.Problem.sameWallet: "振替元と振替先を別にしてください"

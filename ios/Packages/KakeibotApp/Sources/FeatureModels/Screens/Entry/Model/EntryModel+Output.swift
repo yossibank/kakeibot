@@ -41,30 +41,6 @@ public extension EntryModel.Output {
         state.fields.type == .transfer ? state.keypad.feeCalculator.amount : 0
     }
 
-    var refund: Int {
-        state.fields.type == .expense ? state.keypad.refundCalculator.amount : 0
-    }
-
-    var ownAmount: Int {
-        max(amount - refund, 0)
-    }
-
-    var showsRefund: Bool {
-        state.fields.type == .expense && (refund > 0 || state.presented.screen.deck == .refund)
-    }
-
-    var offersRefund: Bool {
-        state.fields.type == .expense && !showsRefund
-    }
-
-    var refundTitle: String {
-        input.original?.refundDate == nil ? "戻る額" : "戻った額"
-    }
-
-    var refundText: String {
-        refund > 0 ? "\(Yen.text(refund))（自分の分 \(Yen.text(ownAmount))）" : "なし"
-    }
-
     var canSave: Bool {
         draft?.problems.isEmpty == true
     }
@@ -101,7 +77,6 @@ extension EntryModel.Output {
             type: state.fields.type,
             calculator: state.keypad.calculator,
             feeCalculator: state.keypad.feeCalculator,
-            refundCalculator: state.keypad.refundCalculator,
             payment: state.payment,
             categoryId: state.category.id,
             tagId: state.category.tagId,
@@ -135,8 +110,7 @@ extension EntryModel.Output {
             billMonth: billMonth,
             fee: fee,
             items: showsItems ? state.receipt.list : [],
-            taxIncluded: state.receipt.taxIncluded,
-            refundAmount: refund
+            taxIncluded: state.receipt.taxIncluded
         )
     }
 

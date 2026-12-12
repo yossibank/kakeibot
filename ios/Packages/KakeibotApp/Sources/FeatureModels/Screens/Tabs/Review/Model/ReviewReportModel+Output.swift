@@ -118,7 +118,7 @@ private extension ReviewReportModel.Output {
                 ReviewClosing.Special(
                     date: entry.date,
                     name: entry.memo ?? categoryName(of: entry.categoryId),
-                    amount: entry.ownAmount
+                    amount: entry.amount
                 )
             },
             streak: streak,

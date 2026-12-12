@@ -47,7 +47,6 @@ public extension EntryModel {
         input.original = nil
         input.originalFee = nil
         state.keypad.feeCalculator = AmountCalculator()
-        state.keypad.refundCalculator = AmountCalculator()
         state.fields.filled.templateId = nil
         updateToday()
         setDate(input.today)
@@ -55,7 +54,7 @@ public extension EntryModel {
         state.submodels.items.clear()
         state.keypad.target = .amount
 
-        if [.fee, .refund].contains(state.presented.screen.deck) {
+        if state.presented.screen.deck == .fee {
             place(.amount)
         }
 
@@ -104,16 +103,15 @@ public extension EntryModel {
         do {
             let database = dependencies.database
 
-            let (items, refunds, deleted) = try await state.task.attempt {
+            let (items, deleted) = try await state.task.attempt {
                 let items = try await database.entryItems(of: original.id)
-                let refunds = try await database.refunds(of: [original.id])
 
                 let deleted = try await database.deleteEntry(
                     original.id,
                     at: dependencies.clock.now
                 )
 
-                return (items, refunds, deleted)
+                return (items, deleted)
             }
 
             let title = output.label(for: original)
@@ -123,8 +121,7 @@ public extension EntryModel {
                 entry: original,
                 label: title,
                 fee: deleted.first { $0.transferId == original.id },
-                items: items,
-                refunds: refunds
+                items: items
             )
 
             beginClosing()
@@ -171,8 +168,6 @@ private extension EntryModel {
 
     func store(_ draft: EntryDraft) async throws -> EntryChange {
         let database = dependencies.database
-        let editingIds = [input.editingId].compactMap(\.self)
-        let refunds = try await database.refunds(of: editingIds)
 
         let saved = try await database.saveEntryResult(
             draft,
@@ -198,8 +193,7 @@ private extension EntryModel {
             entry: entry,
             label: title,
             fee: fee,
-            clearedNoSpendDays: saved.clearedNoSpendDays,
-            refunds: refunds
+            clearedNoSpendDays: saved.clearedNoSpendDays
         )
     }
 }

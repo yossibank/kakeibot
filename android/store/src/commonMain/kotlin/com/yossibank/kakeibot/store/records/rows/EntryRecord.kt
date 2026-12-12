@@ -112,8 +112,6 @@ data class EntryRecord(
     @ColumnInfo(name = "bill_month") val billMonth: String?,
     @ColumnInfo(name = "transfer_id") val transferId: String?,
     @ColumnInfo(name = "tax_included", defaultValue = "0") val taxIncluded: Boolean,
-    @ColumnInfo(name = "refund_amount", defaultValue = "0") val refundAmount: Int,
-    @ColumnInfo(name = "refund_date") val refundDate: String?,
 )
 
 @Dao
@@ -271,8 +269,6 @@ fun Entry.record(): EntryRecord = EntryRecord(
     billMonth = billMonth?.databaseValue,
     transferId = transferId?.databaseValue,
     taxIncluded = taxIncluded,
-    refundAmount = refundAmount,
-    refundDate = refundDate?.databaseValue,
 )
 
 fun EntryRecord.entry(): Entry? {
@@ -302,7 +298,6 @@ fun EntryRecord.entry(): Entry? {
     val recurringDate = recurringDate?.let { LocalDate.fromDatabaseValue(it) ?: return null }
     val billMonth = billMonth?.let { YearMonth.fromDatabaseValue(it) ?: return null }
     val transferId = transferId?.let { Identifier.fromDatabaseValue<Entry>(it) ?: return null }
-    val refundDate = refundDate?.let { LocalDate.fromDatabaseValue(it) ?: return null }
     val createdAt = storedInstant(createdAt) ?: return null
     val updatedAt = storedInstant(updatedAt) ?: return null
 
@@ -322,8 +317,6 @@ fun EntryRecord.entry(): Entry? {
         billMonth = billMonth,
         transferId = transferId,
         taxIncluded = taxIncluded,
-        refundAmount = refundAmount,
-        refundDate = refundDate,
         createdAt = createdAt,
         updatedAt = updatedAt,
     )

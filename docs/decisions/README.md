@@ -18,7 +18,6 @@
 | 入力 | [templates](templates.md) | 📌 テンプレートとその並べ方 📌 タグ |
 | 記録 | [records](records.md) | 📌 続けて記録する 📌 変えた後の知らせ 📌 消す 📌 まとめて直す 📌 残高の調整 |
 | 記録 | [records-calendar](records-calendar.md) | 📌 カレンダーと一覧 📌 月を送る |
-| 記録 | [refund](refund.md) | 📌 立て替えの戻る額の数え方 📌 受け取り |
 | 記録 | [records-search](records-search.md) | 📌 記録の検索と絞り込み |
 | お金 | [wallets](wallets.md) | 📌 財布の種類と編集 📌 消し方 📌 振替元の残高を超える金額 |
 | お金 | [wallets-valuation](wallets-valuation.md) | 📌 投資の評価額の入れ方 |

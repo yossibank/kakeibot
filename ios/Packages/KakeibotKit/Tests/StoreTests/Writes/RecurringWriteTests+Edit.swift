@@ -95,7 +95,7 @@ extension RecurringWriteTests {
 
         let deletion = try await setup.database.deleteRecurring(id, at: setup.now)
         let snapshot = try setup.database.snapshot()
-        try await setup.database.restore(deletion, at: setup.now)
+        try await setup.database.restore(deletion)
         let restored = try setup.database.snapshot()
 
         #expect(snapshot.recurrings.isEmpty)
@@ -132,7 +132,7 @@ extension RecurringWriteTests {
         let deletion = try await setup.database.deleteRecurring(id, at: setup.now)
 
         try await setup.database.deleteEntry(gone, at: StoreFixture.now)
-        try await setup.database.restore(deletion, at: setup.now)
+        try await setup.database.restore(deletion)
         let restored = try setup.database.snapshot()
 
         #expect(restored.recurrings.map(\.id) == [id])
