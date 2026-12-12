@@ -4,6 +4,8 @@ import FeatureModels
 import SwiftUI
 
 struct WidgetGuideStage: View {
+    @Environment(\.themeStyle.corner) var corner
+
     let place: WidgetGuidePlace
     let widget: WidgetGuideWidget
     let size: WidgetGuideSize
@@ -223,6 +225,15 @@ private extension WidgetGuideStage {
 
             case (.quickRecord, _):
                 quickRecord
+
+            case (.calendar, .small):
+                calendarSmall
+
+            case (.calendar, .medium):
+                calendarMedium
+
+            case (.calendar, .large):
+                calendarLarge
             }
 
         case .lockScreen:

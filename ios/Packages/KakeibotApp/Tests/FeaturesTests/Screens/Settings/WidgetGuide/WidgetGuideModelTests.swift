@@ -13,6 +13,13 @@ struct WidgetGuideModelTests {
     }
 
     @Test
+    func showsSampleOfEveryWidget() {
+        let widgets = Set(WidgetGuideSample.all.map(\.widget))
+
+        #expect(widgets == Set(WidgetGuideWidget.allCases))
+    }
+
+    @Test
     func choosesSampleShownInCarousel() {
         let model = WidgetGuideModel()
         let budget = WidgetGuideSample(widget: .budget, size: .small)

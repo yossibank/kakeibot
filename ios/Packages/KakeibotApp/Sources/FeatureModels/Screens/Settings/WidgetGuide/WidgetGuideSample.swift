@@ -16,6 +16,9 @@ public extension WidgetGuideSample {
         WidgetGuideSample(widget: .quickRecord, size: .medium),
         WidgetGuideSample(widget: .quickRecord, size: .large),
         WidgetGuideSample(widget: .budget, size: .small),
-        WidgetGuideSample(widget: .budget, size: .medium)
+        WidgetGuideSample(widget: .budget, size: .medium),
+        WidgetGuideSample(widget: .calendar, size: .small),
+        WidgetGuideSample(widget: .calendar, size: .medium),
+        WidgetGuideSample(widget: .calendar, size: .large)
     ]
 }

@@ -90,19 +90,23 @@ extension WidgetGuideStage {
             .frame(width: Self.widgetHeight, height: Self.widgetHeight)
             .card(cornerRadius: Self.widgetRadius)
 
-            Grid(horizontalSpacing: 22, verticalSpacing: 22) {
-                GridRow {
-                    app(Self.apps[0])
-                    app(Self.apps[1])
-                }
-
-                GridRow {
-                    app(Self.apps[2])
-                    app(Self.apps[3])
-                }
-            }
-            .frame(maxWidth: .infinity)
+            appGrid
         }
+    }
+
+    var appGrid: some View {
+        Grid(horizontalSpacing: 22, verticalSpacing: 22) {
+            GridRow {
+                app(Self.apps[0])
+                app(Self.apps[1])
+            }
+
+            GridRow {
+                app(Self.apps[2])
+                app(Self.apps[3])
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 
     var budgetRest: some View {

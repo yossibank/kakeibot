@@ -1,6 +1,7 @@
 public enum WidgetGuideWidget: CaseIterable, Hashable, Sendable {
     case budget
     case quickRecord
+    case calendar
 }
 
 public extension WidgetGuideWidget {
@@ -8,6 +9,7 @@ public extension WidgetGuideWidget {
         switch self {
         case .budget: "あといくら"
         case .quickRecord: "すぐ記録"
+        case .calendar: "カレンダー"
         }
     }
 
@@ -48,6 +50,25 @@ public extension WidgetGuideWidget {
                     systemImage: "pencil",
                     title: "鉛筆の印は金額を入れる",
                     detail: "入力シートを開き、金額を入れて記録します"
+                )
+            ]
+
+        case .calendar:
+            [
+                WidgetGuidePlace.Ability(
+                    systemImage: "calendar",
+                    title: "多く使った日ほど濃い",
+                    detail: "1 か月の支出の多い日が、ひと目で分かります"
+                ),
+                WidgetGuidePlace.Ability(
+                    systemImage: "yensign.circle",
+                    title: "中と大は金額も",
+                    detail: "中は今日と今月の支出、大は日ごとの支出を添えます"
+                ),
+                WidgetGuidePlace.Ability(
+                    systemImage: "crown",
+                    title: "中と大は Pro で使える",
+                    detail: "小は、無料で使えます"
                 )
             ]
         }
