@@ -101,6 +101,14 @@ public extension AssetsModel.Output {
         input.summary.upcomingBills
     }
 
+    var pendingRefunds: [EntryRowItem] {
+        input.summary.pendingRefunds
+    }
+
+    var pendingRefundTotal: Int {
+        pendingRefunds.reduce(0) { $0 + ($1.refund?.amount ?? 0) }
+    }
+
     var billPages: [BillPage] {
         input.summary.billPages
     }

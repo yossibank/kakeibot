@@ -10,17 +10,17 @@ struct RecordsAdjustmentRow: View {
 
     var body: some View {
         HStack(spacing: Spacing.m) {
-            Image(systemName: Self.systemImage)
+            Image(systemName: row.systemImage)
                 .sansFont(.footnote, weight: .light)
                 .foregroundStyle(Palette.accent)
                 .frame(width: 21, height: 21)
 
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(Self.title)
+                Text(row.title)
                     .textFont(.subheadline)
                     .foregroundStyle(Palette.text)
 
-                Text(row.walletName)
+                Text(row.detail)
                     .textFont(.caption)
                     .foregroundStyle(Palette.subtext)
                     .lineLimit(1)
@@ -48,4 +48,18 @@ struct RecordsAdjustmentRow: View {
 extension RecordsAdjustmentRow {
     static let title = "残高の調整"
     static let systemImage = "scalemass"
+}
+
+extension RecordsModel.AdjustmentRow {
+    var title: String {
+        refundTitle == nil ? RecordsAdjustmentRow.title : "立て替えの受け取り"
+    }
+
+    var systemImage: String {
+        refundTitle == nil ? RecordsAdjustmentRow.systemImage : "arrow.uturn.backward"
+    }
+
+    var detail: String {
+        [refundTitle, walletName].compactMap(\.self).joined(separator: "・")
+    }
 }

@@ -119,7 +119,7 @@ private extension EntrySheet {
             .scrollIndicators(.hidden)
             .padding(.top, Self.legendSpace + Self.transferGap)
 
-        case .amount, .fee:
+        case .amount, .fee, .refund:
             amountDeck
 
         case let .wallet(role):
@@ -151,6 +151,9 @@ private extension EntrySheet {
                     model.setFee(amount)
                 }
                 .padding(.top, Self.legendSpace)
+            } else if deck == .refund {
+                refundNote
+                    .padding(.top, Self.legendSpace)
             } else if !voice.output.isActive {
                 itemRow
                     .frame(height: Self.amountTitleHeight)
@@ -178,31 +181,72 @@ private extension EntrySheet {
         if !model.output.showsItems {
             Color.clear
         } else if model.state.receipt.list.isEmpty {
-            itemPill
-                .frame(maxWidth: .infinity, alignment: .trailing)
+            HStack(spacing: Spacing.s) {
+                if model.output.offersRefund {
+                    pill("あとで戻るお金", systemImage: "arrow.uturn.backward") {
+                        show(.refund)
+                    }
+                }
+
+                Spacer(minLength: 0)
+
+                pill("品目に分ける", systemImage: "plus") {
+                    open(.newItem)
+                }
+            }
         } else {
-            EntryItemButton(
-                count: model.state.receipt.count,
-                total: model.state.receipt.totals.total,
-                adjustment: model.output.itemAdjustment
-            ) {
-                open(.items)
+            HStack(spacing: Spacing.s) {
+                EntryItemButton(
+                    count: model.state.receipt.count,
+                    total: model.state.receipt.totals.total,
+                    adjustment: model.output.itemAdjustment
+                ) {
+                    open(.items)
+                }
+
+                if model.output.offersRefund {
+                    pill("戻るお金", systemImage: "arrow.uturn.backward") {
+                        show(.refund)
+                    }
+                }
             }
         }
     }
 
-    var itemPill: some View {
-        Button {
-            open(.newItem)
-        } label: {
+    var refundNote: some View {
+        HStack(spacing: Spacing.s) {
+            Text("予算には自分の分だけを数えます")
+                .textFont(.caption)
+                .foregroundStyle(Palette.subtext)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+
+            Spacer(minLength: 8)
+
+            ChipButton("なしにする") {
+                withAnimation(.snappy) {
+                    model.clearRefund()
+                }
+            }
+        }
+    }
+
+    func pill(
+        _ title: String,
+        systemImage: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
             HStack(spacing: Spacing.xs) {
-                Image(systemName: "plus")
+                Image(systemName: systemImage)
                     .textFont(.caption2, weight: .heavy)
                     .foregroundStyle(Palette.backgroundBottom)
                     .frame(width: 20, height: 20)
                     .background(Self.pillMark, in: .circle)
 
-                Text("品目に分ける")
+                Text(title)
+                    .lineLimit(1)
+                    .fixedSize()
                     .textFont(.caption, weight: .bold)
                     .foregroundStyle(Palette.accent)
             }

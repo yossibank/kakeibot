@@ -100,6 +100,7 @@ public extension EntryModel.Output {
         case .transfer: "振替の中身を選ぶ"
         case .amount: "金額を入れる"
         case .fee: "手数料を入れる"
+        case .refund: "あとで戻る額を入れる"
         case .wallet(.source): "\(walletTitle)を選ぶ"
         case .wallet(.destination): "\(EntryModel.destinationTitle)を選ぶ"
         case .date: "日付を選ぶ"
@@ -192,6 +193,10 @@ public extension EntryModel.Output {
     }
 
     var saveTitle: String {
+        guard amount <= 0 || refund <= amount else {
+            return "戻る額が払った額を超えています"
+        }
+
         guard !isEditing else {
             return saveAction
         }
@@ -236,14 +241,6 @@ private extension EntryModel.Output {
         case (false, .transfer): "振り替える"
         case (false, _): "記録する"
         }
-    }
-
-    var ownAmount: Int {
-        guard state.fields.type == .expense else {
-            return amount
-        }
-
-        return max(amount - (input.original?.refundAmount ?? 0), 0)
     }
 
     func monthTotals(matching isIncluded: (Entry) -> Bool) -> (current: Int, after: Int) {

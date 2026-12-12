@@ -16,6 +16,22 @@ struct EntryRowItemTests {
     }
 
     @Test
+    func showsOwnShareWithRefundState() throws {
+        let setup = try Setup()
+        var entry = try setup.entry(billMonth: "2027-02")
+        entry.refundAmount = 300
+
+        let pending = EntryRowItem(entry, in: setup.list([]))
+        entry.refundDate = LocalDate("2027-01-25")
+        let received = EntryRowItem(entry, in: setup.list([]))
+
+        #expect(pending.amount == 200)
+        #expect(pending.paidAmount == 500)
+        #expect(pending.refund?.text == "あと ¥300 戻る")
+        #expect(received.refund?.text == "1/25 に戻った")
+    }
+
+    @Test
     func keepsMonthWhenBillIsUnknown() throws {
         let setup = try Setup()
         let entry = try setup.entry(billMonth: "2030-02")

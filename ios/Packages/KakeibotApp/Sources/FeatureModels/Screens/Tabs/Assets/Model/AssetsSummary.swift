@@ -13,6 +13,7 @@ struct AssetsSummary: Sendable {
     let sections: [AssetsModel.WalletSection]
     let plans: [AssetsModel.Plan]
     let outlook: AssetsModel.Outlook
+    let pendingRefunds: [EntryRowItem]
 }
 
 extension AssetsSummary {
@@ -54,6 +55,7 @@ extension AssetsSummary {
         self.plans = plans
         self.monthTotals = monthTotals
         self.outlook = outlook
+        self.pendingRefunds = input.pendingRefunds
         self.holdings = current
         self.changeFromLastMonth = current.available - previous.available
         self.sections = AssetsModel.WalletSection.sections(of: rows)
@@ -83,6 +85,11 @@ extension AssetsSummary.Input {
         return wallets
             .filter { $0.archivedAt == nil }
             .sorted { $0.sortOrder < $1.sortOrder }
+    }
+
+    var pendingRefunds: [EntryRowItem] {
+        let entries = list?.entries ?? []
+        return entryRows(of: entries.filter { $0.pendingRefund > 0 && $0.date <= today })
     }
 
     func entries(of walletId: Wallet.ID?) -> [Entry] {
