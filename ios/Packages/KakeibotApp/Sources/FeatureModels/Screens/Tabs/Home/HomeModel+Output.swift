@@ -94,6 +94,11 @@ public extension HomeModel.Output {
         PeriodText.range(period)
     }
 
+    var headerText: String {
+        let daysLeft = input.today.days(until: period.upperBound) + 1
+        return "\(monthRangeText)・あと \(daysLeft) 日"
+    }
+
     var monthExpense: Int {
         overview.monthExpense
     }
