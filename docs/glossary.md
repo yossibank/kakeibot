@@ -39,7 +39,7 @@
 | これから・これまで | 一覧の区切り | `RecordsModel.Output.listCaptions` | 記録の一覧で、明日以降の日と今日までの日を分ける小見出し。明日以降の日が無い月は出さない |
 | 固定費あと | 固定費のこれからの回 | `PeriodRecurring.Status.upcoming` | 固定費の、まだ記録を作っていない回。登録した額で見込みに足す |
 | 差額 | 調整 | `EntryModel.Output.itemAdjustment` | 記録の金額と品目の合計の差。保存せず、差がある時だけ、入力シートの帯・品目のシート・記録のタブのレシートに出す |
-| お買上点数 | 品目の点数 | `EntryModel.Output.itemCount` | 値引を除いた品目の数量の合計 |
+| お買上点数 | 品目の点数 | `EntryItemListModel.Receipt.count` | 値引を除いた品目の数量の合計 |
 | 8%対象・消費税 | 品目の合計 | `EntryItemTotal` | 品目の小計、率ごとの対象額と消費税、合計 |
 | 税込・8%・10% | 品目の税率 | `EntryItem.TaxRate` | 税込は空。8% と 10% の品目は、外税なら税抜、内税なら税込の金額で持つ |
 | 外税・内税 | 税の計算 | `Entry.taxIncluded` | 外税は品目の金額に消費税を足し、内税は品目の金額に消費税を含める |

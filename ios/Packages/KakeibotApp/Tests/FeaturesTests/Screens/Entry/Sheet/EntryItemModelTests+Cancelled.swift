@@ -22,7 +22,7 @@ extension EntryItemModelTests {
         #expect(shifted == 0)
         #expect(items.state.fields.draft.isEditing(1))
         #expect(!items.output.canRestore)
-        #expect(entry.state.items.list.map(\.name) == ["牛乳", "パン"])
+        #expect(entry.state.receipt.list.map(\.name) == ["牛乳", "パン"])
     }
 
     @Test
@@ -33,7 +33,7 @@ extension EntryItemModelTests {
         entry.addItem(name: "パン", amount: 300)
 
         items.remove(0, from: entry)
-        let subtotal = entry.output.itemTotals.subtotal
+        let subtotal = entry.state.receipt.totals.subtotal
         items.startAdding(in: entry)
         items.state.fields.draft.name = "卵"
         items.press(.digit(9))
@@ -46,7 +46,7 @@ extension EntryItemModelTests {
         #expect(subtotal == 300)
         #expect(lines == ["パン", "卵"])
         #expect(count == 1)
-        #expect(entry.state.items.list.map(\.name) == ["牛乳", "パン", "卵"])
+        #expect(entry.state.receipt.list.map(\.name) == ["牛乳", "パン", "卵"])
         #expect(items.output.isAdded(0))
         #expect(items.state.outcome.value == .row(0))
     }
@@ -64,15 +64,15 @@ extension EntryItemModelTests {
         items.remove(0, from: entry)
         items.remove(0, from: entry)
         items.remove(1, from: entry)
-        let left = entry.state.items.list.map(\.name)
+        let left = entry.state.receipt.list.map(\.name)
         let count = items.output.cancelledCount
         items.restoreLast(in: entry)
-        let afterFirst = entry.state.items.list.map(\.name)
+        let afterFirst = entry.state.receipt.list.map(\.name)
         items.remove(0, from: entry)
         items.restoreLast(in: entry)
-        let afterMixed = entry.state.items.list.map(\.name)
+        let afterMixed = entry.state.receipt.list.map(\.name)
         items.restoreLast(in: entry)
-        let afterThird = entry.state.items.list.map(\.name)
+        let afterThird = entry.state.receipt.list.map(\.name)
         items.restoreLast(in: entry)
         items.restoreLast(in: entry)
         items.restoreLast(in: entry)
@@ -82,7 +82,7 @@ extension EntryItemModelTests {
         #expect(afterFirst == ["洗剤", "弁当"])
         #expect(afterMixed == ["洗剤", "弁当"])
         #expect(afterThird == ["パン", "洗剤", "弁当"])
-        #expect(entry.state.items.list.map(\.name) == ["牛乳", "パン", "卵", "洗剤", "弁当"])
+        #expect(entry.state.receipt.list.map(\.name) == ["牛乳", "パン", "卵", "洗剤", "弁当"])
         #expect(!items.output.canRestore)
     }
 
@@ -138,7 +138,7 @@ extension EntryItemModelTests {
         #expect(!missing)
         #expect(struck == [false, true])
         #expect(!items.output.isStriking)
-        #expect(entry.state.items.list.map(\.name) == ["牛乳"])
+        #expect(entry.state.receipt.list.map(\.name) == ["牛乳"])
     }
 
     @Test
@@ -151,12 +151,12 @@ extension EntryItemModelTests {
 
         items.strike(0, in: entry)
         items.restoreLast(in: entry)
-        let names = entry.state.items.list.map(\.name)
+        let names = entry.state.receipt.list.map(\.name)
         items.remove(0, from: entry)
 
         #expect(names == ["パン"])
         #expect(items.state.presented.cancelled.map(\.item.name) == ["牛乳", "パン"])
-        #expect(entry.state.items.list.isEmpty)
+        #expect(entry.state.receipt.list.isEmpty)
     }
 
     @Test
@@ -192,7 +192,7 @@ extension EntryItemModelTests {
 
         items.restoreLast(in: entry)
 
-        #expect(entry.state.items.list.map(\.name) == ["牛乳"])
+        #expect(entry.state.receipt.list.map(\.name) == ["牛乳"])
         #expect(items.state.outcome == outcome)
         #expect(Set(items.output.lines.map(\.id)).count == 1)
     }

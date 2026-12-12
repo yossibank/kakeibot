@@ -33,14 +33,6 @@ public extension EntryModel {
         public internal(set) var target: KeypadTarget = .amount
     }
 
-    struct Items: Equatable {
-        public internal(set) var list: [EntryItem.Draft] = []
-        public internal(set) var taxIncluded = false
-
-        var receiptStore: String?
-        var isReceiptRead = false
-    }
-
     struct Fields: ScreenEditable {
         public var memo = ""
 
@@ -52,28 +44,6 @@ public extension EntryModel {
         public internal(set) var voice: VoiceFilled?
 
         var templateId: EntryTemplate.ID?
-    }
-}
-
-public extension EntryModel.Items {
-    var totals: EntryItemTotal {
-        EntryItemTotal(list, taxIncluded: taxIncluded)
-    }
-
-    func hasItem(at index: Int) -> Bool {
-        list.indices.contains(index)
-    }
-}
-
-extension EntryModel.Items {
-    var canAdjust: Bool {
-        (0...AmountCalculator.maxValue).contains(totals.total)
-    }
-
-    mutating func forgetReadNames() {
-        for index in list.indices {
-            list[index].readName = nil
-        }
     }
 }
 

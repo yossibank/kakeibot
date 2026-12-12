@@ -16,7 +16,7 @@ public final class EntryItemModel {
     ) {
         let state = State(
             isSlipOpen: isSlipOpen,
-            rowCount: entry.state.items.list.count,
+            rowCount: entry.state.receipt.list.count,
             wait: wait
         )
 
@@ -40,7 +40,7 @@ public extension EntryItemModel {
     }
 
     func reset(for entry: EntryModel) {
-        state.fields.draft = Draft(taxRate: entry.state.items.list.last?.taxRate)
+        state.fields.draft = Draft(taxRate: entry.state.receipt.list.last?.taxRate)
         state.presented.step = .name
     }
 
@@ -54,12 +54,12 @@ public extension EntryItemModel {
         _ index: Int,
         in entry: EntryModel
     ) {
-        guard entry.state.items.hasItem(at: index) else {
+        guard entry.state.receipt.hasItem(at: index) else {
             return
         }
 
         state.presented.row.closeAll()
-        state.fields.draft = Draft(editing: entry.state.items.list[index], at: index)
+        state.fields.draft = Draft(editing: entry.state.receipt.list[index], at: index)
         state.presented.step = .amount
         state.presented.isSlipOpen = true
     }
@@ -93,7 +93,7 @@ public extension EntryItemModel {
         state.presented.isNameSubmitted = false
 
         if draft.followsSavedTaxRate {
-            let rate = output.entry.itemTaxRate(
+            let rate = output.entry.items.taxRate(
                 for: draft.trimmedName,
                 otherwise: draft.startingTaxRate
             )
@@ -144,8 +144,8 @@ public extension EntryItemModel {
         } else {
             followRows(of: entry)
             add(to: entry)
-            insertRowKey(at: entry.state.items.list.count - 1)
-            state.notices.added.show(entry.state.items.list.count - 1)
+            insertRowKey(at: entry.state.receipt.list.count - 1)
+            state.notices.added.show(entry.state.receipt.list.count - 1)
             reset(for: entry)
             state.outcome.send(.live)
         }
@@ -182,7 +182,7 @@ public extension EntryItemModel {
         _ index: Int,
         in entry: EntryModel
     ) {
-        guard state.presented.struckRow == nil, entry.state.items.hasItem(at: index) else {
+        guard state.presented.struckRow == nil, entry.state.receipt.hasItem(at: index) else {
             return
         }
 
@@ -225,7 +225,7 @@ public extension EntryItemModel {
 
         followRows(of: entry)
 
-        let index = min(removed.index, entry.state.items.list.count)
+        let index = min(removed.index, entry.state.receipt.list.count)
 
         entry.restoreItem(removed)
         insertRowKey(at: index)
@@ -239,7 +239,7 @@ public extension EntryItemModel {
         to index: Int,
         in entry: EntryModel
     ) {
-        guard entry.state.items.hasItem(at: index) else {
+        guard entry.state.receipt.hasItem(at: index) else {
             return
         }
 
@@ -255,7 +255,7 @@ public extension EntryItemModel {
     }
 
     func showSwipeHint(in entry: EntryModel) async {
-        guard entry.output.showsItemSwipeHint, !state.presented.isSlipOpen else {
+        guard entry.output.items.showsSwipeHint, !state.presented.isSlipOpen else {
             return
         }
 
@@ -275,7 +275,7 @@ public extension EntryItemModel {
             return
         }
 
-        await entry.markItemSwipeShown()
+        await entry.state.submodels.items.markSwipeShown()
     }
 
     func press(_ key: AmountCalculator.Key) {
@@ -306,7 +306,7 @@ public extension EntryItemModel {
 
 private extension EntryItemModel {
     func followRows(of entry: EntryModel) {
-        let count = entry.state.items.list.count
+        let count = entry.state.receipt.list.count
 
         guard state.presented.rowKeys.count != count else {
             return

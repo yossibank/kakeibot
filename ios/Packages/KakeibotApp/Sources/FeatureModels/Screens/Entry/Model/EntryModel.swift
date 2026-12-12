@@ -22,7 +22,7 @@ public final class EntryModel: ScreenPerforming {
         let state = State(
             type: type,
             date: date,
-            wait: parts.wait
+            parts: parts
         )
 
         let input = Input(today: parts.clock.today, editingId: id, startingTemplate: template)
@@ -82,14 +82,10 @@ public extension EntryModel {
         do {
             let database = dependencies.database
             let limit = Self.recentMemoLimit
-            let itemLimit = Self.recentItemNameLimit
 
             input.options = try await database.entryOptions()
             input.recentMemos = try await database.recentMemos(limit: limit)
-            input.recentItemNames = try await database.recentItemNames(limit: itemLimit)
-            input.frequentItemNames = try await database.frequentItemNames(limit: itemLimit)
-            input.itemTaxRates = try await database.itemTaxRates(limit: Self.itemTaxRateLimit)
-            input.readings = Self.readings(of: input.recentMemos + input.recentItemNames)
+            input.readings = Self.readings(of: input.recentMemos)
             input.allTemplates = try await database.templates()
 
             input.cardBills = try await database.recurrings()
@@ -98,10 +94,8 @@ public extension EntryModel {
             input.weekStart = try await database.setting(.weekStart)
             input.monthStartDay = try await database.setting(.monthStartDay)
             input.carryoverFrom = try await database.setting(.budgetCarryoverFrom)
-            input.receiptSavedCount = try await database.setting(.receiptSavedCount)
-            input.receiptGuideHidden = try await database.setting(.receiptGuideHidden)
-            input.itemSwipeShown = try await database.setting(.itemSwipeShown)
             input.budgets = try await database.budgets()
+            try await state.submodels.items.load()
             try await loadEntry()
             try await loadHistory()
 
@@ -213,7 +207,7 @@ extension EntryModel {
     func clearForNext() {
         state.keypad = EntryModel.Keypad()
         state.fields.memo = ""
-        state.items = EntryModel.Items()
+        state.submodels.items.clear()
         state.category.tagId = nil
         state.payment.billMonth = nil
         state.fields.filled = EntryModel.Filled()
@@ -252,7 +246,6 @@ private extension EntryModel {
         state.fields.filled.templateId = entry.templateId
         state.payment.billMonth = entry.billMonth
         state.keypad.setFee(input.originalFee?.amount ?? 0)
-        state.items.list = try await database.entryItems(of: entry.id).map(EntryItem.Draft.init)
-        state.items.taxIncluded = entry.taxIncluded
+        try await state.submodels.items.load(entry)
     }
 }

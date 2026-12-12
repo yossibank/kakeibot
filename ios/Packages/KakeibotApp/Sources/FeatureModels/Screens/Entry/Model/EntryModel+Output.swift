@@ -105,8 +105,8 @@ extension EntryModel.Output {
             categoryId: state.category.id,
             tagId: state.category.tagId,
             memo: state.fields.memo,
-            items: state.items.list,
-            taxIncluded: state.items.taxIncluded
+            items: state.receipt.list,
+            taxIncluded: state.receipt.taxIncluded
         )
     }
 
@@ -133,8 +133,8 @@ extension EntryModel.Output {
             memo: state.fields.memo,
             billMonth: billMonth,
             fee: fee,
-            items: showsItems ? state.items.list : [],
-            taxIncluded: state.items.taxIncluded
+            items: showsItems ? state.receipt.list : [],
+            taxIncluded: state.receipt.taxIncluded
         )
     }
 

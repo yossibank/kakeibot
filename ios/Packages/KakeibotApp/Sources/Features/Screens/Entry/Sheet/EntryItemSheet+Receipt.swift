@@ -93,7 +93,7 @@ private extension EntryItemSheet {
                 .tracking(4)
                 .foregroundStyle(Palette.text)
 
-            Text("\(isInputting ? items.output.liveCount : model.output.itemCount)点")
+            Text("\(isInputting ? items.output.liveCount : model.state.receipt.count)点")
                 .textFont(.caption2, weight: .semibold)
                 .monospacedDigit()
                 .contentTransition(.numericText())

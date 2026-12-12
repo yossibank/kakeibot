@@ -103,6 +103,6 @@ private extension EntrySlipMemoRow {
     }
 
     var receiptsLeft: Int? {
-        isPro ? nil : model.output.freeReceiptsLeft
+        isPro ? nil : model.output.items.freeReceiptsLeft
     }
 }

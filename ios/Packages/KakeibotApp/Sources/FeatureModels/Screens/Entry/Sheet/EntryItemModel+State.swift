@@ -50,7 +50,7 @@ public extension EntryItemModel {
             editing item: EntryItem.Draft,
             at index: Int
         ) {
-            let price = EntryModel.unitPrice(of: item)
+            let price = EntryItemListModel.unitPrice(of: item)
 
             self.name = item.name
             self.taxRate = item.taxRate
@@ -75,7 +75,7 @@ public extension EntryItemModel {
         public internal(set) var closedRound = 0
         public internal(set) var isSlipOpen: Bool
         public internal(set) var step: Step = .name
-        public internal(set) var cancelled: [EntryModel.RemovedItem] = []
+        public internal(set) var cancelled: [EntryItemListModel.RemovedItem] = []
         public internal(set) var struckRow: Int?
 
         var rowKeys: [Int]
@@ -219,7 +219,7 @@ private extension EntryItemModel.Draft {
             return nil
         }
 
-        let price = EntryModel.unitPrice(of: item)
+        let price = EntryItemListModel.unitPrice(of: item)
         let shownUnit = AmountCalculator(amount: abs(price.unit)).amount
         let shownQuantity = AmountCalculator(amount: price.quantity).amount
 

@@ -99,7 +99,7 @@ private extension EntryItemSheet {
                 }
             }
 
-            if let quantity = EntryModel.quantityText(for: item) {
+            if let quantity = EntryItemListModel.quantityText(for: item) {
                 Text(quantity)
                     .textFont(.caption)
                     .monospacedDigit()

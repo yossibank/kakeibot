@@ -69,9 +69,9 @@ struct EntryItemModelTests {
 
         items.add(to: entry)
 
-        #expect(entry.state.items.list.map(\.name) == ["パン"])
-        #expect(entry.state.items.list.map(\.amount) == [200])
-        #expect(entry.state.items.list.map(\.taxRate) == [.standard])
+        #expect(entry.state.receipt.list.map(\.name) == ["パン"])
+        #expect(entry.state.receipt.list.map(\.amount) == [200])
+        #expect(entry.state.receipt.list.map(\.taxRate) == [.standard])
     }
 
     @Test
@@ -121,8 +121,8 @@ struct EntryItemModelTests {
 
         items.submit(in: entry)
 
-        #expect(entry.state.items.list.map(\.name) == ["牛乳", "食パン"])
-        #expect(entry.state.items.list.map(\.amount) == [200, 150])
+        #expect(entry.state.receipt.list.map(\.name) == ["牛乳", "食パン"])
+        #expect(entry.state.receipt.list.map(\.amount) == [200, 150])
         #expect(items.state.presented.isSlipOpen)
     }
 
@@ -204,7 +204,7 @@ struct EntryItemModelTests {
         #expect(items.state.presented.step == .name)
         #expect(items.state.fields.draft.name.isEmpty)
         #expect(items.state.outcome.value == .live)
-        #expect(entry.state.items.list.map(\.amount) == [300])
+        #expect(entry.state.receipt.list.map(\.amount) == [300])
     }
 
     @Test
@@ -296,8 +296,8 @@ struct EntryItemModelTests {
 
         #expect(!single)
         #expect(items.output.marksReduced)
-        #expect(items.output.isReduced(entry.state.items.list[0]))
-        #expect(!items.output.isReduced(entry.state.items.list[1]))
+        #expect(items.output.isReduced(entry.state.receipt.list[0]))
+        #expect(!items.output.isReduced(entry.state.receipt.list[1]))
     }
 
     @Test
@@ -328,7 +328,7 @@ struct EntryItemModelTests {
 
         #expect(peeking)
         #expect(saved)
-        #expect(!next.output.showsItemSwipeHint)
+        #expect(!next.output.items.showsSwipeHint)
     }
 
     @Test

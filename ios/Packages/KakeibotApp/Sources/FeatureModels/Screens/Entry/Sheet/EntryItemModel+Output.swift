@@ -44,22 +44,30 @@ public extension EntryItemModel.Output {
     }
 
     var liveTotal: Int {
-        guard entry.amount == 0 || entry.amount == entry.itemTotal else {
+        guard entry.amount == 0 || entry.amount == entry.state.receipt.totals.total else {
             return entry.amount
         }
 
-        let total = EntryItemTotal(liveItems, taxIncluded: entry.state.items.taxIncluded).total
+        let total = EntryItemTotal(liveItems, taxIncluded: entry.state.receipt.taxIncluded).total
 
         return (0...AmountCalculator.maxValue).contains(total) ? total : entry.amount
     }
 
     var liveCount: Int {
         let draft = state.fields.draft
-        let count = entry.itemCount
-        let pieces = EntryModel.pieceCount(amount: draft.lineAmount, quantity: draft.lineQuantity)
+        let count = entry.state.receipt.count
+
+        let pieces = EntryItemListModel.pieceCount(
+            amount: draft.lineAmount,
+            quantity: draft.lineQuantity
+        )
 
         if let edited = editedItem {
-            let before = EntryModel.pieceCount(amount: edited.amount, quantity: edited.quantity)
+            let before = EntryItemListModel.pieceCount(
+                amount: edited.amount,
+                quantity: edited.quantity
+            )
+
             return count - before + pieces
         }
 
@@ -142,7 +150,7 @@ public extension EntryItemModel.Output {
 
 private extension EntryItemModel.Output {
     var items: [EntryItem.Draft] {
-        entry.state.items.list
+        entry.state.receipt.list
     }
 
     var liveItems: [EntryItem.Draft] {

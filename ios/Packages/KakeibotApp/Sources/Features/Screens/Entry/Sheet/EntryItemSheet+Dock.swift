@@ -276,6 +276,6 @@ private extension EntryItemSheet {
     }
 
     var suggestions: [String] {
-        model.output.itemNameSuggestions(for: draft.name)
+        model.output.items.nameSuggestions(for: draft.name)
     }
 }
