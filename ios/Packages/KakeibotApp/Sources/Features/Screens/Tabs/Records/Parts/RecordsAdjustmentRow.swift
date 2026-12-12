@@ -46,8 +46,8 @@ struct RecordsAdjustmentRow: View {
 }
 
 extension RecordsAdjustmentRow {
-    static let title = "残高の調整"
-    static let systemImage = "scalemass"
+    nonisolated static let title = "残高の調整"
+    nonisolated static let systemImage = "scalemass"
 }
 
 extension RecordsModel.AdjustmentRow {
