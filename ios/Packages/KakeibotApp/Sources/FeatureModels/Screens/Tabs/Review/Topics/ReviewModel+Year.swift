@@ -28,6 +28,16 @@ public extension ReviewModel.Output {
 
         let previousSpent = ReviewSummary(entries: entries, in: comparison).expense.total
 
+        return ReviewYearProgress(
+            months: monthsOfYear,
+            spent: spent,
+            previousSpent: hasPrevious ? previousSpent : nil
+        )
+    }
+
+    internal var monthsOfYear: [ReviewYearProgress.Month] {
+        let range = period.range
+
         let first = ReviewPeriod(
             scale: .month,
             containing: range.lowerBound,
@@ -35,19 +45,13 @@ public extension ReviewModel.Output {
             weekStart: input.weekStart
         )
 
-        let months = (0..<ReviewModel.yearMonths)
+        return (0..<ReviewModel.yearMonths)
             .map { first.adding($0) }
             .filter { $0.range.lowerBound <= range.upperBound }
             .enumerated()
             .map { index, month in
                 yearMonth(month, index: index)
             }
-
-        return ReviewYearProgress(
-            months: months,
-            spent: spent,
-            previousSpent: hasPrevious ? previousSpent : nil
-        )
     }
 
     func monthShare(of month: ReviewYearProgress.Month) -> ReviewModel.Share {

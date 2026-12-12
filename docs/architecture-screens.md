@@ -26,7 +26,8 @@ AppModel と MainView は、共通の形に加えて、次のものを持つ。
 | ReviewView の子のモデル | 一手・理由・総評・新しいレポートの印は、`ReviewReportModel` が持つ。期間と記録は、親の `ReviewModel.Output` から読む |
 | ReviewView の一手の理由 | 締めた期間のシートを開くと、`task(id:)` で保存した文を読み、渡す事実が変わっていれば書き直す。同じ期間は、セッションの中で 1 度だけ頼み、書けなければ次に開いた時に頼む |
 | ReviewView の途中経過 | 今の期間では、シートに `ReviewProgressView` を出し、AI を使わない。期間が変わると、`task(id:)` で一手（`ReviewGoal`）を読み直す |
-| ReviewView の締めのレポート | 締めた期間では、シートの頭に `ReviewClosingView` を出す。中身は、開いた時の記録からコードで数える |
+| ReviewView の 1 年のまとめ | 締めた年と、今の年の最後の月では、シートの頭に `ReviewYearShareCard` を出す。途中経過と締めのレポートは、その下に続ける |
+| ReviewView の締めのレポート | 締めた期間では、シートに `ReviewClosingView` を出す。中身は、開いた時の記録からコードで数える |
 | ReviewView の一手 | 今の期間が変わると、`task(id:)` で直前の期間の一手を答え合わせし、次の一手を作る。開いた締めのレポートは、setting の `review_seen_reports` に残す |
 | ReviewView のレビューのカード | 記録の数が変わると、`task(id:)` で出すかを決め直す |
 | AssetsModel の集計 | MainActor の外で `AssetsSummary` を 1 つずつ組み立て、途中で届いた値は後でまとめて使う。記録の一覧・今日と集計は一緒に差し替える |

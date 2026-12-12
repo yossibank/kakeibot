@@ -149,8 +149,18 @@ private extension ReviewView {
         }
     }
 
-    @ViewBuilder
     func sheetContent(_ slide: PageSlideProxy) -> some View {
+        VStack(spacing: Spacing.m) {
+            if let card = report.output.yearSummary {
+                ReviewYearShareCard(card: card)
+            }
+
+            reportContent(slide)
+        }
+    }
+
+    @ViewBuilder
+    func reportContent(_ slide: PageSlideProxy) -> some View {
         if model.output.isCurrentPeriod {
             progressView(slide)
         } else {

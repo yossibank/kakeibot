@@ -6,6 +6,7 @@ public extension ReviewReportModel {
         let input: Input
         let review: ReviewModel.Output
         let closingContents = DerivedTable<ClosingKey, ReviewClosing.Content>()
+        let yearSummaries = DerivedTable<ClosedRange<LocalDate>, ReviewYearSummary?>()
 
         init(
             input: Input,
