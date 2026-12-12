@@ -85,6 +85,7 @@ iOS の言語は Swift 6 で、ほかの技術は共通の形と同じである�
 | 同梱のフォント | `Kakeibot/Fonts` の TTF と、そのライセンスの文。Info.plist の `UIAppFonts` で読む | アプリのものを `WidgetFonts` で読む |
 | Pro の商品 | ID は `com.yossibank.kakeibot.pro`（買い切り、ファミリー共有あり）。手元で試す設定は `ios/Kakeibot.storekit` | |
 | カメラ | 撮る許可の文は、ビルド設定の `INFOPLIST_KEY_NSCameraUsageDescription` に置く | |
+| 写真への保存 | 許可の文は、`INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription` に置く | |
 | 共有の受け入れ | Info.plist の `CKSharingSupported`。AppFeature の `AppDelegate` が、シーンの delegate を差し替えて共有のリンクを受け取る | |
 
 `license_plist.yml` には、同梱のフォントと配布元のライセンスを手で足す。
