@@ -4,11 +4,11 @@ import Store
 
 @MainActor
 @Observable
-public final class ReviewReportModel {
+public final class ReviewReportModel: ScreenPerforming {
+    public let state: State
     public let input: Input
     public let output: Output
 
-    let state: State
     let dependencies: ScreenParts
 
     init(
@@ -17,7 +17,7 @@ public final class ReviewReportModel {
     ) {
         let input = Input(checkTime: parts.clock.now)
 
-        self.state = State()
+        self.state = State(wait: parts.wait)
         self.input = input
         self.output = Output(input: input, review: review)
         self.dependencies = parts

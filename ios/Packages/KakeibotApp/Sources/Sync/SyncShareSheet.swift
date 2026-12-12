@@ -39,15 +39,12 @@ private extension SyncShareSheet {
 public extension SyncShareSheet {
     static func present(
         _ share: CKShare,
+        on presenter: UIViewController,
         title: String,
         container: CKContainer = CKContainer(identifier: SyncEngine.containerIdentifier),
         onStop: @escaping @MainActor () async -> Void,
         onFail: @escaping @MainActor () -> Void
     ) {
-        guard let presenter = topViewController() else {
-            return
-        }
-
         let sheet = SyncShareSheet(
             title: title,
             onStop: onStop,
@@ -77,20 +74,6 @@ private extension SyncShareSheet {
             .withTintColor(.systemGreen, renderingMode: .alwaysOriginal)
             .pngData()
     }()
-
-    static func topViewController() -> UIViewController? {
-        let scene = UIApplication.shared.connectedScenes
-            .compactMap { $0 as? UIWindowScene }
-            .first { $0.activationState == .foregroundActive }
-
-        var top = scene?.keyWindow?.rootViewController
-
-        while let presented = top?.presentedViewController {
-            top = presented
-        }
-
-        return top
-    }
 
     func close(_ share: CKShare?) {
         let hasGuests = share?.participants.contains { $0.role != .owner } ?? false

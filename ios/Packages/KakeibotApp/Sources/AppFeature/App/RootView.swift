@@ -239,8 +239,13 @@ extension SyncCloud {
     } showShare: { walletID, title, onStop, onFail in
         let share = try await SyncEngine.share(walletID: walletID, title: title)
 
+        guard let presenter = UIApplication.shared.topViewController else {
+            return
+        }
+
         SyncShareSheet.present(
             share,
+            on: presenter,
             title: title,
             onStop: onStop,
             onFail: onFail

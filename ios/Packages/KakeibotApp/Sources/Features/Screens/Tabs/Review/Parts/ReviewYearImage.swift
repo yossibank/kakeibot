@@ -1,9 +1,8 @@
 import Core
-import CoreTransferable
 import DesignSystem
 import FeatureModels
+import Foundation
 import SwiftUI
-import UniformTypeIdentifiers
 
 struct ReviewYearImage: Equatable {
     let card: ReviewYearSummary
@@ -24,6 +23,13 @@ extension ReviewYearImage {
         }
 
         return data
+    }
+
+    @MainActor
+    func file() throws -> URL {
+        let url = URL.temporaryDirectory.appending(path: "\(card.title).png")
+        try pngData().write(to: url, options: .atomic)
+        return url
     }
 }
 
@@ -46,13 +52,4 @@ private extension ReviewYearImage {
 
 private extension ReviewYearImage {
     static let size = CGSize(width: 360, height: 450)
-}
-
-extension ReviewYearImage: Transferable {
-    static var transferRepresentation: some TransferRepresentation {
-        DataRepresentation(exportedContentType: .png) { image in
-            try await image.pngData()
-        }
-        .suggestedFileName("kakeibot-year.png")
-    }
 }
