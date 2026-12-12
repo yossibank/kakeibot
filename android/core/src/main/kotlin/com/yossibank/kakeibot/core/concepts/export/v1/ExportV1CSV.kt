@@ -48,6 +48,7 @@ private fun ExportV1.Tables.row(entry: Entry): CSVRow {
         text(walletName(entry.walletId)),
         text(walletName(entry.toWalletId)),
         text(entry.memo ?: ""),
+        if (entry.refundAmount > 0) entry.refundAmount.toString() else "",
     )
 
     return CSVRow(
@@ -66,6 +67,7 @@ private fun ExportV1.Tables.row(adjustment: Adjustment): CSVRow {
         "",
         "",
         text(walletName(adjustment.walletId)),
+        "",
         "",
         "",
     )
@@ -131,6 +133,7 @@ private val csvHeader = listOf(
     "財布",
     "振替先",
     "メモ",
+    "戻る額",
 )
 
 private val byteOrderMark = byteArrayOf(
