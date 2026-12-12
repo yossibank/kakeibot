@@ -147,16 +147,6 @@ public extension HomeModel {
         return state.pendingDay.take()
     }
 
-    func closeShelf() {
-        if !state.fields.shelfQuery.isEmpty {
-            state.fields.shelfQuery = ""
-        }
-
-        if state.presented.shelf.current != nil {
-            state.presented.shelf.closeAll()
-        }
-    }
-
     func customize(_ item: SetupItem) {
         state.presented.customized = item
     }

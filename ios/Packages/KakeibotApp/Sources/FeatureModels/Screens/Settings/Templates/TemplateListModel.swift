@@ -11,8 +11,11 @@ public final class TemplateListModel {
     public let output: Output
     public let dependencies: ScreenParts
 
-    public init(parts: ScreenParts) {
-        let state = State(wait: parts.wait)
+    public init(
+        parts: ScreenParts,
+        type: Entry.Kind = .expense
+    ) {
+        let state = State(type: type, wait: parts.wait)
         let input = Input()
 
         self.state = state
@@ -47,7 +50,7 @@ public extension TemplateListModel {
     }
 }
 
-extension TemplateListModel: SettingsBoardDatabaseModel {
+extension TemplateListModel: SettingsBoardListModel {
     public typealias Item = EntryTemplate
 
     public static let loadFailedMessage = "テンプレートを読めませんでした"

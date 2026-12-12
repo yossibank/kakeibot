@@ -40,6 +40,17 @@ struct TemplateListModelTests {
     }
 
     @Test
+    func opensWithGivenType() async throws {
+        let setup = try await TemplateSetup()
+        try await setup.saveTemplate(name: "ランチ", amount: 980)
+        try await setup.saveTemplate(name: "給料", amount: nil, type: .income)
+        let model = TemplateListModel(parts: .system(setup.database), type: .income)
+        await model.load()
+
+        #expect(model.output.shown.map(\.name) == ["給料"])
+    }
+
+    @Test
     func describesAndReordersTemplates() async throws {
         let setup = try await TemplateSetup()
         try await setup.saveTemplate(name: "ランチ", amount: 980)

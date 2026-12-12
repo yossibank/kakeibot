@@ -16,7 +16,7 @@ extension HomeView {
                 )
 
                 Button("すべて") {
-                    onAction(.showAllTemplates)
+                    onAction(.openSetup(.templates))
                 }
                 .textFont(.caption)
                 .foregroundStyle(Palette.accent)

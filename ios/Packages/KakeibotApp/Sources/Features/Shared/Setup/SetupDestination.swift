@@ -9,17 +9,20 @@ public struct SetupDestination: View {
     private let parts: ScreenParts
     private let today: LocalDate
     private let appIcon: AppIconListModel
+    private let templateType: Entry.Kind
 
     public init(
         _ item: SetupItem,
         parts: ScreenParts,
         today: LocalDate,
-        appIcon: AppIconListModel
+        appIcon: AppIconListModel,
+        templateType: Entry.Kind = .expense
     ) {
         self.item = item
         self.parts = parts
         self.today = today
         self.appIcon = appIcon
+        self.templateType = templateType
     }
 
     public var body: some View {
@@ -29,7 +32,7 @@ public struct SetupDestination: View {
         case .wallets: WalletListView(parts: parts)
         case .categories: CategoryListView(parts: parts)
         case .recurrings: recurringList
-        case .templates: TemplateListView(parts: parts)
+        case .templates: TemplateListView(parts: parts, type: templateType)
         case .reminder: reminder
         case .launchScreen: LaunchScreenView(model: LaunchScreenModel(parts: parts))
         case .theme: ThemeListView(parts: parts, appIcon: appIcon)

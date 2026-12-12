@@ -25,8 +25,12 @@ public extension TemplateListModel {
 
         public let notices: Notices
 
-        init(wait: ScreenWait) {
+        init(
+            type: Entry.Kind,
+            wait: ScreenWait
+        ) {
             self.notices = SettingsBoardNotices(wait: wait)
+            self.fields = TemplateListModel.Fields(type: type)
         }
     }
 }

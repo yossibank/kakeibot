@@ -41,13 +41,6 @@ extension MainView {
         case .transfer:
             EntrySheet(model: model.state.submodels.draft, onChange: show)
 
-        case .templates:
-            HomeTemplateShelfSheet(
-                model: home,
-                parts: parts,
-                onUse: useTemplate
-            )
-
         case .newTemplate:
             newTemplateSheet
 
@@ -123,8 +116,6 @@ extension MainView {
             return
         }
 
-        model.state.presented.sheet.closeAll()
-
         home.perform {
             await $0.record(template)
         }
@@ -198,7 +189,8 @@ private extension MainView {
                 item,
                 parts: parts,
                 today: today,
-                appIcon: appIcon
+                appIcon: appIcon,
+                templateType: home.state.fields.templateType
             )
             .toolbar(.hidden, for: .navigationBar)
             .environment(\.isSettingsSheetRoot, true)

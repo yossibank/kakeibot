@@ -34,21 +34,6 @@ extension HomeModelTests {
     }
 
     @Test
-    func startsShelfOverAfterClosing() async throws {
-        let setup = try await Setup()
-        let model = HomeModel(parts: .system(setup.database), today: setup.today)
-
-        model.state.fields.shelfQuery = "カフェ"
-        model.state.presented.shelf.show(.editing)
-        model.state.fields.templateType = .income
-        model.closeShelf()
-
-        #expect(model.state.fields.shelfQuery.isEmpty)
-        #expect(model.state.presented.shelf.current == nil)
-        #expect(model.state.fields.templateType == .income)
-    }
-
-    @Test
     func glowsCustomizedItemAfterClosingSheet() async throws {
         let setup = try await Setup()
         let model = HomeModel(parts: .system(setup.database), today: setup.today)

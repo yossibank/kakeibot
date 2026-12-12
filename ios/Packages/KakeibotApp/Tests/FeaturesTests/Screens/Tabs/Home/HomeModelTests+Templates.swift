@@ -8,43 +8,6 @@ import TestSupport
 
 extension HomeModelTests {
     @Test
-    func groupsAndSearchesTemplatesByCategory() async throws {
-        let setup = try await TemplateSetup()
-        try await setup.saveTemplate(name: "洗剤", amount: 400)
-        try await setup.saveTemplate(name: "ティッシュ", amount: 300)
-        let options = try await setup.database.entryOptions()
-
-        let cafe = EntryTemplateDraft(
-            name: "駅前のカフェでモーニング",
-            type: .expense,
-            amount: 650,
-            categoryId: options.expenseCategories[0].id,
-            walletId: options.wallets[0].id,
-            memo: ""
-        )
-
-        try await setup.database.saveTemplate(cafe, at: Date())
-        let home = HomeModel(parts: .system(setup.database), today: setup.date)
-
-        let task = Task {
-            await home.run()
-        }
-
-        await ObservationWait.until {
-            home.output.templates.count >= 3 && home.input.list.isLoaded
-        }
-
-        let all = home.output.templateSections(matching: "")
-        let found = home.output.templateSections(matching: " カフェ ")
-        task.cancel()
-
-        #expect(all.map(\.title) == ["食費", "日用品"])
-        #expect(all.last?.templates.map(\.name) == ["洗剤", "ティッシュ"])
-        #expect(found.map(\.title) == ["食費"])
-        #expect(found.first?.templates.map(\.name) == ["駅前のカフェでモーニング"])
-    }
-
-    @Test
     func ordersTemplatesAndRemembersTheOrder() async throws {
         let setup = try await TemplateSetup()
         try await setup.saveTemplate(name: "洗剤", amount: 400)
