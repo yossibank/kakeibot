@@ -68,10 +68,14 @@ class HomeModelOutput(
     val recentRows: List<EntryRowItem>
         get() = recentDays.flatMap { it.rows }
 
-    private fun dayTitle(date: LocalDate): String = when (date) {
-        input.today -> "今日 ${date.monthDayText}"
-        input.today.adding(days = -1) -> "昨日 ${date.monthDayText}"
-        else -> date.monthDayText
+    private fun dayTitle(date: LocalDate): String {
+        val text = PeriodText.weekdayDate(date)
+
+        return when (date) {
+            input.today -> "今日 $text"
+            input.today.adding(days = -1) -> "昨日 $text"
+            else -> text
+        }
     }
 
     private companion object {

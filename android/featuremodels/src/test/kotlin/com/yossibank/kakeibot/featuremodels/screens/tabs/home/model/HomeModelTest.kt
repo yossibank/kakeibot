@@ -163,7 +163,7 @@ class HomeModelTest {
         assertEquals("メモ0", rows.first().title)
         assertEquals("食費・財布", rows.first().detail)
         assertEquals(
-            listOf("今日 10/12", "昨日 10/11", "10/10", "10/9", "10/8"),
+            listOf("今日 10/12（月）", "昨日 10/11（日）", "10/10（土）", "10/9（金）", "10/8（木）"),
             days.map { it.title },
         )
     }
@@ -199,7 +199,7 @@ class HomeModelTest {
         val days = model.output.recentDays
 
         assertEquals(
-            listOf("10/13", "今日 10/12", "昨日 10/11", "10/10"),
+            listOf("10/13（火）", "今日 10/12（月）", "昨日 10/11（日）", "10/10（土）"),
             days.map { it.title },
         )
     }
@@ -211,10 +211,10 @@ class HomeModelTest {
         val model = setup.observedModel()
 
         model.input.today = date("2026-10-13")
-        ModelWait.until { model.output.recentDays.first().title == "昨日 10/12" }
+        ModelWait.until { model.output.recentDays.first().title == "昨日 10/12（月）" }
 
         assertEquals(
-            listOf("昨日 10/12", "10/11"),
+            listOf("昨日 10/12（月）", "10/11（日）"),
             model.output.recentDays.map { it.title },
         )
     }
