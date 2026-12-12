@@ -6,6 +6,7 @@ import SwiftUI
 @MainActor
 struct TemplateBoard {
     let parts: ScreenParts
+    let type: Entry.Kind
 }
 
 private extension TemplateBoard {
@@ -101,6 +102,10 @@ extension TemplateBoard: SettingsBoardSpec {
         case let .edit(type, id):
             TemplateEditModel(parts: parts, type: type, editing: id)
         }
+    }
+
+    func makeModel() -> TemplateListModel {
+        TemplateListModel(parts: parts, type: type)
     }
 
     func intro(

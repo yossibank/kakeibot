@@ -189,7 +189,8 @@ private extension MainView {
                 item,
                 parts: parts,
                 today: today,
-                appIcon: appIcon
+                appIcon: appIcon,
+                templateType: home.state.fields.templateType
             )
             .toolbar(.hidden, for: .navigationBar)
             .environment(\.isSettingsSheetRoot, true)
