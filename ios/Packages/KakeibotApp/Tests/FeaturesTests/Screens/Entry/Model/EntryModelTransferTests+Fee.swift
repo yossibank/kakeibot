@@ -155,4 +155,34 @@ extension EntryModelTransferTests {
         #expect(saved?.entry.amount == 10000)
         #expect(saved?.fee == nil)
     }
+
+    @Test
+    func returnsToAmountWhenRecordingAgain() async throws {
+        let setup = try await Setup()
+
+        let draft = EntryDraft(
+            type: .transfer,
+            amount: 10000,
+            date: setup.date,
+            categoryId: nil,
+            walletId: setup.bank,
+            toWalletId: setup.cash,
+            fee: 165
+        )
+
+        let entry = try await setup.database.saveEntry(draft, at: Date())
+        let model = EntryModel(
+            parts: .system(setup.database),
+            editing: entry.id,
+            date: entry.date
+        )
+
+        await model.load()
+        model.show(.fee)
+
+        await model.recordAgain()
+
+        #expect(model.state.presented.screen.deck == .amount)
+        #expect(model.state.keypad.target == .amount)
+    }
 }

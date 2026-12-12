@@ -54,6 +54,10 @@ public extension EntryModel {
         state.submodels.items.clear()
         state.keypad.target = .amount
 
+        if state.presented.screen.deck == .fee {
+            place(.amount)
+        }
+
         if !output.payment.wallets.contains(where: { $0.id == state.payment.walletId }) {
             setWallet(output.payment.wallets.first?.id)
         }
