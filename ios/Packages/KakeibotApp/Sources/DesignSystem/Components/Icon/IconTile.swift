@@ -20,6 +20,7 @@ public struct IconTile: View {
         let color = icon.flatMap { Color(hex: $0.color) } ?? Palette.accent
 
         IconImage(icon, size: size * 0.44)
+            .foregroundStyle(Palette.accent)
             .frame(width: size, height: size)
             .background(color.opacity(.subtle), in: shape)
             .overlay {

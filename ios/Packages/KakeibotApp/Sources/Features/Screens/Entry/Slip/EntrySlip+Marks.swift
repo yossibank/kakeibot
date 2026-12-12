@@ -50,6 +50,7 @@ extension EntrySlip {
         let color = icon.flatMap { Color(hex: $0.color) } ?? Palette.accent
 
         return IconImage(icon, size: 12)
+            .foregroundStyle(Palette.accent)
             .frame(width: Self.markSize, height: Self.markSize)
             .overlay {
                 RoundedRectangle(cornerRadius: corner.radius(Radius.s))
