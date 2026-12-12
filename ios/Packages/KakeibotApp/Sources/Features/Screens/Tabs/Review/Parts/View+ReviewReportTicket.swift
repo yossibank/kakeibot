@@ -30,7 +30,7 @@ extension View {
     }
 }
 
-private extension RadialGradient {
+extension RadialGradient {
     static var reviewGlow: RadialGradient {
         RadialGradient(
             colors: [Palette.accent.opacity(.subtle), .clear],

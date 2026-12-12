@@ -66,11 +66,84 @@ struct ReviewReportModelTests {
         #expect(report.output.goalItems.isEmpty)
         #expect(report.output.hasNewReport)
     }
+
+    @Test
+    func showsYearCardFromLastMonthOfYear() async throws {
+        let model = try await Self.model(closedEntries: 8, budget: 10000)
+        let report = model.newReportModel()
+
+        model.setScale(.year)
+
+        #expect(report.output.yearSummary == nil)
+
+        try model.setToday(#require(LocalDate("2026-12-12")))
+        let partial = try #require(report.output.yearSummary)
+
+        #expect(partial.title == "2026年のまとめ")
+        #expect(partial.note == "12/12まで")
+        #expect(partial.recordedDays == 11)
+        #expect(partial.longest == 8)
+        #expect(partial.entryCount == 11)
+        #expect(partial.withinBudget == 10)
+        #expect(partial.months.count == 12)
+        #expect(partial.columns == 31)
+        #expect(partial.months[8].days[7] == .recorded)
+        #expect(partial.months[8].days[8] == .empty)
+        #expect(partial.months[11].days[11] == .empty)
+        #expect(partial.months[11].days[12] == .upcoming)
+
+        try model.setToday(#require(LocalDate("2027-01-05")))
+
+        #expect(report.output.yearSummary == nil)
+
+        model.move(by: -1)
+        let closed = try #require(report.output.yearSummary)
+
+        #expect(closed.note == nil)
+        #expect(closed.withinBudget == 11)
+    }
+
+    @Test
+    func hidesBudgetOfYearCardWithoutBudget() async throws {
+        let model = try await Self.model(closedEntries: 2)
+        let report = model.newReportModel()
+
+        model.setScale(.year)
+        try model.setToday(#require(LocalDate("2026-12-12")))
+        let card = try #require(report.output.yearSummary)
+
+        #expect(card.withinBudget == nil)
+    }
+
+    @Test
+    func widensYearCardForShiftedMonths() async throws {
+        let startDay = try #require(MonthStartDay(25, shift: .previous))
+        let model = try await Self.model(closedEntries: 2, monthStartDay: startDay)
+        let report = model.newReportModel()
+
+        model.setScale(.year)
+        try model.setToday(#require(LocalDate("2026-12-12")))
+        let card = try #require(report.output.yearSummary)
+
+        #expect(card.months.count == 12)
+        #expect(card.columns == 33)
+    }
 }
 
 private extension ReviewReportModelTests {
-    static func model(closedEntries: Int) async throws -> ReviewModel {
+    static func model(
+        closedEntries: Int,
+        budget: Int? = nil,
+        monthStartDay: MonthStartDay = .first
+    ) async throws -> ReviewModel {
         let setup = try await RecordsModelTests.Setup()
+        let start = try #require(LocalDate("2026-01-01")).yearMonth
+
+        try await setup.database.setSetting(.monthStartDay, to: monthStartDay)
+
+        if let budget {
+            try await setup.database.setBudget(budget, for: nil, from: start)
+        }
 
         for month in ["06", "07", "08"] {
             try await setup.save(.expense, amount: 1500, on: "2026-\(month)-10", memo: "カフェ")
@@ -84,6 +157,8 @@ private extension ReviewReportModelTests {
 
         try await ReviewModelTests().observe(model) {
             model.input.list.isLoaded
+                && model.input.budgets.isEmpty == (budget == nil)
+                && model.input.monthStartDay == monthStartDay
         }
 
         return model
