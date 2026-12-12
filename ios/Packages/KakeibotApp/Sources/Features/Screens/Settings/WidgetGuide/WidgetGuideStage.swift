@@ -223,6 +223,15 @@ private extension WidgetGuideStage {
 
             case (.quickRecord, _):
                 quickRecord
+
+            case (.calendar, .small):
+                calendarSmall
+
+            case (.calendar, .medium):
+                calendarMedium
+
+            case (.calendar, .large):
+                calendarLarge
             }
 
         case .lockScreen:

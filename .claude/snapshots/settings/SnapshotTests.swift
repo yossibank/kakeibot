@@ -370,6 +370,28 @@ struct SnapshotTests {
                 to: "settings-widget-guide-quick"
             )
             try Self.write(
+                VStack(spacing: 16) {
+                    WidgetGuideStage(place: .home, widget: .calendar, size: .small)
+                    WidgetGuideStage(place: .home, widget: .calendar, size: .medium)
+                    WidgetGuideStage(place: .home, widget: .calendar, size: .large)
+                }
+                .padding(16),
+                variant: variant,
+                title: "設定 › ウィジェットの案内 › カレンダー",
+                to: "settings-widget-guide-calendar"
+            )
+            try Self.write(
+                WidgetGuideView(
+                    parts: .system(database),
+                    place: .home,
+                    widget: .calendar,
+                    size: .medium
+                ),
+                variant: variant,
+                title: "設定 › ウィジェットの案内 › カレンダーの中",
+                to: "settings-widget-guide-calendar-medium"
+            )
+            try Self.write(
                 WidgetGuideView(parts: .system(database), place: .lockScreen),
                 variant: variant,
                 title: "設定 › ウィジェットの案内 › ロック画面",
