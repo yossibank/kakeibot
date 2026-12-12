@@ -18,7 +18,7 @@
 | `outcome` | `ScreenOutcome` | `ScreenOutcome` | モデル | 画面への結果 |
 | `submodels` | `Submodels` の struct | `Submodels` の class | モデル | State が持つ子のモデル |
 
-Android の `State` は、モデルの名前を頭に付けた型（`EntryModelState`）にする。表の枠の型は、その中に入れ子で置く。ファイルの分け方は [architecture-naming](architecture-naming.md#kotlin-のファイル) にある。
+Android の `State` は、モデルの名前を頭に付けた型（`EntryModelState`）にする。表の枠の型は、その中に入れ子で置く。ファイルの分け方は [architecture-naming-files](architecture-naming-files.md#kotlin-のファイル) にある。
 
 状態がエラーの知らせだけのモデルは、iOS では共通の `ErrorNoticeState` を使う。はじめの設定・月の始まり・起動の画面・アプリのアイコンが当たる。`State` の無いモデル（設定の説明カード）は、枠を持たせない。
 
