@@ -151,12 +151,12 @@ private extension BillRow {
     }
 
     var sourceLine: some View {
-        HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
+        HStack(alignment: .firstTextBaseline, spacing: 0) {
             Text(BillText.source(source))
                 .foregroundStyle(Palette.subtext)
                 .lineLimit(1)
 
-            Text("·")
+            Text("・")
                 .foregroundStyle(Palette.subtext)
 
             Text(daysText)

@@ -86,7 +86,7 @@ private extension ReviewClosingView {
             }
 
             if let pace = content.pace {
-                let left = ReviewYen.number(abs(pace.remaining))
+                let left = Yen.text(abs(pace.remaining))
 
                 Rectangle()
                     .fill(Palette.line)
@@ -103,8 +103,8 @@ private extension ReviewClosingView {
     }
 
     var resultStats: some View {
-        let perDay = ReviewYen.number(spent / totalDays)
-        let spentText = ReviewYen.number(spent)
+        let perDay = Yen.text(spent / totalDays)
+        let spentText = Yen.text(spent)
 
         return Grid(horizontalSpacing: 1, verticalSpacing: 1) {
             GridRow {
@@ -112,7 +112,6 @@ private extension ReviewClosingView {
                     title: "使った",
                     systemImage: "yensign.circle",
                     value: spentText,
-                    unit: "円",
                     note: spentNote
                 )
 
@@ -120,7 +119,6 @@ private extension ReviewClosingView {
                     title: "1 日あたり",
                     systemImage: "calendar",
                     value: perDay,
-                    unit: "円",
                     note: "\(totalDays) 日で割った額"
                 )
             }
@@ -129,15 +127,14 @@ private extension ReviewClosingView {
                 let difference = spent - previousTotal
                 let color = difference <= 0 ? Palette.accent : Palette.increase
                 let symbol = difference <= 0 ? "arrow.down.right" : "arrow.up.right"
-                let value = ReviewYen.signedNumber(difference)
+                let value = Yen.text(difference, sign: .plus)
 
                 GridRow {
                     ReviewReportStatTile(
                         title: "\(previousName)より",
                         systemImage: symbol,
                         value: value,
-                        unit: "円",
-                        note: "\(previousName) \(ReviewYen.text(previousTotal))",
+                        note: "\(previousName) \(Yen.text(previousTotal))",
                         color: color
                     )
                     .gridCellColumns(2)
@@ -207,7 +204,7 @@ private extension ReviewClosingView {
             return "\(content.streak.count) 件の記録"
         }
 
-        return "\(pace.limitName(unit: unit)) \(ReviewYen.text(pace.limit))"
+        return "\(pace.limitName(unit: unit)) \(Yen.text(pace.limit))"
     }
 
     static func leftColor(_ pace: ReviewPace) -> Color {

@@ -63,14 +63,14 @@ class RecordsModelTest {
         assertEquals(4960L, model.output.expenseTotal)
         assertEquals(250_000L, model.output.incomeTotal)
         assertEquals(245_040L, model.output.balance)
-        assertEquals("収支 · 黒字", model.output.balanceTitle)
+        assertEquals("収支・黒字", model.output.balanceTitle)
 
         model.move(months = -1)
 
         assertEquals("2026-09", model.output.shownMonth.toString())
         assertEquals(listOf("2026-09-30"), model.output.days.map { it.date.toString() })
         assertEquals(500L, model.output.expenseTotal)
-        assertEquals("収支 · 赤字", model.output.balanceTitle)
+        assertEquals("収支・赤字", model.output.balanceTitle)
     }
 
     @Test

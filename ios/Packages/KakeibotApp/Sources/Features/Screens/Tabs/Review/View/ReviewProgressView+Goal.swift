@@ -103,12 +103,12 @@ private extension ReviewProgressView {
             ]
 
         case .average:
-            let average = ReviewYen.number(goal.current(of: progress))
+            let average = Yen.text(goal.current(of: progress))
 
             return [
                 .plain("今の 1 回の平均 "),
                 .number(average),
-                .plain("円（\(progress.count) 回）")
+                .plain("（\(progress.count) 回）")
             ]
         }
     }

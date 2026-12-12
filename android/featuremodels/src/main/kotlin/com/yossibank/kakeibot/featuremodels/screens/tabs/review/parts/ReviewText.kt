@@ -18,8 +18,8 @@ object ReviewText {
     }
 
     fun balanceTitle(amount: Long): String = when {
-        amount > 0 -> "収支 · 黒字"
-        amount < 0 -> "収支 · 赤字"
+        amount > 0 -> "収支・黒字"
+        amount < 0 -> "収支・赤字"
         else -> "収支"
     }
 

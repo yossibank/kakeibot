@@ -17,14 +17,14 @@ struct AssetsEntrySheetTests {
         #expect(content.groups.map(\.amount) == [4500, 2000])
         #expect(content.groups.map(\.sections.count) == [3, 2])
         #expect(content.amount == 6500)
-        #expect(content.note == "カード 2 枚 · 4 件")
+        #expect(content.note == "カード 2 枚・4 件")
     }
 
     @Test
     func namesSingleCardInNote() throws {
         let row = try Self.row("楽天カード", bills: [3000], later: [])
         let content = AssetsEntrySheet.Content.unpaid(of: [row])
-        #expect(content.note == "楽天カード · 1 件")
+        #expect(content.note == "楽天カード・1 件")
     }
 }
 

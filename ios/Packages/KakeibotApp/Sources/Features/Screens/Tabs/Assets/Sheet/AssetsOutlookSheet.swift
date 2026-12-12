@@ -256,6 +256,6 @@ private extension AssetsOutlookSheet {
             return days
         }
 
-        return "\(days) · \(wallet)"
+        return "\(days)・\(wallet)"
     }
 }

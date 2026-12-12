@@ -215,8 +215,8 @@ private extension ReviewCompare {
         if entries.count >= 2,
            largest * 2 >= total {
             return [
-                .number(ReviewYen.number(largest)),
-                .text("円 の記録が "),
+                .number(Yen.text(largest)),
+                .text(" の記録が "),
                 .number("1"),
                 .text(" 件ありました。")
             ]

@@ -5,8 +5,8 @@ struct ReviewReportStatTile: View {
     let title: String
     let systemImage: String
     let value: String
-    let unit: String
 
+    var unit: String?
     var note: String?
     var badge: String?
     var progress: Double?
@@ -42,9 +42,11 @@ struct ReviewReportStatTile: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
 
-                Text(unit)
-                    .textFont(.caption, weight: .bold)
-                    .fixedSize()
+                if let unit {
+                    Text(unit)
+                        .textFont(.caption, weight: .bold)
+                        .fixedSize()
+                }
             }
             .foregroundStyle(color)
             .frame(height: Self.valueHeight, alignment: .bottomLeading)

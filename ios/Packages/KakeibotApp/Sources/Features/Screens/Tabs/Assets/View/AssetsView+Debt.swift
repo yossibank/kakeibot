@@ -66,7 +66,7 @@ private extension AssetsView {
 
     static func payoffText(_ payoff: LoanPayoff) -> String {
         let date = payoff.lastDate
-        return "あと \(payoff.count) 回 · \(String(date.year))/\(date.month) まで"
+        return "あと \(payoff.count) 回・\(String(date.year))/\(date.month) まで"
     }
 
     func plainNote(of row: AssetsModel.WalletRow) -> String? {

@@ -57,6 +57,6 @@ struct RecordsAdjustmentSheet: View {
 
 private extension RecordsAdjustmentSheet {
     var detail: String {
-        "\(row.walletName) · \(PeriodText.weekdayDate(row.adjustment.date))"
+        "\(row.walletName)・\(PeriodText.weekdayDate(row.adjustment.date))"
     }
 }

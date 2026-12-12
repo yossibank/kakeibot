@@ -22,7 +22,7 @@ extension ReviewProgressView {
     func paceVerdict(_ pace: ReviewPace) -> some View {
         let leadColor = pace.lead >= 0 ? Palette.accent : Palette.increase
         let leadSuffix = pace.lead >= 0 ? "少ない" : "多い"
-        let lead = ReviewYen.number(abs(pace.lead))
+        let lead = Yen.text(abs(pace.lead))
 
         return VStack(alignment: .leading, spacing: Spacing.m) {
             Text(Self.verdictText(pace))
@@ -49,10 +49,10 @@ extension ReviewProgressView {
         let limitName = pace.limitName(unit: unit)
         let projectedColor = pace.projectedLeft >= 0 ? Palette.accent : Palette.increase
         let projectedBadge = pace.projectedLeft >= 0 ? "余る見込み" : "足りない見込み"
-        let spent = ReviewYen.number(pace.spent)
+        let spent = Yen.text(pace.spent)
         let elapsed = "\(ReviewPace.percent(pace.elapsedRatio))"
-        let perDay = ReviewYen.number(pace.perDay)
-        let projected = ReviewYen.number(abs(pace.projectedLeft))
+        let perDay = Yen.text(pace.perDay)
+        let projected = Yen.text(abs(pace.projectedLeft))
 
         return Grid(horizontalSpacing: 1, verticalSpacing: 1) {
             GridRow {
@@ -60,8 +60,7 @@ extension ReviewProgressView {
                     title: "使った",
                     systemImage: "yensign.circle",
                     value: spent,
-                    unit: "円",
-                    note: "\(limitName) \(ReviewYen.text(pace.limit))"
+                    note: "\(limitName) \(Yen.text(pace.limit))"
                 )
 
                 ReviewReportStatTile(
@@ -78,7 +77,6 @@ extension ReviewProgressView {
                     title: "残りの 1 日に使える",
                     systemImage: "sun.max",
                     value: perDay,
-                    unit: "円",
                     note: Self.perDayNote(pace)
                 )
 
@@ -86,7 +84,6 @@ extension ReviewProgressView {
                     title: "このままだと\(unit)末",
                     systemImage: "arrow.forward",
                     value: projected,
-                    unit: "円",
                     badge: projectedBadge,
                     color: projectedColor
                 )
@@ -108,9 +105,9 @@ extension ReviewProgressView {
 
     static func perDayNote(_ pace: ReviewPace) -> String {
         guard pace.remaining > 0 else {
-            return "\(ReviewYen.text(-pace.remaining)) 超えています"
+            return "\(Yen.text(-pace.remaining)) 超えています"
         }
 
-        return "\(ReviewYen.text(pace.remaining)) ÷ \(pace.daysLeft) 日"
+        return "\(Yen.text(pace.remaining)) ÷ \(pace.daysLeft) 日"
     }
 }

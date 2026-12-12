@@ -23,8 +23,8 @@ extension ReviewClosingView {
                     id: item.name,
                     systemImage: "arrow.down",
                     title: "\(item.name)が少なめ",
-                    detail: "平均 \(ReviewYen.text(item.row.average)) → \(ReviewYen.text(item.row.amount))",
-                    value: ReviewYen.signed(item.row.difference)
+                    detail: "平均 \(Yen.text(item.row.average)) → \(Yen.text(item.row.amount))",
+                    value: Yen.text(item.row.difference, sign: .plus)
                 )
             }
 
@@ -116,7 +116,7 @@ private extension ReviewClosingView {
 
                 Spacer(minLength: 8)
 
-                Text(ReviewYen.text(row.amount))
+                Text(Yen.text(row.amount))
                     .displayFont(.callout, weight: .bold)
                     .foregroundStyle(Palette.text)
                     .monospacedDigit()
@@ -126,14 +126,14 @@ private extension ReviewClosingView {
             track(row, scale: scale, color: color)
 
             HStack {
-                Text("平均 \(ReviewYen.text(row.average))")
+                Text("平均 \(Yen.text(row.average))")
                     .textFont(.caption)
                     .foregroundStyle(Palette.subtext)
                     .monospacedDigit()
 
                 Spacer(minLength: 8)
 
-                Text(ReviewYen.signed(row.difference))
+                Text(Yen.text(row.difference, sign: .plus))
                     .textFont(.caption, weight: .bold)
                     .foregroundStyle(color)
                     .monospacedDigit()

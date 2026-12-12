@@ -6,8 +6,8 @@ struct PeriodCurrentLink: View {
     let action: () -> Void
 
     var body: some View {
-        HStack(spacing: Spacing.xs) {
-            Text("·")
+        HStack(spacing: 0) {
+            Text("・")
                 .foregroundStyle(Palette.subtext)
 
             Button(action: action) {

@@ -52,7 +52,7 @@ struct ReviewCompareWhyTests {
 
         let why = try Self.why(entries)
 
-        #expect(why?.text == "8,000円 の記録が 1 件ありました。")
+        #expect(why?.text == "¥8,000 の記録が 1 件ありました。")
     }
 
     @Test

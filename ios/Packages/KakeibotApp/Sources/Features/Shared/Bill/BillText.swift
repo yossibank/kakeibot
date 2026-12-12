@@ -50,8 +50,8 @@ enum BillText {
 
         switch page.openCount {
         case 0: return count
-        case page.bills.count: return "\(count) · すべて\(estimate)"
-        case let open: return "\(count) · \(open) 件は\(estimate)"
+        case page.bills.count: return "\(count)・すべて\(estimate)"
+        case let open: return "\(count)・\(open) 件は\(estimate)"
         }
     }
 
@@ -60,6 +60,6 @@ enum BillText {
             return estimate
         }
 
-        return "\(estimate) · \(closing.monthDayText) 締め"
+        return "\(estimate)・\(closing.monthDayText) 締め"
     }
 }
