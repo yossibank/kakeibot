@@ -17,6 +17,7 @@ struct MainView: View {
     @State var appReview: AppReviewModel
     @State var layout = Layout()
 
+    @Environment(\.proStore) var proStore
     @Environment(\.requestReview) var requestReview
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass

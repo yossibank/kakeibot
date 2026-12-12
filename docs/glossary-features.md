@@ -21,7 +21,7 @@
 | 達成 | 達成 | `RewardLog` | 決まりを果たした日の印。付けた時の決まりの額を、複製して持つ |
 | 目標 | 目標 | `RewardGoal` | 貯金箱で貯めて買う欲しい物。額に届くと「買った」にできる |
 | ごほうび貯金箱 | 貯金箱 | `RewardBank`・`RewardBalance` | 達成で貯めた合計から、買った目標の額を引いた残り |
-| Pro | Pro | `ProStatus`・`ProStore` | 買い切りで開く機能。同期・共有（誘う側）・テーマを作る・明朝とゴシックのほかの字体・4 回目からのレシートの読み取り |
+| Pro | Pro | `ProStatus`・`ProStore` | 買い切りで開く機能。中身は [pro](decisions/pro.md) にある |
 | 「〜は Pro で使えます」のカード | Pro のカード | `ProOfferCard` | Pro の機能を押した場所で、画面の下に出す小さなカード |
 | 同期と共有 | 端末間の同期 | `SyncModel`・`SyncEngine` | 自分の iCloud で、記録と設定を端末どうしでそろえること |
 | 共有する口座 | ほかの人との共有 | `WalletShare`・`SyncShareSheet` | 口座ごとに、ほかの iCloud の人と記録を分けあうこと |

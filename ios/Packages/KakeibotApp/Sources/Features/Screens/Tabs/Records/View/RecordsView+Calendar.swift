@@ -127,7 +127,7 @@ private extension RecordsView {
                 isNoSpend: isNoSpend,
                 hasUpcoming: hasUpcoming,
                 isPlanned: isPlanned,
-                heat: Self.heat(of: expense, peak: peak)
+                heat: DayHeat.ratio(of: expense, peak: peak)
             ) {
                 model.state.fields.selectedDate = date
             }
@@ -155,17 +155,6 @@ private extension RecordsView {
 }
 
 private extension RecordsView {
-    static func heat(
-        of expense: Int,
-        peak: Int
-    ) -> Double {
-        guard peak > 0, expense > 0 else {
-            return 0
-        }
-
-        return (Double(expense) / Double(peak)).squareRoot()
-    }
-
     func dayColor(
         _ date: LocalDate,
         isShown: Bool

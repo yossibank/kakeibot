@@ -20,6 +20,7 @@ KakeibotApp/
 │   │   ├── Shared/
 │   │   └── Widgets/
 │   │       ├── Budget/
+│   │       ├── Calendar/
 │   │       ├── EntryControl/
 │   │       └── QuickRecord/
 │   ├── DesignSystem/
@@ -82,7 +83,7 @@ KakeibotApp/
 | `AppFeature/Bridge/` | Pro の購入を StoreKit で、iCloud のアカウントと共有の参加者を CloudKit で読む。`ScenePhase` をモデルの型に変える |
 | `AppFeature/Main/` | 4 つのタブと入力シートなどのシートを組む |
 | `AppWidget/Intents/` | すぐ記録の記録と取り消し、コントロールの「記録する」 |
-| `AppWidget/Shared/` | ウィジェットをまたいで使う読み出し・書体・テーマ・タイムライン |
+| `AppWidget/Shared/` | ウィジェットをまたいで使う読み出し・書体・テーマ・タイムライン・Pro の判定 |
 | `AppWidget/Widgets/` | ウィジェットごとのフォルダ。コントロールの「記録する」は `EntryControl/` |
 | `FeatureModels/` | 画面のモデルと、モデルが使う値の型・文言・読み取り。フォルダは `Features/` と同じ形にする |
 | `FeatureModels/Screens/Entry/` | 記録の入力シートのモデル |

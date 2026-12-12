@@ -107,6 +107,9 @@ public extension MainModel {
             state.submodels.draft.setDate(input.today)
             startReceipt()
             state.presented.sheet.show(.new)
+
+        case .pro:
+            state.presented.sheet.show(.pro)
         }
     }
 

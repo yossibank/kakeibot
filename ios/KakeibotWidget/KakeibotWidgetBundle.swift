@@ -11,6 +11,8 @@ struct KakeibotWidgetBundle: WidgetBundle {
 
         QuickRecordWidget()
 
+        CalendarWidget()
+
         EntryControl()
     }
 

@@ -274,6 +274,7 @@ main.opens-entry-route-on-home-with-date	MainModelTests/opensEntryRouteOnHomeWit
 main.opens-recurring-route-on-current-tab	MainModelTests/opensRecurringRouteOnCurrentTab	MainModelTest/opensRecurringRouteOnCurrentTab	対応	固定費は、設定のシートの中で開く
 main.opens-template-route-with-saved-template	MainModelTests/opensTemplateRouteWithSavedTemplate		未移植	テンプレートの行き先を開く所が無く、ホームへ切り替えるだけ
 main.opens-new-template-route-on-home	MainModelTests/opensNewTemplateRouteOnHome		未移植	テンプレートの行き先を開く所が無く、ホームへ切り替えるだけ
+main.opens-pro-route	MainModelTests/opensProRoute		未移植	カレンダーのウィジェットと Pro の画面が無い
 main.opens-receipt-route-and-starts-reading	MainModelTests/opensReceiptRouteAndStartsReading		未移植	レシートを撮って読み取る流れが Android のモデルと画面に無い
 main.finishes-warming-entry-after-waiting	MainModelTests/finishesWarmingEntryAfterWaiting		iOSのみ	見えない入力シートの下ごしらえは、iOS の初回の描画への対応である
 main.restarts-observation-when-returning-from-background	MainModelTests/restartsObservationWhenReturningFromBackground	MainModelTest/restartsObservationWhenReturningFromBackground	対応	

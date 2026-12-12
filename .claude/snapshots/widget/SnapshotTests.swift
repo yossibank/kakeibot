@@ -61,6 +61,8 @@ struct SnapshotTests {
                 )
             }
         }
+
+        try Self.renderCalendars()
     }
 }
 
@@ -93,6 +95,67 @@ private extension SnapshotTests {
         (.systemMedium, CGSize(width: 321, height: 148)),
         (.systemLarge, CGSize(width: 321, height: 324))
     ]
+
+    static let calendarShapes: [(WidgetFamily, CGSize)] = [
+        (.systemSmall, CGSize(width: 170, height: 170)),
+        (.systemMedium, CGSize(width: 364, height: 170)),
+        (.systemLarge, CGSize(width: 364, height: 382)),
+        (.systemSmall, CGSize(width: 148, height: 148)),
+        (.systemMedium, CGSize(width: 321, height: 148)),
+        (.systemLarge, CGSize(width: 321, height: 324))
+    ]
+
+    static func renderCalendars() throws {
+        let today = LocalDate(snapshotNow, in: .current)
+        let longMonth = try #require(LocalDate("2026-08-30"))
+        let sample = CalendarWidgetSummary.sample(on: today)
+
+        let huge = CalendarWidgetSummary(
+            month: 10,
+            today: today,
+            monthExpense: 12_345_678,
+            usage: nil,
+            weekdays: sample.weekdays,
+            weeks: sample.weeks,
+            expenses: sample.expenses.mapValues { $0 * 1000 }
+        )
+
+        let cases: [(String, String, CalendarWidgetSummary?, Bool, ColorScheme)] = [
+            ("normal", "通常", sample, true, .light),
+            ("dark", "ダーク", sample, true, .dark),
+            ("locked", "Pro なし", sample, false, .light),
+            ("sixweeks", "6 週の月", .sample(on: longMonth), true, .light),
+            ("huge", "大きな金額・予算なし", huge, true, .light),
+            ("empty", "空", nil, false, .light)
+        ]
+
+        for (name, title, summary, isUnlocked, scheme) in cases {
+            let entry = CalendarWidgetEntry(
+                date: snapshotNow,
+                summary: summary,
+                isUnlocked: isUnlocked,
+                look: .followsDevice,
+                style: .standard
+            )
+
+            for (family, size) in calendarShapes {
+                let width = Int(size.width)
+                let height = Int(size.height)
+
+                let view = CalendarWidgetView(entry: entry, family: family)
+                    .frame(width: size.width, height: size.height)
+                    .background(Color(white: scheme == .dark ? 0.1 : 0.97))
+                    .environment(\.colorScheme, scheme)
+
+                try write(
+                    view,
+                    title: "ウィジェット › カレンダー › \(title)",
+                    variant: "\(width)×\(height)",
+                    to: "calendar-\(name)-\(width)x\(height).png"
+                )
+            }
+        }
+    }
 
     static func quickCases() -> [(String, String, QuickRecordWidgetSummary)] {
         let sample = QuickRecordWidgetSummary.sample()

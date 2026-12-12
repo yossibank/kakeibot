@@ -33,6 +33,7 @@ public extension PlannedNotification {
         case template(EntryTemplate.ID)
         case newTemplate
         case receipt
+        case pro
 
         public init?(link: String) {
             switch link {
@@ -46,6 +47,10 @@ public extension PlannedNotification {
 
             case "receipt":
                 self = .receipt
+                return
+
+            case "pro":
+                self = .pro
                 return
 
             default:
@@ -102,6 +107,7 @@ public extension PlannedNotification.Route {
         case let .template(id): "template/\(id)"
         case .newTemplate: "new-template"
         case .receipt: "receipt"
+        case .pro: "pro"
         }
     }
 
