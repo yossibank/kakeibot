@@ -69,7 +69,7 @@ class HomeModelOutput(
         get() = recentDays.flatMap { it.rows }
 
     private fun dayTitle(date: LocalDate): String {
-        val text = "${date.monthDayText}（${PeriodText.weekday(date)}）"
+        val text = PeriodText.weekdayDate(date)
 
         return when (date) {
             input.today -> "今日 $text"
