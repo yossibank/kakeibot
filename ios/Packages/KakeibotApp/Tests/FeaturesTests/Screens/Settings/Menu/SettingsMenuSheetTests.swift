@@ -23,40 +23,17 @@ struct SettingsMenuSheetTests {
         )
 
         let depths = [
-            "recordSection": Self.depth(of: sheet.recordSection),
-            "budgetSection": Self.depth(of: sheet.budgetSection),
-            "funSection": Self.depth(of: sheet.funSection),
-            "homeSection": Self.depth(of: sheet.homeSection),
-            "lookSection": Self.depth(of: sheet.lookSection),
-            "dataSection": Self.depth(of: sheet.dataSection),
-            "aboutSection": Self.depth(of: sheet.aboutSection)
+            "recordSection": TypeDepth.measure(sheet.recordSection),
+            "budgetSection": TypeDepth.measure(sheet.budgetSection),
+            "funSection": TypeDepth.measure(sheet.funSection),
+            "homeSection": TypeDepth.measure(sheet.homeSection),
+            "lookSection": TypeDepth.measure(sheet.lookSection),
+            "dataSection": TypeDepth.measure(sheet.dataSection),
+            "aboutSection": TypeDepth.measure(sheet.aboutSection)
         ]
 
         for (name, depth) in depths.sorted(by: { $0.key < $1.key }) {
             #expect(depth <= Self.limit, "\(name): \(depth)")
         }
-    }
-}
-
-extension SettingsMenuSheetTests {
-    static func depth(of value: some Any) -> Int {
-        var current = 0
-        var deepest = 0
-
-        for character in _typeName(type(of: value)) {
-            switch character {
-            case "<", "(":
-                current += 1
-                deepest = max(deepest, current)
-
-            case ">", ")":
-                current -= 1
-
-            default:
-                break
-            }
-        }
-
-        return deepest
     }
 }

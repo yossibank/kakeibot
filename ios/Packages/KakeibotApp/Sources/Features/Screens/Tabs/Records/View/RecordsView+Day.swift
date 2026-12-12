@@ -149,6 +149,19 @@ extension RecordsView {
         }
     }
 
+    func dayHeader(
+        _ date: LocalDate,
+        day: EntryDay?
+    ) -> RecordsDayHeader {
+        RecordsDayHeader(
+            model: model,
+            date: date,
+            day: day
+        ) { anchor in
+            openMarkMenu(on: date, anchor: anchor)
+        }
+    }
+
     func openMarkMenu(on date: LocalDate, anchor: CGRect) {
         layout.markAnchor = anchor
 
