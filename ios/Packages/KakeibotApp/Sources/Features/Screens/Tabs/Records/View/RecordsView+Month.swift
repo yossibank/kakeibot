@@ -82,9 +82,7 @@ extension RecordsView {
 
     @ViewBuilder
     func monthPage(_ slide: PageSlideProxy) -> some View {
-        header
-
-        monthStepper(slide)
+        header(slide)
 
         toolRow(slide)
 
