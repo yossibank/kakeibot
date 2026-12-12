@@ -15,15 +15,19 @@ extension HomeView {
                     size: .small
                 )
 
-                Button("すべて", action: onShowAllTemplates)
-                    .textFont(.caption)
-                    .foregroundStyle(Palette.accent)
-                    .frame(minHeight: 44)
+                Button("すべて") {
+                    onAction(.showAllTemplates)
+                }
+                .textFont(.caption)
+                .foregroundStyle(Palette.accent)
+                .frame(minHeight: 44)
             }
             .padding(.top, Spacing.s)
 
             if model.output.templates.isEmpty {
-                AddButton("テンプレートを作る", action: onAddTemplate)
+                AddButton("テンプレートを作る") {
+                    onAction(.addTemplate)
+                }
             } else {
                 templateTools
 
@@ -46,14 +50,15 @@ private extension HomeView {
             Spacer()
 
             if model.output.templates.count > 1 {
-                HomeTemplateOrderButton(
-                    title: model.input.templateOrder.title,
-                    onOpen: onOpenOrderMenu
-                )
+                HomeTemplateOrderButton(title: model.input.templateOrder.title) { frame in
+                    onAction(.openOrderMenu(frame))
+                }
                 .layoutPriority(1)
             }
 
-            ToolButton(systemImage: "plus", action: onAddTemplate)
+            ToolButton(systemImage: "plus") {
+                onAction(.addTemplate)
+            }
         }
     }
 
@@ -90,7 +95,7 @@ private extension HomeView {
 
     func templateButton(_ template: EntryTemplate) -> some View {
         Button {
-            onUseTemplate(template)
+            onAction(.useTemplate(template))
         } label: {
             TemplateRowCard(
                 icon: model.output.icon(for: template),

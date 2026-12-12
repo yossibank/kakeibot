@@ -83,7 +83,7 @@ private extension HomeView {
                 }
 
                 Button {
-                    onOpenSetup(.budget)
+                    onAction(.openSetup(.budget))
                 } label: {
                     HStack(spacing: Spacing.xs) {
                         Text(usage.budgetText)
@@ -102,7 +102,7 @@ private extension HomeView {
             }
         } else {
             Button {
-                onOpenSetup(.budget)
+                onAction(.openSetup(.budget))
             } label: {
                 HStack(spacing: Spacing.xs) {
                     Text("予算を決めると、あといくら使えるかが出ます")
@@ -119,7 +119,9 @@ private extension HomeView {
     }
 
     var recurringLink: some View {
-        Button(action: onOpenRecurrings) {
+        Button {
+            onAction(.openRecurrings)
+        } label: {
             ViewThatFits(in: .horizontal) {
                 recurringLabel(recurringText(title: "今月の固定費"))
 
