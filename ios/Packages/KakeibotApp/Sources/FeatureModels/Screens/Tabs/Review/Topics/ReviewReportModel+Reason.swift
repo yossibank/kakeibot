@@ -2,21 +2,22 @@ import Core
 import Foundation
 import Store
 
-public extension ReviewModel {
+public extension ReviewReportModel {
     struct ReasonTrigger: Hashable {
         let period: String
         let goalId: ReviewGoal.ID?
     }
 }
 
-public extension ReviewModel {
+public extension ReviewReportModel {
     func refreshReason() async {
         let now = dependencies.clock.now
-        let key = output.period.commentKey
-        let next = output.period.adding(1)
+        let period = output.review.period
+        let key = period.commentKey
+        let next = period.adding(1)
 
         guard
-            !output.isCurrentPeriod,
+            !output.review.isCurrentPeriod,
             let goal = input.goals.first(where: { $0.period == next.commentKey }),
             let item = output.goalItem(goal, in: next),
             state.reasonRequests.begin(key)
@@ -35,7 +36,7 @@ public extension ReviewModel {
 
         let body = await Self.writeReason(
             basis: basis,
-            scale: output.period.scale,
+            scale: output.review.period.scale,
             categories: [item.categoryName]
         )
 
@@ -56,7 +57,7 @@ public extension ReviewModel {
     }
 }
 
-private extension ReviewModel {
+private extension ReviewReportModel {
     static func writeReason(
         basis: String,
         scale: ReviewPeriod.Scale,
@@ -74,15 +75,13 @@ private extension ReviewModel {
     }
 }
 
-extension ReviewModel.Output {
-    public var reasonTrigger: ReviewModel.ReasonTrigger {
-        let next = period.adding(1).commentKey
-        let goal = input.goals.first { $0.period == next }
-        return ReviewModel.ReasonTrigger(period: period.commentKey, goalId: goal?.id)
+extension ReviewReportModel.Output {
+    public var reasonTrigger: ReviewReportModel.ReasonTrigger {
+        ReviewReportModel.ReasonTrigger(period: review.period.commentKey, goalId: nextGoal?.id)
     }
 
     func goalReason(for item: ReviewGoalItem) -> ReviewClosing.Reason? {
-        if let written = input.reasons[period.commentKey] {
+        if let written = input.reasons[review.period.commentKey] {
             return ReviewClosing.Reason(text: written, isWritten: true)
         }
 
@@ -92,11 +91,15 @@ extension ReviewModel.Output {
     }
 }
 
-private extension ReviewModel.Output {
+private extension ReviewReportModel.Output {
+    var nextGoal: ReviewGoal? {
+        let next = review.period.adding(1).commentKey
+        return input.goals.first { $0.period == next }
+    }
+
     var reasonRow: ReviewClosing.CompareRow? {
-        let next = period.adding(1).commentKey
-        let goal = input.goals.first { $0.period == next }
-        return closingContent.rows.first { $0.row.categoryId == goal?.categoryId }
+        let categoryId = nextGoal?.categoryId
+        return closingContent.rows.first { $0.row.categoryId == categoryId }
     }
 
     func factReason(for item: ReviewGoalItem) -> String? {
@@ -104,7 +107,7 @@ private extension ReviewModel.Output {
             return nil
         }
 
-        let name = period.displayName
+        let name = review.period.displayName
         let difference = ReviewYen.text(row.row.difference)
         let first = "\(name)は\(item.categoryName)がいつもより \(difference) 多めでした。"
 
@@ -117,7 +120,7 @@ private extension ReviewModel.Output {
 
     func reasonBasis(for item: ReviewGoalItem) -> String {
         let goal = item.goal
-        let unit = input.scale.unitName
+        let unit = review.input.scale.unitName
 
         let spent = reasonRow.map { row in
             let amount = ReviewYen.text(row.row.amount)

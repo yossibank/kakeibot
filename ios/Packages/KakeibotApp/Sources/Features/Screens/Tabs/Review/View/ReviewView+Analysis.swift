@@ -17,7 +17,7 @@ extension ReviewView {
 extension ReviewView {
     var analysisBanner: some View {
         Button {
-            if model.output.hasNewReport {
+            if report.output.hasNewReport {
                 model.move(by: -1)
             }
 
@@ -37,7 +37,7 @@ extension ReviewView {
 
                 Spacer(minLength: 8)
 
-                if model.output.hasNewReport {
+                if report.output.hasNewReport {
                     Text("NEW")
                         .sansFont(.caption2, weight: .bold)
                         .tracking(1)
@@ -61,7 +61,7 @@ extension ReviewView {
                     .strokeBorder(Palette.accent.opacity(.muted))
             }
             .shadow(color: Palette.accent.opacity(.subtle), radius: 12, y: 6)
-            .animation(.smooth, value: model.output.hasNewReport)
+            .animation(.smooth, value: report.output.hasNewReport)
             .contentShape(.rect)
         }
         .buttonStyle(PressButtonStyle())
@@ -108,13 +108,13 @@ extension ReviewView {
         .padding(.top, Spacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task(id: model.output.period.commentKey) {
-            await model.loadGoals()
+            await report.loadGoals()
         }
-        .task(id: model.output.reasonTrigger) {
-            await model.refreshReason()
+        .task(id: report.output.reasonTrigger) {
+            await report.refreshReason()
         }
-        .task(id: model.output.noteTrigger) {
-            await model.refreshNotes()
+        .task(id: report.output.noteTrigger) {
+            await report.refreshNotes()
         }
         .sheet(item: Bindable(model.state).presented.analysisShare.item) { share in
             shareSheet(share)
@@ -155,9 +155,9 @@ private extension ReviewView {
             progressView(slide)
         } else {
             ReviewClosingView(
-                content: model.output.closingContent,
-                goals: model.output.closingGoals,
-                notes: model.output.closingNotes,
+                content: report.output.closingContent,
+                goals: report.output.closingGoals,
+                notes: report.output.closingNotes,
                 name: analysisName,
                 previousName: model.output.period.previous.displayName,
                 unit: model.input.scale.unitName,
@@ -172,7 +172,7 @@ private extension ReviewView {
                 }
             )
             .task(id: model.output.period) {
-                await model.markReportSeen()
+                await report.markSeen()
             }
         }
     }
@@ -188,7 +188,7 @@ private extension ReviewView {
             year: model.output.yearProgress,
             unit: model.input.scale.unitName,
             currentName: currentName,
-            goals: model.output.goalItems,
+            goals: report.output.goalItems,
             closingTitle: "\(analysisName)のふりかえり",
             closingDate: closingDate,
             closingDaysLeft: daysLeft,
@@ -206,19 +206,19 @@ private extension ReviewView {
 
 private extension ReviewView {
     var bannerSymbol: String {
-        model.output.isCurrentPeriod && !model.output.hasNewReport
+        model.output.isCurrentPeriod && !report.output.hasNewReport
             ? "chart.bar.xaxis"
             : "envelope.open"
     }
 
     var bannerLabel: String {
-        model.output.isCurrentPeriod && !model.output.hasNewReport
+        model.output.isCurrentPeriod && !report.output.hasNewReport
             ? "途中経過"
             : "締めのレポート"
     }
 
     var bannerTitles: (long: String, short: String, shortest: String) {
-        if model.output.hasNewReport {
+        if report.output.hasNewReport {
             let name = model.output.period.previous.displayName
             return ("\(name)のレポートが届きました", "\(name)の分が届きました", "\(name)の分")
         }

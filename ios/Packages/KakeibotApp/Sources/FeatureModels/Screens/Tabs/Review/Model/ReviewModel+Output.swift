@@ -11,7 +11,6 @@ public extension ReviewModel {
         let summaries = DerivedTable<ClosedRange<LocalDate>, ReviewSummary>()
         let moveLists = DerivedTable<ClosedRange<LocalDate>, [Move]>()
         let upcomingTotals = DerivedTable<ClosedRange<LocalDate>, Int>()
-        let closingContents = DerivedTable<ClosingKey, ReviewClosing.Content>()
 
         init(
             input: Input,
@@ -30,15 +29,17 @@ public extension ReviewModel {
 }
 
 public extension ReviewModel.Output {
-    var period: ReviewPeriod {
-        let current = ReviewPeriod(
+    internal var currentPeriod: ReviewPeriod {
+        ReviewPeriod(
             scale: input.scale,
             containing: input.today,
             monthStartDay: input.monthStartDay,
             weekStart: input.weekStart
         )
+    }
 
-        return current.adding(state.cursor.offset)
+    var period: ReviewPeriod {
+        currentPeriod.adding(state.cursor.offset)
     }
 
     var canMoveForward: Bool {

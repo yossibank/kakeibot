@@ -7,6 +7,8 @@ public struct ReviewView: View {
     @Environment(\.themeStyle.corner) var corner
     @Environment(\.openURL) var openURL
 
+    @State var report: ReviewReportModel
+
     let model: ReviewModel
     let onAddEntry: (LocalDate) -> Void
     let onOpenRecurrings: () -> Void
@@ -23,6 +25,7 @@ public struct ReviewView: View {
         onAddEntry: @escaping (LocalDate) -> Void,
         onOpenRecurrings: @escaping () -> Void
     ) {
+        self._report = State(initialValue: model.newReportModel())
         self.model = model
         self.onOpenEntry = onOpenEntry
         self.onOpenRecurring = onOpenRecurring
@@ -191,8 +194,8 @@ private extension ReviewView {
         }
         .haptic(.selection, trigger: model.output.period)
         .haptic(.selection, trigger: model.input.kind)
-        .task(id: model.output.goalTrigger) {
-            await model.refreshGoals()
+        .task(id: report.output.goalTrigger) {
+            await report.refreshGoals()
         }
         .task(id: model.input.list.value?.entries.count) {
             await model.refreshStoreReviewCard()

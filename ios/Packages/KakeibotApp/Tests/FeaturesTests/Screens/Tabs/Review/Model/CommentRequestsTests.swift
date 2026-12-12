@@ -1,10 +1,10 @@
-import FeatureModels
+@testable import FeatureModels
 import Testing
 
 struct CommentRequestsTests {
     @Test
     func beginsEachKeyOnceUntilCancelled() {
-        var requests = ReviewModel.CommentRequests()
+        var requests = ReviewReportModel.CommentRequests()
 
         let first = requests.begin("2026-10")
         let again = requests.begin("2026-10")
