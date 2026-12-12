@@ -21,11 +21,10 @@ extension ReviewYearImage {
 
         let controller = UIActivityViewController(activityItems: [url], applicationActivities: nil)
 
-        controller.popoverPresentationController?.sourceView = presenter.view
-        controller.popoverPresentationController?.sourceRect = presenter.view.convert(
-            button,
-            from: nil
-        )
+        let popover = controller.popoverPresentationController
+
+        popover?.sourceView = presenter.view
+        popover?.sourceRect = presenter.view.convert(button, from: nil)
 
         await withCheckedContinuation { continuation in
             presenter.present(controller, animated: true) {
