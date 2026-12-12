@@ -87,6 +87,7 @@ struct MonthStartDayModelTests {
 
         #expect(model.output.monthExpense == 1480)
         #expect(model.output.monthRangeText == "9/25〜10/24")
+        #expect(model.output.headerText == "9/25〜10/24・あと 13 日")
     }
 
     @Test

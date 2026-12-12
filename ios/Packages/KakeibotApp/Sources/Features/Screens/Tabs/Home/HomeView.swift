@@ -121,7 +121,7 @@ extension HomeView {
 
 private extension HomeView {
     var header: some View {
-        TabHeader("\(model.output.month.month)月", subtitle: model.output.monthRangeText) {
+        TabHeader("\(model.output.month.month)月", subtitle: model.output.headerText) {
             HStack(spacing: Spacing.s) {
                 HeaderButton(systemImage: "bell", action: onOpenNews)
                     .overlay(alignment: .topTrailing) {

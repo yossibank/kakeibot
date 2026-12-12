@@ -37,6 +37,7 @@ struct HomeModelTests {
         #expect(model.output.todayExpense == 1200)
         #expect(model.output.yesterdayExpense == 4500)
         #expect(model.output.monthRangeText == "10/1〜10/31")
+        #expect(model.output.headerText == "10/1〜10/31・あと 20 日")
     }
 
     @Test

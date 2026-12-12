@@ -22,11 +22,14 @@ public struct TabHeader<Accessory: View>: View {
                     .displayFont(.title3)
                     .tracking(3)
                     .foregroundStyle(Palette.accentStrong)
+                    .fixedSize()
 
                 if let subtitle {
                     Text(subtitle)
                         .textFont(.caption)
                         .foregroundStyle(Palette.subtext)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 }
             }
 
