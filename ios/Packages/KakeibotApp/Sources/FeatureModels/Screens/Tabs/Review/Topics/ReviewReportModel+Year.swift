@@ -1,5 +1,21 @@
 import Core
 
+public extension ReviewReportModel {
+    static let yearImageFailedMessage = "画像を作れませんでした"
+
+    func shareYear(_ share: @MainActor () async throws -> Void) async {
+        guard !state.task.isRunning else {
+            return
+        }
+
+        do {
+            try await state.task.attempt(share)
+        } catch {
+            state.notices.error.show(Self.yearImageFailedMessage)
+        }
+    }
+}
+
 public extension ReviewReportModel.Output {
     var yearSummary: ReviewYearSummary? {
         guard review.input.scale == .year else {
@@ -42,13 +58,19 @@ private extension ReviewReportModel.Output {
             title: "\(review.period.displayName)のまとめ",
             note: isClosed ? nil : "\(today.monthDayText)まで",
             months: months.map { month in
-                ReviewYearSummary.Month(range: month.range, recorded: streak.days, today: today)
+                ReviewYearSummary.Month(
+                    title: month.name,
+                    range: month.range,
+                    recorded: streak.days,
+                    today: today
+                )
             },
             recordedDays: streak.days.count,
             longest: streak.longest,
             entryCount: streak.count,
             noSpendDays: streak.noSpendDays.count,
-            withinBudget: budgeted.isEmpty ? nil : budgeted.count { $0 }
+            withinBudget: budgeted.isEmpty ? nil : budgeted.count { $0 },
+            startsOnFirst: review.input.monthStartDay == .first
         )
     }
 }

@@ -119,6 +119,7 @@ extension ReviewView {
         .sheet(item: Bindable(model.state).presented.analysisShare.item) { share in
             shareSheet(share)
         }
+        .errorBanner(report.state.notices.error)
         .backdrop()
         .presentationSizing(.tallForm)
     }
@@ -152,7 +153,11 @@ private extension ReviewView {
     func sheetContent(_ slide: PageSlideProxy) -> some View {
         VStack(spacing: Spacing.m) {
             if let card = report.output.yearSummary {
-                ReviewYearShareCard(card: card)
+                ReviewYearShareCard(
+                    card: card,
+                    isPreparing: report.state.task.isRunning,
+                    onShare: share
+                )
             }
 
             reportContent(slide)
@@ -272,5 +277,16 @@ private extension ReviewView {
         let start = range.lowerBound
         let end = range.upperBound
         return "\(start.monthDayText)\(separator)\(end.monthDayText)"
+    }
+
+    func share(
+        _ image: ReviewYearImage,
+        from button: CGRect
+    ) {
+        report.perform {
+            await $0.shareYear {
+                try await ReviewYearShareSheet.present(image, from: button)
+            }
+        }
     }
 }

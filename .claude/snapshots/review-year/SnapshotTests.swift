@@ -12,10 +12,21 @@ struct SnapshotTests {
     func render() throws {
         let full = try Self.card(today: "2027-01-05", note: nil, withinBudget: 9)
         let partial = try Self.card(today: "2026-12-12", note: "12/12まで", withinBudget: nil)
+        let shifted = try Self.card(
+            today: "2027-01-05",
+            note: nil,
+            withinBudget: 9,
+            startsOnFirst: false
+        )
 
         for variant in Self.variants {
-            for (name, card) in [("full", full), ("partial", partial)] {
-                let view = ReviewYearShareCard(card: card).padding(16)
+            for (name, card) in [("full", full), ("partial", partial), ("shifted", shifted)] {
+                let view = ReviewYearShareCard(
+                    card: card,
+                    isPreparing: name == "partial",
+                    onShare: { _, _ in }
+                )
+                .padding(16)
 
                 try Self.write(
                     view,
@@ -38,7 +49,8 @@ private extension SnapshotTests {
     static func card(
         today text: String,
         note: String?,
-        withinBudget: Int?
+        withinBudget: Int?,
+        startsOnFirst: Bool = true
     ) throws -> ReviewYearSummary {
         let today = try #require(LocalDate(text))
         let start = try #require(LocalDate("2026-01-01"))
@@ -51,7 +63,12 @@ private extension SnapshotTests {
                 ? try #require(LocalDate("2027-01-01"))
                 : try #require(LocalDate(String(format: "2026-%02d-01", month + 1)))
             let range = first...next.adding(days: -1)
-            return ReviewYearSummary.Month(range: range, recorded: recorded, today: today)
+            return ReviewYearSummary.Month(
+                title: "\(month)月",
+                range: range,
+                recorded: recorded,
+                today: today
+            )
         }
 
         return ReviewYearSummary(
@@ -62,7 +79,8 @@ private extension SnapshotTests {
             longest: 48,
             entryCount: 1286,
             noSpendDays: 41,
-            withinBudget: withinBudget
+            withinBudget: withinBudget,
+            startsOnFirst: startsOnFirst
         )
     }
 }

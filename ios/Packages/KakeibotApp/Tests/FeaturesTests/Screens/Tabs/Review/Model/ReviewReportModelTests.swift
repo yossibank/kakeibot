@@ -87,6 +87,10 @@ struct ReviewReportModelTests {
         #expect(partial.withinBudget == 10)
         #expect(partial.months.count == 12)
         #expect(partial.columns == 31)
+        #expect(partial.months[8].title == "9月")
+        #expect(partial.marks.map(\.title) == ["1", "10", "20", "30"])
+        #expect(partial.marks.map(\.column) == [0, 9, 19, 29])
+        #expect(partial.kinds == [.recorded, .empty, .upcoming])
         #expect(partial.months[8].days[7] == .recorded)
         #expect(partial.months[8].days[8] == .empty)
         #expect(partial.months[11].days[11] == .empty)
@@ -100,6 +104,7 @@ struct ReviewReportModelTests {
         let closed = try #require(report.output.yearSummary)
 
         #expect(closed.note == nil)
+        #expect(closed.kinds == [.recorded, .empty])
         #expect(closed.withinBudget == 11)
     }
 
@@ -127,6 +132,38 @@ struct ReviewReportModelTests {
 
         #expect(card.months.count == 12)
         #expect(card.columns == 33)
+        #expect(card.marks.map(\.title) == ["1日目", "10日目", "20日目", "30日目"])
+    }
+
+    @Test
+    func sharesYearCardOnceAtATime() async throws {
+        let report = try await Self.model(closedEntries: 2).newReportModel()
+        var shared = 0
+
+        await report.shareYear {
+            shared += 1
+            #expect(report.state.task.isRunning)
+
+            await report.shareYear {
+                shared += 1
+            }
+        }
+
+        #expect(shared == 1)
+        #expect(!report.state.task.isRunning)
+        #expect(report.state.notices.error.message == nil)
+    }
+
+    @Test
+    func tellsWhenYearImageFails() async throws {
+        let report = try await Self.model(closedEntries: 2).newReportModel()
+
+        await report.shareYear {
+            throw CocoaError(.fileWriteUnknown)
+        }
+
+        #expect(report.state.notices.error.message == ReviewReportModel.yearImageFailedMessage)
+        #expect(!report.state.task.isRunning)
     }
 }
 

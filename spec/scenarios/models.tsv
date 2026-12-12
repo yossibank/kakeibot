@@ -462,6 +462,8 @@ review-report.makes-no-goal-from-few-entries	ReviewReportModelTests/makesNoGoalF
 review-report.shows-year-card-from-last-month-of-year	ReviewReportModelTests/showsYearCardFromLastMonthOfYear		未移植	1 年のまとめのカードが、モデルと画面に無い
 review-report.hides-budget-of-year-card-without-budget	ReviewReportModelTests/hidesBudgetOfYearCardWithoutBudget		未移植	1 年のまとめのカードが、モデルと画面に無い
 review-report.widens-year-card-for-shifted-months	ReviewReportModelTests/widensYearCardForShiftedMonths		未移植	1 年のまとめのカードが、モデルと画面に無い
+review-report.shares-year-card-once-at-a-time	ReviewReportModelTests/sharesYearCardOnceAtATime		未移植	1 年のまとめのカードが、モデルと画面に無い
+review-report.tells-when-year-image-fails	ReviewReportModelTests/tellsWhenYearImageFails		未移植	1 年のまとめのカードが、モデルと画面に無い
 review-text.names-shares	ReviewTextTests/namesShares	ReviewTextTest/namesShares	対応	
 review-text.names-budget-usage	ReviewTextTests/namesBudgetUsage		未移植	振り返りに予算の使い方の文が無い（予算を読み込まない）
 review-text.signs-balance	ReviewTextTests/signsBalance	ReviewTextTest/signsBalance	対応	
