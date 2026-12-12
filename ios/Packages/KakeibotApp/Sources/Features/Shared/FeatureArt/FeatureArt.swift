@@ -25,6 +25,7 @@ struct FeatureArt: View {
 extension FeatureArt {
     enum Kind: Hashable, Sendable {
         case receipt
+        case lastYear
         case sync
         case share
         case theme
@@ -44,6 +45,7 @@ private extension FeatureArt {
     var content: some View {
         switch kind {
         case .receipt: receipt
+        case .lastYear: FeatureArtLastYear()
         case .sync: sync
         case .share: share
         case .theme: theme
