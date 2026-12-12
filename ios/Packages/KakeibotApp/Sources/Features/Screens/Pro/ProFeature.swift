@@ -20,6 +20,17 @@ extension ProFeature {
             ]
         ),
         ProFeature(
+            art: .lastYear,
+            systemImage: "chart.bar.xaxis",
+            name: "去年と比べる",
+            headline: "増えた所が、去年と並べて分かる",
+            points: [
+                "差の大きい 3 つのカテゴリを、棒で並べます",
+                "押すと、その月の記録まで見られます",
+                "合計の差は、無料のまま使えます"
+            ]
+        ),
+        ProFeature(
             art: .sync,
             systemImage: "icloud",
             name: "端末間の同期",
