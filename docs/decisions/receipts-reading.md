@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > レシートの読み取りと、読む回数をどう決めたかと、その理由が分かる。
-> 記録の品目と税率は [receipts](receipts.md)、記録のほかの操作は [records](records.md) にある。
+> 記録の品目は [receipts](receipts.md)、税率は [receipts-tax](receipts-tax.md)、記録のほかの操作は [records](records.md) にある。
 
 ## レシートを読む
 

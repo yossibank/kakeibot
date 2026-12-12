@@ -65,7 +65,7 @@ Xcode と [Homebrew](https://brew.sh/) が要る。Android は [Android Studio](
 
 `make layout-report` は、file-split-check の `--report` を流す。`make verify` は止める物だけを出す。知らせは、このコマンドで見る。
 
-知らせの決まりは、[ファイルの分け方](architecture-naming.md#-ファイルの分け方)にある。
+知らせの決まりは、[ファイルの分け方](architecture-naming-files.md)にある。
 
 モデルの検査の Swift の側は、`ios/Tools/ModelCheck` の Swift のパッケージである。swift-syntax で構文木を読み、デバッグのビルドで `swift run` する。
 

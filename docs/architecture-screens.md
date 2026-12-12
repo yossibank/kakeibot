@@ -79,7 +79,7 @@ AppModel と MainView は、共通の形に加えて、次のものを持つ。
 
 子フォルダに分けた画面は、`rules/swift-core.md` の役割の子フォルダで分ける。流れの名前のフォルダは、入力シートの `Receipt/` と `Voice/` だけである。`Receipt/` はレシートを撮る・読む・直す流れ、`Voice/` は声を聞く・読む・入れる流れである。
 
-モデルの側は、話題のファイルを `Model/` の隣の `Topics/` に置く。決まりは [architecture-naming](architecture-naming.md#一覧で並ぶ順) にある。
+モデルの側は、話題のファイルを `Model/` の隣の `Topics/` に置く。決まりは [architecture-naming-files](architecture-naming-files.md#一覧で並ぶ順) にある。
 
 役割でも流れでもない子フォルダは、入力シートの `Slip/` だけである。紙のカードの `EntrySlip` と、その `+` のファイルと子の部品をまとめる。
 

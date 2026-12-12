@@ -70,6 +70,7 @@ flowchart LR
 | パッケージの依存と KakeibotKit のフォルダの木 | [docs/architecture-packages.md](docs/architecture-packages.md) |
 | KakeibotApp のフォルダの木と中身 | [docs/architecture-packages-app.md](docs/architecture-packages-app.md) |
 | 名前とファイルの置き場所 | [docs/architecture-naming.md](docs/architecture-naming.md) |
+| ファイルの分け方と並ぶ順 | [docs/architecture-naming-files.md](docs/architecture-naming-files.md) |
 | Android の構成 | [docs/architecture-android.md](docs/architecture-android.md) |
 | Android の保存のモジュールと iOS との対応 | [docs/architecture-android-store.md](docs/architecture-android-store.md) |
 | Android の画面とモデル | [docs/architecture-android-app.md](docs/architecture-android-app.md) |

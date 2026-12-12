@@ -77,7 +77,7 @@ iOS も Android も、画面のモデルは見た目の部品のモジュール�
 | `AppModel` の形 | 画面のモデルと同じ `state`・`input`・`runtime`・`dependencies` を持つ。`:app` の中なので、値は `private set` にして関数から書く |
 | 連動する値 | `private set` にして、`State` の関数で一緒に書き換える |
 | 操作の置き場所 | 状態だけを変える操作は `State` の関数に置く。DB や `output` が要る操作は、モデルの関数に置く |
-| 分けたファイル | 枠は、`EntryModelState.kt` の `class EntryModelState` のように分ける。決まりは [architecture-naming](architecture-naming.md#kotlin-のファイル) にある |
+| 分けたファイル | 枠は、`EntryModelState.kt` の `class EntryModelState` のように分ける。決まりは [architecture-naming-files](architecture-naming-files.md#kotlin-のファイル) にある |
 | 見えるかどうか | 1 つのファイルだけが使う関数と値は `private` にする。話題のファイルや枠のファイルから呼ぶ物だけを `internal` にする |
 | 画面からの読み方 | `model.state.x`・`model.input.x`・`model.output.x` の形で読む。モデルに転送のプロパティを足さない |
 | 入力の下書き | 1 つの `data class` にまとめ、`fields.form` に持つ。`EntryForm`・`RecurringEditForm`・`EntryTemplateDraft` が当たる |
