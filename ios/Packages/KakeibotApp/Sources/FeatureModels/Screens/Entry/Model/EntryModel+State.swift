@@ -7,6 +7,7 @@ public extension EntryModel {
         case transfer
         case amount
         case fee
+        case refund
         case wallet(WalletRole)
         case date
     }
@@ -128,10 +129,19 @@ public extension EntryModel {
 }
 
 public extension EntryModel.Deck {
+    var keypadTarget: EntryModel.KeypadTarget {
+        switch self {
+        case .fee: .fee
+        case .refund: .refund
+        default: .amount
+        }
+    }
+
     static func fields(for type: Entry.Kind) -> [Self] {
         switch type {
         case .transfer: [.transfer, .fee, .date, .amount]
-        case .expense, .income: [.category, .wallet(.source), .date, .amount]
+        case .expense: [.category, .wallet(.source), .date, .amount, .refund]
+        case .income: [.category, .wallet(.source), .date, .amount]
         }
     }
 

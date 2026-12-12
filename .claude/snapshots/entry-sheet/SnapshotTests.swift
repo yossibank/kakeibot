@@ -135,6 +135,35 @@ struct SnapshotTests {
             )
         }
 
+        for (name, size, deck) in [
+            ("entry-refund", Self.phone, EntryModel.Deck.refund),
+            ("entry-refund-mini", Self.mini, .refund),
+            ("entry-refund-amount", Self.phone, .amount)
+        ] {
+            let refundModel = try await Self.model(
+                .expense,
+                digits: [.digit(2), .doubleZero, .doubleZero]
+            )
+
+            refundModel.show(.refund)
+
+            for key in [AmountCalculator.Key.digit(1), .digit(5), .digit(0), .doubleZero] {
+                refundModel.press(key)
+            }
+
+            let refund = EntrySheet(model: refundModel, deck: deck)
+                .frame(width: size.width, height: size.height)
+                .background(Color(uiColor: .systemBackground))
+                .environment(\.colorScheme, .light)
+
+            try Self.write(
+                refund,
+                title: "記録の入力 › あとで戻るお金",
+                variant: Self.label(size),
+                to: "\(name).png"
+            )
+        }
+
         let bandCases: [(String, String, [AmountCalculator.Key], String, EntryModel.Deck)] = [
             ("entry-item-slip", "品目の入った紙のカード", Self.itemDigits, "スーパー山田", .category),
             ("entry-item-band", "品目のまとめの帯", Self.itemTotalDigits, "スーパー山田", .amount),

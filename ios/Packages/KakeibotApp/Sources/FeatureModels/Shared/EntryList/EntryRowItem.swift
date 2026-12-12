@@ -13,12 +13,25 @@ public struct EntryRowItem: Identifiable, Equatable, Sendable {
     public let isRecurring: Bool
     public let items: [EntryItem]
     public let taxIncluded: Bool
+
+    public var refund: Refund?
 }
 
 public extension EntryRowItem {
     struct Route: Equatable, Sendable {
         public let source: String
         public let destination: String
+    }
+
+    struct Refund: Equatable, Sendable {
+        public let amount: Int
+        public let date: LocalDate?
+    }
+}
+
+public extension EntryRowItem {
+    var paidAmount: Int {
+        amount + (refund?.amount ?? 0)
     }
 }
 
@@ -43,11 +56,12 @@ extension EntryRowItem {
             tag: tag?.name,
             detail: [kind, dayLabel, wallet].rowDetail,
             route: route,
-            amount: entry.amount,
+            amount: entry.ownAmount,
             type: entry.type,
             isRecurring: entry.recurringId != nil,
             items: list.items[entry.id, default: []],
-            taxIncluded: entry.taxIncluded
+            taxIncluded: entry.taxIncluded,
+            refund: Self.refund(of: entry)
         )
     }
 
@@ -60,6 +74,10 @@ extension EntryRowItem {
 }
 
 private extension EntryRowItem {
+    static func refund(of entry: Entry) -> Refund? {
+        entry.refundAmount > 0 ? Refund(amount: entry.refundAmount, date: entry.refundDate) : nil
+    }
+
     static func walletText(
         for entry: Entry,
         in list: EntryList
@@ -129,5 +147,15 @@ private extension EntryRowItem {
             .first { $0.date == fee.date }?
             .entries
             .first { $0.id == transferId && $0.type == .transfer }
+    }
+}
+
+public extension EntryRowItem.Refund {
+    var isPending: Bool {
+        date == nil
+    }
+
+    var text: String {
+        date.map { "\($0.monthDayText) に戻った" } ?? "あと \(Yen.text(amount)) 戻る"
     }
 }

@@ -7,6 +7,7 @@ extension EntryModel {
         let type: Entry.Kind
         let calculator: AmountCalculator
         let feeCalculator: AmountCalculator
+        let refundCalculator: AmountCalculator
         let payment: EntryPaymentModel.Payment
         let categoryId: EntryCategory.ID?
         let tagId: EntryTag.ID?

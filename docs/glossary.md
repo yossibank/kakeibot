@@ -45,6 +45,8 @@
 | 外税・内税 | 税の計算 | `Entry.taxIncluded` | 外税は品目の金額に消費税を足し、内税は品目の金額に消費税を含める |
 | 自分の分 | 自分の分 | `Entry.ownAmount` | 払った額から戻る額を引いた額。支出の合計・予算・振り返りに足す |
 | 戻る額 | 立て替えの戻る額 | `Entry.refundAmount` | 支出のうち、あとで戻るお金。受け取る前の額は `Entry.pendingRefund` |
+| これから戻るお金 | これから戻るお金 | `AssetsModel.Output.pendingRefunds` | 今日までに立て替えて、まだ戻っていない記録と、その合計 |
+| 受け取り | 立て替えの受け取り | `AssetsRefundModel` | 戻る額を口座に足すこと。残高の調整（`Adjustment`）として残る |
 | 店名 | 店名 | `EntryModel.State.store` | メモの 1 行目。品目のシートで直せる |
 | もう一度 | 記録し直す | `EntryModel.recordAgain` | 編集中の記録と同じ中身を、今日の新しい記録にする。手数料・品目・テンプレートは外す |
 | 取り消す | 記録の知らせ | `EntryNoticeModel`・`EntryChange` | 記録・変更・削除の後に出す、取り消せる知らせ。削除は確かめずに消し、この知らせで戻す |

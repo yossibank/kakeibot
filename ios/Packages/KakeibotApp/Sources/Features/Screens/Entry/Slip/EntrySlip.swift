@@ -28,6 +28,10 @@ struct EntrySlip: View {
 
             amountRow
 
+            if model.output.showsRefund {
+                refundRow
+            }
+
             EntrySlipMemoRow(
                 model: model,
                 isMemoActive: isMemoActive,
@@ -162,6 +166,17 @@ private extension EntrySlip {
         }
     }
 
+    var refundRow: some View {
+        row(
+            model.output.refundTitle,
+            value: model.output.refundText,
+            target: .refund,
+            height: Self.rowHeight
+        ) {
+            symbolMark("arrow.uturn.backward")
+        }
+    }
+
     var dateRow: some View {
         row(
             "日付",
@@ -180,6 +195,7 @@ private extension EntrySlip {
         target: EntryModel.Deck,
         isChanged: Bool = false,
         isFromVoice: Bool = false,
+        height: CGFloat? = nil,
         @ViewBuilder mark: () -> some View
     ) -> some View {
         let isSelected = isSelected(target)
@@ -214,7 +230,7 @@ private extension EntrySlip {
             }
             .padding(.leading, Spacing.l)
             .padding(.trailing, Spacing.m)
-            .frame(height: fieldHeight)
+            .frame(height: height ?? fieldHeight)
             .background {
                 rowFace(isSelected: isSelected)
             }

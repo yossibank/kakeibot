@@ -47,12 +47,17 @@ public extension EntryModel {
         input.original = nil
         input.originalFee = nil
         state.keypad.feeCalculator = AmountCalculator()
+        state.keypad.refundCalculator = AmountCalculator()
         state.fields.filled.templateId = nil
         updateToday()
         setDate(input.today)
         state.submodels.payment.setBillMonth(nil)
         state.submodels.items.clear()
         state.keypad.target = .amount
+
+        if [.fee, .refund].contains(state.presented.screen.deck) {
+            place(.amount)
+        }
 
         if !output.payment.wallets.contains(where: { $0.id == state.payment.walletId }) {
             setWallet(output.payment.wallets.first?.id)

@@ -186,11 +186,19 @@ public extension EntryModel {
     }
 
     func enter(_ target: EntryModel.KeypadTarget) {
-        state.keypad.target = state.fields.type == .transfer ? target : .amount
+        state.keypad.target = switch (target, state.fields.type) {
+        case (.fee, .transfer), (.refund, .expense): target
+        default: .amount
+        }
     }
 
     func setFee(_ amount: Int) {
         state.keypad.setFee(amount)
+    }
+
+    func clearRefund() {
+        state.keypad.setRefund(0)
+        show(.amount)
     }
 }
 
@@ -238,6 +246,7 @@ private extension EntryModel {
         state.fields.type = entry.type
         place(Deck.start(for: entry.type))
         state.keypad.setAmount(entry.amount)
+        state.keypad.setRefund(entry.refundAmount)
         setDate(entry.date)
         setCategory(entry.categoryId)
         state.category.tagId = entry.tagId
