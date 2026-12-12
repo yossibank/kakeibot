@@ -238,13 +238,21 @@ private extension EntryModel.Output {
         }
     }
 
+    var ownAmount: Int {
+        guard state.fields.type == .expense else {
+            return amount
+        }
+
+        return max(amount - (input.original?.refundAmount ?? 0), 0)
+    }
+
     func monthTotals(matching isIncluded: (Entry) -> Bool) -> (current: Int, after: Int) {
         let period = monthOverview.period
         let entries = currentMonth.entries.filter(isIncluded)
-        let current = entries.reduce(0) { $0 + $1.amount }
+        let current = entries.reduce(0) { $0 + $1.ownAmount }
         let originalId = input.original?.id
-        let previous = entries.first { $0.id == originalId }?.amount ?? 0
-        let added = period.contains(state.payment.date) ? amount : 0
+        let previous = entries.first { $0.id == originalId }?.ownAmount ?? 0
+        let added = period.contains(state.payment.date) ? ownAmount : 0
         return (current, current - previous + added)
     }
 

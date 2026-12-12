@@ -7,11 +7,11 @@ import Store
 public final class DeletionUndo: ScreenPerforming {
     public let state: State
 
-    let dependencies: Dependencies
+    let dependencies: ScreenParts
 
     public init(parts: ScreenParts) {
         self.state = State(wait: parts.wait)
-        self.dependencies = Dependencies(database: parts.database)
+        self.dependencies = parts
     }
 }
 
@@ -38,12 +38,6 @@ public extension DeletionUndo {
     }
 }
 
-extension DeletionUndo {
-    struct Dependencies {
-        let database: AppDatabase
-    }
-}
-
 public extension DeletionUndo {
     func dismissDeletion() {
         state.notices.deletion.dismiss()
@@ -55,7 +49,7 @@ public extension DeletionUndo {
 
     func restore(_ deletion: Deletion) async {
         do {
-            try await dependencies.database.restore(deletion)
+            try await dependencies.database.restore(deletion, at: dependencies.clock.now)
         } catch {
             state.notices.error.show(Self.restoreFailedMessage, for: error)
         }

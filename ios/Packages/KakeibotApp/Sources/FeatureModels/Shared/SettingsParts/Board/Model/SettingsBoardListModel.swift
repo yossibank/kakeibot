@@ -17,7 +17,7 @@ public protocol SettingsBoardListModel: SettingsBoardModel, ScreenModel, Setting
 
 public extension SettingsBoardListModel {
     func restoreRemoved(_ deletion: Deletion) async throws {
-        try await dependencies.database.restore(deletion)
+        try await dependencies.database.restore(deletion, at: dependencies.clock.now)
     }
 
     func foldStore() -> SettingsFoldStore {

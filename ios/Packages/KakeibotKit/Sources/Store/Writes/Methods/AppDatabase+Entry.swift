@@ -73,6 +73,7 @@ public extension AppDatabase {
             let change = CardBillChange(before: deleted)
 
             try Self.detachRewardGoals(from: deletedIDs, in: db, at: now)
+            _ = try Self.refunds(of: deletedIDs).deleteAll(db)
             _ = try Entry.deleteAll(db, keys: ids)
             try Self.restoreNoSpendDays(days, in: db)
             try Self.recalculateCardBills(change, in: db, at: now)
@@ -162,6 +163,7 @@ extension AppDatabase {
 
         try entry.save(db)
         try saveItems(draft.items, of: entry, before: before, in: db, at: now)
+        try fitRefund(of: entry, in: db, at: now)
 
         var cleared: [NoSpendDay] = []
 

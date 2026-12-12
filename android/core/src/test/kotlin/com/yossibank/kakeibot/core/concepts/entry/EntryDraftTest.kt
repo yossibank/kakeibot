@@ -152,6 +152,25 @@ class EntryDraftTest {
         }
 
         @Test
+        fun limitsRefundToAmount() {
+            val draft = expenseDraft()
+
+            val original = draft.newEntry(Instant.now()).copy(
+                amount = 2000,
+                refundAmount = 1500,
+                refundDate = draft.date,
+            )
+
+            val expense = draft.applied(original, Instant.now())
+            val income = draft.copy(type = Entry.Kind.income).applied(original, Instant.now())
+
+            assertEquals(980, expense.refundAmount)
+            assertEquals(draft.date, expense.refundDate)
+            assertEquals(0, income.refundAmount)
+            assertEquals(null, income.refundDate)
+        }
+
+        @Test
         fun throwsFirstProblem() {
             val draft = expenseDraft().copy(
                 amount = 0,

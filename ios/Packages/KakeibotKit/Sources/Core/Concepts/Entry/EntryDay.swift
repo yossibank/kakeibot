@@ -81,7 +81,7 @@ private extension EntryDay {
     ) -> Int {
         entries
             .filter { $0.type == type }
-            .reduce(0) { $0 + $1.amount }
+            .reduce(0) { $0 + $1.ownAmount }
     }
 }
 

@@ -282,7 +282,7 @@ struct CardBillRecalcWriteTests {
             try bill.update(db)
         }
 
-        try await setup.database.restore(deletion)
+        try await setup.database.restore(deletion, at: setup.now)
 
         #expect(try setup.bill()?.amount == 12000)
     }

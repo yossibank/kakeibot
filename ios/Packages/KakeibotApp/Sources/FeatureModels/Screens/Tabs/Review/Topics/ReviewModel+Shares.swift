@@ -103,7 +103,7 @@ public extension ReviewModel.Output {
                     && entry.recurringId != nil
                     && period.range.contains(entry.date)
             }
-            .reduce(0) { $0 + $1.amount }
+            .reduce(0) { $0 + $1.ownAmount }
 
         return total > 0 ? total : nil
     }

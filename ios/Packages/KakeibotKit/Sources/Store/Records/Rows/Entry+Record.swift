@@ -66,6 +66,8 @@ extension Entry: StoreRecord {
             billMonth: row.decode(forColumn: "bill_month"),
             transferId: row.decode(forColumn: "transfer_id"),
             taxIncluded: row.decode(forColumn: "tax_included"),
+            refundAmount: row.decode(forColumn: "refund_amount"),
+            refundDate: row.decode(forColumn: "refund_date"),
             createdAt: Self.date(forColumn: "created_at", in: row),
             updatedAt: Self.date(forColumn: "updated_at", in: row)
         )

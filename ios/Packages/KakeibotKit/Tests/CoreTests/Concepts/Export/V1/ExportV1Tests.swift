@@ -132,6 +132,17 @@ struct ExportV1Tests {
     }
 
     @Test
+    func readsEntriesWithoutRefundAsNone() throws {
+        let json = try Self.fixture(withoutEntryKey: "refundAmount")
+
+        let export = try ExportV1(json: json)
+        let amounts = export.data.entries.map(\.refundAmount)
+
+        #expect(!amounts.isEmpty)
+        #expect(amounts.allSatisfy { $0 == 0 })
+    }
+
+    @Test
     func readsEntriesWithoutTransferId() throws {
         let json = try Self.fixtureWithoutTransferId()
 

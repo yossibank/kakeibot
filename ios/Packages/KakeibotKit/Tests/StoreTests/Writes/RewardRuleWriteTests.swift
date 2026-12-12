@@ -83,7 +83,7 @@ struct RewardRuleWriteTests {
 
         let deletion = try await setup.database.deleteRewardRule(rule.id)
         let deleted = try await setup.database.rewardRuleList()
-        try await setup.database.restore(deletion)
+        try await setup.database.restore(deletion, at: setup.now)
         let restored = try await setup.database.rewardRuleList()
 
         #expect(deleted.rules.isEmpty)

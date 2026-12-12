@@ -185,7 +185,7 @@ emoji・text・glyph のどれかは必須。新しい版で足した glyph を�
 
 | 列 | 型 | 補足 |
 | --- | --- | --- |
-| id | TEXT | |
+| id | TEXT | 立て替えた分を受け取った調整は、元の記録と同じ id |
 | wallet_id | TEXT | |
 | date | TEXT | |
 | amount | INTEGER | 残高に足す額。符号付きで、0 は入れない |
@@ -236,11 +236,19 @@ emoji・text・glyph のどれかは必須。新しい版で足した glyph を�
 | bill_month | TEXT | カードの引き落としの回の月（`2026-11`）で、休日でずらす前の予定日の月で書く。空なら締め日で決める |
 | transfer_id | TEXT | 振替の手数料だけが持つ、元の振替の entry。重複禁止で、振替を消すと一緒に消える |
 | tax_included | INTEGER | 0 は外税、1 は内税で、品目の税の計算を表す。品目の無い記録は 0 |
+| refund_amount | INTEGER | 立て替えた分の戻る額（0〜amount）。支出だけが持ち、ほかは 0 |
+| refund_date | TEXT | 戻る額を受け取った日。空なら、まだ戻っていない |
 | created_at / updated_at | TEXT | |
 
 `recurring_id` と `recurring_date` は、そろって入るか、どちらも空にする。`(recurring_id, recurring_date)` は重複禁止。支出を記録した日の `no_spend_day` は消す。
 
 索引は、`date`・`(wallet_id, date)`・`to_wallet_id`・`category_id` に付ける。
+
+立て替えた分は、次の決まりで数える。
+
+- 支出の合計・予算・振り返りは、amount から refund_amount を引いた「自分の分」を足す。
+- 口座の残高とカードの引き落としは、amount をそのまま使う。
+- 受け取ったお金は、記録と同じ id の [adjustment](#adjustment) にする。記録と調整は、片方を消すともう片方も直す。
 
 振替の手数料は、振替と別の支出の記録にする。決まりは次のとおり。
 

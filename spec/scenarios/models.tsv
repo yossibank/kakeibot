@@ -2,6 +2,7 @@ id	ios	android	status	note
 entry.shows-budget-remaining-after-entered-amount	EntryModelTests/showsBudgetRemainingAfterEnteredAmount		未移植	入力画面に予算の残り（budgetText）を出す所が無い
 entry.shows-budget-over-after-entered-amount	EntryModelTests/showsBudgetOverAfterEnteredAmount		未移植	入力画面に予算の残り（budgetText）を出す所が無い
 entry.replaces-edited-amount-in-budget-remaining	EntryModelTests/replacesEditedAmountInBudgetRemaining		未移植	入力画面に予算の残り（budgetText）を出す所が無い
+entry.counts-only-own-share-in-budget-remaining	EntryModelTests/countsOnlyOwnShareInBudgetRemaining		未移植	立て替えの戻る額が無い
 entry.shows-budget-back-within-after-lowering-edited-amount	EntryModelTests/showsBudgetBackWithinAfterLoweringEditedAmount		未移植	入力画面に予算の残り（budgetText）を出す所が無い
 entry.titles-date	EntryModelTests/titlesDate		未移植	日付の見出しは「日付」で固定で、何日前・何日後を添える所が無い
 entry.describes-date	EntryModelTests/describesDate	EntryTextTest/describesDate EntryModelTest/describesDateFromToday	対応	画面の日付の欄は、どちらも短い文に曜日を添えて出す
@@ -482,6 +483,7 @@ budget-list.suggests-only-recurring-without-records	BudgetListModelTests/suggest
 budget-list.tells-when-budgets-cannot-be-read	BudgetListModelTests/tellsWhenBudgetsCannotBeRead	BudgetListModelTest/tellsWhenBudgetsCannotBeRead	対応	設定の表ではなく、共有の記録の一覧を失敗させて確かめる
 budget-list.keeps-notice-when-editing-starts	BudgetListModelTests/keepsNoticeWhenEditingStarts	BudgetListModelTest/keepsNoticeWhenEditingStarts	対応	共有の記録の一覧を失敗させて、知らせを出してから確かめる
 budget-list.splits-categories-by-budget-and-orders-rest-by-spending	BudgetListModelTests/splitsCategoriesByBudgetAndOrdersRestBySpending		未確認	Android の Output に同じ分け方があるが、テストが無い
+budget-list.counts-only-own-share-of-refunded-entry	BudgetListModelTests/countsOnlyOwnShareOfRefundedEntry		未移植	立て替えの戻る額が無い
 recurring-edit.warns-that-reminders-cannot-arrive-when-denied	RecurringEditModelTests/warnsThatRemindersCannotArriveWhenDenied	RecurringEditModelTest/warnsThatRemindersCannotArriveWhenDenied	対応	未回答は、Android 13 以上でアプリがまだ尋ねていない時。12 以下には無い
 recurring-edit.opens-one-panel-at-a-time	RecurringEditModelTests/opensOnePanelAtATime	RecurringEditModelPromptTest/opensOnePanelAtATime	対応	
 recurring-edit.does-not-warn-when-reminders-are-allowed	RecurringEditModelTests/doesNotWarnWhenRemindersAreAllowed	RecurringEditModelTest/doesNotWarnWhenRemindersAreAllowed	対応	
@@ -628,6 +630,7 @@ deletion-notice.falls-back-to-kind-and-count	DeletionNoticeTests/fallsBackToKind
 derived.*	DerivedTests/*		iOSのみ	Swift の Observation 用の計算の覚え置きで、Android は derivedStateOf を使う
 device-name.*	DeviceNameTests/*		iOSのみ	呼び分けと機種名の変換。Android は「端末」と書き、問い合わせのフォームが無い
 entry-list-filter.*	EntryListFilterTests/*		未移植	記録の絞り込み（filterCategories・widened）のモデルと画面が無い
+entry-notice.restores-received-refund	EntryNoticeModelTests/restoresReceivedRefund		未移植	立て替えの戻る額が無い
 entry-notice.undoes-new-entry	EntryNoticeModelTests/undoesNewEntry	EntryNoticeModelTest/undoesNewEntry	対応	
 entry-notice.restores-fee-deleted-from-stale-list	EntryNoticeModelTests/restoresFeeDeletedFromStaleList		未移植	一覧の行から記録を消す操作が無い
 entry-notice.undoes-edit	EntryNoticeModelTests/undoesEdit	EntryNoticeModelTest/undoesEdit	対応	

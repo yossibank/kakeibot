@@ -7,6 +7,7 @@ public extension AppDatabase {
         _ entry: Entry,
         fee: Entry? = nil,
         items: [EntryItem]? = nil,
+        refunds: [Adjustment] = [],
         restoringNoSpend days: [NoSpendDay] = [],
         at now: Date
     ) async throws {
@@ -18,6 +19,7 @@ public extension AppDatabase {
             change.after = restored
             try Self.restore([entry], in: db, at: now)
             try Self.restoreItems(items, of: [entry.id], in: db)
+            try Self.restoreRefunds(refunds, of: [entry], in: db, at: now)
 
             _ = try Entry
                 .filter(Column("transfer_id") == entry.id)
@@ -36,6 +38,7 @@ public extension AppDatabase {
     func restoreEntries(
         _ entries: [Entry],
         items: [EntryItem]? = nil,
+        refunds: [Adjustment] = [],
         at now: Date
     ) async throws {
         try await writer.write { db in
@@ -45,6 +48,7 @@ public extension AppDatabase {
             change.after = entries
             try Self.restore(entries, in: db, at: now)
             try Self.restoreItems(items, of: entries.map(\.id), in: db)
+            try Self.restoreRefunds(refunds, of: entries, in: db, at: now)
             try Self.recalculateCardBills(change, in: db, at: now)
         }
     }
@@ -62,6 +66,21 @@ extension AppDatabase {
 }
 
 private extension AppDatabase {
+    static func restoreRefunds(
+        _ refunds: [Adjustment],
+        of entries: [Entry],
+        in db: Database,
+        at now: Date
+    ) throws {
+        for refund in refunds where try Wallet.exists(db, key: refund.walletId) {
+            try refund.save(db)
+        }
+
+        for entry in entries {
+            try fitRefund(of: entry, in: db, at: now)
+        }
+    }
+
     static func restore(
         _ entries: [Entry],
         in db: Database,

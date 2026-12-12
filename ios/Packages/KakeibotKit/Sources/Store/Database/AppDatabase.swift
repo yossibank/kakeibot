@@ -130,7 +130,8 @@ private extension AppDatabase {
             ("v41", MigrationV041.migrate),
             ("v42", MigrationV042.migrate),
             ("v43", MigrationV043.migrate),
-            ("v44", MigrationV044.migrate)
+            ("v44", MigrationV044.migrate),
+            ("v45", MigrationV045.migrate)
         ]
     }
 

@@ -209,6 +209,8 @@ private extension RecordColumnTests {
                 billMonth: month,
                 transferId: Entry.ID(),
                 taxIncluded: true,
+                refundAmount: 300,
+                refundDate: day,
                 createdAt: now,
                 updatedAt: now
             )

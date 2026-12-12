@@ -12,7 +12,10 @@ public extension RecordsModel {
     @discardableResult
     func deleteAdjustment(_ id: Adjustment.ID) async -> Deletion? {
         do {
-            let deletion = try await dependencies.database.deleteAdjustment(id)
+            let deletion = try await dependencies.database.deleteAdjustment(
+                id,
+                at: dependencies.clock.now
+            )
 
             if let deletion {
                 state.outcome.send(deletion)

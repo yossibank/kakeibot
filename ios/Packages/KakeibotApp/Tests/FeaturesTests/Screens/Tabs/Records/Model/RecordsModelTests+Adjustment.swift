@@ -51,7 +51,7 @@ extension RecordsModelTests {
 
         let deletion = try #require(await model.deleteAdjustment(row.id))
         let deleted = try await setup.database.entryList().adjustments
-        try await setup.database.restore(deletion)
+        try await setup.database.restore(deletion, at: Date())
         let restored = try await setup.database.entryList().adjustments
 
         #expect(Yen.text(row.adjustment.amount, sign: .plus) == "+¥700")

@@ -26,6 +26,8 @@ data class Entry(
     val billMonth: YearMonth? = null,
     val transferId: Identifier<Entry>? = null,
     val taxIncluded: Boolean = false,
+    val refundAmount: Int = 0,
+    val refundDate: LocalDate? = null,
     val createdAt: Instant,
     val updatedAt: Instant,
 ) {

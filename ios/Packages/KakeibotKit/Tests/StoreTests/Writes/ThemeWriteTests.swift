@@ -96,7 +96,7 @@ struct ThemeWriteTests {
         try await database.setSetting(.theme, to: .custom(theme.id))
 
         let deletion = try await database.deleteTheme(theme.id)
-        try await database.restore(deletion)
+        try await database.restore(deletion, at: now)
         let choice = try await database.setting(.theme)
         let themes = try await database.customThemes()
 
@@ -113,7 +113,7 @@ struct ThemeWriteTests {
 
         let deletion = try await database.deleteTheme(theme.id)
         try await database.setSetting(.theme, to: .preset(.white))
-        try await database.restore(deletion)
+        try await database.restore(deletion, at: now)
         let choice = try await database.setting(.theme)
         let themes = try await database.customThemes()
 
