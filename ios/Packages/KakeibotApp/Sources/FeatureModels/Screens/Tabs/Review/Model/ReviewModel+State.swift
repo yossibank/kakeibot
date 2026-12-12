@@ -14,6 +14,7 @@ public extension ReviewModel {
         case share(Share)
         case analysis
         case stamp(StampBook.Tally)
+        case pro
     }
 
     enum Opening: Equatable, Sendable {
@@ -87,6 +88,7 @@ public extension ReviewModel.Sheet {
         case share(ReviewModel.Share.Key)
         case analysis
         case stamp(Icon.ID)
+        case pro
     }
 }
 
@@ -96,6 +98,7 @@ extension ReviewModel.Sheet: Identifiable {
         case let .share(share): .share(share.id)
         case .analysis: .analysis
         case let .stamp(tally): .stamp(tally.id)
+        case .pro: .pro
         }
     }
 }

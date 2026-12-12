@@ -47,8 +47,11 @@ public extension ReviewPeriod {
         adding(-1)
     }
 
-    func comparisonRange(today: LocalDate) -> ClosedRange<LocalDate> {
-        let full = previous.range
+    func comparisonRange(
+        today: LocalDate,
+        back count: Int = 1
+    ) -> ClosedRange<LocalDate> {
+        let full = adding(-count).range
 
         guard range.contains(today) else {
             return full

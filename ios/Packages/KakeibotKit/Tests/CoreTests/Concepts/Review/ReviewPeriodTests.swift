@@ -47,6 +47,25 @@ struct ReviewPeriodTests {
         #expect(back == stepped)
         #expect(back.adding(3) == period)
     }
+
+    @Test
+    func cutsSameMonthOfLastYearToElapsedDays() throws {
+        let leapDay = try #require(LocalDate("2028-02-29"))
+        let start = try #require(LocalDate("2027-02-01"))
+        let end = try #require(LocalDate("2027-02-28"))
+        let middle = try #require(LocalDate("2028-02-10"))
+        let middleEnd = try #require(LocalDate("2027-02-10"))
+
+        let period = ReviewPeriod(
+            scale: .month,
+            containing: leapDay,
+            monthStartDay: .first,
+            weekStart: .sunday
+        )
+
+        #expect(period.comparisonRange(today: leapDay, back: 12) == start...end)
+        #expect(period.comparisonRange(today: middle, back: 12) == start...middleEnd)
+    }
 }
 
 extension ReviewPeriodTests {

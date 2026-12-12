@@ -15,6 +15,19 @@ extension ReviewView {
 
             detailCard
 
+            if let lastYear = model.output.lastYear {
+                ReviewLastYearCard(
+                    lastYear: lastYear,
+                    isUnlocked: isPro,
+                    onOpen: { share in
+                        model.state.presented.sheet.show(.share(share))
+                    },
+                    onUnlock: {
+                        model.state.presented.sheet.show(.pro)
+                    }
+                )
+            }
+
             if model.input.kind == .balance {
                 let moves = model.output.moves
 

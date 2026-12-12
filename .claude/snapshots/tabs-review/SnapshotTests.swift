@@ -30,7 +30,13 @@ struct SnapshotTests {
 
         await model.refreshStoreReviewCard()
 
-        for (kind, label) in [(ReviewKind.expense, "支出"), (.balance, "収支")] {
+        let cases: [(ReviewKind, String, String, Bool)] = [
+            (.expense, "expense", "支出", false),
+            (.expense, "expense-pro", "支出（Pro）", true),
+            (.balance, "balance", "収支", false)
+        ]
+
+        for (kind, name, label, isPro) in cases {
             model.setKind(kind)
 
             for variant in Self.variants {
@@ -42,12 +48,13 @@ struct SnapshotTests {
                     onAddEntry: { _ in },
                     onOpenRecurrings: {}
                 )
+                .environment(\.isPro, isPro)
 
                 try Self.write(
                     view,
                     variant: variant,
                     title: "振り返り › \(label)",
-                    to: "review-\(kind.rawValue)"
+                    to: "review-\(name)"
                 )
             }
         }
@@ -176,12 +183,27 @@ private extension SnapshotTests {
                 categoryId: category.id,
                 walletId: wallet.id
             )
-        ]
+        ] + lastYearDrafts(options, today: today)
 
         try await database.saveEntries(drafts, at: now)
         try await database.setReward(rule.id, isAchieved: true, on: today, at: now)
 
         return database
+    }
+
+    static func lastYearDrafts(
+        _ options: EntryOptions,
+        today: LocalDate
+    ) -> [EntryDraft] {
+        zip(options.expenseCategories, [18200, 3100, 2400, 9800]).map { category, amount in
+            EntryDraft(
+                type: .expense,
+                amount: amount,
+                date: today.adding(days: -370),
+                categoryId: category.id,
+                walletId: options.wallets[0].id
+            )
+        }
     }
 
     static func write(
