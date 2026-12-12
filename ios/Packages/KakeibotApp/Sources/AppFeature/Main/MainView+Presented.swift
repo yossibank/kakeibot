@@ -41,13 +41,6 @@ extension MainView {
         case .transfer:
             EntrySheet(model: model.state.submodels.draft, onChange: show)
 
-        case .templates:
-            HomeTemplateShelfSheet(
-                model: home,
-                parts: parts,
-                onUse: useTemplate
-            )
-
         case .newTemplate:
             newTemplateSheet
 
@@ -122,8 +115,6 @@ extension MainView {
             model.state.presented.sheet.show(.template(template))
             return
         }
-
-        model.state.presented.sheet.closeAll()
 
         home.perform {
             await $0.record(template)

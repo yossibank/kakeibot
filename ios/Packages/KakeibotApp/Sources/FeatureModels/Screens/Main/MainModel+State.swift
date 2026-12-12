@@ -29,7 +29,6 @@ public extension MainModel {
         case settings
         case template(EntryTemplate)
         case newTemplate
-        case templates
         case transfer
         case wallet(Wallet.ID)
         case recurring(Recurring.ID)

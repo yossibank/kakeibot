@@ -15,7 +15,6 @@ public enum HomeAction {
     case openRecurring(Recurring.ID)
     case useTemplate(EntryTemplate)
     case addTemplate
-    case showAllTemplates
     case openOrderMenu(CGRect)
     case retry
 }

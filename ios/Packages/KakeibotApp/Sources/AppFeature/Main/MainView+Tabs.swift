@@ -93,7 +93,6 @@ private extension MainView {
         case let .openRecurring(id): openRecurring(id)
         case let .useTemplate(template): useTemplate(template)
         case .addTemplate: model.state.presented.sheet.show(.newTemplate)
-        case .showAllTemplates: model.state.presented.sheet.show(.templates)
         case let .openOrderMenu(frame): openOrderMenu(at: frame)
         case .retry: retry()
         }
