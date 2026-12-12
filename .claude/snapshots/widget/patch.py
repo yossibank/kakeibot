@@ -7,6 +7,7 @@ VIEWS = {
     "Budget/BudgetWidgetView": "BudgetWidgetEntry",
     "Budget/BudgetLockWidgetView": "BudgetWidgetEntry",
     "QuickRecord/QuickRecordWidgetView": "QuickRecordWidgetEntry",
+    "Calendar/CalendarWidgetView": "CalendarWidgetEntry",
 }
 
 

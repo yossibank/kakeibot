@@ -134,6 +134,16 @@ struct MainModelTests {
     }
 
     @Test
+    func opensProRoute() async throws {
+        let setup = try await TemplateSetup()
+        let model = Self.model(setup)
+
+        await model.open(.pro)
+
+        #expect(model.state.presented.sheet.current == .pro)
+    }
+
+    @Test
     func opensReceiptRouteAndStartsReading() async throws {
         let setup = try await TemplateSetup()
         let model = Self.model(setup)

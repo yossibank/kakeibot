@@ -32,7 +32,7 @@ struct RecordsCalendarTile: View {
         .background {
             if heat > 0 {
                 RoundedRectangle(cornerRadius: corner.radius(Radius.m))
-                    .fill(Palette.accent.opacity(Self.heatFloor + Self.heatRange * heat))
+                    .fill(DayHeat.color(heat))
                     .padding(Spacing.xxs)
             }
         }
@@ -115,8 +115,6 @@ private extension RecordsCalendarTile {
 
 private extension RecordsCalendarTile {
     static let markLineHeight: CGFloat = 14
-    static let heatFloor = 0.05
-    static let heatRange = 0.3
 
     static var stampTransition: AnyTransition {
         .scale(scale: 0.2).combined(with: .opacity)

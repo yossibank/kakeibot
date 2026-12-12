@@ -68,6 +68,11 @@ extension MainView {
 
         case let .wallet(id):
             walletSheet(id)
+
+        case .pro:
+            NavigationStack {
+                ProView(model: ProPurchaseModel(store: proStore))
+            }
         }
     }
 

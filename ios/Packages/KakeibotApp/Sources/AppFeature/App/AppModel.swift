@@ -272,7 +272,10 @@ private extension AppModel {
         _ status: ProStatus,
         in database: AppDatabase
     ) async {
-        input.isPro = status.isUnlocked
+        if input.isPro != status.isUnlocked {
+            input.isPro = status.isUnlocked
+            reloadWidgets()
+        }
 
         guard status == .revoked else {
             return

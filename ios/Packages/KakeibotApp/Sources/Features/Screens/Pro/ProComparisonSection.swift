@@ -99,6 +99,7 @@ private extension ProComparisonSection {
     static let rows = [
         Row(title: "記録・予算・振り返り", free: .yes, pro: .yes),
         Row(title: "ウィジェット・バックアップ", free: .yes, pro: .yes),
+        Row(title: "カレンダーのウィジェット", free: .text("小だけ"), pro: .text("すべて")),
         Row(title: "レシートの読み取り", free: .text("3 回まで"), pro: .text("制限なし")),
         Row(title: "去年の同じ月と比べる", free: .text("合計だけ"), pro: .text("カテゴリも")),
         Row(title: "端末間の同期", free: .no, pro: .yes),

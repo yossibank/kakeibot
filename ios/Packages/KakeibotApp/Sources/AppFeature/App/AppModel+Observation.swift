@@ -54,6 +54,10 @@ extension AppModel {
             group.addTask {
                 await self.observeTemplateOrderForWidgets(in: database)
             }
+
+            group.addTask {
+                await self.observeWeekStartForWidgets(in: database)
+            }
         }
     }
 
@@ -77,6 +81,20 @@ extension AppModel {
         }
 
         await schedule(input)
+    }
+
+    func reloadWidgets() {
+        runtime.widgetReload?.cancel()
+
+        runtime.widgetReload = Task {
+            try? await Task.sleep(for: Self.widgetReloadDelay)
+
+            guard !Task.isCancelled else {
+                return
+            }
+
+            WidgetCenter.shared.reloadAllTimelines()
+        }
     }
 }
 
@@ -115,17 +133,9 @@ private extension AppModel {
         }
     }
 
-    func reloadWidgets() {
-        runtime.widgetReload?.cancel()
-
-        runtime.widgetReload = Task {
-            try? await Task.sleep(for: Self.widgetReloadDelay)
-
-            guard !Task.isCancelled else {
-                return
-            }
-
-            WidgetCenter.shared.reloadAllTimelines()
+    func observeWeekStartForWidgets(in database: AppDatabase) async {
+        await watch(database.settingUpdates(.weekStart)) { _ in
+            self.reloadWidgets()
         }
     }
 

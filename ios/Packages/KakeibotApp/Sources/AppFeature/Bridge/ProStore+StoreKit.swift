@@ -1,3 +1,4 @@
+import Core
 import FeatureModels
 import Features
 import Foundation
@@ -33,7 +34,7 @@ extension ProStore {
 }
 
 private enum ProEntitlement {
-    static let productID = "com.yossibank.kakeibot.pro"
+    static let productID = ProProduct.id
     static let cachedPrice = Mutex<String?>(nil)
     static let listeners = Mutex<[UUID: AsyncStream<ProStatus>.Continuation]>([:])
 

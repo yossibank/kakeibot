@@ -37,6 +37,7 @@ public extension MainModel {
         case setup(SetupItem)
         case reward
         case whatsNew(seenVersion: String?)
+        case pro
     }
 
     struct Presented: ScreenEditable {
