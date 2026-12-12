@@ -211,10 +211,12 @@ private extension HomeModel.Output {
     }
 
     func dayTitle(for date: LocalDate) -> String {
-        switch date {
-        case input.today: "今日 \(date.monthDayText)"
-        case input.today.adding(days: -1): "昨日 \(date.monthDayText)"
-        default: date.monthDayText
+        let text = PeriodText.weekdayDate(date)
+
+        return switch date {
+        case input.today: "今日 \(text)"
+        case input.today.adding(days: -1): "昨日 \(text)"
+        default: text
         }
     }
 }

@@ -149,12 +149,13 @@ struct HomeModelTests {
         await model.load()
         let rows = model.output.recentRows
         let days = model.output.recentDays
+        let titles = ["今日 10/12（月）", "昨日 10/11（日）", "10/10（土）", "10/9（金）", "10/8（木）"]
 
         #expect(rows.count == HomeModel.recentLimit)
         #expect(rows.map(\.amount) == [100, 101, 102, 103, 104])
         #expect(rows.first?.title == "メモ0")
         #expect(rows.first?.detail == "食費・財布")
-        #expect(days.map(\.title) == ["今日 10/12", "昨日 10/11", "10/10", "10/9", "10/8"])
+        #expect(days.map(\.title) == titles)
     }
 
     @Test
