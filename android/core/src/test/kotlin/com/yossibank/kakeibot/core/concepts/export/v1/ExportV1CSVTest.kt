@@ -18,7 +18,7 @@ class ExportV1CSVTest {
     fun quotesFieldsWithCommasAndQuotes() {
         val lines = csvLines(memo = "本, \"上巻\"")
 
-        assertTrue(lines[1].endsWith(",\"本, \"\"上巻\"\"\""))
+        assertTrue(lines[1].endsWith(",\"本, \"\"上巻\"\"\",300"))
     }
 
     @Test
@@ -26,7 +26,7 @@ class ExportV1CSVTest {
         for (memo in listOf("1行目\n2行目", "1行目\r2行目", "1行目\r\n2行目")) {
             val csv = csvText(memo = memo)
 
-            assertTrue(csv.endsWith(",\"$memo\"\r\n"), memo)
+            assertTrue(csv.endsWith(",\"$memo\",300\r\n"), memo)
         }
     }
 
@@ -34,7 +34,7 @@ class ExportV1CSVTest {
     fun prefixesMemoStartingWithMinus() {
         val lines = csvLines(memo = "-1")
 
-        assertTrue(lines[1].endsWith(",'-1"))
+        assertTrue(lines[1].endsWith(",'-1,300"))
     }
 
     @Test

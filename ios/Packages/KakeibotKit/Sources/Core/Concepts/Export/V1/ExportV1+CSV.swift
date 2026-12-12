@@ -22,7 +22,7 @@ private extension ExportV1.Tables {
     static let quotedScalars: Set<Unicode.Scalar> = ["\"", ",", "\r", "\n"]
 
     static let csvHeader = [
-        "日付", "種類", "金額", "カテゴリ", "タグ", "財布", "振替先", "メモ"
+        "日付", "種類", "金額", "カテゴリ", "タグ", "財布", "振替先", "メモ", "戻る額"
     ]
 
     var sortedRows: [CSVRow] {
@@ -88,7 +88,8 @@ private extension ExportV1.Tables {
             Self.text(tagName),
             Self.text(walletName(entry.walletId)),
             Self.text(walletName(entry.toWalletId)),
-            Self.text(entry.memo ?? "")
+            Self.text(entry.memo ?? ""),
+            entry.refundAmount > 0 ? String(entry.refundAmount) : ""
         ]
 
         return CSVRow(
@@ -107,6 +108,7 @@ private extension ExportV1.Tables {
             "",
             "",
             Self.text(walletName(adjustment.walletId)),
+            "",
             "",
             ""
         ]
