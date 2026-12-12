@@ -9,6 +9,7 @@ public enum Yen {
     public static let compactUnit = "万円"
 
     private static let locale = Locale(identifier: "ja_JP")
+    private static let shortFloor = 10000
     private static let compactFloor = 1_000_000
 
     public static func text(
@@ -32,6 +33,22 @@ public enum Yen {
         let number = (abs(amount) / 10000).formatted(.number.locale(locale))
 
         return "\(mark(of: amount, type: type, sign: sign))\(number)\(compactUnit)"
+    }
+
+    public static func shortText(
+        _ amount: Int,
+        fraction: Int = 1
+    ) -> String {
+        guard amount >= shortFloor else {
+            return amount.formatted(.number.locale(locale))
+        }
+
+        let format = FloatingPointFormatStyle<Double>.number
+            .precision(.fractionLength(0...fraction))
+            .rounded(rule: .down)
+            .locale(locale)
+
+        return "\((Double(amount) / 10000).formatted(format))万"
     }
 
     private static func mark(

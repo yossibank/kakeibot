@@ -50,7 +50,7 @@ private extension BudgetLockWidgetView {
             Gauge(value: 1 - usage.progress) {
                 Text("あと")
             } currentValueLabel: {
-                Text(shortAmount(usage.remaining))
+                Text(Yen.shortText(usage.remaining))
                     .displayFont(.callout, weight: .bold)
                     .monospacedDigit()
                     .minimumScaleFactor(0.5)
@@ -67,7 +67,7 @@ private extension BudgetLockWidgetView {
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
 
-                    Text(shortAmount(mainAmount(of: summary)))
+                    Text(Yen.shortText(mainAmount(of: summary)))
                         .displayFont(.callout, weight: .bold)
                         .monospacedDigit()
                         .lineLimit(1)
@@ -123,8 +123,6 @@ private extension BudgetLockWidgetView {
 }
 
 private extension BudgetLockWidgetView {
-    nonisolated static let locale = Locale(identifier: "ja_JP")
-
     func headline(of summary: BudgetWidgetSummary) -> String {
         summary.usage?.remainingTitle ?? "今月の支出"
     }
@@ -151,20 +149,5 @@ private extension BudgetLockWidgetView {
 
     func detail(of summary: BudgetWidgetSummary) -> String {
         "今日の支出 \(Yen.text(summary.todayExpense))"
-    }
-
-    func shortAmount(_ amount: Int) -> String {
-        guard amount >= 10000 else {
-            return amount.formatted(.number.locale(Self.locale))
-        }
-
-        let man = Double(amount) / 10000
-
-        let format = FloatingPointFormatStyle<Double>.number
-            .precision(.fractionLength(0...1))
-            .rounded(rule: .down)
-            .locale(Self.locale)
-
-        return "\(man.formatted(format))万"
     }
 }
