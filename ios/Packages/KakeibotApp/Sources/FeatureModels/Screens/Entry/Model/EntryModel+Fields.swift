@@ -2,18 +2,6 @@ import Core
 import Observation
 
 public extension EntryModel {
-    struct Payment: Equatable {
-        public internal(set) var toWalletId: Wallet.ID?
-        public internal(set) var billMonth: YearMonth?
-
-        public private(set) var date: LocalDate
-        public private(set) var walletId: Wallet.ID?
-
-        init(date: LocalDate) {
-            self.date = date
-        }
-    }
-
     struct CategoryChoice: Equatable {
         public internal(set) var tagId: EntryTag.ID?
 
@@ -93,28 +81,6 @@ extension EntryModel.CategoryChoice {
             tag.categoryId == id
                 && (tag.archivedAt == nil || tag.id == tagId)
         }
-    }
-}
-
-extension EntryModel.Payment {
-    mutating func setDate(_ date: LocalDate) {
-        guard date != self.date else {
-            return
-        }
-
-        self.date = date
-        billMonth = nil
-    }
-
-    mutating func setWallet(_ id: Wallet.ID?) -> Bool {
-        guard id != walletId else {
-            return false
-        }
-
-        walletId = id
-        billMonth = nil
-
-        return true
     }
 }
 

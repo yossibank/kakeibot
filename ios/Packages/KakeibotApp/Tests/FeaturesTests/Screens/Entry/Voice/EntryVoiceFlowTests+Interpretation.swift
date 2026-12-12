@@ -33,7 +33,7 @@ extension EntryVoiceFlowTests {
         let source = FakeVoiceSource()
         let flow = EntryVoiceFlow(dependencies: .fake(source))
         let category = try #require(model.output.categories.first)
-        let wallet = try #require(model.output.wallets.first)
+        let wallet = try #require(model.output.payment.wallets.first)
 
         await flow.start(for: model, today: setup.date) {}
 

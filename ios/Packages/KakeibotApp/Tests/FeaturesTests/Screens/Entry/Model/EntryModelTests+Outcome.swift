@@ -227,7 +227,7 @@ extension EntryModelTests {
         let model = try await Self.newModel()
         model.select(.transfer)
         let source = model.state.payment.walletId
-        let wallet = try #require(model.output.wallets.last { $0.id != source })
+        let wallet = try #require(model.output.payment.wallets.last { $0.id != source })
 
         model.choose(wallet.id, as: .destination)
 

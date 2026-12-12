@@ -81,7 +81,7 @@ timeline
 | 候補 | 分け方 | 状態 |
 | --- | --- | :---: |
 | 入力シート（`EntryModel`） | 品目とレシートを、子のモデル（`EntryItemListModel`）にする | ✅ 完了 |
-| 入力シート（`EntryModel`） | 口座と引き落とし・振替・声を、子のモデルにする | ⬜ 未着手 |
+| 入力シート（`EntryModel`） | 口座・日付・残高・振替の履歴を、子のモデル（`EntryPaymentModel`）にする | ✅ 完了 |
 | 振り返り（`ReviewModel`） | 締めのレポート（一手・理由・総評）を、子のモデル（`ReviewReportModel`）にする | ✅ 完了 |
 
 ## 📱 画面

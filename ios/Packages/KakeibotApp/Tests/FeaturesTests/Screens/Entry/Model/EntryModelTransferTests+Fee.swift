@@ -56,7 +56,7 @@ extension EntryModelTransferTests {
 
         await model.load()
 
-        #expect(model.output.feeChoices == [165, 110, 220, 330])
+        #expect(model.output.payment.feeChoices == [165, 110, 220, 330])
     }
 
     @Test
@@ -111,7 +111,7 @@ extension EntryModelTransferTests {
         )
 
         await model.load()
-        let after = model.output.wallet(setup.bank).flatMap { model.output.afterLine(
+        let after = model.output.payment.wallet(setup.bank).flatMap { model.output.afterLine(
             of: $0,
             isSource: true
         ) }

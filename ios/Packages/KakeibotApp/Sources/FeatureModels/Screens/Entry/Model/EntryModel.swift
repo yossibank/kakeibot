@@ -19,13 +19,14 @@ public final class EntryModel: ScreenPerforming {
         type: Entry.Kind = .expense,
         template: EntryTemplate? = nil
     ) {
+        let input = Input(today: parts.clock.today, editingId: id, startingTemplate: template)
+
         let state = State(
             type: type,
             date: date,
+            input: input,
             parts: parts
         )
-
-        let input = Input(today: parts.clock.today, editingId: id, startingTemplate: template)
 
         self.state = state
         self.input = input
@@ -165,11 +166,11 @@ public extension EntryModel {
     }
 
     func setDate(_ date: LocalDate) {
-        state.payment.setDate(date)
+        state.submodels.payment.setDate(date)
     }
 
     func setDestination(_ id: Wallet.ID?) {
-        state.payment.toWalletId = id
+        state.submodels.payment.setDestination(id)
     }
 
     func setCategory(_ id: EntryCategory.ID?) {
@@ -209,7 +210,7 @@ extension EntryModel {
         state.fields.memo = ""
         state.submodels.items.clear()
         state.category.tagId = nil
-        state.payment.billMonth = nil
+        state.submodels.payment.setBillMonth(nil)
         state.fields.filled = EntryModel.Filled()
     }
 }
@@ -244,7 +245,7 @@ private extension EntryModel {
         setDestination(entry.toWalletId)
         state.fields.memo = entry.memo ?? ""
         state.fields.filled.templateId = entry.templateId
-        state.payment.billMonth = entry.billMonth
+        state.submodels.payment.setBillMonth(entry.billMonth)
         state.keypad.setFee(input.originalFee?.amount ?? 0)
         try await state.submodels.items.load(entry)
     }

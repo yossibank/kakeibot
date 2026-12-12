@@ -6,7 +6,7 @@ public extension EntryModel {
     static let recentEntryLimit = 3
 
     func applyRecent(_ entry: Entry) {
-        if output.wallet(entry.walletId) != nil {
+        if output.payment.wallet(entry.walletId) != nil {
             setWallet(entry.walletId)
         }
 

@@ -5,10 +5,10 @@ import SwiftUI
 
 struct EntryRouteRow: View {
     let model: EntryModel
-    let onUse: (EntryModel.TransferRoute) -> Void
+    let onUse: (EntryPaymentModel.TransferRoute) -> Void
 
     var body: some View {
-        let routes = model.output.frequentRoutes
+        let routes = model.output.payment.frequentRoutes
 
         ScrollView(.horizontal) {
             HStack(spacing: Spacing.s) {
@@ -25,11 +25,11 @@ struct EntryRouteRow: View {
 }
 
 private extension EntryRouteRow {
-    func button(_ route: EntryModel.TransferRoute) -> some View {
+    func button(_ route: EntryPaymentModel.TransferRoute) -> some View {
         let isApplied = model.state.payment.walletId == route.walletId && model.state.payment
             .toWalletId == route.toWalletId
-        let source = model.output.wallet(route.walletId)?.name ?? ""
-        let destination = model.output.wallet(route.toWalletId)?.name ?? ""
+        let source = model.output.payment.wallet(route.walletId)?.name ?? ""
+        let destination = model.output.payment.wallet(route.toWalletId)?.name ?? ""
 
         return ChipButton(isSelected: isApplied) {
             onUse(route)

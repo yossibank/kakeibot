@@ -50,15 +50,15 @@ public extension EntryModel {
         state.fields.filled.templateId = nil
         updateToday()
         setDate(input.today)
-        state.payment.billMonth = nil
+        state.submodels.payment.setBillMonth(nil)
         state.submodels.items.clear()
         state.keypad.target = .amount
 
-        if !output.wallets.contains(where: { $0.id == state.payment.walletId }) {
-            setWallet(output.wallets.first?.id)
+        if !output.payment.wallets.contains(where: { $0.id == state.payment.walletId }) {
+            setWallet(output.payment.wallets.first?.id)
         }
 
-        if !output.wallets.contains(where: { $0.id == state.payment.toWalletId }) {
+        if !output.payment.wallets.contains(where: { $0.id == state.payment.toWalletId }) {
             setDestination(nil)
         }
 

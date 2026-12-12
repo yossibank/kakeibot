@@ -145,7 +145,7 @@ private extension EntrySheet {
         VStack(spacing: Spacing.m) {
             if deck == .fee {
                 FeeChoiceRow(
-                    choices: model.output.feeChoices,
+                    choices: model.output.payment.feeChoices,
                     selection: model.output.fee
                 ) { amount in
                     model.setFee(amount)

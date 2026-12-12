@@ -33,7 +33,7 @@ extension EntryVoiceFlow {
         let question = EntryVoiceQuestion(
             text: text,
             categories: model.output.categories.map(\.name),
-            wallets: model.output.wallets.map(\.name),
+            wallets: model.output.payment.wallets.map(\.name),
             examples: model.output.voiceExamples(for: text)
         )
 

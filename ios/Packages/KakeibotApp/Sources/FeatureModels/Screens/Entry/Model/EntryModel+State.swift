@@ -48,6 +48,7 @@ public extension EntryModel {
     @MainActor
     struct Submodels {
         public let items: EntryItemListModel
+        public let payment: EntryPaymentModel
     }
 
     @MainActor
@@ -62,23 +63,27 @@ public extension EntryModel {
 
         public internal(set) var outcome = ScreenOutcome<Outcome>()
         public internal(set) var closing = Closing()
-        public internal(set) var payment: Payment
         public internal(set) var category = CategoryChoice()
         public internal(set) var keypad = Keypad()
 
         init(
             type: Entry.Kind,
             date: LocalDate,
+            input: EntryModel.Input,
             parts: ScreenParts
         ) {
             let notices = Notices(wait: parts.wait)
             let items = EntryItemListModel(parts: parts, error: notices.error)
 
             self.notices = notices
-            self.submodels = Submodels(items: items)
+
+            self.submodels = Submodels(
+                items: items,
+                payment: EntryPaymentModel(input: input, date: date)
+            )
+
             self.fields = Fields(type: type)
             self.presented = Presented(screen: Screen(deck: EntryModel.Deck.start(for: type)))
-            self.payment = Payment(date: date)
         }
     }
 
@@ -150,6 +155,10 @@ public extension EntryModel.Deck {
 public extension EntryModel.State {
     var receipt: EntryItemListModel.Receipt {
         submodels.items.state.receipt
+    }
+
+    var payment: EntryPaymentModel.Payment {
+        submodels.payment.state.payment
     }
 
     var sheet: EntryModel.Sheet? {

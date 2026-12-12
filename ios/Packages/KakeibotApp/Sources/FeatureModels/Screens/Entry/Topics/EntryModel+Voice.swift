@@ -70,7 +70,7 @@ public extension EntryModel {
         state.category.tagId = undo.tagId
         state.keypad.calculator = undo.calculator
         setDate(undo.date)
-        state.payment.billMonth = undo.billMonth
+        state.submodels.payment.setBillMonth(undo.billMonth)
         state.fields.memo = undo.memo
         state.fields.filled.voice = nil
     }
@@ -107,7 +107,7 @@ public extension EntryModel.Output {
         var names: [String] = categories.map(\.name)
 
         names += tags
-        names += wallets.map(\.name)
+        names += payment.wallets.map(\.name)
         names += input.allTemplates.map(\.name)
         names += memos
 
@@ -140,7 +140,7 @@ public extension EntryModel.Output {
                 seen.insert(memo).inserted,
                 let categoryId = entry.categoryId,
                 let category = input.history?.categories[categoryId],
-                let wallet = wallets.first(where: { $0.id == entry.walletId })
+                let wallet = payment.wallets.first(where: { $0.id == entry.walletId })
             else {
                 continue
             }
@@ -160,7 +160,7 @@ public extension EntryModel.Output {
             text: text,
             today: today,
             categories: categories,
-            wallets: wallets,
+            wallets: payment.wallets,
             choice: choice
         )
     }

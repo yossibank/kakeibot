@@ -92,8 +92,8 @@ extension EntrySlip {
 
     var routeValue: String {
         guard
-            let source = model.output.wallet(model.state.payment.walletId)?.name,
-            let destination = model.output.wallet(model.state.payment.toWalletId)?.name
+            let source = model.output.payment.wallet(model.state.payment.walletId)?.name,
+            let destination = model.output.payment.wallet(model.state.payment.toWalletId)?.name
         else {
             return "口座を選ぶ"
         }

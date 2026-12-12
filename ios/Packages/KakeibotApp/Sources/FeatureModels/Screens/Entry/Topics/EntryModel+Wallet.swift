@@ -3,11 +3,6 @@ import Foundation
 import Store
 
 public extension EntryModel {
-    struct WalletSection {
-        public let kind: Wallet.Kind
-        public let wallets: [Wallet]
-    }
-
     enum WalletRole: Hashable, Sendable {
         case source
         case destination
@@ -70,7 +65,7 @@ public extension EntryModel {
             input.options = try await dependencies.database.entryOptions()
             input.history = try await dependencies.database.entryList()
 
-            let wallets = output.wallets
+            let wallets = output.payment.wallets
             let toWalletId = state.payment.toWalletId
 
             if !wallets.contains(where: { $0.id == state.payment.walletId }) {
@@ -78,7 +73,7 @@ public extension EntryModel {
             }
 
             if state.fields.type == .transfer {
-                if !output.wallets.contains(where: { $0.id == state.payment.toWalletId }) {
+                if !output.payment.wallets.contains(where: { $0.id == state.payment.toWalletId }) {
                     setDestination(nil)
                 }
 
@@ -129,7 +124,7 @@ public extension EntryModel {
         let allCategories = output.allCategories
         let allTags = output.allTags
 
-        guard state.payment.setWallet(id),
+        guard state.submodels.payment.setWallet(id),
               let categoryId = state.category.id,
               let current = allCategories.first(where: { $0.id == categoryId }),
               !categories.contains(where: { $0.id == categoryId })
@@ -146,33 +141,12 @@ public extension EntryModel {
 }
 
 public extension EntryModel.Output {
-    var wallets: [Wallet] {
-        let wallets = input.options?.wallets ?? []
-
-        guard isEditing else {
-            return wallets
-        }
-
-        let kept = [state.payment.walletId, state.payment.toWalletId]
-            .compactMap(\.self)
-            .filter { id in !wallets.contains { $0.id == id } }
-            .compactMap { input.history?.wallets[$0] }
-
-        return (wallets + kept).sorted { $0.sortOrder < $1.sortOrder }
-    }
-
-    var walletSections: [EntryModel.WalletSection] {
-        Wallet.Kind.allCases.compactMap { kind in
-            let wallets = wallets.filter { $0.kind == kind }
-
-            return wallets.isEmpty
-                ? nil
-                : EntryModel.WalletSection(kind: kind, wallets: wallets)
-        }
+    var payment: EntryPaymentModel.Output {
+        state.submodels.payment.output
     }
 
     var walletName: String {
-        wallet(state.payment.walletId)?.name ?? walletTitle
+        payment.wallet(state.payment.walletId)?.name ?? walletTitle
     }
 
     var walletTitle: String {
@@ -182,23 +156,12 @@ public extension EntryModel.Output {
     var isUsualWallet: Bool {
         state.fields.type == .transfer || state.payment.walletId == usualWalletId
     }
-
-    func icon(for wallet: Wallet) -> Icon? {
-        input.options?.icons[wallet.iconId]
-    }
-
-    func isShared(_ wallet: Wallet) -> Bool {
-        input.options?.sharedWalletIds.contains(wallet.id) ?? false
-    }
-
-    func wallet(_ id: Wallet.ID?) -> Wallet? {
-        wallets.first { $0.id == id }
-    }
 }
 
 extension EntryModel.Output {
     var usualWalletId: Wallet.ID? {
         let recent = recentWalletIds[state.fields.type]
+        let wallets = payment.wallets
         return wallets.contains { $0.id == recent } ? recent : wallets.first?.id
     }
 
@@ -239,11 +202,5 @@ private extension EntryModel.Output {
 extension EntryModel.BillChoice: Identifiable {
     public var id: LocalDate {
         date
-    }
-}
-
-extension EntryModel.WalletSection: Identifiable {
-    public var id: Wallet.Kind {
-        kind
     }
 }

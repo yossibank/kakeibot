@@ -111,7 +111,7 @@ private extension EntryWalletPanel {
             }
         } label: {
             HStack(spacing: Spacing.s) {
-                IconImage(model.output.icon(for: wallet), size: 16)
+                IconImage(model.output.payment.icon(for: wallet), size: 16)
                     .foregroundStyle(isSelected ? Palette.accent : Palette.subtext)
 
                 tileText(wallet, isSelected: isSelected)
@@ -150,12 +150,12 @@ private extension EntryWalletPanel {
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
 
-                if model.output.isShared(wallet) {
+                if model.output.payment.isShared(wallet) {
                     SharedMark()
                 }
             }
 
-            if let balance = model.output.balanceText(of: wallet) {
+            if let balance = model.output.payment.balanceText(of: wallet) {
                 Text(balance)
                     .textFont(.caption2)
                     .monospacedDigit()
@@ -176,7 +176,7 @@ private extension EntryWalletPanel {
     ]
 
     var wallets: [Wallet] {
-        model.output.walletSections.flatMap(\.wallets)
+        model.output.payment.walletSections.flatMap(\.wallets)
     }
 
     var showsBills: Bool {
