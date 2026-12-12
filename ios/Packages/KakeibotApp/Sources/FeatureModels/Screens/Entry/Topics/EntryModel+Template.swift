@@ -10,10 +10,12 @@ public extension EntryModel {
         setWallet(template.walletId)
         state.fields.filled.templateId = template.id
 
-        state.payment.billMonth = output.billRecurring?.billMonth(
+        let billMonth = output.billRecurring?.billMonth(
             for: state.payment.date,
             shift: template.billShift
         )
+
+        state.submodels.payment.setBillMonth(billMonth)
 
         if let memo = Self.filledMemo(of: template) {
             state.fields.memo = memo

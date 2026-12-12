@@ -563,7 +563,7 @@ private extension SnapshotTests {
         try Self.write(listening, title: "記録の入力 › 声を聞いている紙のカード", to: "voice-slip-listening.png")
 
         let appliedModel = try await Self.model(.expense, digits: [])
-        let wallet = try #require(appliedModel.output.wallets.last)
+        let wallet = try #require(appliedModel.output.payment.wallets.last)
 
         appliedModel.apply(VoiceReading(
             amount: 980,

@@ -119,10 +119,10 @@ extension WalletEditModelTests {
         editor.setKind(.card)
         let saved = try #require(await editor.save())
         await entry.reloadWallets()
-        let wallet = try #require(entry.output.wallet(saved.id))
+        let wallet = try #require(entry.output.payment.wallet(saved.id))
 
         #expect(wallet.name == "楽天カード")
-        #expect(entry.output.balance(of: wallet) == 0)
+        #expect(entry.output.payment.balance(of: wallet) == 0)
     }
 
     @Test

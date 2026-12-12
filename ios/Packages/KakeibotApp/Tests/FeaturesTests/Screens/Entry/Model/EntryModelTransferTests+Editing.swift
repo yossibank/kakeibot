@@ -35,8 +35,8 @@ extension EntryModelTransferTests {
 
         #expect(model.state.payment.walletId == setup.cash)
         #expect(model.state.payment.billMonth == entry.billMonth)
-        #expect(model.output.wallet(setup.cash) != nil)
-        #expect(model.output.wallet(setup.bank) != nil)
+        #expect(model.output.payment.wallet(setup.cash) != nil)
+        #expect(model.output.payment.wallet(setup.bank) != nil)
     }
 
     @Test
@@ -56,7 +56,7 @@ extension EntryModelTransferTests {
 
         #expect(model.state.payment.walletId == setup.cash)
         #expect(model.state.payment.toWalletId == setup.bank)
-        #expect(model.output.wallet(setup.bank) != nil)
+        #expect(model.output.payment.wallet(setup.bank) != nil)
     }
 
     @Test
@@ -257,6 +257,6 @@ extension EntryModelTransferTests {
 
         await model.load()
 
-        #expect(model.output.recentTransfers.map(\.amount) == [3000])
+        #expect(model.output.payment.recentTransfers.map(\.amount) == [3000])
     }
 }

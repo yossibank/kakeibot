@@ -15,8 +15,8 @@ extension EntrySlip {
 
     @ViewBuilder
     var walletMark: some View {
-        if let wallet = model.output.wallet(model.state.payment.walletId) {
-            iconMark(model.output.icon(for: wallet))
+        if let wallet = model.output.payment.wallet(model.state.payment.walletId) {
+            iconMark(model.output.payment.icon(for: wallet))
         } else {
             symbolMark("creditcard")
         }

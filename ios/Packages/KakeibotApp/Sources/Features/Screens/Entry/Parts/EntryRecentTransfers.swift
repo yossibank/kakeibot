@@ -13,7 +13,7 @@ struct EntryRecentTransfers: View {
             EntryRecentLine {
                 ForEach(transfers) { transfer in
                     EntryRecentCard(
-                        title: model.output.wallet(transfer.walletId)?.name ?? "",
+                        title: model.output.payment.wallet(transfer.walletId)?.name ?? "",
                         amount: transfer.amount,
                         detail: destination(transfer),
                         isPinned: false,
@@ -32,11 +32,11 @@ struct EntryRecentTransfers: View {
 
 private extension EntryRecentTransfers {
     func destination(_ transfer: Entry) -> String {
-        let name = model.output.wallet(transfer.toWalletId)?.name ?? ""
+        let name = model.output.payment.wallet(transfer.toWalletId)?.name ?? ""
         return "→ \(name)"
     }
 
     func sourceIcon(_ transfer: Entry) -> Icon? {
-        model.output.wallet(transfer.walletId).flatMap(model.output.icon(for:))
+        model.output.payment.wallet(transfer.walletId).flatMap(model.output.payment.icon(for:))
     }
 }

@@ -22,7 +22,7 @@ extension EntrySheet {
                 }
             }
 
-            if model.output.recentTransfers.isEmpty {
+            if model.output.payment.recentTransfers.isEmpty {
                 Text("チャージ・カードの支払い・口座のあいだの移動")
                     .textFont(.caption2)
                     .foregroundStyle(Palette.subtext)

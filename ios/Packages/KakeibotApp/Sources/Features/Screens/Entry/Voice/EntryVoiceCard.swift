@@ -122,7 +122,7 @@ private extension EntryVoiceCard {
                 systemImage: "creditcard",
                 label: "口座",
                 value: reading?.walletId.flatMap { id in
-                    model.output.wallets.first { $0.id == id }?.name
+                    model.output.payment.wallets.first { $0.id == id }?.name
                 }
             )
 

@@ -127,7 +127,7 @@ private extension EntryTransferPanel {
     }
 
     func cardIcon(_ wallet: Wallet?) -> some View {
-        let icon = wallet.flatMap { model.output.icon(for: $0) }
+        let icon = wallet.flatMap { model.output.payment.icon(for: $0) }
         let iconShape = RoundedRectangle(cornerRadius: corner.radius(Radius.m))
         let tint = icon.flatMap { Color(hex: $0.color) } ?? Palette.accent
 
@@ -164,14 +164,14 @@ private extension EntryTransferPanel {
     ) -> some View {
         let isOver = role == .source && model.output.isOverSourceBalance
         let balanceColor = isOver ? Palette.negative : Palette.subtext
-        let current = wallet.flatMap(model.output.currentLine)
+        let current = wallet.flatMap(model.output.payment.currentLine)
 
         let after = wallet.flatMap { wallet in
             model.output.afterLine(of: wallet, isSource: role == .source)
         }
 
         let idleAfter = wallet.flatMap { wallet in
-            model.output.idleAfterLine(of: wallet, isSource: role == .source)
+            model.output.payment.idleAfterLine(of: wallet, isSource: role == .source)
         }
 
         return Grid(
@@ -221,7 +221,7 @@ private extension EntryTransferPanel {
         }
     }
 
-    func balanceLine(_ line: EntryModel.BalanceLine) -> some View {
+    func balanceLine(_ line: EntryPaymentModel.BalanceLine) -> some View {
         GridRow {
             Text(line.title)
 
@@ -238,7 +238,7 @@ private extension EntryTransferPanel {
 
     func roleWallet(_ role: EntryWalletPanel.Role) -> Wallet? {
         let id = role == .source ? model.state.payment.walletId : model.state.payment.toWalletId
-        return model.output.wallet(id)
+        return model.output.payment.wallet(id)
     }
 
     func title(_ role: EntryWalletPanel.Role) -> String {

@@ -112,8 +112,8 @@ struct EntryModelTransferTests {
 
         await model.load()
         model.press(.digit(5))
-        let bank = try #require(model.output.wallet(setup.bank))
-        let balance = model.output.balance(of: bank)
+        let bank = try #require(model.output.payment.wallet(setup.bank))
+        let balance = model.output.payment.balance(of: bank)
         model.setDestination(nil)
 
         #expect(balance == 5000)
@@ -206,7 +206,7 @@ struct EntryModelTransferTests {
         model.press(.digit(3))
         model.press(.doubleZero)
         model.press(.doubleZero)
-        let current = model.output.currentLine(of: loan)
+        let current = model.output.payment.currentLine(of: loan)
         let partial = model.output.afterLine(of: loan, isSource: false)
         model.payOffLoan()
 
@@ -249,8 +249,8 @@ struct EntryModelTransferTests {
         )
 
         await model.load()
-        let amounts = model.output.recentTransfers.map(\.amount)
-        let oldest = try #require(model.output.recentTransfers.last)
+        let amounts = model.output.payment.recentTransfers.map(\.amount)
+        let oldest = try #require(model.output.payment.recentTransfers.last)
         model.applyTransfer(oldest)
 
         #expect(amounts == [1000, 5000, 3000])
@@ -272,7 +272,7 @@ struct EntryModelTransferTests {
         )
 
         await model.load()
-        let routes = model.output.frequentRoutes
+        let routes = model.output.payment.frequentRoutes
         let last = try #require(routes.last)
         model.applyRoute(last)
 

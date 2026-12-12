@@ -135,7 +135,7 @@ extension ScreenFlowTests {
         #expect(tabs.records.output.incomeTotal == 5000)
         #expect(tabs.home.output.monthIncome == 5000)
         #expect(tabs.review.output.total(of: .income) == 5000)
-        #expect(draft.output.wallets.map(\.id) == [setup.cash])
+        #expect(draft.output.payment.wallets.map(\.id) == [setup.cash])
         #expect(draft.state.payment.walletId == setup.cash)
 
         await settings.flow.setHidden(false).value
@@ -146,7 +146,7 @@ extension ScreenFlowTests {
 
         #expect(isShown)
         #expect(tabs.assets.output.total == 5000)
-        #expect(draft.output.wallets.map(\.id) == [setup.cash, setup.bank])
+        #expect(draft.output.payment.wallets.map(\.id) == [setup.cash, setup.bank])
     }
 
     @Test

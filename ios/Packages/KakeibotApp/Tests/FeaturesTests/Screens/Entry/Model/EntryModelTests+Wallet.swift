@@ -62,7 +62,7 @@ extension EntryModelTests {
 
         await model.load()
 
-        #expect(model.output.balance(of: cash) == 1000)
+        #expect(model.output.payment.balance(of: cash) == 1000)
     }
 
     @Test

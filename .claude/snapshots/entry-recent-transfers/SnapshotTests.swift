@@ -14,7 +14,7 @@ struct SnapshotTests {
     @Test
     func render() async throws {
         let model = try await Self.model()
-        let transfers = model.output.recentTransfers
+        let transfers = model.output.payment.recentTransfers
 
         for (suffix, label, preset) in [
             ("light", "ライト", ThemePreset.white),

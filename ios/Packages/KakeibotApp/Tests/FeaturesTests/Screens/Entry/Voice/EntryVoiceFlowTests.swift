@@ -12,7 +12,7 @@ struct EntryVoiceFlowTests {
     func appliesSpokenFieldsAndUndoesThem() async throws {
         let setup = try await EntryModelTests.Setup()
         let model = try await loadedModel(setup)
-        let wallet = try #require(model.output.wallets.last)
+        let wallet = try #require(model.output.payment.wallets.last)
         let source = FakeVoiceSource()
         let flow = EntryVoiceFlow(dependencies: .fake(source))
         var applied = 0

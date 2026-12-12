@@ -163,7 +163,7 @@ struct EntryModelTests {
     func groupsWalletsByKind() async throws {
         let model = try await Self.newModel()
 
-        let sections = model.output.walletSections
+        let sections = model.output.payment.walletSections
 
         #expect(sections.map(\.kind) == [.cash, .bank])
         #expect(sections.map { $0.wallets.map(\.name) } == [["財布"], ["銀行"]])

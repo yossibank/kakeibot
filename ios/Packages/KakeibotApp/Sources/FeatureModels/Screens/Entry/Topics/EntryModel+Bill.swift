@@ -13,7 +13,8 @@ public extension EntryModel {
 public extension EntryModel {
     func selectBill(_ date: LocalDate) {
         let isUsual = date == output.billChoices.first?.date
-        state.payment.billMonth = isUsual ? nil : output.billRecurring?.occurrenceMonth(of: date)
+        let billMonth = isUsual ? nil : output.billRecurring?.occurrenceMonth(of: date)
+        state.submodels.payment.setBillMonth(billMonth)
     }
 }
 

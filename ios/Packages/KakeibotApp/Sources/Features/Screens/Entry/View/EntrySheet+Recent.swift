@@ -7,7 +7,7 @@ extension EntrySheet {
     @ViewBuilder
     var recentRow: some View {
         if model.state.fields.type == .transfer {
-            let transfers = model.output.recentTransfers
+            let transfers = model.output.payment.recentTransfers
 
             if !transfers.isEmpty {
                 EntryRecentTransfers(model: model, transfers: transfers) { transfer in
@@ -78,7 +78,7 @@ private extension EntrySheet {
         category: String?,
         walletId: Wallet.ID?
     ) -> String {
-        let wallet = model.output.wallet(walletId)?.name
+        let wallet = model.output.payment.wallet(walletId)?.name
 
         return [category, wallet]
             .compactMap(\.self)
