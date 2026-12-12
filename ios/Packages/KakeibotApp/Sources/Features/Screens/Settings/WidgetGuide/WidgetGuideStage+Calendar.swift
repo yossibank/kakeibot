@@ -24,18 +24,12 @@ extension WidgetGuideStage {
             calendarGrid(showsAmount: false)
                 .frame(maxWidth: .infinity)
 
-            VStack(alignment: .leading, spacing: 0) {
-                calendarTotal("今日の支出", amount: FeatureArtSample.todayExpense, size: .title2)
-
-                Spacer(minLength: 0)
-
-                calendarTotal("11月の支出", amount: FeatureArtSample.monthExpense, size: .callout)
-
-                Spacer(minLength: 0)
-
-                calendarTotal("今月あといくら", amount: FeatureArtSample.remaining, size: .callout)
-            }
-            .frame(width: 112, alignment: .leading)
+            AmountColumn([
+                .init("今日の支出", amount: Yen.text(FeatureArtSample.todayExpense)),
+                .init("11月の支出", amount: Yen.text(FeatureArtSample.monthExpense)),
+                .init("今月あといくら", amount: Yen.text(FeatureArtSample.remaining))
+            ])
+            .frame(width: 112)
         }
         .padding(Spacing.l)
         .frame(height: Self.widgetHeight)
@@ -77,26 +71,6 @@ private extension WidgetGuideStage {
         }
     }
 
-    func calendarTotal(
-        _ title: String,
-        amount: Int,
-        size: FontSize
-    ) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(title)
-                .textFont(.caption2)
-                .foregroundStyle(Palette.subtext)
-
-            AmountText(
-                amount,
-                font: .size(size, weight: .semibold),
-                color: Palette.accentStrong
-            )
-        }
-        .lineLimit(1)
-        .minimumScaleFactor(0.5)
-    }
-
     func calendarGrid(showsAmount: Bool) -> some View {
         VStack(spacing: Spacing.xxs) {
             HStack(spacing: Spacing.xxs) {
@@ -125,39 +99,18 @@ private extension WidgetGuideStage {
         _ day: Int,
         showsAmount: Bool
     ) -> some View {
-        let date = Self.calendarMonth.flatMap { LocalDate(yearMonth: $0, day: day) }
         let today = Self.dayExpenses.count
-        let expense = day <= today ? Self.dayExpenses[day - 1] : 0
-        let heat = DayHeat.ratio(of: expense, peak: Self.dayExpenses.max() ?? 0)
-        let radius = corner.radius(showsAmount ? Radius.s : Radius.xs)
-        let shape = RoundedRectangle(cornerRadius: radius)
 
-        if let date {
-            VStack(spacing: 0) {
-                Text(String(day))
-                    .displayFont(showsAmount ? .footnote : .caption2)
-                    .foregroundStyle(date.tint ?? Palette.text)
-
-                if showsAmount, expense > 0 {
-                    AmountText(
-                        expense,
-                        type: .expense,
-                        font: .size(.caption2),
-                        isCompact: true
-                    )
-                }
-            }
-            .lineLimit(1)
-            .minimumScaleFactor(0.5)
-            .opacity(day > today ? 0.45 : 1)
-            .padding(.horizontal, 1)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(DayHeat.color(heat), in: shape)
-            .overlay {
-                if day == today {
-                    shape.strokeBorder(Palette.accent, lineWidth: 1)
-                }
-            }
+        if
+            let date = Self.calendarMonth.flatMap({ LocalDate(yearMonth: $0, day: day) }),
+            let todayDate = Self.calendarMonth.flatMap({ LocalDate(yearMonth: $0, day: today) }) {
+            HeatDayTile(
+                date,
+                today: todayDate,
+                expense: day <= today ? Self.dayExpenses[day - 1] : 0,
+                peak: Self.dayExpenses.max() ?? 0,
+                showsAmount: showsAmount
+            )
         } else {
             Color.clear
         }

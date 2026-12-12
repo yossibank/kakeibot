@@ -30,4 +30,18 @@ struct YenTests {
     func shortensLargeAmounts(amount: Int, type: Entry.Kind, expected: String) {
         #expect(Yen.compactText(amount, type: type) == expected)
     }
+
+    @Test(arguments: [
+        (0, 1, "0"),
+        (9999, 1, "9,999"),
+        (10000, 1, "1万"),
+        (12999, 1, "1.2万"),
+        (999_999, 1, "99.9万"),
+        (1_234_567, 1, "123.4万"),
+        (1_234_567, 0, "123万"),
+        (-24800, 1, "-24,800")
+    ])
+    func shortensAmountsForNarrowPlaces(amount: Int, fraction: Int, expected: String) {
+        #expect(Yen.shortText(amount, fraction: fraction) == expected)
+    }
 }

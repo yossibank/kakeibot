@@ -96,57 +96,22 @@ private extension CalendarWidgetView {
     }
 
     func totals(_ summary: CalendarWidgetSummary) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            total("今日の支出", amount: summary.todayExpense, size: .title2)
+        let month = "\(summary.title)の支出"
 
-            Spacer(minLength: 0)
+        let spent: [AmountColumn.Item] = [
+            .init("今日の支出", amount: Yen.text(summary.todayExpense)),
+            .init(month, amount: Yen.text(summary.monthExpense))
+        ]
 
-            total("\(summary.title)の支出", amount: summary.monthExpense, size: .callout)
-
-            if let usage = summary.usage {
-                Spacer(minLength: 0)
-
-                VStack(alignment: .leading, spacing: 0) {
-                    caption(usage.remainingTitle)
-
-                    Text(usage.remainingAmountText)
-                        .displayFont(.callout, weight: .semibold)
-                        .monospacedDigit()
-                        .foregroundStyle(usage.amountTint)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.5)
-                        .privacySensitive()
-                }
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    func total(
-        _ title: String,
-        amount: Int,
-        size: FontSize
-    ) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            caption(title)
-
-            AmountText(
-                amount,
-                font: .size(size, weight: .semibold),
-                color: Palette.accentStrong
+        let left = summary.usage.map { usage in
+            AmountColumn.Item(
+                usage.remainingTitle,
+                amount: usage.remainingAmountText,
+                color: usage.amountTint
             )
-            .lineLimit(1)
-            .minimumScaleFactor(0.5)
-            .privacySensitive()
         }
-    }
 
-    func caption(_ text: String) -> some View {
-        Text(text)
-            .textFont(.caption2)
-            .foregroundStyle(Palette.subtext)
-            .lineLimit(1)
-            .minimumScaleFactor(0.5)
+        return AmountColumn(spent + [left].compactMap(\.self))
     }
 }
 
