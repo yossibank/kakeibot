@@ -20,19 +20,13 @@ public final class ThemeListModel {
         self.state = State(wait: parts.wait)
         self.input = input
         self.output = Output(input: input)
-
-        self.dependencies = Dependencies(
-            database: parts.database,
-            clock: parts.clock,
-            appIcon: appIcon
-        )
+        self.dependencies = Dependencies(database: parts.database, appIcon: appIcon)
     }
 }
 
 extension ThemeListModel {
     struct Dependencies {
         let database: AppDatabase
-        let clock: ScreenClock
         let appIcon: AppIconListModel
     }
 }
@@ -128,7 +122,7 @@ public extension ThemeListModel {
 
     func restore(_ deletion: Deletion) async {
         do {
-            try await dependencies.database.restore(deletion, at: dependencies.clock.now)
+            try await dependencies.database.restore(deletion)
         } catch {
             state.notices.error.show(Self.restoreFailedMessage, for: error)
         }

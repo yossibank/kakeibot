@@ -177,8 +177,6 @@
         "billMonth": "2026-11",
         "transferId": null,
         "taxIncluded": false,
-        "refundAmount": 300,
-        "refundDate": "2026-10-01",
         "createdAt": "2026-09-27T00:00:00Z",
         "updatedAt": "2026-09-27T00:00:00Z"
       },
@@ -198,8 +196,6 @@
         "billMonth": null,
         "transferId": null,
         "taxIncluded": false,
-        "refundAmount": 0,
-        "refundDate": null,
         "createdAt": "2026-09-25T01:00:00Z",
         "updatedAt": "2026-09-25T01:00:00Z"
       },
@@ -219,8 +215,6 @@
         "billMonth": null,
         "transferId": null,
         "taxIncluded": false,
-        "refundAmount": 0,
-        "refundDate": null,
         "createdAt": "2026-09-28T03:00:00Z",
         "updatedAt": "2026-09-28T03:00:00Z"
       },
@@ -240,8 +234,6 @@
         "billMonth": null,
         "transferId": null,
         "taxIncluded": false,
-        "refundAmount": 0,
-        "refundDate": null,
         "createdAt": "2026-10-01T10:00:00Z",
         "updatedAt": "2026-10-01T10:00:00Z"
       },
@@ -261,8 +253,6 @@
         "billMonth": null,
         "transferId": "50000000-0000-4000-8000-000000000003",
         "taxIncluded": false,
-        "refundAmount": 0,
-        "refundDate": null,
         "createdAt": "2026-09-28T03:00:00Z",
         "updatedAt": "2026-09-28T03:00:00Z"
       }

@@ -274,8 +274,7 @@ private extension EntrySheet {
     }
 
     var fitHeight: CGFloat {
-        let refundHeight = model.output.showsRefund ? EntrySlip.rowHeight : 0
-        return Self.fitBase + refundHeight + bottomGap - layout.bottomInset
+        Self.fitBase + bottomGap - layout.bottomInset
     }
 
     var opensKeypadOnSave: Bool {

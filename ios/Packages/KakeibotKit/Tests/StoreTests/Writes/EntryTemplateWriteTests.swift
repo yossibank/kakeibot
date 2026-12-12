@@ -119,7 +119,7 @@ struct EntryTemplateWriteTests {
         let entry = try await setup.database.saveEntry(draft, at: setup.now)
 
         let deletion = try await setup.database.deleteTemplate(template.id)
-        try await setup.database.restore(deletion, at: setup.now)
+        try await setup.database.restore(deletion)
         let templates = try await setup.database.templates()
         let restored = try await setup.database.entry(entry.id)
 

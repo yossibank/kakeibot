@@ -39,17 +39,17 @@ public extension ReviewSummary {
 
 extension ReviewSummary.Breakdown {
     init(_ entries: [Entry]) {
-        let total = entries.reduce(0) { $0 + $1.ownAmount }
+        let total = entries.reduce(0) { $0 + $1.amount }
 
         var byCategory: [EntryCategory.ID: Int] = [:]
         var byWallet: [Wallet.ID: Int] = [:]
 
         for entry in entries {
             if let categoryId = entry.categoryId {
-                byCategory[categoryId, default: 0] += entry.ownAmount
+                byCategory[categoryId, default: 0] += entry.amount
             }
 
-            byWallet[entry.walletId, default: 0] += entry.ownAmount
+            byWallet[entry.walletId, default: 0] += entry.amount
         }
 
         self.init(

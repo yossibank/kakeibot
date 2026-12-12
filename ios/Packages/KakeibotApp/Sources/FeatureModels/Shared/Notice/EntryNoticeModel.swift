@@ -41,7 +41,6 @@ public extension EntryNoticeModel {
                 try await dependencies.database.restoreEntries(
                     batch.previous,
                     items: items,
-                    refunds: batch.refunds,
                     at: dependencies.clock.now
                 )
 
@@ -82,19 +81,13 @@ public extension EntryNoticeModel {
     func deleteEntries(_ ids: [Entry.ID]) async {
         do {
             let items = try await dependencies.database.entryItems(of: ids)
-            let refunds = try await dependencies.database.refunds(of: ids)
 
             let previous = try await dependencies.database.deleteEntries(
                 ids,
                 at: dependencies.clock.now
             )
 
-            let batch = EntryBatch(
-                kind: .deleted,
-                previous: previous,
-                items: items,
-                refunds: refunds
-            )
+            let batch = EntryBatch(kind: .deleted, previous: previous, items: items)
 
             show(.batch(batch))
         } catch {
@@ -117,7 +110,6 @@ public extension EntryNoticeModel {
 
         do {
             let items = try await dependencies.database.entryItems(of: id)
-            let refunds = try await dependencies.database.refunds(of: [id])
 
             let deleted = try await dependencies.database.deleteEntry(
                 id,
@@ -137,8 +129,7 @@ public extension EntryNoticeModel {
                 entry: deleted.first { $0.id == id } ?? entry,
                 label: label,
                 fee: fee,
-                items: items,
-                refunds: refunds
+                items: items
             )
 
             show(change)
@@ -189,7 +180,6 @@ private extension EntryNoticeModel {
             try await dependencies.database.restoreEntry(
                 previous,
                 fee: previousFee,
-                refunds: change.refunds,
                 restoringNoSpend: change.clearedNoSpendDays,
                 at: dependencies.clock.now
             )
@@ -199,7 +189,6 @@ private extension EntryNoticeModel {
                 change.entry,
                 fee: change.fee,
                 items: change.items,
-                refunds: change.refunds,
                 at: dependencies.clock.now
             )
         }

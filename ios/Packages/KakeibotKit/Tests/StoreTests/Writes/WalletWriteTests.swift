@@ -127,7 +127,7 @@ struct WalletWriteTests {
         let deletion = try await setup.database.deleteWallet(card.id, at: setup.now)
         let list = try await setup.database.entryList()
         let recurrings = try await setup.database.recurrings()
-        try await setup.database.restore(deletion, at: setup.now)
+        try await setup.database.restore(deletion)
         let restored = try await setup.database.entryList()
         let restoredRecurrings = try await setup.database.recurrings()
 
@@ -146,7 +146,7 @@ struct WalletWriteTests {
 
         let deletion = try await setup.database.deleteWallet(wallet.id, at: setup.now)
         let deleted = try setup.database.snapshot().icons.map(\.id)
-        try await setup.database.restore(deletion, at: setup.now)
+        try await setup.database.restore(deletion)
         let restored = try setup.database.snapshot().icons.map(\.id)
 
         #expect(!deleted.contains(wallet.iconId))
@@ -168,7 +168,7 @@ struct WalletWriteTests {
 
         let merged = Deletion(merging: deletions)
 
-        try await setup.database.restore(merged, at: setup.now)
+        try await setup.database.restore(merged)
         let list = try await setup.database.entryList()
 
         #expect(list.wallets[first.id] == first)

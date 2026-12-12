@@ -49,7 +49,7 @@ public extension WalletEditModel {
 
     func restore(_ deletion: Deletion) async {
         do {
-            try await dependencies.database.restore(deletion, at: dependencies.clock.now)
+            try await dependencies.database.restore(deletion)
             await loadBalance()
         } catch {
             state.notices.error.show(Self.restoreFailedMessage, for: error)

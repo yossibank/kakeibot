@@ -82,7 +82,7 @@ struct EntryCategoryWriteTests {
 
         let deletion = try await setup.database.deleteCategory(food.id, at: setup.now)
         let categories = try await setup.expenseCategories()
-        try await setup.database.restore(deletion, at: setup.now)
+        try await setup.database.restore(deletion)
         let restored = try await setup.category(named: "食費")
 
         #expect(!categories.contains { $0.id == food.id })

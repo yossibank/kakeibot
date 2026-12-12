@@ -23,7 +23,6 @@ public extension AssetsModel {
         case adjustment(WalletRow)
         case outlook
         case entries(EntrySource)
-        case refund(EntryRowItem)
     }
 
     enum Opening: Equatable, Sendable {
@@ -128,7 +127,6 @@ public extension AssetsModel.Sheet {
         case outlook
         case moved(Recurring.ID)
         case unpaid
-        case refund(Entry.ID)
     }
 }
 
@@ -152,7 +150,6 @@ extension AssetsModel.Sheet: Identifiable {
         case .outlook: .outlook
         case let .entries(.moved(bill)): .moved(bill.id)
         case .entries(.unpaid): .unpaid
-        case let .refund(row): .refund(row.id)
         }
     }
 }

@@ -17,7 +17,7 @@ public extension EntryModel {
             state.presented.screen.wallets = EntryModel.WalletDeck()
         }
 
-        enter(next.keypadTarget)
+        enter(next == .fee ? .fee : .amount)
     }
 
     func place(_ deck: EntryModel.Deck) {

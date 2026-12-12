@@ -22,7 +22,7 @@ struct ExportV1CSVTests {
         let csv = String(decoding: data, as: UTF8.self)
         let lines = csv.components(separatedBy: "\r\n")
 
-        #expect(lines[1].hasSuffix(",\"本, \"\"上巻\"\"\",300"))
+        #expect(lines[1].hasSuffix(",\"本, \"\"上巻\"\"\""))
     }
 
     @Test(arguments: ["1行目\n2行目", "1行目\r2行目", "1行目\r\n2行目"])
@@ -36,7 +36,7 @@ struct ExportV1CSVTests {
         let data = tables.csv()
         let csv = String(decoding: data, as: UTF8.self)
 
-        #expect(csv.hasSuffix(",\"\(memo)\",300\r\n"))
+        #expect(csv.hasSuffix(",\"\(memo)\"\r\n"))
     }
 
     @Test
@@ -50,6 +50,6 @@ struct ExportV1CSVTests {
         let csv = String(decoding: data, as: UTF8.self)
         let lines = csv.components(separatedBy: "\r\n")
 
-        #expect(lines[1].hasSuffix(",'-1,300"))
+        #expect(lines[1].hasSuffix(",'-1"))
     }
 }

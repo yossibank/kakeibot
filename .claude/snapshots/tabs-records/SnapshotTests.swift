@@ -573,40 +573,7 @@ private extension SnapshotTests {
         try await database.saveEntries(drafts, at: now)
         try await database.setReward(rule.id, isAchieved: true, on: today, at: now)
 
-        try await insertRefunds(into: database, today: today, now: now)
-
         return database
-    }
-
-    static func insertRefunds(
-        into database: AppDatabase,
-        today: LocalDate,
-        now: Date
-    ) async throws {
-        let options = try await database.entryOptions()
-        let wallet = try #require(options.wallets.first)
-
-        for (memo, amount, refund, isReceived) in [
-            ("飲み会", 20000, 15000, false),
-            ("友だちの誕生日プレゼントをみんなの分まとめて", 9800, 7350, false),
-            ("映画のチケット", 4000, 2000, true)
-        ] {
-            let draft = EntryDraft(
-                type: .expense,
-                amount: amount,
-                date: today,
-                categoryId: options.expenseCategories.first?.id,
-                walletId: wallet.id,
-                memo: memo,
-                refundAmount: refund
-            )
-
-            let entry = try await database.saveEntry(draft, at: now)
-
-            if isReceived {
-                try await database.receiveRefund(of: entry.id, to: wallet.id, on: today, at: now)
-            }
-        }
     }
 
     static func deletionTitle(_ name: String) -> String {

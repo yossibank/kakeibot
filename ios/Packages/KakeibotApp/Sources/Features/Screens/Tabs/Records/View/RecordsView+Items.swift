@@ -19,7 +19,7 @@ extension RecordsView {
                             toggleItems(row.id)
                         },
                         items: row.items,
-                        amount: row.paidAmount
+                        amount: row.amount
                     )
                     .transition(.receiptEmerge)
                 }

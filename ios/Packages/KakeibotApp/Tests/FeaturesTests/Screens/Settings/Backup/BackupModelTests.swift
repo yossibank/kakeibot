@@ -36,7 +36,7 @@ struct BackupModelTests {
         let text = String(decoding: file.data, as: UTF8.self)
 
         #expect(file.name == "kakeibot-2026-10-03.csv")
-        #expect(text == "\u{FEFF}日付,種類,金額,カテゴリ,タグ,財布,振替先,メモ,戻る額\r\n")
+        #expect(text == "\u{FEFF}日付,種類,金額,カテゴリ,タグ,財布,振替先,メモ\r\n")
     }
 
     @Test

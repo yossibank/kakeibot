@@ -14,7 +14,6 @@ public struct EntryDraft: Draft, Hashable, Sendable {
     public var fee: Int
     public var items: [EntryItem.Draft]?
     public var taxIncluded: Bool
-    public var refundAmount: Int?
 
     public init(
         type: Entry.Kind,
@@ -29,8 +28,7 @@ public struct EntryDraft: Draft, Hashable, Sendable {
         billMonth: YearMonth? = nil,
         fee: Int = 0,
         items: [EntryItem.Draft]? = nil,
-        taxIncluded: Bool = false,
-        refundAmount: Int? = nil
+        taxIncluded: Bool = false
     ) {
         self.type = type
         self.amount = amount
@@ -45,7 +43,6 @@ public struct EntryDraft: Draft, Hashable, Sendable {
         self.fee = fee
         self.items = items
         self.taxIncluded = taxIncluded
-        self.refundAmount = refundAmount
     }
 
     public init(_ entry: Entry) {
@@ -60,8 +57,7 @@ public struct EntryDraft: Draft, Hashable, Sendable {
             toWalletId: entry.toWalletId,
             memo: entry.memo ?? "",
             billMonth: entry.billMonth,
-            taxIncluded: entry.taxIncluded,
-            refundAmount: entry.refundAmount
+            taxIncluded: entry.taxIncluded
         )
     }
 }
@@ -79,8 +75,6 @@ public extension EntryDraft {
         case itemsOnTransfer
         case itemNameEmpty
         case itemQuantityNotPositive
-        case refundOutOfRange
-        case refundOnNonExpense
     }
 }
 
@@ -93,7 +87,6 @@ public extension EntryDraft {
             : []
 
         return amountProblems + typeProblems + tagProblems + feeProblems + itemProblems
-            + refundProblems
     }
 
     func newEntry(at now: Date) throws -> Entry {
@@ -111,7 +104,6 @@ public extension EntryDraft {
             memo: trimmedMemo,
             billMonth: billMonth,
             taxIncluded: includesTax,
-            refundAmount: refundAmount ?? 0,
             createdAt: now,
             updatedAt: now
         )
@@ -139,12 +131,6 @@ public extension EntryDraft {
 
         if items != nil {
             updated.taxIncluded = includesTax
-        }
-
-        updated.refundAmount = refund(keeping: entry.refundAmount)
-
-        if updated.refundAmount == 0 {
-            updated.refundDate = nil
         }
 
         return updated
@@ -193,22 +179,6 @@ private extension EntryDraft {
         return transferProblems + nameProblems + quantityProblems
     }
 
-    var refundProblems: [Problem] {
-        guard let refundAmount else {
-            return []
-        }
-
-        let rangeProblems: [Problem] = refundAmount < 0 || refundAmount > max(amount, 0)
-            ? [.refundOutOfRange]
-            : []
-
-        let typeProblems: [Problem] = refundAmount > 0 && type != .expense
-            ? [.refundOnNonExpense]
-            : []
-
-        return rangeProblems + typeProblems
-    }
-
     var destinationProblems: [Problem] {
         guard let toWalletId else {
             return [.missingDestination]
@@ -223,13 +193,5 @@ private extension EntryDraft {
 
     var trimmedMemo: String? {
         memo.trimmedOrNil
-    }
-
-    func refund(keeping current: Int) -> Int {
-        guard type == .expense else {
-            return 0
-        }
-
-        return refundAmount ?? min(current, amount)
     }
 }

@@ -170,17 +170,6 @@ class ExportV1Test {
         }
 
         @Test
-        fun readsEntriesWithoutRefundAsNone() {
-            val json = ExportFixture.withoutEntryKey("refundAmount")
-
-            val export = ExportV1.of(json)
-            val amounts = export.data.entries.map { it.refundAmount }
-
-            assertFalse(amounts.isEmpty())
-            assertTrue(amounts.all { it == 0 })
-        }
-
-        @Test
         fun readsEntriesWithoutTransferId() {
             val json = ExportFixture.withoutEntryKey("transferId")
 

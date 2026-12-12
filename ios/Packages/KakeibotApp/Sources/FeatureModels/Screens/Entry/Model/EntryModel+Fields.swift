@@ -13,13 +13,11 @@ public extension EntryModel {
     enum KeypadTarget: Hashable {
         case amount
         case fee
-        case refund
     }
 
     struct Keypad: Equatable {
         public internal(set) var calculator = AmountCalculator()
         public internal(set) var feeCalculator = AmountCalculator()
-        public internal(set) var refundCalculator = AmountCalculator()
         public internal(set) var target: KeypadTarget = .amount
     }
 
@@ -39,11 +37,7 @@ public extension EntryModel {
 
 public extension EntryModel.Keypad {
     var active: AmountCalculator {
-        switch target {
-        case .amount: calculator
-        case .fee: feeCalculator
-        case .refund: refundCalculator
-        }
+        target == .fee ? feeCalculator : calculator
     }
 }
 
@@ -52,7 +46,6 @@ extension EntryModel.Keypad {
         switch target {
         case .amount: calculator.press(key)
         case .fee: feeCalculator.press(key)
-        case .refund: refundCalculator.press(key)
         }
     }
 
@@ -62,10 +55,6 @@ extension EntryModel.Keypad {
 
     mutating func setFee(_ amount: Int) {
         feeCalculator = AmountCalculator(amount: amount)
-    }
-
-    mutating func setRefund(_ amount: Int) {
-        refundCalculator = AmountCalculator(amount: amount)
     }
 }
 

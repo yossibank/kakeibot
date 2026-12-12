@@ -38,10 +38,6 @@ public struct AssetsView: View {
                 TwoColumnStack(spacing: Spacing.m) {
                     totalCard
 
-                    if !model.output.pendingRefunds.isEmpty {
-                        refundCard
-                    }
-
                     ownedCard
                         .layoutColumn(.trailing)
 
@@ -167,9 +163,6 @@ private extension AssetsView {
 
         case let .adjustment(row):
             AssetsAdjustmentSheet(model: model.adjustModel(for: row))
-
-        case let .refund(row):
-            AssetsRefundSheet(model: model.refundModel(for: row))
 
         case .outlook:
             AssetsOutlookSheet(

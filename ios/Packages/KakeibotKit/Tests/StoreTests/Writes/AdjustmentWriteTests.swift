@@ -38,9 +38,9 @@ struct AdjustmentWriteTests {
         let saved = try await setup.database.entryList().adjustments
         let id = try #require(saved.first?.id)
 
-        let deletion = try #require(try await setup.database.deleteAdjustment(id, at: setup.now))
+        let deletion = try #require(try await setup.database.deleteAdjustment(id))
         let deleted = try await setup.database.entryList().adjustments
-        try await setup.database.restore(deletion, at: setup.now)
+        try await setup.database.restore(deletion)
         let restored = try await setup.database.entryList().adjustments
 
         #expect(deletion.subject?.kind == .adjustment)
@@ -52,7 +52,7 @@ struct AdjustmentWriteTests {
     func returnsNoDeletionForMissingAdjustment() async throws {
         let setup = try await Setup()
 
-        let deletion = try await setup.database.deleteAdjustment(Adjustment.ID(), at: setup.now)
+        let deletion = try await setup.database.deleteAdjustment(Adjustment.ID())
 
         #expect(deletion == nil)
     }
@@ -89,7 +89,7 @@ struct AdjustmentWriteTests {
 
         let deletion = try await setup.database.deleteWallet(wallet.id, at: setup.now)
         let deleted = try await setup.database.entryList().adjustments
-        try await setup.database.restore(deletion, at: setup.now)
+        try await setup.database.restore(deletion)
         let restored = try await setup.database.entryList().adjustments
 
         #expect(deleted.isEmpty)
