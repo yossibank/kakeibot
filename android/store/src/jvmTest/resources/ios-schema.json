@@ -384,6 +384,20 @@
           "notNull": true,
           "primaryKey": false,
           "type": "BOOLEAN"
+        },
+        {
+          "default": "0",
+          "name": "refund_amount",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "INTEGER"
+        },
+        {
+          "default": null,
+          "name": "refund_date",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "TEXT"
         }
       ],
       "foreignKeys": [

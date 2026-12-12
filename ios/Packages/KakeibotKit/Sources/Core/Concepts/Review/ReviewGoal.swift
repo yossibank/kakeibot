@@ -108,7 +108,7 @@ public extension ReviewGoal {
 
         return Progress(
             count: matched.count,
-            amount: matched.reduce(0) { $0 + $1.amount },
+            amount: matched.reduce(0) { $0 + $1.ownAmount },
             projectedCount: pace.projected,
             elapsedRatio: pace.elapsedRatio
         )

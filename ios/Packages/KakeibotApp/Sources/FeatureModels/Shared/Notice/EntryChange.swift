@@ -8,6 +8,7 @@ public struct EntryChange: Hashable, Sendable {
     public let fee: Entry?
     public let clearedNoSpendDays: [NoSpendDay]
     public let items: [EntryItem]
+    public let refunds: [Adjustment]
 
     public init(
         kind: Kind,
@@ -15,7 +16,8 @@ public struct EntryChange: Hashable, Sendable {
         label: String,
         fee: Entry? = nil,
         clearedNoSpendDays: [NoSpendDay] = [],
-        items: [EntryItem] = []
+        items: [EntryItem] = [],
+        refunds: [Adjustment] = []
     ) {
         self.kind = kind
         self.entry = entry
@@ -23,6 +25,7 @@ public struct EntryChange: Hashable, Sendable {
         self.fee = fee
         self.clearedNoSpendDays = clearedNoSpendDays
         self.items = items
+        self.refunds = refunds
     }
 }
 

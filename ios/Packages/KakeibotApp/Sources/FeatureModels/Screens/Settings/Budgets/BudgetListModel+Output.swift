@@ -142,7 +142,7 @@ public extension BudgetListModel.Output {
                 entry.type == .expense
                     && (categoryId == nil || entry.categoryId == categoryId)
             }
-            .reduce(0) { $0 + $1.amount }
+            .reduce(0) { $0 + $1.ownAmount }
     }
 
     func usage(for categoryId: EntryCategory.ID?) -> BudgetUsage? {

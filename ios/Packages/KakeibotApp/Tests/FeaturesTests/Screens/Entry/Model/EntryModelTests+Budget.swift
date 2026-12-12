@@ -56,6 +56,29 @@ extension EntryModelTests {
     }
 
     @Test
+    func countsOnlyOwnShareInBudgetRemaining() async throws {
+        let setup = try await Setup()
+        try await Self.saveBudgetAndEntry(setup, budget: 10000)
+        let entry = try #require(try setup.database.snapshot().entries.first)
+        var draft = EntryDraft(entry)
+        draft.refundAmount = 400
+        try await setup.database.saveEntry(draft, editing: entry.id, at: Date())
+
+        let model = EntryModel(
+            parts: .system(setup.database),
+            editing: entry.id,
+            date: entry.date
+        )
+
+        await model.load()
+        let before = model.output.budgetUsageAfterSave?.spent
+        model.press(.delete)
+
+        #expect(before == 100)
+        #expect(model.output.budgetUsageAfterSave?.spent == 0)
+    }
+
+    @Test
     func showsBudgetBackWithinAfterLoweringEditedAmount() async throws {
         let setup = try await Setup()
         try await Self.saveBudgetAndEntry(setup, budget: 400)

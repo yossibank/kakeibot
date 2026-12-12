@@ -79,6 +79,35 @@ struct RecordResetWriteTests {
     }
 
     @Test
+    func waitsAgainForRefundOfSharedEntry() async throws {
+        let setup = try await Setup()
+        let day = try #require(LocalDate("2026-10-12"))
+
+        let draft = EntryDraft(
+            type: .expense,
+            amount: 20000,
+            date: day,
+            categoryId: setup.food,
+            walletId: setup.shared,
+            refundAmount: 15000
+        )
+
+        let entry = try await setup.database.saveEntry(draft, at: setup.now)
+
+        try await setup.database.receiveRefund(
+            of: entry.id,
+            to: setup.other,
+            on: day,
+            at: setup.now
+        )
+
+        try await setup.database.deleteAllRecords(at: setup.now)
+        let kept = try await setup.database.entry(entry.id)
+
+        #expect(kept?.pendingRefund == 15000)
+    }
+
+    @Test
     func countsOnlyDeletableRecords() async throws {
         let setup = try await Setup()
         try await setup.addOwnRecords()

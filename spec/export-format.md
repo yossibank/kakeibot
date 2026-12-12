@@ -66,6 +66,7 @@
 | `billMonth`（`entries`） | 無ければ、空として読む |
 | `transferId`（`entries`） | 無ければ、空として読む |
 | `taxIncluded`（`entries`） | 無ければ、外税（`false`）として読む |
+| `refundAmount`・`refundDate`（`entries`） | 無ければ、`0` と空として読む |
 | `entryItems`・`itemNames` | 無いファイルは、空として読む |
 | `taxRate`（`entryItems`） | 無ければ、空として読む |
 | `settings` | 知らないキーの行は、読み飛ばす。DB から書き出す時は、知らないキーの行と `backup_exported_at` を含めない |

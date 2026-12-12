@@ -137,6 +137,8 @@ private extension ExportV1KeyTests {
                     billMonth: month,
                     transferId: Entry.ID(),
                     taxIncluded: true,
+                    refundAmount: 300,
+                    refundDate: day,
                     createdAt: now,
                     updatedAt: now
                 )

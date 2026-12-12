@@ -17,6 +17,8 @@ public struct Entry: Hashable, Identifiable, Sendable {
     public var billMonth: YearMonth?
     public var transferId: Entry.ID?
     public var taxIncluded: Bool
+    public var refundAmount: Int
+    public var refundDate: LocalDate?
     public var createdAt: Date
     public var updatedAt: Date
 
@@ -36,6 +38,8 @@ public struct Entry: Hashable, Identifiable, Sendable {
         billMonth: YearMonth? = nil,
         transferId: Entry.ID? = nil,
         taxIncluded: Bool = false,
+        refundAmount: Int = 0,
+        refundDate: LocalDate? = nil,
         createdAt: Date,
         updatedAt: Date
     ) {
@@ -54,6 +58,8 @@ public struct Entry: Hashable, Identifiable, Sendable {
         self.billMonth = billMonth
         self.transferId = transferId
         self.taxIncluded = taxIncluded
+        self.refundAmount = refundAmount
+        self.refundDate = refundDate
         self.createdAt = createdAt
         self.updatedAt = updatedAt
     }
@@ -104,6 +110,8 @@ extension Entry: Codable {
         case billMonth
         case transferId
         case taxIncluded
+        case refundAmount
+        case refundDate
         case createdAt
         case updatedAt
     }
@@ -126,6 +134,8 @@ extension Entry: Codable {
         self.billMonth = try container.decodeIfPresent(YearMonth.self, forKey: .billMonth)
         self.transferId = try container.decodeIfPresent(Entry.ID.self, forKey: .transferId)
         self.taxIncluded = try container.decodeIfPresent(Bool.self, forKey: .taxIncluded) ?? false
+        self.refundAmount = try container.decodeIfPresent(Int.self, forKey: .refundAmount) ?? 0
+        self.refundDate = try container.decodeIfPresent(LocalDate.self, forKey: .refundDate)
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)
         self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
     }
@@ -148,6 +158,8 @@ extension Entry: Codable {
         try container.encodeOrNull(billMonth, forKey: .billMonth)
         try container.encodeOrNull(transferId, forKey: .transferId)
         try container.encode(taxIncluded, forKey: .taxIncluded)
+        try container.encode(refundAmount, forKey: .refundAmount)
+        try container.encodeOrNull(refundDate, forKey: .refundDate)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
     }

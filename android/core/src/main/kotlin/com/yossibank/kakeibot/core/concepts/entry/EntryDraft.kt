@@ -96,6 +96,8 @@ data class EntryDraft(
     ): Entry {
         validate()
 
+        val refundAmount = if (type == Entry.Kind.expense) minOf(to.refundAmount, amount) else 0
+
         return to.copy(
             type = type,
             amount = amount,
@@ -108,6 +110,8 @@ data class EntryDraft(
             memo = trimmedMemo,
             billMonth = billMonth,
             taxIncluded = if (items != null) includesTax else to.taxIncluded,
+            refundAmount = refundAmount,
+            refundDate = to.refundDate.takeIf { refundAmount > 0 },
             updatedAt = at,
         )
     }

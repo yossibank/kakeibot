@@ -92,6 +92,8 @@ internal fun Entry.row(): JsonObject = buildJsonObject {
     put("billMonth", billMonth?.toString())
     put("transferId", transferId?.toString())
     put("taxIncluded", taxIncluded)
+    put("refundAmount", refundAmount)
+    put("refundDate", refundDate?.toString())
     put("createdAt", createdAt)
     put("updatedAt", updatedAt)
 }
@@ -112,6 +114,8 @@ internal fun ExportRow.entry(): Entry = Entry(
     billMonth = monthOrNull("billMonth"),
     transferId = idOrNull("transferId"),
     taxIncluded = booleanOrNull("taxIncluded") ?: false,
+    refundAmount = intOrNull("refundAmount") ?: 0,
+    refundDate = dateOrNull("refundDate"),
     createdAt = instant("createdAt"),
     updatedAt = instant("updatedAt"),
 )

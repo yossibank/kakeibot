@@ -26,7 +26,7 @@ public extension AppDatabase {
             try Self.detachRewardGoals(from: entries.map(\.id), in: db, at: now)
             _ = try Self.deletableEntries.deleteAll(db)
             _ = try Self.deletableValuations.deleteAll(db)
-            _ = try Self.deletableAdjustments.deleteAll(db)
+            try Self.deleteAdjustments(Self.deletableAdjustments, in: db, at: now)
             _ = try RewardLog.deleteAll(db)
             _ = try CalendarStamp.deleteAll(db)
             _ = try NoSpendDay.deleteAll(db)
