@@ -65,6 +65,23 @@ struct RecordTests {
     }
 
     @Test
+    func throwsForBrokenStoredTime() throws {
+        let database = try AppDatabase.inMemory()
+        let sample = try Sample()
+
+        try database.writer.write { db in
+            try sample.insert(into: db)
+            try db.execute(sql: Self.expenseTimeUpdate, arguments: ["昨日"])
+        }
+
+        #expect(throws: DecodingError.self) {
+            try database.writer.read { db in
+                try Entry.fetchOne(db, key: sample.expense.id)
+            }
+        }
+    }
+
+    @Test
     func acceptsValidEntry() throws {
         let database = try AppDatabase.inMemory()
         let sample = try Sample()
