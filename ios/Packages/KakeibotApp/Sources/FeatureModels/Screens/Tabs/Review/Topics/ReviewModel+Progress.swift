@@ -1,27 +1,7 @@
 import Core
-import Foundation
-import Store
 
 extension ReviewModel {
     static let averagePeriods = 3
-
-    public func loadGoals() async {
-        let key = output.period.commentKey
-        let nextKey = output.period.adding(1).commentKey
-
-        do {
-            let loaded = try await dependencies.database.reviewGoals(for: key)
-            let next = try await dependencies.database.reviewGoals(for: nextKey)
-
-            guard key == output.period.commentKey else {
-                return
-            }
-
-            input.goals = loaded + next
-        } catch {
-            return
-        }
-    }
 }
 
 public extension ReviewModel.Output {
@@ -58,37 +38,6 @@ public extension ReviewModel.Output {
             spent: spent,
             range: period.range,
             today: input.today
-        )
-    }
-
-    var goalItems: [ReviewGoalItem] {
-        let key = period.commentKey
-
-        return input.goals.filter { $0.period == key }.compactMap { goal in
-            goalItem(goal, in: period)
-        }
-    }
-
-    internal func goalItem(
-        _ goal: ReviewGoal,
-        in period: ReviewPeriod
-    ) -> ReviewGoalItem? {
-        guard let category = goal.categoryId.flatMap({ input.list.value?.categories[$0]?.name })
-        else {
-            return nil
-        }
-
-        let progress = goal.progress(
-            of: entries,
-            in: period.range,
-            today: input.today
-        )
-
-        return ReviewGoalItem(
-            goal: goal,
-            name: goal.memo ?? category,
-            categoryName: category,
-            progress: progress
         )
     }
 }

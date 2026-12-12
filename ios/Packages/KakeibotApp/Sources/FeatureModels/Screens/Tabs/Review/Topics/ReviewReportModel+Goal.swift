@@ -2,16 +2,16 @@ import Core
 import Foundation
 import Store
 
-public extension ReviewModel {
+public extension ReviewReportModel {
     struct GoalTrigger: Hashable {
         let period: ReviewPeriod
         let isLoaded: Bool
     }
 }
 
-public extension ReviewModel {
+public extension ReviewReportModel {
     func refreshGoals() async {
-        guard input.list.isLoaded else {
+        guard output.review.input.list.isLoaded else {
             return
         }
 
@@ -19,7 +19,7 @@ public extension ReviewModel {
 
         input.checkTime = now
 
-        let current = output.currentPeriod
+        let current = output.review.currentPeriod
         let closed = current.previous
 
         do {
@@ -32,29 +32,9 @@ public extension ReviewModel {
 
         await loadGoals()
     }
-
-    func markReportSeen() async {
-        let key = output.period.commentKey
-
-        guard output.newReportKey == key else {
-            return
-        }
-
-        input.seenReports?.insert(key)
-
-        do {
-            let seen = try await dependencies.database.setting(.reviewSeenReports)
-            let prefix = "\(output.period.scale.rawValue):"
-            let kept = seen.filter { !$0.hasPrefix(prefix) }
-
-            try await dependencies.database.setSetting(.reviewSeenReports, to: kept.union([key]))
-        } catch {
-            return
-        }
-    }
 }
 
-private extension ReviewModel {
+private extension ReviewReportModel {
     func checkGoals(
         of closed: ReviewPeriod,
         now: Date
@@ -62,7 +42,7 @@ private extension ReviewModel {
         let goals = try await dependencies.database.reviewGoals(for: closed.commentKey)
 
         for goal in goals where goal.checkedAt == nil {
-            let checked = goal.checked(entries: output.entries, in: closed.range, now: now)
+            let checked = goal.checked(entries: output.review.entries, in: closed.range, now: now)
             try await dependencies.database.saveReviewGoal(checked)
         }
     }
@@ -73,7 +53,7 @@ private extension ReviewModel {
         now: Date
     ) async throws {
         let existing = try await dependencies.database.reviewGoals(for: current.commentKey)
-        let count = output.entryCount(in: closed.range)
+        let count = output.review.entryCount(in: closed.range)
 
         guard
             existing.isEmpty,
@@ -82,10 +62,10 @@ private extension ReviewModel {
             return
         }
 
-        let history = (1...Self.averagePeriods).map { closed.adding(-$0).range }
+        let history = (1...ReviewModel.averagePeriods).map { closed.adding(-$0).range }
 
         let goal = ReviewGoal.make(
-            entries: output.entries,
+            entries: output.review.entries,
             closed: closed.range,
             history: history,
             period: current.commentKey,
@@ -98,49 +78,33 @@ private extension ReviewModel {
     }
 }
 
-public extension ReviewModel.Output {
-    internal var currentPeriod: ReviewPeriod {
-        ReviewPeriod(
-            scale: input.scale,
-            containing: input.today,
-            monthStartDay: input.monthStartDay,
-            weekStart: input.weekStart
+public extension ReviewReportModel.Output {
+    var goalTrigger: ReviewReportModel.GoalTrigger {
+        ReviewReportModel.GoalTrigger(
+            period: review.currentPeriod,
+            isLoaded: review.input.list.isLoaded
         )
     }
 
-    var goalTrigger: ReviewModel.GoalTrigger {
-        ReviewModel.GoalTrigger(period: currentPeriod, isLoaded: input.list.isLoaded)
-    }
+    var goalItems: [ReviewGoalItem] {
+        let period = review.period
 
-    var hasNewReport: Bool {
-        isCurrentPeriod && newReportKey != nil
-    }
-
-    var newReportKey: String? {
-        let closed = currentPeriod.previous
-        let key = closed.commentKey
-
-        guard
-            let seen = input.seenReports,
-            !seen.contains(key),
-            entries.contains(where: { closed.range.contains($0.date) })
-        else {
-            return nil
+        return input.goals.filter { $0.period == period.commentKey }.compactMap { goal in
+            goalItem(goal, in: period)
         }
-
-        return key
     }
 
     var closingGoals: ReviewClosing.Goals {
+        let period = review.period
         let next = period.adding(1)
         let answer = input.goals.first { $0.period == period.commentKey }
         let checked = answer.map { answered($0, now: input.checkTime) }
         let nextGoal = input.goals.first { $0.period == next.commentKey }
         let nextItem = nextGoal.flatMap { goalItem($0, in: next) }
-        let count = entryCount(in: period.range)
+        let count = review.entryCount(in: period.range)
         let hasMore = closingContent.rows.contains { $0.row.tone == .more }
 
-        let rests = next == currentPeriod
+        let rests = next == review.currentPeriod
             && count >= ReviewComment.minimumEntries
             && !hasMore
 
@@ -160,9 +124,33 @@ public extension ReviewModel.Output {
             checkDate: next.range.upperBound.adding(days: 1)
         )
     }
+
+    internal func goalItem(
+        _ goal: ReviewGoal,
+        in period: ReviewPeriod
+    ) -> ReviewGoalItem? {
+        let categories = review.input.list.value?.categories
+
+        guard let category = goal.categoryId.flatMap({ categories?[$0]?.name }) else {
+            return nil
+        }
+
+        let progress = goal.progress(
+            of: review.entries,
+            in: period.range,
+            today: review.input.today
+        )
+
+        return ReviewGoalItem(
+            goal: goal,
+            name: goal.memo ?? category,
+            categoryName: category,
+            progress: progress
+        )
+    }
 }
 
-private extension ReviewModel.Output {
+private extension ReviewReportModel.Output {
     func answered(
         _ goal: ReviewGoal,
         now: Date
@@ -171,6 +159,6 @@ private extension ReviewModel.Output {
             return goal
         }
 
-        return goal.checked(entries: entries, in: period.range, now: now)
+        return goal.checked(entries: review.entries, in: review.period.range, now: now)
     }
 }

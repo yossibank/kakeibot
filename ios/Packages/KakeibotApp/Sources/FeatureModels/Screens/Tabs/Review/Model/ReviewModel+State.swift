@@ -3,12 +3,6 @@ import Foundation
 import Observation
 
 public extension ReviewModel {
-    struct CommentRequests: Equatable, Sendable {
-        public private(set) var keys: Set<String> = []
-
-        public init() {}
-    }
-
     struct PeriodCursor: Equatable, Sendable {
         public private(set) var offset = 0
         public private(set) var isMovingForward = true
@@ -52,22 +46,10 @@ public extension ReviewModel {
         public let notices: Notices
 
         public internal(set) var cursor = PeriodCursor()
-        public internal(set) var reasonRequests = CommentRequests()
-        public internal(set) var noteRequests = CommentRequests()
 
         init(wait: ScreenWait) {
             self.notices = Notices(wait: wait)
         }
-    }
-}
-
-public extension ReviewModel.CommentRequests {
-    mutating func begin(_ key: String) -> Bool {
-        keys.insert(key).inserted
-    }
-
-    mutating func cancel(_ key: String) {
-        keys.remove(key)
     }
 }
 

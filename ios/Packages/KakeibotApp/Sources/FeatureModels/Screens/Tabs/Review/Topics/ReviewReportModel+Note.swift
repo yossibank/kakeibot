@@ -2,25 +2,26 @@ import Core
 import Foundation
 import Store
 
-public extension ReviewModel {
+public extension ReviewReportModel {
     struct NoteTrigger: Hashable {
         let period: String
         let basis: String?
     }
 }
 
-public extension ReviewModel {
+public extension ReviewReportModel {
     func refreshNotes() async {
         let now = dependencies.clock.now
-        let key = Self.summaryKey(output.period.commentKey)
+        let review = output.review
+        let key = Self.summaryKey(review.period.commentKey)
         let facts = output.closingFacts
         let basis = facts.basis
         let request = "\(key)\n\(basis)"
 
         guard
-            input.list.isLoaded,
-            !output.isCurrentPeriod,
-            output.entryCount(in: output.period.range) >= ReviewComment.minimumEntries,
+            review.input.list.isLoaded,
+            !review.isCurrentPeriod,
+            review.entryCount(in: review.period.range) >= ReviewComment.minimumEntries,
             state.noteRequests.begin(request)
         else {
             return
@@ -38,7 +39,7 @@ public extension ReviewModel {
 
         guard let body = await Self.writeSummary(
             facts: facts,
-            scale: input.scale,
+            scale: review.input.scale,
             categories: names
         )
         else {
@@ -58,7 +59,7 @@ public extension ReviewModel {
     }
 }
 
-private extension ReviewModel {
+private extension ReviewReportModel {
     static let dailyRatio = 0.8
 
     static func summaryKey(_ key: String) -> String {
@@ -96,17 +97,17 @@ private extension ReviewModel {
     }
 }
 
-public extension ReviewModel.Output {
+public extension ReviewReportModel.Output {
     var closingNotes: ReviewClosing.Notes {
-        let range = period.range
+        let period = review.period
         let history = (1...ReviewModel.averagePeriods).map { period.adding(-$0).range }
         let rising = closingContent.rows.filter { $0.row.tone == .more }
 
         let pairs = rising.compactMap { item in
             let why = ReviewCompare.why(
-                entries: entries,
+                entries: review.entries,
                 categoryId: item.id,
-                in: range,
+                in: period.range,
                 history: history
             )
 
@@ -114,18 +115,18 @@ public extension ReviewModel.Output {
         }
 
         return ReviewClosing.Notes(
-            summary: input.notes[ReviewModel.summaryKey(period.commentKey)],
+            summary: input.notes[ReviewReportModel.summaryKey(period.commentKey)],
             whys: Dictionary(uniqueKeysWithValues: pairs)
         )
     }
 
-    var noteTrigger: ReviewModel.NoteTrigger {
-        let basis = !input.list.isLoaded ? nil : closingFacts.basis
-        return ReviewModel.NoteTrigger(period: period.commentKey, basis: basis)
+    var noteTrigger: ReviewReportModel.NoteTrigger {
+        let basis = !review.input.list.isLoaded ? nil : closingFacts.basis
+        return ReviewReportModel.NoteTrigger(period: review.period.commentKey, basis: basis)
     }
 }
 
-private extension ReviewModel.Output {
+private extension ReviewReportModel.Output {
     var closingFacts: ReviewClosingFacts {
         let content = closingContent
         let range = content.range
@@ -133,11 +134,11 @@ private extension ReviewModel.Output {
         let recorded = Double(content.streak.days.count) / Double(totalDays)
 
         return ReviewClosingFacts(
-            verdict: ReviewModel.verdict(of: content.pace),
+            verdict: ReviewReportModel.verdict(of: content.pace),
             more: content.rows.filter { $0.row.tone == .more }.map(\.name),
             less: content.rows.filter { $0.row.tone == .less }.map(\.name),
             isGoalAchieved: closingGoals.answer?.goal.isAchieved,
-            recordsDaily: recorded >= ReviewModel.dailyRatio
+            recordsDaily: recorded >= ReviewReportModel.dailyRatio
         )
     }
 }
