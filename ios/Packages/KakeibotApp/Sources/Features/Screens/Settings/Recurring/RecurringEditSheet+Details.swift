@@ -60,7 +60,7 @@ private extension RecurringEditSheet {
             return "決めない"
         }
 
-        return model.output.usesAutoCount ? "自動 · \(count) 回" : "\(count) 回"
+        return model.output.usesAutoCount ? "自動・\(count) 回" : "\(count) 回"
     }
 
     var holidayShift: HolidayShift {

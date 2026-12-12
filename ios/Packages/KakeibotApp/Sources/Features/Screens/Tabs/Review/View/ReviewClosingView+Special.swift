@@ -63,7 +63,7 @@ private extension ReviewClosingView {
     }
 
     func specialFooter(_ special: ReviewClosing.Special) -> some View {
-        let amount = ReviewYen.number(special.amount)
+        let amount = Yen.text(special.amount)
 
         return HStack(alignment: .lastTextBaseline, spacing: Spacing.s) {
             Text("平均の計算から外しています")
@@ -74,16 +74,11 @@ private extension ReviewClosingView {
 
             Spacer(minLength: 0)
 
-            HStack(alignment: .lastTextBaseline, spacing: Spacing.xxs) {
-                Text(amount)
-                    .displayFont(.title3, weight: .bold)
-                    .monospacedDigit()
-
-                Text("円")
-                    .displayFont(.footnote, weight: .bold)
-            }
-            .foregroundStyle(Palette.caution)
-            .fixedSize()
+            Text(amount)
+                .displayFont(.title3, weight: .bold)
+                .monospacedDigit()
+                .foregroundStyle(Palette.caution)
+                .fixedSize()
         }
         .padding(.top, Spacing.m)
         .overlay(alignment: .top) {

@@ -175,7 +175,7 @@ extension AssetsEntrySheet.Content {
             id: "moved-\(row.id)",
             amount: row.bill.amount,
             title: "回した記録",
-            note: "\(row.title) · \(count) 件 · \(day)に引き落とし",
+            note: "\(row.title)・\(count) 件・\(day)に引き落とし",
             groups: [.init(id: "moved", sections: sections)]
         )
     }
@@ -200,7 +200,7 @@ extension AssetsEntrySheet.Content {
             id: "unpaid",
             amount: rows.unpaidTotal,
             title: "未払いの記録",
-            note: "\(name ?? "カード \(cards.count) 枚") · \(rows.unpaidCount) 件",
+            note: "\(name ?? "カード \(cards.count) 枚")・\(rows.unpaidCount) 件",
             groups: groups
         )
     }
@@ -216,7 +216,7 @@ private extension AssetsEntrySheet.Content {
                 amount: group.total,
                 bill: group.bill,
                 id: "bill-\(group.bill.recurring.id)-\(group.bill.date)",
-                title: "\(Recurring.billText(paidOn: group.bill.date)) · \(group.rows.count) 件",
+                title: "\(Recurring.billText(paidOn: group.bill.date))・\(group.rows.count) 件",
                 rows: group.rows
             )
         }

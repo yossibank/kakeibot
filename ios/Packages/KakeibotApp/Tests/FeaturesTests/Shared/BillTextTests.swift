@@ -55,8 +55,8 @@ struct BillTextTests {
 
     @Test(arguments: [
         ([false, false], "2 件"),
-        ([true, false], "2 件 · 1 件は見込み"),
-        ([true, true], "2 件 · すべて見込み")
+        ([true, false], "2 件・1 件は見込み"),
+        ([true, true], "2 件・すべて見込み")
     ])
     func countsBillsAndEstimates(opens: [Bool], expected: String) throws {
         let month = try #require(YearMonth("2026-11"))
@@ -70,7 +70,7 @@ struct BillTextTests {
     @Test
     func namesEstimateWithClosingDate() throws {
         let bill = try Self.bill(amount: 12400, balanceBefore: 0, closingDay: 31)
-        #expect(BillText.estimate(of: bill) == "見込み · 9/30 締め")
+        #expect(BillText.estimate(of: bill) == "見込み・9/30 締め")
     }
 
     @Test

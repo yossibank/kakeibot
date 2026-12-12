@@ -242,7 +242,7 @@ private extension ReviewView {
     var analysisNote: String {
         let span = Self.span(of: model.output.elapsedRange, separator: "〜")
         let count = model.output.entryCount(in: model.output.period.range)
-        return "\(span) · \(count) 件の記録"
+        return "\(span)・\(count) 件の記録"
     }
 
     var currentName: String {

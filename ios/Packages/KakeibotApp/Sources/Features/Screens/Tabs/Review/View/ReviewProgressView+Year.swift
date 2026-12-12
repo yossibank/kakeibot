@@ -20,7 +20,7 @@ extension ReviewProgressView {
 
 private extension ReviewProgressView {
     func yearSpent(_ year: ReviewYearProgress) -> some View {
-        let spent = ReviewYen.number(year.spent)
+        let spent = Yen.text(year.spent)
 
         return VStack(alignment: .leading, spacing: Spacing.m) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
@@ -28,24 +28,17 @@ private extension ReviewProgressView {
                     .textFont(.caption)
                     .foregroundStyle(Palette.subtext)
 
-                HStack(alignment: .lastTextBaseline, spacing: Spacing.xxs) {
-                    Text(spent)
-                        .displayFont(.title, weight: .bold)
-                        .foregroundStyle(Palette.gold)
-                        .monospacedDigit()
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.5)
-
-                    Text("円")
-                        .displayFont(.footnote, weight: .bold)
-                        .foregroundStyle(Palette.accent)
-                        .fixedSize()
-                }
+                Text(spent)
+                    .displayFont(.title, weight: .bold)
+                    .foregroundStyle(Palette.gold)
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
             }
 
             if let previous = year.previousSpent {
                 let difference = previous - year.spent
-                let value = ReviewYen.number(abs(difference))
+                let value = Yen.text(abs(difference))
                 let suffix = difference >= 0 ? "少ない" : "多い"
                 let color = difference >= 0 ? Palette.accent : Palette.increase
 
@@ -69,16 +62,14 @@ private extension ReviewProgressView {
                 ReviewReportStatTile(
                     title: "月の平均",
                     systemImage: "chart.bar",
-                    value: year.average.map(ReviewYen.number) ?? "−",
-                    unit: "円",
+                    value: year.average.map { Yen.text($0) } ?? "−",
                     note: "締めた \(year.closedMonths.count) か月"
                 )
 
                 ReviewReportStatTile(
                     title: "いちばん多い月",
                     systemImage: "flame",
-                    value: year.peak.map { ReviewYen.number($0.total) } ?? "−",
-                    unit: "円",
+                    value: year.peak.map { Yen.text($0.total) } ?? "−",
                     note: year.peak?.name
                 )
             }

@@ -48,7 +48,7 @@ private val RecurringEditModel.countRow: RecurringDetailRow?
 
         val value = when {
             count == null -> "決めない"
-            output.usesAutoCount -> "自動 · $count 回"
+            output.usesAutoCount -> "自動・$count 回"
             else -> "$count 回"
         }
 

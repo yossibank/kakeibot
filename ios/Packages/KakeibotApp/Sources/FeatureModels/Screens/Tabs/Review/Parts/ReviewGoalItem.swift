@@ -32,8 +32,8 @@ public extension ReviewGoalItem {
             [
                 .name(name),
                 .plain("の 1 回を、"),
-                .number(ReviewYen.number(goal.target)),
-                .plain("円 までに")
+                .number(Yen.text(goal.target)),
+                .plain(" までに")
             ]
         }
     }
@@ -41,7 +41,7 @@ public extension ReviewGoalItem {
     func value(_ number: Int) -> String {
         switch goal.kind {
         case .count: "\(number) 回"
-        case .average: ReviewYen.text(number)
+        case .average: Yen.text(number)
         }
     }
 }

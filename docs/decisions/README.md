@@ -28,7 +28,7 @@
 | 振り返り | [review-report](review-report.md) | 📌 途中経過と締めのレポートの分け方 📌 一手の保存と決め方 |
 | 振り返り | [ai-review](ai-review.md) | 📌 AI の一手の理由と総評の置き場所・書き方・保存 |
 | 画面 | [setup](setup.md) | 📌 最初の設定 📌 起動時に開く画面 📌 ホームに出すもの 📌 最初の財布とカテゴリ |
-| 画面 | [screens](screens.md) | 📌 カテゴリの編集 📌 途中で閉じる 📌 保存のボタン 📌 お願いとお知らせ |
+| 画面 | [screens](screens.md) | 📌 カテゴリの編集 📌 途中で閉じる 📌 保存のボタン 📌 お願いとお知らせ 📌 金額と区切りの書き方 |
 | 画面 | [settings](settings.md) | 📌 設定の分け方と一覧 📌 説明 📌 非表示の枠 |
 | 画面 | [notifications](notifications.md) | 📌 通知 📌 ウィジェット |
 | 見た目 | [look](look.md) | 📌 画面の見た目 📌 余白の単位 📌 文字と動き 📌 アイコン 📌 起動画面 |

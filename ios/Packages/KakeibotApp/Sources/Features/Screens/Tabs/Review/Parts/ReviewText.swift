@@ -28,10 +28,10 @@ enum ReviewText {
 
     static func balanceTitle(_ amount: Int) -> String {
         if amount > 0 {
-            return "収支 · 黒字"
+            return "収支・黒字"
         }
 
-        return amount < 0 ? "収支 · 赤字" : "収支"
+        return amount < 0 ? "収支・赤字" : "収支"
     }
 
     static func balanceColor(_ amount: Int) -> Color {

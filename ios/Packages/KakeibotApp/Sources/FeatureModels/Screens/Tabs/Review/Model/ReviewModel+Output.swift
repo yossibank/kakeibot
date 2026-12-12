@@ -161,7 +161,7 @@ public extension ReviewModel.Output {
         of row: ReviewClosing.CompareRow,
         why: ReviewCompare.Why
     ) -> ReviewModel.Share? {
-        let name = why.memo.map { "\(row.name) · \($0)" } ?? row.name
+        let name = why.memo.map { "\(row.name)・\($0)" } ?? row.name
 
         return factorShare(
             categoryId: row.id,

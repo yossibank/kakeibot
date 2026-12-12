@@ -108,7 +108,7 @@ private extension ReviewClosingView {
 
             Spacer(minLength: 8)
 
-            Text(ReviewYen.text(goal.saving))
+            Text(Yen.text(goal.saving))
                 .displayFont(.largeTitle, weight: .bold)
                 .foregroundStyle(Palette.gold)
                 .monospacedDigit()

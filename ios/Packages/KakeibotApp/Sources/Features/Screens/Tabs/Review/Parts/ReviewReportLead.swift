@@ -38,17 +38,11 @@ struct ReviewReportLead: View {
 
 private extension ReviewReportLead {
     var amount: some View {
-        HStack(alignment: .lastTextBaseline, spacing: Spacing.xxs) {
-            Text(value)
-                .displayFont(.title, weight: .bold)
-                .monospacedDigit()
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
-
-            Text("円")
-                .displayFont(.footnote, weight: .bold)
-                .fixedSize()
-        }
+        Text(value)
+            .displayFont(.title, weight: .bold)
+            .monospacedDigit()
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
     }
 
     var suffixText: some View {
