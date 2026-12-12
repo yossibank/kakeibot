@@ -285,7 +285,7 @@ private extension ReviewView {
     ) {
         report.perform {
             await $0.shareYear {
-                try await ReviewYearShareSheet.present(image, from: button)
+                try await image.share(from: button)
             }
         }
     }

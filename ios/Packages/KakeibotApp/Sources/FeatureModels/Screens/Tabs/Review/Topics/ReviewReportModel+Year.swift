@@ -1,7 +1,7 @@
 import Core
 
 public extension ReviewReportModel {
-    static let yearImageFailedMessage = "画像を作れませんでした"
+    static let shareFailedMessage = "共有できませんでした"
 
     func shareYear(_ share: @MainActor () async throws -> Void) async {
         guard !state.task.isRunning else {
@@ -11,7 +11,7 @@ public extension ReviewReportModel {
         do {
             try await state.task.attempt(share)
         } catch {
-            state.notices.error.show(Self.yearImageFailedMessage)
+            state.notices.error.show(Self.shareFailedMessage)
         }
     }
 }

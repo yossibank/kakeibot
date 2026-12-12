@@ -155,14 +155,14 @@ struct ReviewReportModelTests {
     }
 
     @Test
-    func tellsWhenYearImageFails() async throws {
+    func tellsWhenSharingYearFails() async throws {
         let report = try await Self.model(closedEntries: 2).newReportModel()
 
         await report.shareYear {
             throw CocoaError(.fileWriteUnknown)
         }
 
-        #expect(report.state.notices.error.message == ReviewReportModel.yearImageFailedMessage)
+        #expect(report.state.notices.error.message == ReviewReportModel.shareFailedMessage)
         #expect(!report.state.task.isRunning)
     }
 }
