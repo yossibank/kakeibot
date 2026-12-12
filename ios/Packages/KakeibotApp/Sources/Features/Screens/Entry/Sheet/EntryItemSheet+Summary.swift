@@ -5,17 +5,19 @@ import SwiftUI
 
 extension EntryItemSheet {
     var breakdown: some View {
-        VStack(spacing: Spacing.m) {
+        let totals = model.state.receipt.totals
+
+        return VStack(spacing: Spacing.m) {
             EntryReceiptRule(style: .dashed)
 
-            summaryLine("小計", amount: model.output.itemTotals.subtotal)
+            summaryLine("小計", amount: totals.subtotal)
 
-            if !model.output.itemTotals.taxes.isEmpty {
+            if !totals.taxes.isEmpty {
                 taxModeLine
 
                 EntryReceiptTaxGrid(
-                    taxes: model.output.itemTotals.taxes,
-                    taxIncluded: model.state.items.taxIncluded
+                    taxes: totals.taxes,
+                    taxIncluded: model.state.receipt.taxIncluded
                 )
             }
 
@@ -61,7 +63,7 @@ private extension EntryItemSheet {
                     .contentShape(.rect)
             }
             .buttonStyle(.plain)
-            .disabled(!model.output.canAdjustToItems)
+            .disabled(!model.state.receipt.canAdjust)
 
             Spacer()
 
@@ -83,7 +85,7 @@ private extension EntryItemSheet {
 
             CapsulePicker(
                 selection: Binding(
-                    get: { model.state.items.taxIncluded },
+                    get: { model.state.receipt.taxIncluded },
                     set: { model.setTaxIncluded($0) }
                 ),
                 options: Self.taxModeOptions,

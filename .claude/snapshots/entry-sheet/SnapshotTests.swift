@@ -261,16 +261,16 @@ private extension SnapshotTests {
                 items.startAdding(in: model)
             },
             Self.itemCase("entry-item-name", "① 品名") { model, items in
-                model.input.recentItemNames = ["ヨーグルト", "ヨーグルトドリンク", "牛乳"]
+                model.state.submodels.items.input.recentNames = ["ヨーグルト", "ヨーグルトドリンク", "牛乳"]
                 items.startAdding(in: model)
                 items.state.fields.draft.name = "ヨーグ"
             },
             Self.itemCase("entry-item-start", "① 足し始めの候補") { model, items in
-                model.input.frequentItemNames = Self.frequentNames
+                model.state.submodels.items.input.frequentNames = Self.frequentNames
                 items.startAdding(in: model)
             },
             Self.itemCase("entry-item-done", "① 品名が空の時の完了") { model, items in
-                model.input.frequentItemNames = Self.frequentNames
+                model.state.submodels.items.input.frequentNames = Self.frequentNames
                 items.startAdding(in: model)
                 items.choose("ヨーグルト")
                 items.press(.digit(4))
@@ -355,7 +355,7 @@ private extension SnapshotTests {
                 items.setTaxRate(.reduced)
             },
             Self.itemCase("entry-item-recalled", "② 前回の税率が入った時") { model, items in
-                model.input.itemTaxRates = ["ヨーグルト": .reduced]
+                model.state.submodels.items.input.taxRates = ["ヨーグルト": .reduced]
                 items.startAdding(in: model)
                 items.choose("ヨーグルト")
 

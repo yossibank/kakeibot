@@ -9,7 +9,7 @@ extension EntryItemModelTests {
     func fillsSavedTaxRateOfChosenName() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
-        entry.input.itemTaxRates = ["ヨーグルト": .reduced]
+        entry.state.submodels.items.input.taxRates = ["ヨーグルト": .reduced]
         entry.addItem(name: "洗剤", amount: 398, taxRate: .standard)
 
         items.startAdding(in: entry)
@@ -24,7 +24,7 @@ extension EntryItemModelTests {
     func fillsSavedTaxRateOfTypedName() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
-        entry.input.itemTaxRates = ["弁当": nil]
+        entry.state.submodels.items.input.taxRates = ["弁当": nil]
         entry.addItem(name: "洗剤", amount: 398, taxRate: .standard)
 
         items.startAdding(in: entry)
@@ -38,7 +38,7 @@ extension EntryItemModelTests {
     func keepsLastRowTaxRateForUnknownName() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
-        entry.input.itemTaxRates = ["ヨーグルト": .reduced]
+        entry.state.submodels.items.input.taxRates = ["ヨーグルト": .reduced]
         entry.addItem(name: "洗剤", amount: 398, taxRate: .standard)
 
         items.startAdding(in: entry)
@@ -54,7 +54,7 @@ extension EntryItemModelTests {
     func prefersTaxRateOfSameNameOnReceipt() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
-        entry.input.itemTaxRates = ["ヨーグルト": .reduced]
+        entry.state.submodels.items.input.taxRates = ["ヨーグルト": .reduced]
         entry.addItem(name: "ヨーグルト", amount: 138, taxRate: .standard)
         entry.addItem(name: "弁当", amount: 540)
 
@@ -68,7 +68,7 @@ extension EntryItemModelTests {
     func keepsTaxRateChosenByHand() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
-        entry.input.itemTaxRates = ["ヨーグルト": .reduced]
+        entry.state.submodels.items.input.taxRates = ["ヨーグルト": .reduced]
 
         items.startAdding(in: entry)
         items.choose("ヨーグルト")
@@ -83,7 +83,7 @@ extension EntryItemModelTests {
     func keepsTaxRateOfEditedRowAndDiscount() async throws {
         let entry = try await EntryModelTests.newModel()
         let items = entry.newItemModel()
-        entry.input.itemTaxRates = ["ヨーグルト": .reduced, "シール値引": .reduced]
+        entry.state.submodels.items.input.taxRates = ["ヨーグルト": .reduced, "シール値引": .reduced]
         entry.addItem(name: "牛乳", amount: 198, taxRate: .standard)
 
         items.edit(0, in: entry)
@@ -133,6 +133,6 @@ extension EntryItemModelTests {
         #expect(!unfinished)
         #expect(asks)
         #expect(ready)
-        #expect(entry.state.items.list.map(\.name) == ["パン"])
+        #expect(entry.state.receipt.list.map(\.name) == ["パン"])
     }
 }

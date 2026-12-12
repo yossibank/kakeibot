@@ -46,6 +46,11 @@ public extension EntryModel {
     }
 
     @MainActor
+    struct Submodels {
+        public let items: EntryItemListModel
+    }
+
+    @MainActor
     @Observable
     final class State: NoticesHolding {
         public var fields: Fields
@@ -53,20 +58,24 @@ public extension EntryModel {
 
         public let notices: Notices
         public let task = ModelTask()
+        public let submodels: Submodels
 
         public internal(set) var outcome = ScreenOutcome<Outcome>()
         public internal(set) var closing = Closing()
         public internal(set) var payment: Payment
         public internal(set) var category = CategoryChoice()
         public internal(set) var keypad = Keypad()
-        public internal(set) var items = Items()
 
         init(
             type: Entry.Kind,
             date: LocalDate,
-            wait: ScreenWait
+            parts: ScreenParts
         ) {
-            self.notices = Notices(wait: wait)
+            let notices = Notices(wait: parts.wait)
+            let items = EntryItemListModel(parts: parts, error: notices.error)
+
+            self.notices = notices
+            self.submodels = Submodels(items: items)
             self.fields = Fields(type: type)
             self.presented = Presented(screen: Screen(deck: EntryModel.Deck.start(for: type)))
             self.payment = Payment(date: date)
@@ -139,6 +148,10 @@ public extension EntryModel.Deck {
 }
 
 public extension EntryModel.State {
+    var receipt: EntryItemListModel.Receipt {
+        submodels.items.state.receipt
+    }
+
     var sheet: EntryModel.Sheet? {
         presented.overlay.current?.sheet
     }

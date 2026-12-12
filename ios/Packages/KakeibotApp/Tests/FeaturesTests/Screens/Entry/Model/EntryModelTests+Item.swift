@@ -61,7 +61,7 @@ extension EntryModelTests {
         model.restoreItem(removed)
 
         #expect(afterRemove == 250)
-        #expect(model.state.items.list.map(\.name) == ["牛乳", "パン"])
+        #expect(model.state.receipt.list.map(\.name) == ["牛乳", "パン"])
         #expect(model.output.amount == 646)
     }
 
@@ -80,7 +80,7 @@ extension EntryModelTests {
         )
 
         await model.load()
-        let loaded = model.state.items.list
+        let loaded = model.state.receipt.list
         let unchanged = model.output.isChanged
         _ = model.removeItem(at: 0)
 
@@ -101,8 +101,8 @@ extension EntryModelTests {
         model.addItem(name: "洗剤", amount: 398, taxRate: .standard)
         model.addItem(name: "弁当", amount: 540)
 
-        #expect(model.output.itemTotals.subtotal == 1584)
-        #expect(model.output.itemTotals.taxes.map(\.amount) == [51, 39])
+        #expect(model.state.receipt.totals.subtotal == 1584)
+        #expect(model.state.receipt.totals.taxes.map(\.amount) == [51, 39])
         #expect(model.output.amount == 1674)
         #expect(model.output.itemAdjustment == 0)
     }
@@ -117,7 +117,7 @@ extension EntryModelTests {
 
         model.adjustToItems()
 
-        #expect(!model.output.canAdjustToItems)
+        #expect(!model.state.receipt.canAdjust)
         #expect(model.output.amount == 5)
     }
 
@@ -132,7 +132,7 @@ extension EntryModelTests {
         let matched = model.output.hasItemAdjustment
         model.press(.digit(9))
 
-        #expect(model.output.itemCount == 3)
+        #expect(model.state.receipt.count == 3)
         #expect(!matched)
         #expect(model.output.hasItemAdjustment)
     }
@@ -152,7 +152,7 @@ extension EntryModelTests {
         let priced = items.output.liveCount
         items.toggleDiscount()
 
-        #expect(model.output.itemCount == 2)
+        #expect(model.state.receipt.count == 2)
         #expect(priced == 3)
         #expect(items.output.liveCount == 2)
     }
@@ -188,9 +188,9 @@ extension EntryModelTests {
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
 
-        let all = model.output.itemNameSuggestions(for: " ")
-        let milk = model.output.itemNameSuggestions(for: "乳")
-        let exact = model.output.itemNameSuggestions(for: "パン")
+        let all = model.output.items.nameSuggestions(for: " ")
+        let milk = model.output.items.nameSuggestions(for: "乳")
+        let exact = model.output.items.nameSuggestions(for: "パン")
 
         #expect(Set(all) == ["牛乳", "低脂肪乳", "パン"])
         #expect(Set(milk) == ["牛乳", "低脂肪乳"])
@@ -213,12 +213,12 @@ extension EntryModelTests {
 
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
-        let blank = model.output.itemNameSuggestions(for: "")
+        let blank = model.output.items.nameSuggestions(for: "")
         model.addItem(name: "牛乳", amount: 200)
 
         #expect(blank == ["パン", "牛乳", "納豆", "卵"])
-        #expect(model.output.itemNameSuggestions(for: " ") == ["パン", "納豆", "卵"])
-        #expect(model.output.itemNameSuggestions(for: "乳") == ["牛乳"])
+        #expect(model.output.items.nameSuggestions(for: " ") == ["パン", "納豆", "卵"])
+        #expect(model.output.items.nameSuggestions(for: "乳") == ["牛乳"])
     }
 
     @Test
@@ -266,17 +266,17 @@ extension EntryModelTests {
         let uneven = EntryItem.Draft(name: "卵", quantity: 3, amount: 200)
         let single = EntryItem.Draft(name: "パン", amount: 250)
 
-        #expect(EntryModel.quantityText(for: pair) == "2 × ¥198")
-        #expect(EntryModel.quantityText(for: uneven) == "×3")
-        #expect(EntryModel.quantityText(for: single) == nil)
+        #expect(EntryItemListModel.quantityText(for: pair) == "2 × ¥198")
+        #expect(EntryItemListModel.quantityText(for: uneven) == "×3")
+        #expect(EntryItemListModel.quantityText(for: single) == nil)
     }
 
     @Test
     func splitsAmountIntoUnitPrice() {
         let pair = EntryItem.Draft(name: "牛乳", quantity: 2, amount: 396)
         let odd = EntryItem.Draft(name: "卵", quantity: 3, amount: 100)
-        let pairPrice = EntryModel.unitPrice(of: pair)
-        let oddPrice = EntryModel.unitPrice(of: odd)
+        let pairPrice = EntryItemListModel.unitPrice(of: pair)
+        let oddPrice = EntryItemListModel.unitPrice(of: odd)
 
         #expect(pairPrice.unit == 198)
         #expect(pairPrice.quantity == 2)

@@ -29,7 +29,7 @@ extension EntryModelTests {
         #expect(model.output.amount == 911)
         #expect(model.state.payment.date == date)
         #expect(model.state.fields.store == "スーパー青葉")
-        #expect(model.state.items.list.map(\.name) == ["牛乳", "食パン"])
+        #expect(model.state.receipt.list.map(\.name) == ["牛乳", "食パン"])
         #expect(model.state.category.id == categoryId)
         #expect(model.output.hasItemAdjustment)
     }
@@ -51,13 +51,13 @@ extension EntryModelTests {
             )
         )
 
-        #expect(model.state.items.taxIncluded)
-        #expect(model.output.itemTotal == 3170)
+        #expect(model.state.receipt.taxIncluded)
+        #expect(model.state.receipt.totals.total == 3170)
         #expect(!model.output.hasItemAdjustment)
 
         model.setTaxIncluded(false)
 
-        #expect(model.output.itemTotal == 3423)
+        #expect(model.state.receipt.totals.total == 3423)
         #expect(model.output.amount == 3423)
     }
 
@@ -74,7 +74,7 @@ extension EntryModelTests {
         #expect(model.output.amount == 5)
         #expect(model.state.payment.date == setup.date)
         #expect(model.state.fields.memo == "店名\n2 行目")
-        #expect(model.state.items.list.isEmpty)
+        #expect(model.state.receipt.list.isEmpty)
     }
 
     @Test
@@ -132,7 +132,7 @@ extension EntryModelTests {
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
 
-        #expect(model.output.freeReceiptsLeft == 1)
+        #expect(model.output.items.freeReceiptsLeft == 1)
     }
 
     @Test
@@ -178,7 +178,7 @@ extension EntryModelTests {
 
         #expect(first.isEmpty)
         #expect(second.isEmpty)
-        #expect(model.state.items.list.allSatisfy { $0.readName == nil })
+        #expect(model.state.receipt.list.allSatisfy { $0.readName == nil })
     }
 
     @Test
@@ -227,19 +227,22 @@ extension EntryModelTests {
 
         #expect(manual == 0)
         #expect(read == 1)
-        #expect(model.input.receiptSavedCount == 1)
-        #expect(model.output.showsReceiptGuide)
+        #expect(model.state.submodels.items.input.receiptSavedCount == 1)
+        #expect(model.output.items.showsReceiptGuide)
     }
 
     @Test
     func limitsFreeReceiptSaves() async throws {
         let setup = try await Setup()
-        try await setup.database.setSetting(.receiptSavedCount, to: EntryModel.freeReceiptLimit)
+        try await setup.database.setSetting(
+            .receiptSavedCount,
+            to: EntryItemListModel.freeReceiptLimit
+        )
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
 
-        #expect(!model.output.canReadReceipt(isPro: false))
-        #expect(model.output.canReadReceipt(isPro: true))
+        #expect(!model.output.items.canReadReceipt(isPro: false))
+        #expect(model.output.items.canReadReceipt(isPro: true))
     }
 
     @Test
@@ -264,7 +267,7 @@ extension EntryModelTests {
         await model.apply(reading)
 
         #expect(names == ["ギユウニユウ": "牛乳"])
-        #expect(model.state.items.list.map(\.name) == ["牛乳", "食パン"])
+        #expect(model.state.receipt.list.map(\.name) == ["牛乳", "食パン"])
     }
 
     @Test
@@ -290,7 +293,7 @@ extension EntryModelTests {
         await model.apply(reading)
 
         #expect(names.isEmpty)
-        #expect(model.state.items.list.map(\.name) == ["ギユウニユウ"])
+        #expect(model.state.receipt.list.map(\.name) == ["ギユウニユウ"])
     }
 
     @Test

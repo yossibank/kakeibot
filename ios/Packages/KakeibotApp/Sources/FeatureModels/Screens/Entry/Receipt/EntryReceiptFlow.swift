@@ -53,13 +53,13 @@ public extension EntryReceiptFlow {
         for model: EntryModel,
         isPro: Bool
     ) {
-        guard model.output.canReadReceipt(isPro: isPro) else {
+        guard model.output.items.canReadReceipt(isPro: isPro) else {
             showOffer(Self.offerFeature)
             return
         }
 
         dependencies.prepare()
-        open(showsGuide: model.output.showsReceiptGuide)
+        open(showsGuide: model.output.items.showsReceiptGuide)
     }
 
     func confirmGuide() {
@@ -76,7 +76,7 @@ public extension EntryReceiptFlow {
             return
         }
 
-        await model.hideReceiptGuide()
+        await model.state.submodels.items.hideReceiptGuide()
     }
 
     @discardableResult

@@ -123,7 +123,10 @@ struct EntryReceiptFlowTests {
     @Test
     func offersProAfterFreeReceipts() async throws {
         let setup = try await EntryModelTests.Setup()
-        try await setup.database.setSetting(.receiptSavedCount, to: EntryModel.freeReceiptLimit)
+        try await setup.database.setSetting(
+            .receiptSavedCount,
+            to: EntryItemListModel.freeReceiptLimit
+        )
         let model = EntryModel(parts: .system(setup.database), date: setup.date)
         await model.load()
         let flow = EntryReceiptFlow { _ in

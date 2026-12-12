@@ -177,13 +177,13 @@ private extension EntrySheet {
     var itemRow: some View {
         if !model.output.showsItems {
             Color.clear
-        } else if model.state.items.list.isEmpty {
+        } else if model.state.receipt.list.isEmpty {
             itemPill
                 .frame(maxWidth: .infinity, alignment: .trailing)
         } else {
             EntryItemButton(
-                count: model.output.itemCount,
-                total: model.output.itemTotal,
+                count: model.state.receipt.count,
+                total: model.state.receipt.totals.total,
                 adjustment: model.output.itemAdjustment
             ) {
                 open(.items)

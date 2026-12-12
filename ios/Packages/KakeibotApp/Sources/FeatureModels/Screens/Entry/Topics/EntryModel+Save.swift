@@ -51,7 +51,7 @@ public extension EntryModel {
         updateToday()
         setDate(input.today)
         state.payment.billMonth = nil
-        state.items = Items()
+        state.submodels.items.clear()
         state.keypad.target = .amount
 
         if !output.wallets.contains(where: { $0.id == state.payment.walletId }) {
