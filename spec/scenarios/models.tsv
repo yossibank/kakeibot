@@ -416,6 +416,7 @@ records.shows-notice-when-list-fails		RecordsModelTest/showsNoticeWhenListFails	
 records.shows-notice-when-settings-fail		RecordsModelTest/showsNoticeWhenSettingsFail	Androidのみ	設定の読み込みの失敗で知らせを出す。iOS にこの筋書きのテストは無い
 records.marks-list-failure-until-retried		RecordsModelTest/marksListFailureUntilRetried	Androidのみ	iOS は Loadable を共通の observe で確かめ、やり直しは MainView が持つ
 records.marks-no-list-failure-when-settings-fail		RecordsModelTest/marksNoListFailureWhenSettingsFail	Androidのみ	設定の監視の失敗では旗を立てない。iOS にこの筋書きのテストは無い
+records-view.*	RecordsViewTests/*		iOSのみ	SwiftUI の View の型の深さを見るテストで、Compose には当たらない
 month-cursor.moves-by-months-and-keeps-direction	MonthCursorTests/movesByMonthsAndKeepsDirection		未移植	Android の MonthCursor に、月の数で動かす関数と動く向きが無い
 month-cursor.shows-given-month	MonthCursorTests/showsGivenMonth	MonthCursorTest/movesToMonthAndBackToCurrent	対応	Android は今月を nil で持つ
 month-cursor.starts-at-current-month		MonthCursorTest/startsAtCurrentMonth	Androidのみ	iOS は作る時に月を受け取り、今月の印を持たない
