@@ -9,10 +9,6 @@ extension RecordsView {
         .init("一覧", value: .list)
     ]
 
-    var header: some View {
-        TabHeader("記録")
-    }
-
     @ViewBuilder
     var filterLine: some View {
         if let title = model.output.filterTitle {
@@ -42,12 +38,15 @@ extension RecordsView {
         }
     }
 
+    func header(_ slide: PageSlideProxy) -> some View {
+        TabHeader("記録") {
+            CapsulePicker(selection: layoutBinding(slide), options: Self.layoutOptions)
+        }
+    }
+
     func toolRow(_ slide: PageSlideProxy) -> some View {
-        RecordsToolLayout(spacing: Spacing.s) {
-            CapsulePicker(
-                selection: layoutBinding(slide),
-                options: Self.layoutOptions
-            )
+        RecordsToolLayout(spacing: Spacing.s, minLeadingWidth: 200) {
+            monthStepper(slide)
 
             HStack(spacing: Spacing.s) {
                 if model.input.layout == .list {
