@@ -39,6 +39,8 @@ Core の行の型（`Entry`・`Wallet` など）は、GRDB を知らない。Sto
 
 そのため、Core のプロパティの名前を変えると、表と合わなくなる。StoreTests の `RecordColumnTests` が、見本の行の列と表の列を比べて止める。
 
+`Entry` だけは、`Codable` を通さずに `init(row:)` で行から直接作る。表に列を足したら、`init(row:)` にも足す。
+
 名前を変える時は、列の名前を保つ。`CodingKeys` の rawValue に、元のプロパティの名前（camelCase）を書く。
 
 同期は表の列をそのまま送るので、表と合えば同期も合う。
