@@ -4,8 +4,6 @@ import FeatureModels
 import SwiftUI
 
 struct WidgetGuideStage: View {
-    @Environment(\.themeStyle.corner) var corner
-
     let place: WidgetGuidePlace
     let widget: WidgetGuideWidget
     let size: WidgetGuideSize
