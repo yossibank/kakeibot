@@ -20,7 +20,6 @@ extension ReviewYearImage {
         }
 
         let controller = UIActivityViewController(activityItems: [url], applicationActivities: nil)
-
         let popover = controller.popoverPresentationController
 
         popover?.sourceView = presenter.view
