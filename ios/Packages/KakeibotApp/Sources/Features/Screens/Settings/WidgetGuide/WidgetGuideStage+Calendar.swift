@@ -33,7 +33,7 @@ extension WidgetGuideStage {
 
                 Spacer(minLength: 0)
 
-                calendarTotal("今月あと", amount: FeatureArtSample.remaining, size: .callout)
+                calendarTotal("今月あといくら", amount: FeatureArtSample.remaining, size: .callout)
             }
             .frame(width: 112, alignment: .leading)
         }
@@ -129,7 +129,8 @@ private extension WidgetGuideStage {
         let today = Self.dayExpenses.count
         let expense = day <= today ? Self.dayExpenses[day - 1] : 0
         let heat = DayHeat.ratio(of: expense, peak: Self.dayExpenses.max() ?? 0)
-        let shape = RoundedRectangle(cornerRadius: showsAmount ? Radius.s : Radius.xs)
+        let radius = corner.radius(showsAmount ? Radius.s : Radius.xs)
+        let shape = RoundedRectangle(cornerRadius: radius)
 
         if let date {
             VStack(spacing: 0) {
