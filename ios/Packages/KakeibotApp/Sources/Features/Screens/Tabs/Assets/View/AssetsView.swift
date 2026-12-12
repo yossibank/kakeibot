@@ -38,17 +38,17 @@ public struct AssetsView: View {
                 TwoColumnStack(spacing: Spacing.m) {
                     totalCard
 
-                    trendCard
-
-                    if !model.output.upcomingBills.isEmpty {
-                        billCard
-                    }
-
                     ownedCard
                         .layoutColumn(.trailing)
 
                     owedCard
                         .layoutColumn(.trailing)
+
+                    trendCard
+
+                    if !model.output.upcomingBills.isEmpty {
+                        billCard
+                    }
 
                     rewardCard
                         .padding(.top, Spacing.m)
