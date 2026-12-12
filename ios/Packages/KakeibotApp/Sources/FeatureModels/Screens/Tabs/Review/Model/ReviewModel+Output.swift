@@ -189,6 +189,12 @@ extension ReviewModel.Output {
         input.list.value?.entries ?? []
     }
 
+    func summary(in range: ClosedRange<LocalDate>) -> ReviewSummary {
+        summaries.value(for: range) {
+            ReviewSummary(entries: entries, in: range)
+        }
+    }
+
     func factorShare(
         categoryId: EntryCategory.ID,
         memo: String?,
@@ -227,12 +233,6 @@ extension ReviewModel.Output {
 }
 
 private extension ReviewModel.Output {
-    func summary(in range: ClosedRange<LocalDate>) -> ReviewSummary {
-        summaries.value(for: range) {
-            ReviewSummary(entries: entries, in: range)
-        }
-    }
-
     func total(
         of kind: ReviewKind,
         in summary: ReviewSummary

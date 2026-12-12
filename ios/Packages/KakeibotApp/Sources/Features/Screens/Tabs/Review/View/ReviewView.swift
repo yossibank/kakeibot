@@ -6,6 +6,8 @@ import SwiftUI
 public struct ReviewView: View {
     @Environment(\.themeStyle.corner) var corner
     @Environment(\.openURL) var openURL
+    @Environment(\.isPro) var isPro
+    @Environment(\.proStore) var proStore
 
     @State var report: ReviewReportModel
 
@@ -124,6 +126,11 @@ extension ReviewView {
                 entryDay: model.output.day(on:)
             ) { date in
                 model.open(afterSheet: .day(date))
+            }
+
+        case .pro:
+            NavigationStack {
+                ProView(model: ProPurchaseModel(store: proStore))
             }
         }
     }

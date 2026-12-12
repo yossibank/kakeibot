@@ -428,6 +428,8 @@ review.keeps-notice-after-later-success	ReviewModelTests/keepsNoticeAfterLaterSu
 review.compares-whole-previous-month-when-finished	ReviewModelTests/comparesWholePreviousMonthWhenFinished	ReviewModelTest/comparesWholePreviousMonthWhenFinished	対応	Android は ReviewText.previousName の isPartial で比べる文を出し分ける
 review.knows-whether-previous-period-has-entries	ReviewModelTests/knowsWhetherPreviousPeriodHasEntries	ReviewModelTest/knowsWhetherPreviousPeriodHasEntries	対応	
 review.counts-moves-to-archived-wallet-in-past-period	ReviewModelTests/countsMovesToArchivedWalletInPastPeriod		未移植	返済・積立の動き（moves）が、モデルにも画面にも無い
+review.compares-with-same-month-of-last-year	ReviewModelTests/comparesWithSameMonthOfLastYear		未移植	去年の同じ月と比べるカードが、モデルと画面に無い
+review.hides-last-year-outside-monthly-expense	ReviewModelTests/hidesLastYearOutsideMonthlyExpense		未移植	去年の同じ月と比べるカードが、モデルと画面に無い
 review.leaves-out-future-repayments-from-payoff	ReviewModelTests/leavesOutFutureRepaymentsFromPayoff		未移植	返済の動きと完済の見込み（payoff）が無い
 review.cached-moves-still-watch-recurrings	ReviewModelTests/cachedMovesStillWatchRecurrings		未移植	返済の動き（moves）と、定期の記録の読み込みが無い
 review.starts-week-on-sunday-before-setting-arrives	ReviewModelTests/startsWeekOnSundayBeforeSettingArrives	ReviewModelTest/startsWeekOnSetting	対応	
