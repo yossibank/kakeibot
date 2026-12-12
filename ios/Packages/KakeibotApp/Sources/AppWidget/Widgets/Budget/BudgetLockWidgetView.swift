@@ -53,6 +53,7 @@ private extension BudgetLockWidgetView {
                 Text(Yen.shortText(usage.remaining))
                     .displayFont(.callout, weight: .bold)
                     .monospacedDigit()
+                    .lineLimit(1)
                     .minimumScaleFactor(0.5)
                     .privacySensitive()
             }
