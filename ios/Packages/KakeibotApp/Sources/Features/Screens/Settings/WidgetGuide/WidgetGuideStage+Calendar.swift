@@ -24,11 +24,11 @@ extension WidgetGuideStage {
             calendarGrid(showsAmount: false)
                 .frame(maxWidth: .infinity)
 
-            AmountColumn([
+            AmountColumn(
                 .init("今日の支出", amount: Yen.text(FeatureArtSample.todayExpense)),
                 .init("11月の支出", amount: Yen.text(FeatureArtSample.monthExpense)),
                 .init("今月あといくら", amount: Yen.text(FeatureArtSample.remaining))
-            ])
+            )
             .frame(width: 112)
         }
         .padding(Spacing.l)

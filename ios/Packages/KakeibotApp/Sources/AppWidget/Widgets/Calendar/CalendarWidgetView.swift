@@ -98,11 +98,6 @@ private extension CalendarWidgetView {
     func totals(_ summary: CalendarWidgetSummary) -> some View {
         let month = "\(summary.title)の支出"
 
-        let spent: [AmountColumn.Item] = [
-            .init("今日の支出", amount: Yen.text(summary.todayExpense)),
-            .init(month, amount: Yen.text(summary.monthExpense))
-        ]
-
         let left = summary.usage.map { usage in
             AmountColumn.Item(
                 usage.remainingTitle,
@@ -111,7 +106,11 @@ private extension CalendarWidgetView {
             )
         }
 
-        return AmountColumn(spent + [left].compactMap(\.self))
+        return AmountColumn(
+            .init("今日の支出", amount: Yen.text(summary.todayExpense)),
+            .init(month, amount: Yen.text(summary.monthExpense)),
+            left
+        )
     }
 }
 

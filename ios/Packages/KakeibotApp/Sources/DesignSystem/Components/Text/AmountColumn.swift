@@ -2,10 +2,18 @@ import Core
 import SwiftUI
 
 public struct AmountColumn: View {
-    let items: [Item]
+    let top: Item
+    let middle: Item
+    let bottom: Item?
 
-    public init(_ items: [Item]) {
-        self.items = items
+    public init(
+        _ top: Item,
+        _ middle: Item,
+        _ bottom: Item? = nil
+    ) {
+        self.top = top
+        self.middle = middle
+        self.bottom = bottom
     }
 
     public var body: some View {
@@ -40,41 +48,52 @@ public extension AmountColumn {
 private extension AmountColumn {
     func column(_ size: FontSize) -> some View {
         VStack(spacing: 0) {
-            ForEach(Array(items.enumerated()), id: \.offset) { index, item in
-                if index > 0 {
-                    Hairline()
-                }
+            row(top, size: size)
 
-                VStack(spacing: 0) {
-                    Text(item.title)
-                        .textFont(.caption2)
-                        .foregroundStyle(Palette.subtext)
+            Hairline()
 
-                    Text(item.amount)
-                        .displayFont(size, weight: .semibold)
-                        .monospacedDigit()
-                        .foregroundStyle(item.color)
-                        .privacySensitive()
-                }
-                .minimumScaleFactor(0.5)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            row(middle, size: size)
+
+            if let bottom {
+                Hairline()
+
+                row(bottom, size: size)
             }
         }
+    }
+
+    func row(
+        _ item: Item,
+        size: FontSize
+    ) -> some View {
+        VStack(spacing: 0) {
+            Text(item.title)
+                .textFont(.caption2)
+                .foregroundStyle(Palette.subtext)
+
+            Text(item.amount)
+                .displayFont(size, weight: .semibold)
+                .monospacedDigit()
+                .foregroundStyle(item.color)
+                .privacySensitive()
+        }
+        .minimumScaleFactor(0.5)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
 #Preview {
     HStack(spacing: Spacing.l) {
-        AmountColumn([
+        AmountColumn(
             .init("今日の支出", amount: Yen.text(3200)),
             .init("12月の支出", amount: Yen.text(45580)),
             .init("今月あといくら", amount: Yen.text(104_420))
-        ])
+        )
 
-        AmountColumn([
+        AmountColumn(
             .init("今日の支出", amount: Yen.text(3_200_000)),
             .init("12月の支出", amount: Yen.text(12_345_678))
-        ])
+        )
     }
     .frame(width: 240, height: 138)
     .padding()
