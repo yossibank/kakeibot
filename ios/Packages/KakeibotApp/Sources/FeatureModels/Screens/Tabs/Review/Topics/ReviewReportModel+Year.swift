@@ -53,6 +53,7 @@ private extension ReviewReportModel.Output {
         }
 
         let budgeted = months.compactMap(\.isWithinBudget)
+        let runs = streak.runs
 
         return ReviewYearSummary(
             title: "\(review.period.displayName)のまとめ",
@@ -61,7 +62,7 @@ private extension ReviewReportModel.Output {
                 ReviewYearSummary.Month(
                     title: month.name,
                     range: month.range,
-                    recorded: streak.days,
+                    runs: runs,
                     today: today
                 )
             },

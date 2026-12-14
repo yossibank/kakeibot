@@ -14,7 +14,7 @@ struct ReviewYearShareCard: View {
 
     var body: some View {
         VStack(spacing: Spacing.l) {
-            ReviewYearCardView(card: card)
+            ReviewYearCardView(card: card, rowHeight: 13.5)
 
             Button {
                 onShare(

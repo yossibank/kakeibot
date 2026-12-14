@@ -90,8 +90,10 @@ struct ReviewReportModelTests {
         #expect(partial.months[8].title == "9月")
         #expect(partial.marks.map(\.title) == ["1", "10", "20", "30"])
         #expect(partial.marks.map(\.column) == [0, 9, 19, 29])
-        #expect(partial.kinds == [.recorded, .empty, .upcoming])
-        #expect(partial.months[8].days[7] == .recorded)
+        #expect(partial.hasUpcoming)
+        #expect(partial.months[8].days[7] == .recorded(run: 8))
+        #expect(partial.isLongest(partial.months[8].days[7]))
+        #expect(!partial.isLongest(partial.months[8].days[8]))
         #expect(partial.months[8].days[8] == .empty)
         #expect(partial.months[11].days[11] == .empty)
         #expect(partial.months[11].days[12] == .upcoming)
@@ -104,7 +106,7 @@ struct ReviewReportModelTests {
         let closed = try #require(report.output.yearSummary)
 
         #expect(closed.note == nil)
-        #expect(closed.kinds == [.recorded, .empty])
+        #expect(!closed.hasUpcoming)
         #expect(closed.withinBudget == 11)
     }
 

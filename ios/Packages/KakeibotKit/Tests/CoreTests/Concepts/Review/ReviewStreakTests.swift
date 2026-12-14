@@ -66,6 +66,28 @@ struct ReviewStreakTests {
     }
 
     @Test
+    func givesRunLengthToEachDayAcrossMonths() throws {
+        let entries = try [
+            Self.entry("2026-09-30"),
+            Self.entry("2026-10-01"),
+            Self.entry("2026-10-02"),
+            Self.entry("2026-10-04")
+        ]
+
+        let range = try Self.day("2026-09-01")...Self.day("2026-10-31")
+        let streak = ReviewStreak(entries: entries, in: range)
+
+        let expected = try [
+            Self.day("2026-09-30"): 3,
+            Self.day("2026-10-01"): 3,
+            Self.day("2026-10-02"): 3,
+            Self.day("2026-10-04"): 1
+        ]
+
+        #expect(streak.runs == expected)
+    }
+
+    @Test
     func continuesThroughPeriodsWithOnlyNoSpendDays() throws {
         let entries = try [Self.entry("2026-10-01")]
         let noSpendDays = try Set([Self.day("2026-09-10")])

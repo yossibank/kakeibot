@@ -38,9 +38,12 @@ struct SnapshotTests {
         }
 
         for preset in [ThemePreset.white, .black, .rose] {
-            let image = ReviewYearImage(card: full, palette: preset.palette, style: .standard)
-            let url = URL(fileURLWithPath: Self.directory).appending(path: "image-\(preset).png")
-            try image.pngData().write(to: url)
+            for (name, card) in [("full", full), ("partial", partial)] {
+                let image = ReviewYearImage(card: card, palette: preset.palette, style: .standard)
+                let url = URL(fileURLWithPath: Self.directory)
+                    .appending(path: "image-\(name)-\(preset).png")
+                try image.pngData().write(to: url)
+            }
         }
     }
 }
@@ -55,7 +58,19 @@ private extension SnapshotTests {
         let today = try #require(LocalDate(text))
         let start = try #require(LocalDate("2026-01-01"))
 
-        let recorded = Set((0..<365).filter { $0 * 7919 % 100 < 86 }.map { start.adding(days: $0) })
+        let offsets = (0..<365).filter { offset in
+            let isLongest = (200..<248).contains(offset)
+            let isGap = offset == 199 || offset == 248
+            return isLongest || (!isGap && offset * 7919 % 100 < 72)
+        }
+
+        let streak = ReviewStreak(
+            entries: [],
+            noSpendDays: Set(offsets.map { start.adding(days: $0) }),
+            in: start...min(today, start.adding(days: 364))
+        )
+
+        let runs = streak.runs
 
         let months = try (1...12).map { month in
             let first = try #require(LocalDate(String(format: "2026-%02d-01", month)))
@@ -66,7 +81,7 @@ private extension SnapshotTests {
             return ReviewYearSummary.Month(
                 title: "\(month)月",
                 range: range,
-                recorded: recorded,
+                runs: runs,
                 today: today
             )
         }
@@ -75,8 +90,8 @@ private extension SnapshotTests {
             title: "2026年のまとめ",
             note: note,
             months: months,
-            recordedDays: 312,
-            longest: 48,
+            recordedDays: streak.days.count,
+            longest: streak.longest,
             entryCount: 1286,
             noSpendDays: 41,
             withinBudget: withinBudget,
