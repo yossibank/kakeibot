@@ -473,7 +473,8 @@ private extension StorePage {
         ReceiptLine(name: "バナナ", amount: "¥158"),
         ReceiptLine(name: "ヨーグルト×2", amount: "¥276"),
         ReceiptLine(name: "豆腐", amount: "¥98"),
-        ReceiptLine(name: "洗剤", amount: "¥456")
+        ReceiptLine(name: "洗剤", amount: "¥456"),
+        ReceiptLine(name: "消費税", amount: "¥176")
     ]
 
     var waves: [StoreWave] {
@@ -554,7 +555,7 @@ private extension StorePage {
             Text("スーパー青葉")
                 .textFont(.footnote, weight: .semibold)
 
-            Text("2026/11/10 18:24")
+            Text("2026/12/14 18:24")
                 .textFont(.caption2)
                 .foregroundStyle(Color(rgb: 0x8A8A8A))
 
@@ -579,7 +580,7 @@ private extension StorePage {
 
                 Spacer(minLength: 4)
 
-                Text("¥2,100")
+                Text("¥2,276")
                     .monospacedDigit()
             }
             .textFont(.footnote, weight: .bold)
@@ -1104,7 +1105,7 @@ private extension SnapshotTests {
             "outer-07-font-hand",
             parts: ["outer-01-home", "outer-07-font-hand"],
             labels: ["明朝", "手書き"],
-            crop: CGRect(x: 52, y: 200, width: 1040, height: 560)
+            crop: CGRect(x: 52, y: 200, width: 1040, height: 520)
         )
     }
 
