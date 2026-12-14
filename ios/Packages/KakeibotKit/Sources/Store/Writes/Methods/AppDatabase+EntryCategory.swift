@@ -52,12 +52,11 @@ public extension AppDatabase {
                 throw CategoryWriteError.categoryNotFound
             }
 
-            let column = Column("category_id")
-
-            if try Entry.filter(column == id).fetchCount(db) > 0 {
+            if try Self.hasEntries(in: id, db: db) {
                 throw CategoryWriteError.hasEntries
             }
 
+            let column = Column("category_id")
             let recurrings = Recurring.filter(column == id)
             let templates = EntryTemplate.filter(column == id)
             let budgets = Budget.filter(column == id)

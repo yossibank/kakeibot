@@ -9,6 +9,21 @@ public extension AppDatabase {
     func categoryList() async throws -> CategoryList {
         try await writer.read(Self.categoryList)
     }
+
+    func hasEntries(in categoryId: EntryCategory.ID) async throws -> Bool {
+        try await writer.read { db in
+            try Self.hasEntries(in: categoryId, db: db)
+        }
+    }
+}
+
+extension AppDatabase {
+    static func hasEntries(
+        in categoryId: EntryCategory.ID,
+        db: Database
+    ) throws -> Bool {
+        try !Entry.filter(Column("category_id") == categoryId).isEmpty(db)
+    }
 }
 
 private extension AppDatabase {
