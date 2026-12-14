@@ -101,27 +101,24 @@ private extension ReviewSharesCard {
         percent: String?
     ) -> some View {
         HStack(spacing: Spacing.m) {
-            HStack(spacing: Spacing.s) {
-                if total != nil {
-                    Circle()
-                        .fill(Self.color(of: share, in: shares))
-                        .frame(width: 8, height: 8)
+            IconBadge(share.icon, size: 30)
+
+            ZStack {
+                VStack(spacing: Spacing.xs) {
+                    Text(verbatim: " ")
+                        .displayFont(.callout)
+
+                    Text(verbatim: " ")
+                        .textFont(.caption2)
                 }
+                .hidden()
 
-                IconBadge(share.icon, size: 26)
-            }
+                VStack(spacing: Spacing.xs) {
+                    labelTitle(share, percent: percent)
 
-            VStack(spacing: Spacing.s) {
-                HStack(spacing: Spacing.m) {
-                    labelName(share, percent: percent)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-
-                    labelAmount(share)
-                        .layoutPriority(1)
-                }
-
-                if let usage = share.usage {
-                    BudgetUsageBar(usage)
+                    if let usage = share.usage {
+                        labelBudget(usage)
+                    }
                 }
             }
 
@@ -130,56 +127,62 @@ private extension ReviewSharesCard {
         .contentShape(.rect)
     }
 
-    func labelAmount(_ share: ReviewModel.Share) -> some View {
-        VStack(alignment: .trailing, spacing: Spacing.xxs) {
-            AmountText(share.amount, type: type, font: .size(.callout))
-                .fixedSize()
-
-            if let usage = share.usage {
-                Text(ReviewText.budget(usage))
-                    .textFont(.caption2)
-                    .monospacedDigit()
-                    .foregroundStyle(usage.isOver ? Palette.negative : Palette.subtext)
-                    .lineLimit(1)
-                    .fixedSize()
-            }
-        }
-    }
-
-    func labelName(
+    func labelTitle(
         _ share: ReviewModel.Share,
         percent: String?
     ) -> some View {
-        ZStack(alignment: .leading) {
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(verbatim: " ")
-                    .textFont(.subheadline)
-
-                Text(verbatim: " ")
-                    .textFont(.caption)
-            }
-            .hidden()
-
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(share.name)
-                    .textFont(.subheadline)
-                    .foregroundStyle(Palette.text)
-                    .sharedTextScale()
-
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.m) {
+            ViewThatFits(in: .horizontal) {
                 if let percent {
-                    Text(percent)
-                        .textFont(.caption)
-                        .monospacedDigit()
-                        .foregroundStyle(Palette.subtext)
-                        .lineLimit(1)
-                        .fixedSize()
+                    HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
+                        labelName(share)
+                            .frame(idealWidth: Self.nameWidth, alignment: .leading)
+
+                        Text(percent)
+                            .textFont(.caption)
+                            .monospacedDigit()
+                            .foregroundStyle(Palette.subtext)
+                            .fixedSize()
+                    }
                 }
+
+                labelName(share)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            AmountText(share.amount, type: type, font: .size(.callout))
+                .fixedSize()
+                .layoutPriority(1)
+        }
+    }
+
+    func labelName(_ share: ReviewModel.Share) -> some View {
+        Text(share.name)
+            .textFont(.subheadline)
+            .foregroundStyle(Palette.text)
+            .sharedTextScale()
+    }
+
+    func labelBudget(_ usage: BudgetUsage) -> some View {
+        HStack(spacing: Spacing.s) {
+            BudgetUsageBar(usage)
+
+            ZStack(alignment: .trailing) {
+                Text("予算の 100%")
+                    .hidden()
+
+                Text(ReviewText.budget(usage))
+                    .foregroundStyle(usage.isOver ? Palette.negative : Palette.subtext)
+            }
+            .textFont(.caption2)
+            .monospacedDigit()
+            .fixedSize()
         }
     }
 }
 
 private extension ReviewSharesCard {
+    static let nameWidth: CGFloat = 72
     static let chartLimit = 5
     static let minorRatio = 0.05
 
@@ -191,14 +194,6 @@ private extension ReviewSharesCard {
         let others = Array(shares.dropFirst(main.count))
 
         return others.count > 1 ? others : nil
-    }
-
-    static func color(
-        of share: ReviewModel.Share,
-        in shares: [ReviewModel.Share]
-    ) -> Color {
-        let others = otherShares(shares) ?? []
-        return others.contains { $0.id == share.id } ? Palette.hint : color(of: share)
     }
 
     static func color(of share: ReviewModel.Share) -> Color {
