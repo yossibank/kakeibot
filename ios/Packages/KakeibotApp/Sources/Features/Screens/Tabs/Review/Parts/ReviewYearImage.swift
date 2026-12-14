@@ -39,17 +39,32 @@ private extension ReviewYearImage {
         var shown = style
         shown.textSize = .standard
 
-        return ReviewYearCardView(card: card)
-            .padding(Spacing.xxl)
-            .frame(width: Self.size.width, height: Self.size.height)
-            .background(RadialGradient.reviewGlow)
-            .background(Palette.card)
-            .environment(\.themeStyle, shown)
-            .environment(\.palette, palette)
-            .environment(\.colorScheme, palette.isLight ? .light : .dark)
+        return VStack(alignment: .leading, spacing: 0) {
+            ReviewYearCardView(card: card, rowHeight: Self.rowHeight)
+
+            Spacer(minLength: 0)
+
+            Text("かけいぼっと")
+                .textFont(.caption2)
+                .foregroundStyle(Palette.subtext)
+        }
+        .padding(Self.inset)
+        .frame(width: Self.size.width, height: Self.size.height)
+        .background {
+            RoundedRectangle(cornerRadius: Radius.l)
+                .strokeBorder(Palette.accent.opacity(.muted), lineWidth: 0.75)
+                .padding(Spacing.s)
+        }
+        .background(RadialGradient.reviewGlow)
+        .background(Palette.card)
+        .environment(\.themeStyle, shown)
+        .environment(\.palette, palette)
+        .environment(\.colorScheme, palette.isLight ? .light : .dark)
     }
 }
 
 private extension ReviewYearImage {
     static let size = CGSize(width: 360, height: 450)
+    static let inset: CGFloat = 22
+    static let rowHeight: CGFloat = 16.6
 }

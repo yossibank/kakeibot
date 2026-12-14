@@ -32,6 +32,26 @@ public struct ReviewStreak: Hashable, Sendable {
 }
 
 public extension ReviewStreak {
+    var runs: [LocalDate: Int] {
+        var runs: [LocalDate: Int] = [:]
+
+        for first in days where !days.contains(first.adding(days: -1)) {
+            var run = [first]
+            var next = first.adding(days: 1)
+
+            while days.contains(next) {
+                run.append(next)
+                next = next.adding(days: 1)
+            }
+
+            for day in run {
+                runs[day] = run.count
+            }
+        }
+
+        return runs
+    }
+
     static func continuing(
         entries: [Entry],
         noSpendDays: Set<LocalDate> = [],

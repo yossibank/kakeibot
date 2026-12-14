@@ -20,7 +20,7 @@ public extension ReviewYearSummary {
     }
 
     enum Day: Hashable, Sendable {
-        case recorded
+        case recorded(run: Int)
         case empty
         case upcoming
     }
@@ -42,9 +42,12 @@ public extension ReviewYearSummary {
         }
     }
 
-    var kinds: [Day] {
-        let hasUpcoming = months.contains { $0.days.contains(.upcoming) }
-        return hasUpcoming ? [.recorded, .empty, .upcoming] : [.recorded, .empty]
+    var hasUpcoming: Bool {
+        months.contains { $0.days.contains(.upcoming) }
+    }
+
+    func isLongest(_ day: Day) -> Bool {
+        day == .recorded(run: longest)
     }
 }
 
@@ -57,7 +60,7 @@ extension ReviewYearSummary.Month {
     init(
         title: String,
         range: ClosedRange<LocalDate>,
-        recorded: Set<LocalDate>,
+        runs: [LocalDate: Int],
         today: LocalDate
     ) {
         self.title = title
@@ -71,7 +74,7 @@ extension ReviewYearSummary.Month {
                 return .upcoming
             }
 
-            return recorded.contains(date) ? .recorded : .empty
+            return runs[date].map { .recorded(run: $0) } ?? .empty
         }
     }
 }
