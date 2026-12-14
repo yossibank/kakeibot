@@ -12,6 +12,14 @@ public extension AppDatabase {
         }
     }
 
+    func latestNotificationInput(from start: LocalDate) async throws -> NotificationInput {
+        for try await input in notificationInputUpdates(from: start) {
+            return input
+        }
+
+        throw CancellationError()
+    }
+
     func notificationInput(from start: LocalDate) async throws -> NotificationInput {
         try await writer.read { db in
             let list = try Self.entryList(in: db, includesItems: false)

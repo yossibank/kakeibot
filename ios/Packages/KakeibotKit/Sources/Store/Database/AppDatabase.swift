@@ -1,10 +1,13 @@
 import Core
 import Foundation
 import GRDB
+import Synchronization
 
 public struct AppDatabase: Sendable {
     let writer: any DatabaseWriter
     let entryListObservation: SharedValueObservation<EntryList>
+
+    private let seenVersion = SeenVersion()
 
     init(_ writer: any DatabaseWriter) throws {
         try Self.migrator.migrate(writer)
@@ -61,9 +64,19 @@ public extension AppDatabase {
         NotificationCenter.default.post(name: Database.resumeNotification, object: nil)
     }
 
-    func reloadAfterOtherProcesses() async throws {
+    @discardableResult
+    func reloadAfterOtherProcesses() async throws -> Bool {
         try await writer.write { db in
+            let version = try Int.fetchOne(db, sql: "PRAGMA data_version")
+
+            guard version == nil || version != seenVersion.value.withLock({ $0 }) else {
+                return false
+            }
+
             try db.notifyChanges(in: .fullDatabase)
+            seenVersion.value.withLock { $0 = version }
+
+            return true
         }
     }
 }
@@ -193,4 +206,8 @@ private extension AppDatabase {
 
         return directory.appending(path: fileName).path(percentEncoded: false)
     }
+}
+
+private final class SeenVersion: Sendable {
+    let value = Mutex<Int?>(nil)
 }
