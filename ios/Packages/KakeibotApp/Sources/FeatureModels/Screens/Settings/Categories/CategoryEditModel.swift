@@ -68,7 +68,7 @@ public extension CategoryEditModel {
 
         do {
             let list = try await dependencies.database.categoryList()
-            let entries = try await dependencies.database.entryList().entries
+            let hasEntries = try await dependencies.database.hasEntries(in: editingId)
             let category = list.categories.first { $0.id == editingId }
 
             guard
@@ -83,7 +83,7 @@ public extension CategoryEditModel {
             let tags = list.tags.filter { $0.categoryId == editingId }
 
             apply(loaded, tags: tags.map(EditingTag.init))
-            input.hasEntries = entries.contains { $0.categoryId == editingId }
+            input.hasEntries = hasEntries
             input.isHidden = category.archivedAt != nil
             input.baseline = output.snapshot
         } catch {
