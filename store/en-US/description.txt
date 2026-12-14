@@ -31,7 +31,7 @@ The app is in Japanese and amounts are in yen.
 ■ Help to keep going
 ・Reward savings: reach your own goals and fill a virtual piggy bank
 ・Reminders: get notified only on days you have not logged by your chosen time
-・Widgets: check what is left and log right from the Home Screen and Lock Screen
+・Widgets: check what is left and log right from the Home Screen and Lock Screen. A calendar widget shows the days you spent more
 
 ■ About your data
 ・Your data stays on your device and in your own iCloud. It is never sent to outside servers
@@ -43,3 +43,5 @@ Buy once and use it forever. Family Sharing members can use it too.
 ・Share accounts with family and log together. Invited people do not need Pro
 ・Create your own theme by choosing colors
 ・Choose from 8 typefaces, including handwritten, textbook and bold Mincho
+・Compare each category with the same month last year
+・Use the calendar widget in medium and large sizes
