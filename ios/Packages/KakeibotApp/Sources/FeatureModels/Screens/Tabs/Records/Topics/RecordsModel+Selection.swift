@@ -46,10 +46,6 @@ public extension RecordsModel.Output {
         return list.days.contains { period.contains($0.date) }
     }
 
-    var isSearchHiddenByFilter: Bool {
-        searchHiddenCount > 0
-    }
-
     var filterTagCategories: [EntryCategory] {
         let categories = input.list.value?.filterCategories ?? []
         let chosen = state.fields.filter.categoryIds

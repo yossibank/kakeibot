@@ -14,7 +14,6 @@ extension EntryModelTests {
 
         #expect(model.input.today == today)
         #expect(model.output.monthOverview.period.contains(today))
-        #expect(model.output.monthTotalText == "今月の食費 ¥500")
     }
 
     @Test
@@ -28,7 +27,6 @@ extension EntryModelTests {
 
         #expect(model.output.monthOverview.period.contains(later))
         #expect(!model.output.monthOverview.period.contains(today))
-        #expect(model.output.monthTotalText == "今月の食費 ¥0")
     }
 }
 

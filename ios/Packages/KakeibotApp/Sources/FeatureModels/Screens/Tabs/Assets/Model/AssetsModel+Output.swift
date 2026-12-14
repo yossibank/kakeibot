@@ -129,18 +129,6 @@ public extension AssetsModel.Output {
         input.summary.wallets.contains { [.investment, .loan].contains($0.kind.role) }
     }
 
-    var shownBillPage: BillPage? {
-        BillPage.page(state.fields.billPage, in: billPages)
-    }
-
-    var shownUpcomingBills: [AssetsModel.UpcomingBill] {
-        shownBillPage.map { upcomingBills(in: $0.month) } ?? []
-    }
-
-    var upcomingBillTotal: Int {
-        shownBillPage?.total ?? 0
-    }
-
     func upcomingBills(in month: YearMonth) -> [AssetsModel.UpcomingBill] {
         upcomingBills.filter { $0.bill.month == month }
     }

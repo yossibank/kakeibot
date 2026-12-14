@@ -6,7 +6,7 @@ import Store
 public extension TemplateEditModel {
     @MainActor
     @Observable
-    final class Input {
+    final class Input: EditHidingInput {
         public internal(set) var options: EntryOptions?
         public internal(set) var cardBills: [Recurring] = []
         public internal(set) var baseline: EntryTemplateDraft?

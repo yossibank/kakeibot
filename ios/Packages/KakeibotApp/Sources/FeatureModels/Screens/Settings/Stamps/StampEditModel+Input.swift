@@ -6,7 +6,7 @@ import Store
 public extension StampEditModel {
     @MainActor
     @Observable
-    final class Input {
+    final class Input: EditHidingInput {
         public internal(set) var baseline: IconDraft?
         public internal(set) var isHidden = false
 

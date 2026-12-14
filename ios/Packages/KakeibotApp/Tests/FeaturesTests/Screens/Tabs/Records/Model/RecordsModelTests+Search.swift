@@ -151,10 +151,10 @@ extension RecordsModelTests {
         model.state.fields.filter = EntryFilter(categoryIds: [salary.id])
         model.state.fields.searchText = "ランチ"
         let isMonthHidden = model.output.isMonthHiddenByFilter
-        let isSearchHidden = model.output.isSearchHiddenByFilter
+        let isSearchHidden = model.output.searchHiddenCount > 0
 
         model.state.fields.searchText = "コーヒー"
-        let isMissingWordHidden = model.output.isSearchHiddenByFilter
+        let isMissingWordHidden = model.output.searchHiddenCount > 0
 
         model.move(months: -1)
         let isEmptyMonthHidden = model.output.isMonthHiddenByFilter

@@ -6,7 +6,7 @@ import Store
 public extension CategoryEditModel {
     @MainActor
     @Observable
-    final class Input {
+    final class Input: EditHidingInput {
         public internal(set) var hasEntries = false
         public internal(set) var baseline: Snapshot?
         public internal(set) var isHidden = false

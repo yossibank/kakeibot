@@ -196,7 +196,7 @@ private extension TemplateEditModel {
     }
 }
 
-extension TemplateEditModel.Source: EditFlowSource {
+extension TemplateEditModel.Source: EditHidingSource {
     var isEditing: Bool {
         input.editingId != nil
     }
@@ -229,20 +229,6 @@ extension TemplateEditModel.Source: EditFlowSource {
             state.notices.error.show(SettingsEditMessage.saveFailed, for: error)
             return nil
         }
-    }
-
-    func storeHidden(_ isHidden: Bool) async throws {
-        guard let editingId = input.editingId else {
-            return
-        }
-
-        try await dependencies.database.setHidden(
-            editingId,
-            isHidden: isHidden,
-            at: dependencies.clock.now
-        )
-
-        input.isHidden = isHidden
     }
 
     func remove() async throws -> Deletion? {

@@ -108,7 +108,7 @@ private extension RewardRuleEditModel {
     static let loadFailedMessage = "決まりを読めませんでした"
 }
 
-extension RewardRuleEditModel.Source: EditFlowSource {
+extension RewardRuleEditModel.Source: EditHidingSource {
     var isEditing: Bool {
         input.editingId != nil
     }
@@ -138,20 +138,6 @@ extension RewardRuleEditModel.Source: EditFlowSource {
             state.notices.error.show(SettingsEditMessage.saveFailed, for: error)
             return nil
         }
-    }
-
-    func storeHidden(_ isHidden: Bool) async throws {
-        guard let editingId = input.editingId else {
-            return
-        }
-
-        try await dependencies.database.setHidden(
-            editingId,
-            isHidden: isHidden,
-            at: dependencies.clock.now
-        )
-
-        input.isHidden = isHidden
     }
 
     func remove() async throws -> Deletion? {

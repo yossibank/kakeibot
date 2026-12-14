@@ -37,10 +37,6 @@ public extension AssetsModel {
 }
 
 public extension AssetsModel.WalletRow {
-    var nextBill: CardBill? {
-        bills.first
-    }
-
     var needsAdjustment: Bool {
         wallet.kind.role == .onHand && balance < 0
     }

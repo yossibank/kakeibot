@@ -139,7 +139,7 @@ private extension CategoryEditModel {
     static let inUseMessage = "記録があるので削除できません。非表示にできます"
 }
 
-extension CategoryEditModel.Source: EditFlowSource {
+extension CategoryEditModel.Source: EditHidingSource {
     var isEditing: Bool {
         input.editingId != nil
     }
@@ -186,19 +186,5 @@ extension CategoryEditModel.Source: EditFlowSource {
         case AppDatabase.CategoryWriteError.hasEntries: CategoryEditModel.inUseMessage
         default: SettingsEditMessage.deleteFailed
         }
-    }
-
-    func storeHidden(_ isHidden: Bool) async throws {
-        guard let editingId = input.editingId else {
-            return
-        }
-
-        try await dependencies.database.setHidden(
-            editingId,
-            isHidden: isHidden,
-            at: dependencies.clock.now
-        )
-
-        input.isHidden = isHidden
     }
 }

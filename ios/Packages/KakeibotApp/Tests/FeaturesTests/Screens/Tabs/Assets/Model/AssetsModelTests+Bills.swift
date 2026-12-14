@@ -55,8 +55,10 @@ extension AssetsModelTests {
         let bills = row.bills
 
         #expect(model.output.billPages.map(\.month) == [YearMonth("2026-10"), YearMonth("2026-11")])
-        #expect(model.output.upcomingBillTotal == 30000)
-        #expect(model.output.shownUpcomingBills.map(\.bill.isOpen) == [false])
+        #expect(model.output.billPages.map(\.total) == [30000, 17000])
+        #expect(model.output.billPages.map(\.isOpen) == [false, true])
+        #expect(model.output.upcomingBills(in: model.output.billPages[0].month)
+            .map(\.bill.isOpen) == [false])
         #expect(bills.map(\.amount) == [30000, 17000])
         #expect(bills.map(\.isOpen) == [false, true])
         #expect(bills[1].balanceBefore == bills[0].balanceBefore + 250_000)
@@ -64,11 +66,6 @@ extension AssetsModelTests {
         #expect(unpaid.bills.map(\.rows.count) == [1, 1])
         #expect(unpaid.later.map(\.amount) == [800])
         #expect(unpaid.total == 42800)
-
-        model.state.fields.billPage = 1
-
-        #expect(model.output.upcomingBillTotal == 17000)
-        #expect(model.output.shownBillPage?.isOpen == true)
         #expect(model.output.billPages.count == 2)
     }
 

@@ -23,13 +23,6 @@ public extension EntryModel {
         }
     }
 
-    static func keypadDateText(
-        for date: LocalDate,
-        today: LocalDate
-    ) -> String {
-        date == today ? "今日" : weekdayText(for: date, today: today)
-    }
-
     static func shortDateText(
         for date: LocalDate,
         today: LocalDate
@@ -38,19 +31,6 @@ public extension EntryModel {
         case today: "今日"
         case today.adding(days: -1): "昨日"
         default: PeriodText.day(date, today: today)
-        }
-    }
-
-    static func dateTitle(
-        for date: LocalDate,
-        today: LocalDate
-    ) -> String {
-        let days = date.days(until: today)
-
-        switch days {
-        case 0, 1: return "日付"
-        case 2...: return "日付・\(days)日前"
-        default: return "日付・\(-days)日後"
         }
     }
 }
@@ -70,14 +50,6 @@ public extension EntryModel.Output {
         case .expense: "店名や買ったもの"
         case .income: "どこから入ったか"
         case .transfer: "何のための移動か"
-        }
-    }
-
-    var memoHint: String {
-        switch state.fields.type {
-        case .expense: "店名など"
-        case .income: "入金元など"
-        case .transfer: "用途など"
         }
     }
 
@@ -162,31 +134,6 @@ public extension EntryModel.Output {
         budgetNote.map { "\($0.title) \($0.value)" }
     }
 
-    var monthTotalText: String? {
-        let type = state.fields.type
-
-        guard
-            type != .transfer,
-            budgetUsage == nil
-        else {
-            return nil
-        }
-
-        let categoryId = state.category.id
-
-        let totals = monthTotals { entry in
-            entry.type == type && (categoryId == nil || entry.categoryId == categoryId)
-        }
-
-        let title = "今月の\(selectedCategory?.name ?? typeName)"
-
-        guard totals.after != totals.current else {
-            return "\(title) \(Yen.text(totals.current))"
-        }
-
-        return "\(title) \(Yen.text(totals.current)) → \(Yen.text(totals.after))"
-    }
-
     var monthOverview: MonthOverview {
         currentMonth.overview
     }
@@ -206,10 +153,6 @@ public extension EntryModel.Output {
         }
 
         return saveAction
-    }
-
-    func quickDate(today: LocalDate) -> LocalDate {
-        state.payment.date == today ? today.adding(days: -1) : today
     }
 }
 
