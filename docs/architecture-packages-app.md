@@ -119,7 +119,7 @@ KakeibotApp/
 | `Features/Shared/Bill/` | これからの引き落としの行・月のタブ・見込みと確定の印と、その言葉 |
 | `Features/Shared/DateChoice/` | 月の始まりの日を選ぶ部品と、週の始まりの選択肢 |
 | `Features/Shared/EntryList/` | 記録の一覧の行の値（`EntryRowItem`）を、DesignSystem の部品の値に変える |
-| `Features/Shared/FeatureArt/` | お知らせと Pro で機能を見せる絵（レシート・伝票・iPhone の枠・見本）と、縮める枠 |
+| `Features/Shared/FeatureArt/` | お知らせ・Pro・ウィジェットの置き方で機能を見せる絵と、縮める枠。絵は、レシート・伝票・カレンダー・iPhone の枠・見本である |
 | `Features/Shared/Model/` | モデルが `state` に置いた結果の変化を、画面が受ける modifier と、タブの外枠（`tabScreen`） |
 | `Features/Shared/Notice/` | 記録・削除の知らせの帯と、取り消しの知らせ（`undoNotice`）とエラーの知らせ（`errorBanner`）。ファイルの頭は、元の型ごとに分かれる |
 | `Features/Shared/Notification/` | 通知の許可が無い時の帯と、許可の窓口を画面に渡す値 |
