@@ -9,45 +9,30 @@ extension EntryModelTests {
     @Test
     func takesTodayFromClock() async throws {
         let setup = try await Setup()
-        let model = try await Self.fixedModel(setup)
+        let model = await Self.fixedModel(setup)
         let today = LocalDate(Self.fixedNow, in: .current)
-
         #expect(model.input.today == today)
-        #expect(model.output.monthOverview.period.contains(today))
     }
 
     @Test
-    func remakesMonthWhenTodayChanges() async throws {
+    func followsTodayWhenDayChanges() async throws {
         let setup = try await Setup()
-        let model = try await Self.fixedModel(setup)
+        let model = await Self.fixedModel(setup)
         let today = LocalDate(Self.fixedNow, in: .current)
-        let later = today.adding(days: 40)
+        let later = today.adding(days: 1)
 
         model.setToday(later)
 
-        #expect(model.output.monthOverview.period.contains(later))
-        #expect(!model.output.monthOverview.period.contains(today))
+        #expect(model.input.today == later)
+        #expect(model.state.payment.date == today)
     }
 }
 
 private extension EntryModelTests {
     static let fixedNow = Date(timeIntervalSince1970: 1_791_774_000)
 
-    static func fixedModel(_ setup: Setup) async throws -> EntryModel {
-        let options = try await setup.database.entryOptions()
-        let wallet = try #require(options.wallets.first?.id)
-        let category = try #require(options.expenseCategories.first?.id)
+    static func fixedModel(_ setup: Setup) async -> EntryModel {
         let today = LocalDate(fixedNow, in: .current)
-
-        let draft = EntryDraft(
-            type: .expense,
-            amount: 500,
-            date: today,
-            categoryId: category,
-            walletId: wallet
-        )
-
-        try await setup.database.saveEntry(draft, at: fixedNow)
 
         let model = EntryModel(
             parts: ScreenParts(database: setup.database, clock: .fixed(fixedNow)),

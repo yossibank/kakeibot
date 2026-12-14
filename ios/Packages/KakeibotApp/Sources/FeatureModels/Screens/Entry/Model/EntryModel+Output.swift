@@ -7,7 +7,6 @@ public extension EntryModel {
     final class Output {
         let input: Input
         let state: State
-        let monthCache = Derived<MonthSummary>()
         let recentWalletsCache = Derived<[Entry.Kind: Wallet.ID]>()
 
         init(
