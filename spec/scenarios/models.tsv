@@ -3,11 +3,8 @@ entry.shows-budget-remaining-after-entered-amount	EntryModelTests/showsBudgetRem
 entry.shows-budget-over-after-entered-amount	EntryModelTests/showsBudgetOverAfterEnteredAmount		未移植	入力画面に予算の残り（budgetText）を出す所が無い
 entry.replaces-edited-amount-in-budget-remaining	EntryModelTests/replacesEditedAmountInBudgetRemaining		未移植	入力画面に予算の残り（budgetText）を出す所が無い
 entry.shows-budget-back-within-after-lowering-edited-amount	EntryModelTests/showsBudgetBackWithinAfterLoweringEditedAmount		未移植	入力画面に予算の残り（budgetText）を出す所が無い
-entry.titles-date	EntryModelTests/titlesDate		未移植	日付の見出しは「日付」で固定で、何日前・何日後を添える所が無い
 entry.describes-date	EntryModelTests/describesDate	EntryTextTest/describesDate EntryModelTest/describesDateFromToday	対応	画面の日付の欄は、どちらも短い文に曜日を添えて出す
 entry.shortens-date	EntryModelTests/shortensDate	EntryTextTest/shortensDate	対応	
-entry.labels-keypad-date	EntryModelTests/labelsKeypadDate		未移植	キーパッドの日付のボタン（keypadDateText）が無い
-entry.switches-quick-date	EntryModelTests/switchesQuickDate		未移植	今日と昨日を切り替えるボタン（quickDate）が無い
 entry.saves-items-with-entry	EntryModelTests/savesItemsWithEntry	EntryModelItemTest/savesItemsWithEntry	対応	
 entry.follows-item-total-while-no-difference	EntryModelTests/followsItemTotalWhileNoDifference	EntryModelItemTest/followsItemTotalWhileNoDifference	対応	
 entry.restores-removed-item-in-place	EntryModelTests/restoresRemovedItemInPlace	EntryModelItemTest/restoresRemovedItemInPlace	対応	
@@ -24,10 +21,7 @@ entry.suggests-kanji-by-reading	EntryModelTests/suggestsKanjiByReading		未移�
 entry.shows-recent-when-nothing-matches	EntryModelTests/showsRecentWhenNothingMatches		未移植	Android は、合う候補が無い時に最近の入力を並べない
 entry.shows-quantity-only-when-many	EntryModelTests/showsQuantityOnlyWhenMany	EntryModelItemTest/showsQuantityOnlyWhenMany	対応	
 entry.splits-amount-into-unit-price	EntryModelTests/splitsAmountIntoUnitPrice	EntryModelItemTest/splitsAmountIntoUnitPrice	対応	
-entry.shows-month-total-of-category-without-budget	EntryModelTests/showsMonthTotalOfCategoryWithoutBudget		未移植	入力画面に今月の合計（monthTotalText）を出す所が無い
-entry.shows-month-total-of-type-without-category	EntryModelTests/showsMonthTotalOfTypeWithoutCategory		未移植	入力画面に今月の合計（monthTotalText）を出す所が無い
-entry.replaces-edited-amount-in-month-total	EntryModelTests/replacesEditedAmountInMonthTotal		未移植	入力画面に今月の合計（monthTotalText）を出す所が無い
-entry.removes-entry-moved-out-of-month-from-total	EntryModelTests/removesEntryMovedOutOfMonthFromTotal		未移植	入力画面に今月の合計（monthTotalText）を出す所が無い
+entry.removes-entry-moved-out-of-month-from-total	EntryModelTests/removesEntryMovedOutOfMonthFromTotal		未移植	入力画面に予算の残り（budgetUsageAfterSave）を出す所が無い
 entry.reports-ready-after-first-load-only	EntryModelTests/reportsReadyAfterFirstLoadOnly		未移植	入口が入力の下書きを持ち続ける仕組みがまだ無く、開き直しの合図（start）が無い
 entry.drops-undo-notices-when-starting-again	EntryModelTests/dropsUndoNoticesWhenStartingAgain		未移植	入口が入力の下書きを持ち続ける仕組みがまだ無く、始め直しで知らせを消す所が無い
 entry.places-saved-change-and-begins-closing	EntryModelTests/placesSavedChangeAndBeginsClosing	EntryModelOutcomeTest/placesClosedAfterSaving	対応	Android は閉じ始めの旗が無く、変更を持つ閉じる結果を確かめる
@@ -89,7 +83,7 @@ entry.highlights-only-the-applied-template	EntryModelTests/highlightsOnlyTheAppl
 entry.starts-from-template-without-changes	EntryModelTests/startsFromTemplateWithoutChanges		未移植	ひな形を渡して入力を開く所が EntryModel と EntrySheet に無い
 entry.prefills-new-template-from-input	EntryModelTests/prefillsNewTemplateFromInput	EntryModelTest/prefillsNewTemplateFromInput	対応	
 entry.takes-today-from-clock	EntryModelTests/takesTodayFromClock		未移植	今日は呼び出し側が渡し、今月のまとめ（monthOverview）が無い
-entry.remakes-month-when-today-changes	EntryModelTests/remakesMonthWhenTodayChanges		未移植	今月のまとめ（monthOverview・monthTotalText）が無い
+entry.remakes-month-when-today-changes	EntryModelTests/remakesMonthWhenTodayChanges		未移植	今月のまとめ（monthOverview）が無い
 entry.moves-card-usage-to-later-bill	EntryModelTests/movesCardUsageToLaterBill		未移植	請求日の選択肢（billChoices・selectBill・billText）がモデルにも画面にも無い
 entry.leaves-out-future-entries-from-balance	EntryModelTests/leavesOutFutureEntriesFromBalance	EntryModelTransferTest/leavesOutFutureEntriesFromBalance	対応	
 entry.starts-with-first-wallet-without-entries	EntryModelTests/startsWithFirstWalletWithoutEntries	EntryModelWalletTest/startsWithFirstWalletWithoutEntries EntryModelTest/startsWithFirstCategoryAndWallet	対応	いつもの口座の印（isUsualWallet）は Android に無く確かめていない

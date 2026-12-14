@@ -25,7 +25,7 @@ extension WalletEditModel {
     }
 }
 
-extension WalletEditModel.Source: EditFlowSource {
+extension WalletEditModel.Source: EditHidingSource {
     var isEditing: Bool {
         input.editingId != nil
     }
@@ -73,20 +73,6 @@ extension WalletEditModel.Source: EditFlowSource {
 
     func keepsOpen(after saved: Wallet) -> Bool {
         state.presented.addedWallet?.id == saved.id
-    }
-
-    func storeHidden(_ isHidden: Bool) async throws {
-        guard let editingId = input.editingId else {
-            return
-        }
-
-        try await dependencies.database.setHidden(
-            editingId,
-            isHidden: isHidden,
-            at: dependencies.clock.now
-        )
-
-        input.isHidden = isHidden
     }
 
     func remove() async throws -> Deletion? {

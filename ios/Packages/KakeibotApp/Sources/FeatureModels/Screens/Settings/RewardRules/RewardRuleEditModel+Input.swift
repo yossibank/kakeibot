@@ -6,7 +6,7 @@ import Store
 public extension RewardRuleEditModel {
     @MainActor
     @Observable
-    final class Input {
+    final class Input: EditHidingInput {
         public internal(set) var hasLogs = false
         public internal(set) var baseline: RewardRuleDraft?
         public internal(set) var isHidden = false

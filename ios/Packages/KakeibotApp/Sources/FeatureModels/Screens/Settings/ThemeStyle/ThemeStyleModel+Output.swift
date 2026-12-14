@@ -22,8 +22,4 @@ public extension ThemeStyleModel.Output {
     var style: ThemeStyle {
         state.presented.preview ?? input.style
     }
-
-    var savedStyle: ThemeStyle {
-        input.style
-    }
 }

@@ -76,6 +76,23 @@ extension EntryModelTests {
         #expect(model.output.budgetText == "予算オーバー ¥100 → あと ¥100")
         #expect(model.output.budgetUsageAfterSave?.isOver == false)
     }
+
+    @Test
+    func removesEntryMovedOutOfMonthFromTotal() async throws {
+        let setup = try await Setup()
+        try await Self.saveBudgetAndEntry(setup, budget: 10000)
+        let entry = try #require(try setup.database.snapshot().entries.first)
+        let model = EntryModel(
+            parts: .system(setup.database),
+            editing: entry.id,
+            date: entry.date
+        )
+
+        await model.load()
+        model.setDate(entry.date.adding(days: -62))
+
+        #expect(model.output.budgetUsageAfterSave?.spent == 0)
+    }
 }
 
 private extension EntryModelTests {
