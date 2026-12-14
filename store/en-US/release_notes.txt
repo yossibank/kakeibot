@@ -1,9 +1,9 @@
-・Receipt items are rebuilt: type each name and amount in one input bar above the keyboard.
-・The receipt stays still while you add items, so you can check the total and count as you go.
-・Upcoming recurring costs now sit together in one card you can open and close in the records list.
-・Planned recurring costs that are not recorded yet have a dashed outline.
-・The home dial's ticks show the days in the period and where today falls.
-・The review now includes income and spending for the latest period.
-・Charts and bars use calmer colors.
-・The detailed card bill view now reads like a ledger.
-・Fixed an issue where card bill amounts left out planned recurring costs.
+・New in the review: a picture of your year. Share or save it as an image with no amounts shown.
+・New calendar widget that shades the days you spent more. Medium and large sizes need Pro.
+・The review now compares spending with the same month last year. Comparing by category needs Pro.
+・Record lists now show your memo as the title.
+・Home shows the days left in the period, and recent records are grouped by day.
+・The top of the records tab is more compact, leaving more room for the calendar.
+・The assets tab now puts upcoming bills and account balances right below your cash on hand.
+・Category rows in the review are evenly laid out and easier to read.
+・Fixed an issue where the amount in the circular Lock Screen widget could break into two lines.
