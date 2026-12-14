@@ -74,7 +74,7 @@ extension AppModel {
     }
 
     func scheduleNotifications(in database: AppDatabase) async {
-        let input = try? await database.notificationInput(from: input.today)
+        let input = try? await database.latestNotificationInput(from: input.today)
 
         guard let input else {
             return

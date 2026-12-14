@@ -165,7 +165,7 @@ extension AppModel {
             return
         }
 
-        try? await database.reloadAfterOtherProcesses()
+        _ = try? await database.reloadAfterOtherProcesses()
         await generateRecurring(in: database)
         await scheduleNotifications(in: database)
     }

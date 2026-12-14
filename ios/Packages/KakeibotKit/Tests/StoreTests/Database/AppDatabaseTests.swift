@@ -1,3 +1,4 @@
+import Foundation
 import GRDB
 @testable import Store
 import Testing
@@ -24,6 +25,36 @@ struct AppDatabaseTests {
         }
 
         #expect(completed)
+    }
+
+    @Test
+    func reloadsOnlyAfterOtherConnectionsWrite() async throws {
+        let directory = URL.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+
+        defer {
+            try? FileManager.default.removeItem(at: directory)
+        }
+
+        let path = directory.appending(path: "test.sqlite").path(percentEncoded: false)
+        let database = try AppDatabase(DatabasePool(path: path))
+        let other = try AppDatabase(DatabasePool(path: path))
+
+        let first = try await database.reloadAfterOtherProcesses()
+        let unchanged = try await database.reloadAfterOtherProcesses()
+
+        try await database.setSetting(.onboardingCompleted, to: true)
+        let ownWrite = try await database.reloadAfterOtherProcesses()
+
+        try await other.setSetting(.onboardingCompleted, to: false)
+        let otherWrite = try await database.reloadAfterOtherProcesses()
+        let seen = try await database.reloadAfterOtherProcesses()
+
+        #expect(first)
+        #expect(!unchanged)
+        #expect(!ownWrite)
+        #expect(otherWrite)
+        #expect(!seen)
     }
 }
 
