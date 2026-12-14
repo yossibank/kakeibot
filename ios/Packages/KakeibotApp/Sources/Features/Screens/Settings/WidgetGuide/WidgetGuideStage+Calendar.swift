@@ -9,7 +9,7 @@ extension WidgetGuideStage {
             VStack(spacing: Spacing.xs) {
                 calendarHeader(size: .callout, amountSize: .footnote)
 
-                calendarGrid(showsAmount: false)
+                FeatureArtCalendar(showsAmount: false)
             }
             .padding(Spacing.l)
             .frame(width: Self.widgetHeight, height: Self.widgetHeight)
@@ -21,7 +21,7 @@ extension WidgetGuideStage {
 
     var calendarMedium: some View {
         HStack(spacing: Spacing.l) {
-            calendarGrid(showsAmount: false)
+            FeatureArtCalendar(showsAmount: false)
                 .frame(maxWidth: .infinity)
 
             AmountColumn(
@@ -40,7 +40,7 @@ extension WidgetGuideStage {
         VStack(spacing: Spacing.xs) {
             calendarHeader(size: .title3, amountSize: .title3)
 
-            calendarGrid(showsAmount: true)
+            FeatureArtCalendar(showsAmount: true)
         }
         .padding(Spacing.l)
         .frame(height: Self.largeHeight)
@@ -70,60 +70,4 @@ private extension WidgetGuideStage {
             .minimumScaleFactor(0.5)
         }
     }
-
-    func calendarGrid(showsAmount: Bool) -> some View {
-        VStack(spacing: Spacing.xxs) {
-            HStack(spacing: Spacing.xxs) {
-                ForEach(Weekday.week(startingOn: .sunday), id: \.self) { weekday in
-                    Text(weekday.shortName)
-                        .textFont(.caption2)
-                        .foregroundStyle(weekday.tint ?? Palette.subtext)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.5)
-                        .frame(maxWidth: .infinity)
-                }
-            }
-
-            ForEach(0..<Self.calendarWeeks, id: \.self) { week in
-                HStack(spacing: Spacing.xxs) {
-                    ForEach(1...7, id: \.self) { weekday in
-                        calendarCell(week * 7 + weekday, showsAmount: showsAmount)
-                    }
-                }
-            }
-        }
-    }
-
-    @ViewBuilder
-    func calendarCell(
-        _ day: Int,
-        showsAmount: Bool
-    ) -> some View {
-        let today = Self.dayExpenses.count
-
-        if
-            let date = Self.calendarMonth.flatMap({ LocalDate(yearMonth: $0, day: day) }),
-            let todayDate = Self.calendarMonth.flatMap({ LocalDate(yearMonth: $0, day: today) }) {
-            HeatDayTile(
-                date,
-                today: todayDate,
-                expense: day <= today ? Self.dayExpenses[day - 1] : 0,
-                peak: Self.dayExpenses.max() ?? 0,
-                showsAmount: showsAmount
-            )
-        } else {
-            Color.clear
-        }
-    }
-}
-
-private extension WidgetGuideStage {
-    static let calendarMonth = YearMonth("2026-11")
-    static let calendarWeeks = 5
-
-    static let dayExpenses = [
-        3200, 1850, 980, 0, 4200, 12800, 16400,
-        19800, 1100, 38000, 2600, 0, 5400, 43090,
-        2400, 0, 3200, 1600, FeatureArtSample.todayExpense
-    ]
 }

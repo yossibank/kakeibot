@@ -43,6 +43,10 @@ extension WhatsNewScene {
         case review(WhatsNewReviewScene.Step)
         case font(WhatsNewFontScene.Step)
         case dock(WhatsNewDockScene.Step)
+        case period(WhatsNewPeriodScene.Step)
+        case year(WhatsNewYearScene.Step)
+        case calendar(WhatsNewCalendarScene.Step)
+        case lastYear(WhatsNewLastYearScene.Step)
     }
 }
 
@@ -71,6 +75,10 @@ private extension WhatsNewScene {
         case let .review(step): WhatsNewReviewScene(step: step)
         case let .font(step): WhatsNewFontScene(step: step)
         case let .dock(step): WhatsNewDockScene(step: step)
+        case let .period(step): WhatsNewPeriodScene(step: step)
+        case let .year(step): WhatsNewYearScene(step: step)
+        case let .calendar(step): WhatsNewCalendarScene(step: step)
+        case let .lastYear(step): WhatsNewLastYearScene(step: step)
         }
     }
 }

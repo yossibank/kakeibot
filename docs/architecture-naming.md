@@ -18,7 +18,8 @@
 | `AppWidget/Widgets/` | コントロールの `kind` の文字列は、フォルダを移しても変えない |
 | DesignSystem の題材のフォルダ | `Budget/`・`Date/`・`Entry/`・`Tag/`・`Template/` |
 | お知らせの版の中身 | `WhatsNew/Releases/` の `WhatsNewRelease+V<版>.swift` に 1 版ずつ置く。版の `.` は `_` にし、まん中の数は 2 桁にする（`V1_01_0`） |
-| お知らせの使い方のコマ | 1 つの機能のコマ（`WhatsNew<機能>Scene`）は `WhatsNew/Scenes/` に置く。コマを選ぶ `WhatsNewScene` は `Parts/` に残す |
+| お知らせの使い方のコマ | `WhatsNew<機能>Scene` は、`WhatsNew/Scenes/` の画面ごとの子フォルダに置く |
+| お知らせのコマを選ぶ型 | `WhatsNewScene` は `WhatsNew/Parts/` に残す |
 
 設定の画面をまとめる時は、次の領域に分ける。入口の `Menu/` は、まとめずに残す。
 
