@@ -93,9 +93,6 @@ public extension EntryModel {
                 .filter { $0.type == .transfer && $0.closingDay != nil }
 
             input.weekStart = try await database.setting(.weekStart)
-            input.monthStartDay = try await database.setting(.monthStartDay)
-            input.carryoverFrom = try await database.setting(.budgetCarryoverFrom)
-            input.budgets = try await database.budgets()
             try await state.submodels.items.load()
             try await loadEntry()
             try await loadHistory()

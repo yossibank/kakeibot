@@ -3,13 +3,6 @@ import Foundation
 import Store
 
 public extension EntryModel {
-    struct NoteLine: Equatable {
-        public let title: String
-        public let value: String
-    }
-}
-
-public extension EntryModel {
     static func dateText(
         for date: LocalDate,
         today: LocalDate
@@ -78,66 +71,6 @@ public extension EntryModel.Output {
         }
     }
 
-    var budgetUsage: BudgetUsage? {
-        guard state.fields.type == .expense else {
-            return nil
-        }
-
-        return currentMonth.budgetUsage
-    }
-
-    var budgetUsageAfterSave: BudgetUsage? {
-        guard let usage = budgetUsage else {
-            return nil
-        }
-
-        let totals = monthTotals { $0.type == .expense }
-
-        return BudgetUsage(
-            budget: usage.baseBudget,
-            carryover: usage.carryover,
-            spent: usage.spent - totals.current + totals.after,
-            today: input.today,
-            periodEnd: monthOverview.period.upperBound
-        )
-    }
-
-    var budgetNote: EntryModel.NoteLine? {
-        guard
-            let usage = budgetUsage,
-            let after = budgetUsageAfterSave
-        else {
-            return nil
-        }
-
-        guard after.spent != usage.spent else {
-            return EntryModel.NoteLine(
-                title: usage.remainingTitle,
-                value: usage.remainingAmountText
-            )
-        }
-
-        let title = usage.isOver ? "予算オーバー" : "今月あと"
-
-        let label = switch (usage.isOver, after.isOver) {
-        case (false, true): "オーバー "
-        case (true, false): "あと "
-        default: ""
-        }
-
-        let value = "\(usage.remainingAmountText) → \(label)\(after.remainingAmountText)"
-
-        return EntryModel.NoteLine(title: title, value: value)
-    }
-
-    var budgetText: String? {
-        budgetNote.map { "\($0.title) \($0.value)" }
-    }
-
-    var monthOverview: MonthOverview {
-        currentMonth.overview
-    }
-
     var saveTitle: String {
         guard !isEditing else {
             return saveAction
@@ -156,22 +89,6 @@ public extension EntryModel.Output {
     }
 }
 
-extension EntryModel.Output {
-    struct MonthSummary {
-        let overview: MonthOverview
-        let budgetUsage: BudgetUsage?
-        let entries: [Entry]
-    }
-}
-
-extension EntryModel.Output {
-    var currentMonth: MonthSummary {
-        monthCache.value {
-            makeMonthSummary()
-        }
-    }
-}
-
 private extension EntryModel.Output {
     var saveAction: String {
         switch (isEditing, state.fields.type) {
@@ -179,32 +96,5 @@ private extension EntryModel.Output {
         case (false, .transfer): "振り替える"
         case (false, _): "記録する"
         }
-    }
-
-    func monthTotals(matching isIncluded: (Entry) -> Bool) -> (current: Int, after: Int) {
-        let period = monthOverview.period
-        let entries = currentMonth.entries.filter(isIncluded)
-        let current = entries.reduce(0) { $0 + $1.amount }
-        let originalId = input.original?.id
-        let previous = entries.first { $0.id == originalId }?.amount ?? 0
-        let added = period.contains(state.payment.date) ? amount : 0
-        return (current, current - previous + added)
-    }
-
-    func makeMonthSummary() -> MonthSummary {
-        let overview = MonthOverview(
-            list: input.history,
-            budgets: input.budgets,
-            recurrings: [],
-            monthStartDay: input.monthStartDay,
-            carryoverFrom: input.carryoverFrom,
-            today: input.today
-        )
-
-        return MonthSummary(
-            overview: overview,
-            budgetUsage: overview.budgetUsage,
-            entries: overview.monthDays.flatMap(\.entries)
-        )
     }
 }

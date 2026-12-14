@@ -16,9 +16,6 @@ public extension EntryModel {
         var readings: [String: String] = [:]
         var allTemplates: [EntryTemplate] = []
         var cardBills: [Recurring] = []
-        var budgets: [Budget] = []
-        var monthStartDay: MonthStartDay = .first
-        var carryoverFrom: YearMonth?
         var original: Entry?
         var originalFee: Entry?
         var baseline: Snapshot?
