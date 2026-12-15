@@ -65,6 +65,7 @@ public struct RootView: View {
             }
         )
         .environment(\.syncCloud, .live)
+        .environment(\.contactSender, .live)
         .environment(\.proStore, model.screenProStore())
         .environment(\.isPro, model.input.isPro)
         .environment(\.canScanReceipt, VNDocumentCameraViewController.isSupported)

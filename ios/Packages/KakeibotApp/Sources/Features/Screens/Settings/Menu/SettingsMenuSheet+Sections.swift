@@ -243,10 +243,18 @@ extension SettingsMenuSheet {
 
             Hairline()
 
-            Button {
-                open(SettingsMenuLink.contact())
+            NavigationLink {
+                FeedbackView(model: FeedbackModel(parts: parts, sender: contactSender))
             } label: {
-                row("お問い合わせ", systemImage: "envelope", trailingImage: "arrow.up.right")
+                row("ご意見・機能要望", systemImage: "lightbulb")
+            }
+
+            Hairline()
+
+            NavigationLink {
+                SupportView(model: SupportModel(parts: parts, sender: contactSender))
+            } label: {
+                row("ご質問・不具合", systemImage: "questionmark.bubble")
             }
 
             Hairline()

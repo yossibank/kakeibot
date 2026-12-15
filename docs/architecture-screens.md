@@ -110,6 +110,7 @@ AppModel と MainView は、共通の形に加えて、次のものを持つ。
 | 同期と共有 | `Settings/Sync/` |
 | バックアップ | `Settings/Backup/` |
 | ウィジェットの置き方 | `Settings/WidgetGuide/` |
+| ご意見・機能要望 / ご質問・不具合 | `Settings/Contact/` |
 | お知らせ | `WhatsNew/` |
 | 最初の設定 | `Onboarding/` |
 | Pro | `Pro/` |
