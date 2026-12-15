@@ -240,6 +240,7 @@ entry-item.restores-removed-item-before-duration-ends		EntryItemModelTest/restor
 entry-item.keeps-draft-when-slip-closes		EntryItemModelTest/keepsDraftWhenSlipCloses	Androidのみ	入力の枠を閉じても書きかけの品名を残す。iOS にこのテストが無い
 entry-item.starts-fresh-each-time-items-open		EntryItemModelTest/startsFreshEachTimeItemsOpen	Androidのみ	品目のシートを開くたびに新しいモデルにする。iOS は画面がモデルを作る
 closing.begins-and-cancels-closing	ClosingTests/beginsAndCancelsClosing		未移植	Android の入力に、閉じ始めた後の保存と見張りを止める印が無い
+feedback.*	FeedbackModelTests/*		未移植	ご意見・機能要望の画面が Android に無い
 field-focus.starts-on-category-moving-forward		FieldFocusTest/startsOnCategoryMovingForward	Androidのみ	iOS は向きを Screen.isForward に持つ
 field-focus.moves-backward-to-an-earlier-field		FieldFocusTest/movesBackwardToAnEarlierField	Androidのみ	iOS は向きを Screen.isForward に持つ
 field-focus.sends-transfer-only-fields-to-amount-outside-transfers		FieldFocusTest/sendsTransferOnlyFieldsToAmountOutsideTransfers	Androidのみ	iOS は向きを Screen.isForward に持つ
@@ -524,7 +525,6 @@ template-list.*	TemplateListModelTests/*		未移植	テンプレートの一覧�
 settings-menu.follows-changed-settings	SettingsMenuModelTests/followsChangedSettings		未移植	起動時の画面・通知の時刻・テーマの項目が設定のメニューに無い
 settings-menu.tells-backup-age-after-export	SettingsMenuModelTests/tellsBackupAgeAfterExport		未移植	バックアップの書き出しが Android に無い
 settings-menu.reads-notification-authorization	SettingsMenuModelTests/readsNotificationAuthorization		未移植	設定のメニューに、通知の項目が無い
-settings-menu-link.*	SettingsMenuLinkTests/*		未移植	問い合わせのフォームへのリンクが、設定のメニューに無い
 settings-menu-reset.asks-to-confirm-when-records-exist	SettingsMenuResetModelTests/asksToConfirmWhenRecordsExist		未移植	記録をすべて消す機能が、設定のメニューに無い
 settings-menu-reset.tells-instead-of-confirming-when-nothing-to-delete	SettingsMenuResetModelTests/tellsInsteadOfConfirmingWhenNothingToDelete		未移植	記録をすべて消す機能が、設定のメニューに無い
 settings-menu-reset.closes-confirmation-when-counting-fails	SettingsMenuResetModelTests/closesConfirmationWhenCountingFails		未移植	記録をすべて消す機能が、設定のメニューに無い
@@ -694,6 +694,7 @@ reminder.*	ReminderModelTests/*		未移植	記録の通知を決める画面が�
 reward-rule-edit.*	RewardRuleEditModelTests/*		未移植	ポイントの規則を編集する画面が無い
 stamp-edit.*	StampEditModelTests/*		未移植	スタンプを編集する画面が無い
 stamp-list.*	StampListModelTests/*		未移植	スタンプの一覧の画面が無い
+support.*	SupportModelTests/*		未移植	ご質問・不具合の画面が Android に無い
 sync-choice.*	SyncChoiceTests/*		未移植	同期の画面が無い
 sync.*	SyncModelTests/*		未移植	同期の画面が無い
 switch-request.holds-asked-value-until-cleared	SwitchRequestTests/holdsAskedValueUntilCleared		未移植	同期の画面が無い

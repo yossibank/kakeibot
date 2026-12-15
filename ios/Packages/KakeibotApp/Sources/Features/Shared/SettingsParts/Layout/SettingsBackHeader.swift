@@ -8,19 +8,26 @@ struct SettingsBackHeader: View {
 
     private let title: String
     private let hint: SettingsFold?
+    private let onClose: (() -> Void)?
 
     init(
         _ title: String,
-        hint: SettingsFold? = nil
+        hint: SettingsFold? = nil,
+        onClose: (() -> Void)? = nil
     ) {
         self.title = title
         self.hint = hint
+        self.onClose = onClose
     }
 
     var body: some View {
         HStack {
             RingButton(systemImage: closeImage) {
-                dismiss()
+                if let onClose {
+                    onClose()
+                } else {
+                    dismiss()
+                }
             }
 
             Spacer()

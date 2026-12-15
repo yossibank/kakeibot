@@ -12,6 +12,7 @@ public struct SettingsMenuSheet: View {
     @State var sample: SettingsMenuSampleModel
     #endif
 
+    @Environment(\.contactSender) var contactSender
     @Environment(\.isPro) var isPro
     @Environment(\.notificationPermission) var permission
     @Environment(\.openURL) var openURL

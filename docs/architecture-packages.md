@@ -91,6 +91,7 @@ KakeibotKit/
 │   │   │   ├── App/
 │   │   │   ├── Budget/
 │   │   │   ├── Category/
+│   │   │   ├── Contact/
 │   │   │   ├── Date/
 │   │   │   ├── Entry/
 │   │   │   ├── Export/V1/
@@ -134,6 +135,7 @@ KakeibotKit/
 | `Concepts/App/` | アプリの版 |
 | `Concepts/Budget/` | 予算と消化 |
 | `Concepts/Category/` | 記録のカテゴリとタグ |
+| `Concepts/Contact/` | ご意見・ご質問の種類と選択肢、送る本文の組み立て、Google フォームに送る形 |
 | `Concepts/Date/` | LocalDate と期間の区切り、祝日と休日のずらし、曜日の短い名前と月の題 |
 | `Concepts/Entry/` | 記録と品目、金額の電卓、日ごとのまとめ |
 | `Concepts/Export/V1/` | 書き出しの形 |
