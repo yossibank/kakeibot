@@ -7,8 +7,6 @@ public struct HomeSectionListView: View {
     @State private var model: HomeSectionListModel
     @State private var layout = Layout()
 
-    @GestureState private var isPressing = false
-
     private let appIcon: AppIconListModel
 
     public init(
@@ -54,7 +52,9 @@ public struct HomeSectionListView: View {
             ScrollView {
                 board
                     .padding(.vertical, Spacing.m)
+                    .padding(.horizontal, SettingsSpacing.side)
             }
+            .padding(.horizontal, -SettingsSpacing.side)
             .scrollIndicators(.hidden)
             .scrollDisabled(model.state.presented.dragging != nil)
         }
@@ -65,11 +65,6 @@ public struct HomeSectionListView: View {
             transaction.disablesAnimations = true
         }
         .haptic(.selection, trigger: model.state.fields.layout)
-        .onChange(of: isPressing) { _, isPressing in
-            if !isPressing {
-                finishDragging()
-            }
-        }
         .task {
             await model.run()
         }
@@ -80,6 +75,7 @@ private extension HomeSectionListView {
     struct Layout {
         var translation: CGFloat = 0
         var startTop: CGFloat = 0
+        var startY: CGFloat = 0
         var heights: [HomeSection: CGFloat] = [:]
     }
 }
@@ -95,6 +91,7 @@ private extension HomeSectionListView {
 
             tray
         }
+        .coordinateSpace(.named(Self.space))
     }
 
     var tray: some View {
@@ -164,7 +161,13 @@ private extension HomeSectionListView {
         .offset(y: offset(of: section))
         .zIndex(layer(of: section))
         .contentShape(.rect)
-        .gesture(dragGesture(section))
+        .gesture(
+            LiftGesture(in: Self.space) { location in
+                followDragging(section, to: location.y)
+            } onEnd: {
+                finishDragging()
+            }
+        )
     }
 
     func hideButton(_ section: HomeSection) -> some View {
@@ -211,30 +214,6 @@ private extension HomeSectionListView {
         .padding(.horizontal, Spacing.l)
         .frame(height: Self.rowHeight)
     }
-
-    func dragGesture(_ section: HomeSection) -> some Gesture {
-        LongPressGesture(minimumDuration: 0.2)
-            .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .global))
-            .updating($isPressing) { _, isPressing, _ in
-                isPressing = true
-            }
-            .onChanged { value in
-                switch value {
-                case .first(true):
-                    startDragging(section)
-
-                case let .second(true, drag?):
-                    startDragging(section)
-                    moveDragging(by: drag.translation.height)
-
-                default:
-                    break
-                }
-            }
-            .onEnded { _ in
-                finishDragging()
-            }
-    }
 }
 
 private extension HomeSectionListView {
@@ -246,6 +225,7 @@ private extension HomeSectionListView {
     static let badgeSize: CGFloat = 24
     static let wiggleAngle = 0.6
     static let wiggleDuration = 0.14
+    static let space = "homeSections"
 
     var homeLayout: HomeLayout {
         model.state.fields.layout
@@ -332,13 +312,24 @@ private extension HomeSectionListView {
         }
     }
 
-    func startDragging(_ section: HomeSection) {
-        guard model.state.presented.dragging == nil else {
-            return
+    func followDragging(
+        _ section: HomeSection,
+        to y: CGFloat
+    ) {
+        if model.state.presented.dragging == nil {
+            startDragging(section, at: y)
         }
 
+        moveDragging(by: y - layout.startY)
+    }
+
+    func startDragging(
+        _ section: HomeSection,
+        at y: CGFloat
+    ) {
         layout.translation = 0
         layout.startTop = top(of: section)
+        layout.startY = y
 
         withAnimation(.snappy) {
             model.startDragging(section)
