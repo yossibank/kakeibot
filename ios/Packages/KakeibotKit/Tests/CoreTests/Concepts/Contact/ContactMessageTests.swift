@@ -27,7 +27,7 @@ struct ContactMessageTests {
             device: Self.device
         )
 
-        #expect(message.body == "【気に入っている所】\n\n楽しい")
+        #expect(message.body == "【気に入っているところ】\n\n楽しい")
     }
 
     @Test
@@ -41,7 +41,7 @@ struct ContactMessageTests {
         )
 
         #expect(message.kind == .bug)
-        #expect(message.body == "【同期・共有がうまくいかない】\nいつから：アップデートしてから")
+        #expect(message.body == "【同期・共有がうまくいかない】\nいつから：アップデート後から")
         #expect(message.email == "a@b.jp")
     }
 

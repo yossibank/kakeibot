@@ -15,7 +15,7 @@ public struct ContactDevice: Hashable, Sendable {
 }
 
 public extension ContactDevice {
-    var text: String {
-        "\(model)・iOS \(system)・\(app)"
+    var parts: [String] {
+        [model, "iOS \(system)", "アプリ \(app)"]
     }
 }

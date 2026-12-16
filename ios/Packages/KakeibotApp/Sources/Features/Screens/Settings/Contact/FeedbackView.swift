@@ -45,40 +45,38 @@ public struct FeedbackView: View {
 
 private extension FeedbackView {
     var form: some View {
-        VStack(spacing: Spacing.l) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: SettingsSpacing.section) {
-                    Text("いただいた声は、これからの改善に使います。")
-                        .textFont(.footnote)
-                        .foregroundStyle(Palette.subtext)
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity)
+        ContactForm(
+            isRunning: model.state.task.isRunning,
+            canSend: model.output.canSend,
+            hint: model.output.sendHint,
+            isEditing: isTextFocused || isEmailFocused,
+            onEndEditing: endEditing,
+            onSend: send
+        ) {
+            ContactIntroCard(
+                systemImage: "text.bubble",
+                title: "ご意見をお聞かせください",
+                note: "いただいたご意見は、今後の改善に役立てます。"
+            )
 
-                    topicSection
+            ContactProgressBar(done: model.output.progress, total: 3)
+                .padding(.horizontal, Spacing.xxs)
 
-                    if let topic = model.state.fields.topic {
-                        textSection(topic)
+            topicSection
 
-                        replyCard
-                    } else {
-                        SettingsEmptyNote(systemImage: "hand.tap", text: "上から選ぶと、書く欄が出ます")
-                    }
-                }
-                .padding(.vertical, Spacing.s)
+            if let topic = model.state.fields.topic {
+                textSection(topic)
+
+                replyCard
+            } else {
+                SettingsEmptyNote(systemImage: "hand.tap", text: "上から選ぶと、入力欄が表示されます")
             }
-            .scrollIndicators(.hidden)
-            .scrollDismissesKeyboard(.interactively)
-
-            PrimaryButton(model.state.task.isRunning ? "送信中…" : "送る") {
-                send()
-            }
-            .disabled(!model.output.canSend)
         }
     }
 
     var topicSection: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
-            ContactStepTitle(1, "どんなお話ですか")
+            ContactStepTitle(1, "どんな内容ですか")
 
             LazyVGrid(
                 columns: [GridItem(spacing: Spacing.m), GridItem(spacing: Spacing.m)],
@@ -96,14 +94,22 @@ private extension FeedbackView {
     var replyCard: some View {
         SettingsFormCard(spacing: Spacing.m) {
             Toggle(isOn: Bindable(model.state).fields.wantsReply) {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text("お返事がほしい")
-                        .textFont(.subheadline)
-                        .foregroundStyle(Palette.text)
+                HStack(spacing: Spacing.m) {
+                    Image(systemName: "envelope")
+                        .sansFont(.footnote)
+                        .foregroundStyle(Palette.accent)
+                        .frame(width: 32, height: 32)
+                        .background(Palette.cardTint, in: .circle)
 
-                    Text("オンにすると、メールを入れる欄が出ます")
-                        .textFont(.caption)
-                        .foregroundStyle(Palette.subtext)
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
+                        Text("返信を希望する")
+                            .textFont(.subheadline)
+                            .foregroundStyle(Palette.text)
+
+                        Text("オンにすると、返信先を入力できます")
+                            .textFont(.caption)
+                            .foregroundStyle(Palette.subtext)
+                    }
                 }
             }
             .tint(Palette.accent)
@@ -111,7 +117,7 @@ private extension FeedbackView {
             if model.state.fields.wantsReply {
                 ContactEmailField(
                     text: Bindable(model.state).fields.email,
-                    prompt: "お返事先のメールアドレス",
+                    prompt: "返信先のメールアドレス",
                     isInvalid: model.output.isEmailInvalid,
                     focus: $isEmailFocused
                 )
@@ -121,14 +127,17 @@ private extension FeedbackView {
 
     func textSection(_ topic: FeedbackTopic) -> some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
-            ContactStepTitle(2, "書いてください")
+            ContactStepTitle(2, "内容を書いてください", note: "どの画面か（いくつでも）")
 
             ScrollView(.horizontal) {
                 HStack(spacing: Spacing.s) {
                     ForEach(FeedbackArea.allCases, id: \.self) { area in
+                        let isSelected = model.state.fields.areas.contains(area)
+
                         ChipButton(
                             area.title,
-                            isSelected: model.state.fields.areas.contains(area)
+                            systemImage: isSelected ? "checkmark" : nil,
+                            isSelected: isSelected
                         ) {
                             model.toggle(area)
                         }
@@ -169,9 +178,13 @@ private extension FeedbackView {
         }
     }
 
-    func send() {
+    func endEditing() {
         isTextFocused = false
         isEmailFocused = false
+    }
+
+    func send() {
+        endEditing()
 
         model.perform {
             await $0.send()

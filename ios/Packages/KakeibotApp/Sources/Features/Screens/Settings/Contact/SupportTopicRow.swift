@@ -10,19 +10,12 @@ struct SupportTopicRow: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: Spacing.m) {
-                Image(systemName: topic.systemImage)
-                    .font(.system(size: 14, weight: .regular))
-                    .foregroundStyle(isSelected ? .white : Palette.accent)
-                    .frame(width: 30, height: 30)
-                    .background {
-                        if isSelected {
-                            Circle()
-                                .fill(LinearGradient.contactGold)
-                        } else {
-                            Circle()
-                                .fill(Palette.cardTint)
-                        }
-                    }
+                ContactTopicBadge(
+                    systemImage: topic.systemImage,
+                    tint: topic.tint,
+                    size: 32,
+                    isSelected: isSelected
+                )
 
                 Text(topic.title)
                     .textFont(.subheadline, weight: isSelected ? .bold : nil)
@@ -35,7 +28,7 @@ struct SupportTopicRow: View {
                 SelectionMark(isSelected: isSelected)
             }
             .padding(.horizontal, Spacing.l)
-            .frame(height: 48)
+            .frame(height: 52)
             .background(isSelected ? Palette.cardTint : .clear)
             .contentShape(.rect)
         }

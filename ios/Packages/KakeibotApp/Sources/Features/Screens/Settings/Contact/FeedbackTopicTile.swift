@@ -15,7 +15,12 @@ struct FeedbackTopicTile: View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 HStack(alignment: .top) {
-                    badge
+                    ContactTopicBadge(
+                        systemImage: topic.systemImage,
+                        tint: topic.tint,
+                        size: 40,
+                        isSelected: isSelected
+                    )
 
                     Spacer(minLength: 0)
 
@@ -27,7 +32,7 @@ struct FeedbackTopicTile: View {
                 Text(topic.title)
                     .textFont(.subheadline, weight: .bold)
                     .foregroundStyle(Palette.text)
-                    .padding(.top, Spacing.xxs)
+                    .padding(.top, Spacing.xs)
 
                 Text(topic.detail)
                     .textFont(.caption)
@@ -45,30 +50,10 @@ struct FeedbackTopicTile: View {
                         lineWidth: isSelected ? 1.5 : 1
                     )
             }
+            .shadow(color: isSelected ? Palette.softShadow : .clear, radius: 8, y: 4)
             .contentShape(shape)
         }
         .buttonStyle(.plain)
         .animation(.snappy, value: isSelected)
-    }
-}
-
-private extension FeedbackTopicTile {
-    @ViewBuilder
-    var badge: some View {
-        let shape = RoundedRectangle(cornerRadius: corner.radius(Radius.m))
-
-        Image(systemName: topic.systemImage)
-            .font(.system(size: 17, weight: .regular))
-            .foregroundStyle(isSelected ? .white : Palette.accent)
-            .frame(width: 36, height: 36)
-            .background {
-                if isSelected {
-                    shape
-                        .fill(LinearGradient.contactGold)
-                } else {
-                    shape
-                        .fill(Palette.cardTint)
-                }
-            }
     }
 }

@@ -43,6 +43,32 @@ struct FeedbackModelTests {
     }
 
     @Test
+    func hintsWhatIsMissingAndCountsProgress() throws {
+        let model = try Self.model()
+
+        let beforeTopic = model.output.sendHint
+        let emptyProgress = model.output.progress
+        model.choose(.wish)
+        let withoutText = model.output.sendHint
+        model.state.fields.text = "比べたい"
+        model.state.fields.wantsReply = true
+        let withoutEmail = model.output.sendHint
+        let writtenProgress = model.output.progress
+        model.state.fields.email = "壊れた"
+        let badEmail = model.output.sendHint
+        model.state.fields.email = "a@b.jp"
+
+        #expect(beforeTopic == nil)
+        #expect(emptyProgress == 0)
+        #expect(withoutText == "内容を書くと送信できます")
+        #expect(withoutEmail == "メールアドレスを入力すると送信できます")
+        #expect(writtenProgress == 2)
+        #expect(badEmail == "メールアドレスを直すと送信できます")
+        #expect(model.output.sendHint == nil)
+        #expect(model.output.progress == 3)
+    }
+
+    @Test
     func refusesTextOverLimit() throws {
         let model = try Self.model()
         model.choose(.other)
@@ -59,11 +85,11 @@ struct FeedbackModelTests {
         model.toggle(.home)
         model.toggle(.review)
         model.toggle(.home)
-        model.insert("できたら嬉しい")
+        model.insert("できたらうれしい")
         model.insert("で使いたい")
 
         #expect(model.state.fields.areas == [.review])
-        #expect(model.state.fields.text == "できたら嬉しい\nで使いたい")
+        #expect(model.state.fields.text == "できたらうれしい\nで使いたい")
     }
 
     @Test
