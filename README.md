@@ -87,6 +87,7 @@ flowchart LR
 | 同期のための表 | [docs/data-sync.md](docs/data-sync.md) |
 | なぜそう決めたか（決定の索引） | [docs/decisions/README.md](docs/decisions/README.md) |
 | 何をどの順で作るか | [docs/roadmap.md](docs/roadmap.md) |
+| 作る画面の見た目と操作 | [docs/roadmap-screens.md](docs/roadmap-screens.md) |
 | 記録と入力シートの言葉とコードの名前 | [docs/glossary.md](docs/glossary.md) |
 | 固定費から振り返りまでの言葉とコードの名前 | [docs/glossary-features.md](docs/glossary-features.md) |
 | 書き出しの形式 | [spec/export-format.md](spec/export-format.md) |
