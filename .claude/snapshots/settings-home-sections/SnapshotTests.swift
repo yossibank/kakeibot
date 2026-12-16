@@ -34,9 +34,27 @@ struct SnapshotTests {
 
         try await Task.sleep(for: .milliseconds(300))
 
+        let added: [HomeSection] = [.rewards, .wallets, .breakdown, .week]
+
+        let cards = VStack(spacing: 12) {
+            ForEach(added) { section in
+                HomeView(
+                    model: home,
+                    setup: model.state.submodels.setup,
+                    appIcon: AppIconListModel(),
+                    isSheetOpen: false,
+                    card: section,
+                    onAction: { _ in }
+                )
+            }
+        }
+        .padding(16)
+
         for variant in Self.variants {
             let view = HomeSectionListView(model: model, appIcon: AppIconListModel())
+
             try Self.write(view, variant: variant, title: "設定 › ホームの並び", to: "home-sections")
+            try Self.write(cards, variant: variant, title: "ホーム › 足したカード", to: "home-cards")
         }
 
         for section in sections.dropFirst() {

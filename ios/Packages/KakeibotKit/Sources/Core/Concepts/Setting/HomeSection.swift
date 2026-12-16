@@ -5,6 +5,10 @@ public enum HomeSection: String, CaseIterable, Codable, Identifiable, Sendable {
     case recent
     case bills
     case stamps
+    case rewards
+    case wallets
+    case breakdown
+    case week
 
     public static let standard: [Self] = [.budget, .customize, .templates, .recent]
 }

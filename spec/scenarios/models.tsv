@@ -296,6 +296,12 @@ home.shows-remaining-budget-of-period	HomeModelTests/showsRemainingBudgetOfPerio
 home.swaps-middle-figure-by-budget	HomeModelTests/swapsMiddleFigureByBudget	HomeModelTest/swapsMiddleFigureByBudget	対応	
 home.lists-recent-entries-newest-first	HomeModelTests/listsRecentEntriesNewestFirst	HomeModelTest/listsRecentEntriesNewestFirst	対応	
 home.keeps-category-as-title-of-recent-entry-without-memo	HomeModelTests/keepsCategoryAsTitleOfRecentEntryWithoutMemo	HomeModelTest/keepsCategoryAsTitleOfRecentEntryWithoutMemo	対応	
+home.lists-wallet-balances-of-today	HomeModelTests/listsWalletBalancesOfToday		未移植	口座の残高のカードが、ホームのモデルと画面に無い
+home.shares-month-expense-by-category	HomeModelTests/sharesMonthExpenseByCategory		未移植	今月の内訳のカードが、ホームのモデルと画面に無い
+home.sums-expense-of-each-weekday	HomeModelTests/sumsExpenseOfEachWeekday		未移植	今週の支出のカードが、ホームのモデルと画面に無い
+home.asks-for-goal-without-reward-bank	HomeModelTests/asksForGoalWithoutRewardBank		未移植	ごほうび貯金のカードが、ホームのモデルと画面に無い
+home.shows-remaining-to-reward-goal	HomeModelTests/showsRemainingToRewardGoal		未移植	ごほうび貯金のカードが、ホームのモデルと画面に無い
+home.tells-reward-goal-is-reached	HomeModelTests/tellsRewardGoalIsReached		未移植	ごほうび貯金のカードが、ホームのモデルと画面に無い
 home.shows-notice-when-list-fails		HomeModelTest/showsNoticeWhenListFails	Androidのみ	iOS は共通の observe の失敗だけを確かめ、ホームの文は確かめていない
 home.shows-no-notice-while-list-arrives		HomeModelTest/showsNoNoticeWhileListArrives	Androidのみ	一覧が届く間は知らせが空であることは、iOS にテストが無い
 home.marks-list-failure-until-retried		HomeModelTest/marksListFailureUntilRetried	Androidのみ	iOS は Loadable を共通の observe で確かめ、やり直しは MainView が持つ

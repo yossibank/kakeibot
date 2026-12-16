@@ -52,7 +52,7 @@ expense・income の列は、描画に使わない。
 | entry_starts_with_amount | 今は使わない | |
 | categories_by_use | 今は使わない | |
 | template_order | `manual` `frequent` `category` `amount` `name` | 空なら並べた順 |
-| home_sections | ホームに並べる順。`customize` `budget` `templates` `recent` `bills` `stamps` を `,` でつないだもの | 空なら `budget` `customize` `templates` `recent` の順。無いものは後ろに足し、`bills` と `stamps` は非表示にする |
+| home_sections | ホームに並べる順。表の下の一覧の名前を `,` でつないだもの | 空なら `budget` `customize` `templates` `recent` の順。無いものは後ろに足し、この 4 つのほかは非表示にする |
 | home_hidden_sections | ホームに出さないもの。書き方は home_sections と同じで、すべては非表示にしない | 空なら home_sections にあるものをすべて出す |
 | records_layout | `calendar` `list` | 空ならカレンダー |
 | review_scale | `week` `month` `year` | 空なら月 |
@@ -73,6 +73,21 @@ expense・income の列は、描画に使わない。
 | review_requested_version | レビューのお願いを出したアプリの版 | 空なら、まだ出していない |
 | whats_new_seen_version | 最後に見たお知らせの版 | 空なら、まだ見ていない。最初の設定を終えた時は、その時の一番新しい版にする |
 | review_seen_reports | 開いた締めのレポートの期間の鍵（`month:2026-10-01` の形）を , でつないだもの | 週・月・年ごとに、最後に開いた 1 つだけを残す |
+
+home_sections に入るカードの名前は、次のとおり。Android は `rewards` から後ろを持たない。
+
+| 名前 | カード |
+| --- | --- |
+| `customize` | 自分好みにカスタマイズ |
+| `budget` | 予算 |
+| `templates` | テンプレート |
+| `recent` | 最近の記録 |
+| `bills` | これからの引き落とし |
+| `stamps` | 押したスタンプ |
+| `rewards` | ごほうび貯金 |
+| `wallets` | 口座の残高 |
+| `breakdown` | 今月の内訳 |
+| `week` | 今週の支出 |
 
 closed_hints に入る画面の名前は、次のとおり。
 

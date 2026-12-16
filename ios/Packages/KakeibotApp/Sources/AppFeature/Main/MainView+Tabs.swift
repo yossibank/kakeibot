@@ -88,6 +88,8 @@ private extension MainView {
         case let .addEntry(date): model.addEntry(on: date)
         case let .deleteEntry(id): deleteEntry(id)
         case .showRecords: showRecords()
+        case .showReview: model.select(.review)
+        case .showAssets: model.select(.assets)
         case let .openDay(date): showDay(date)
         case .openRecurrings: openRecurrings()
         case let .openRecurring(id): openRecurring(id)
