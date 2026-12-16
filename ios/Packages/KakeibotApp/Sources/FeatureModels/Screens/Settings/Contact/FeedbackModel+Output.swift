@@ -93,7 +93,8 @@ public extension FeedbackModel.Output {
 
     var progress: Int {
         let fields = state.fields
-        let steps = [fields.topic != nil, !fields.text.isEmpty, message != nil]
+        let text = fields.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let steps = [fields.topic != nil, !text.isEmpty, message != nil]
         return steps.filter(\.self).count
     }
 }
