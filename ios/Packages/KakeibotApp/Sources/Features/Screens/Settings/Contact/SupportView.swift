@@ -44,36 +44,36 @@ public struct SupportView: View {
 
 private extension SupportView {
     var form: some View {
-        VStack(spacing: Spacing.l) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: SettingsSpacing.section) {
-                    topicSection
+        ContactForm(
+            isRunning: model.state.task.isRunning,
+            canSend: model.output.canSend,
+            hint: model.output.sendHint,
+            isEditing: isTextFocused || isEmailFocused,
+            onEndEditing: endEditing,
+            onSend: send
+        ) {
+            topicSection
 
-                    if let topic = model.state.fields.topic {
-                        if topic.asksSince {
-                            sinceSection
-                        }
-
-                        textSection(topic)
-
-                        replySection
-                    }
+            if let topic = model.state.fields.topic {
+                if !topic.tips.isEmpty {
+                    ContactTipsCard(tips: topic.tips)
+                        .transition(.opacity)
                 }
-                .padding(.vertical, Spacing.s)
-            }
-            .scrollIndicators(.hidden)
-            .scrollDismissesKeyboard(.interactively)
 
-            PrimaryButton(model.state.task.isRunning ? "送信中…" : "送信する") {
-                send()
+                if topic.asksSince {
+                    sinceSection
+                }
+
+                textSection(topic)
+
+                replySection
             }
-            .disabled(!model.output.canSend)
         }
     }
 
     var topicSection: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
-            ContactStepTitle(1, "近いものを選んでください")
+            ContactStepTitle(1, "当てはまるものを選んでください")
 
             VStack(spacing: 0) {
                 ForEach(Array(SupportTopic.allCases.enumerated()), id: \.element) { index, topic in
@@ -113,18 +113,17 @@ private extension SupportView {
             SettingsFormCard(spacing: Spacing.s) {
                 ContactEmailField(
                     text: Bindable(model.state).fields.email,
-                    prompt: "お返事先のメールアドレス",
+                    prompt: "返信先のメールアドレス",
                     isInvalid: model.output.isEmailInvalid,
                     focus: $isEmailFocused
                 )
 
-                Text("入れていただくと、メールでお返事します。")
+                Text("ご入力いただくと、メールで返信します。")
                     .textFont(.caption)
                     .foregroundStyle(Palette.subtext)
             }
 
-            ContactDeviceNote(text: model.input.device.text)
-                .padding(.horizontal, Spacing.xxs)
+            ContactDeviceNote(parts: model.input.device.parts)
         }
     }
 
@@ -132,7 +131,7 @@ private extension SupportView {
         VStack(alignment: .leading, spacing: Spacing.m) {
             ContactStepTitle(
                 topic.asksSince ? 3 : 2,
-                topic.needsText ? "知りたいこと" : "くわしく",
+                topic.needsText ? "知りたいこと" : "詳しい内容",
                 note: topic.needsText
                     ? nil
                     : "任意"
@@ -158,9 +157,13 @@ private extension SupportView {
         }
     }
 
-    func send() {
+    func endEditing() {
         isTextFocused = false
         isEmailFocused = false
+    }
+
+    func send() {
+        endEditing()
 
         model.perform {
             await $0.send()

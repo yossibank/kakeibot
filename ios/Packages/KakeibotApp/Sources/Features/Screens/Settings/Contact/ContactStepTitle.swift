@@ -20,12 +20,9 @@ struct ContactStepTitle: View {
         HStack(spacing: Spacing.s) {
             Text("\(number)")
                 .sansFont(.caption2, weight: .bold)
-                .foregroundStyle(Palette.accent)
+                .foregroundStyle(.white)
                 .frame(width: 20, height: 20)
-                .overlay {
-                    Circle()
-                        .strokeBorder(Palette.accent, lineWidth: 1)
-                }
+                .background(LinearGradient.contactGold, in: .circle)
 
             Text(title)
                 .textFont(.subheadline, weight: .bold)

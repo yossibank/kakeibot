@@ -9,8 +9,8 @@ public extension FeedbackTopic {
     var title: String {
         switch self {
         case .wish: "ほしい機能"
-        case .trouble: "使いにくい所"
-        case .praise: "気に入っている所"
+        case .trouble: "使いにくいところ"
+        case .praise: "気に入っているところ"
         case .other: "そのほか"
         }
     }
@@ -19,8 +19,8 @@ public extension FeedbackTopic {
         switch self {
         case .wish: "こんなことができたら"
         case .trouble: "もっとこうしてほしい"
-        case .praise: "よかった所を教えて"
-        case .other: "なんでも"
+        case .praise: "よかったところを教えて"
+        case .other: "何でもどうぞ"
         }
     }
 
@@ -35,7 +35,7 @@ public extension FeedbackTopic {
 
     var starters: [String] {
         switch self {
-        case .wish: ["できたら嬉しい", "で使いたい", "ほかのアプリでは"]
+        case .wish: ["できたらうれしい", "で使いたい", "ほかのアプリでは"]
         case .trouble: ["の時に困る", "が分かりにくい", "だと助かる"]
         case .praise: ["が好き", "で助かっている"]
         case .other: ["について"]

@@ -65,9 +65,28 @@ public extension SupportModel.Output {
 
     var sentNote: String {
         if state.outcome.value?.email.isEmpty == false {
-            "お問い合わせありがとうございます。\n内容を確かめて、メールでお返事します。"
+            "お問い合わせありがとうございます。\n内容を確認し、メールで返信します。"
         } else {
-            "お知らせありがとうございます。\n内容を確かめて、直す時に役立てます。"
+            "ご報告ありがとうございます。\n内容を確認し、修正に役立てます。"
+        }
+    }
+
+    var sendHint: String? {
+        let text = state.fields.text.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        let lacksText = state.fields.topic?.needsText == true
+            && text.isEmpty
+
+        return if canSend || state.task.isRunning {
+            nil
+        } else if lacksText {
+            ContactHint.text
+        } else if isOverLimit {
+            ContactHint.overLimit
+        } else if isEmailInvalid {
+            ContactHint.invalidEmail
+        } else {
+            nil
         }
     }
 }

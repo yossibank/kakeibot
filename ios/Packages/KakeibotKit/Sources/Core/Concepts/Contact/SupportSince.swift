@@ -10,8 +10,8 @@ public extension SupportSince {
         switch self {
         case .today: "今日から"
         case .fewDays: "数日前から"
-        case .update: "アップデートしてから"
-        case .always: "前からずっと"
+        case .update: "アップデート後から"
+        case .always: "以前から"
         }
     }
 }

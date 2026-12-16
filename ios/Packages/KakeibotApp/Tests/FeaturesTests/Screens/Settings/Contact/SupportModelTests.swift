@@ -63,6 +63,24 @@ struct SupportModelTests {
     }
 
     @Test
+    func hintsWhatIsMissing() throws {
+        let model = try Self.model()
+
+        let beforeTopic = model.output.sendHint
+        model.choose(.usage)
+        let withoutText = model.output.sendHint
+        model.state.fields.text = "予算を足せますか"
+        model.state.fields.email = "kakei@"
+        let badEmail = model.output.sendHint
+        model.state.fields.email = ""
+
+        #expect(beforeTopic == nil)
+        #expect(withoutText == "内容を書くと送信できます")
+        #expect(badEmail == "メールアドレスを直すと送信できます")
+        #expect(model.output.sendHint == nil)
+    }
+
+    @Test
     func reportsChangeUntilSent() async throws {
         let model = try Self.model()
 
@@ -89,7 +107,7 @@ struct SupportModelTests {
         await model.send()
 
         #expect(sent.withLock { $0.count } == 1)
-        #expect(model.state.outcome.value?.body == "【同期・共有がうまくいかない】\nいつから：アップデートしてから")
+        #expect(model.state.outcome.value?.body == "【同期・共有がうまくいかない】\nいつから：アップデート後から")
     }
 
     @Test

@@ -67,9 +67,34 @@ public extension FeedbackModel.Output {
 
     var sentNote: String {
         if state.outcome.value?.email.isEmpty == false {
-            "聞かせてくださり、ありがとうございます。\nお返事は、入れていただいたメールに送ります。"
+            "ご意見をお寄せいただき、ありがとうございます。\nご入力のメールアドレスに返信します。"
         } else {
-            "聞かせてくださり、ありがとうございます。\nこれからの改善に使います。"
+            "ご意見をお寄せいただき、ありがとうございます。\n今後の改善に役立てます。"
         }
+    }
+
+    var sendHint: String? {
+        let fields = state.fields
+        let email = fields.email.trimmingCharacters(in: .whitespaces)
+        let text = fields.text.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        return if canSend || state.task.isRunning || fields.topic == nil {
+            nil
+        } else if text.isEmpty {
+            ContactHint.text
+        } else if isOverLimit {
+            ContactHint.overLimit
+        } else if email.isEmpty {
+            ContactHint.email
+        } else {
+            ContactHint.invalidEmail
+        }
+    }
+
+    var progress: Int {
+        let fields = state.fields
+        let text = fields.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let steps = [fields.topic != nil, !text.isEmpty, message != nil]
+        return steps.filter(\.self).count
     }
 }

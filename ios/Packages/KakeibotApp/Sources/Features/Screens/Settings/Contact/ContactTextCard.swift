@@ -5,6 +5,8 @@ import SwiftUI
 struct ContactTextCard<Accessory: View>: View {
     @Binding var text: String
 
+    @Environment(\.themeStyle.corner) private var corner
+
     let placeholder: String
     let height: CGFloat
     let isOverLimit: Bool
@@ -33,17 +35,24 @@ struct ContactTextCard<Accessory: View>: View {
             }
             .frame(height: height)
 
-            HStack(spacing: Spacing.s) {
-                accessory()
+            accessory()
 
-                Spacer(minLength: 0)
-
-                Text("\(text.count) / \(ContactMessage.maxLength)")
-                    .textFont(.caption2)
-                    .monospacedDigit()
-                    .foregroundStyle(isOverLimit ? Palette.negative : Palette.hint)
+            Text("\(text.count) / \(ContactMessage.maxLength)")
+                .textFont(.caption2)
+                .monospacedDigit()
+                .foregroundStyle(isOverLimit ? Palette.negative : Palette.hint)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+        }
+        .overlay {
+            if focus.wrappedValue {
+                RoundedRectangle(cornerRadius: corner.radius(Radius.xl))
+                    .strokeBorder(Palette.accent, lineWidth: 1.5)
+                    .shadow(color: Palette.glow, radius: 6)
+                    .allowsHitTesting(false)
+                    .transition(.opacity)
             }
         }
+        .animation(.snappy, value: focus.wrappedValue)
     }
 }
 
