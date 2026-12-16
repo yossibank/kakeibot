@@ -39,7 +39,7 @@ public struct SetupDestination: View {
         case .appIcon: AppIconListView(model: appIcon, parts: parts)
         case .themeStyle: ThemeStyleTextView(model: ThemeStyleModel(parts: parts))
         case .themeLook: ThemeStyleLookView(model: ThemeStyleModel(parts: parts))
-        case .homeSections: HomeSectionListView(model: HomeSectionListModel(parts: parts))
+        case .homeSections: HomeSectionListView(parts: parts, today: today, appIcon: appIcon)
         }
     }
 }

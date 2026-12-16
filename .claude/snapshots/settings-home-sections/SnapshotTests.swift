@@ -16,11 +16,24 @@ struct SnapshotTests {
         let now = snapshotNow
         let today = LocalDate(now, in: .current)
         let database = try await Self.database(today: today, now: now)
-        let model = HomeSectionListModel(parts: .system(database))
+        let model = HomeSectionListModel(
+            parts: ScreenParts(database: database, clock: .fixed(now)),
+            today: today,
+            newsVersion: WhatsNewRelease.latestVersion
+        )
         let sections = HomeSection.allCases
         let rows = [Array(sections.prefix(3)), Array(sections.dropFirst(3))]
+        let home = model.state.submodels.home
 
-        await model.load()
+        let task = Task {
+            await model.run()
+        }
+
+        for _ in 0..<300 where home.input.list == nil || home.output.templates.isEmpty {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+
+        try await Task.sleep(for: .milliseconds(300))
 
         let thumbnails = VStack(alignment: .leading, spacing: 12) {
             ForEach(rows.indices, id: \.self) { index in
@@ -36,7 +49,7 @@ struct SnapshotTests {
         .frame(width: 344, height: 184, alignment: .topLeading)
 
         for variant in Self.variants {
-            let view = HomeSectionListView(model: model)
+            let view = HomeSectionListView(model: model, appIcon: AppIconListModel())
 
             try Self.write(view, variant: variant, title: "設定 › ホームの並び", to: "home-sections")
             try Self.write(
@@ -46,6 +59,8 @@ struct SnapshotTests {
                 to: "home-sections-thumbnails"
             )
         }
+
+        task.cancel()
     }
 }
 

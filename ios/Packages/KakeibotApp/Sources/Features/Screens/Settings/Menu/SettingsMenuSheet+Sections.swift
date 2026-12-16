@@ -98,7 +98,7 @@ extension SettingsMenuSheet {
     var homeSection: some View {
         section("ホームと通知") {
             NavigationLink {
-                HomeSectionListView(model: HomeSectionListModel(parts: parts))
+                HomeSectionListView(parts: parts, today: today, appIcon: appIcon)
             } label: {
                 row("ホームに出すもの", systemImage: "rectangle.grid.1x2")
             }

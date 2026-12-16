@@ -12,22 +12,41 @@ public struct HomeView: View {
     private let setup: SetupModel
     private let appIcon: AppIconListModel
     private let isSheetOpen: Bool
+    private let card: HomeSection?
 
     public init(
         model: HomeModel,
         setup: SetupModel,
         appIcon: AppIconListModel,
         isSheetOpen: Bool,
+        card: HomeSection? = nil,
         onAction: @escaping (HomeAction) -> Void
     ) {
         self.model = model
         self.setup = setup
         self.appIcon = appIcon
         self.isSheetOpen = isSheetOpen
+        self.card = card
         self.onAction = onAction
     }
 
     public var body: some View {
+        if let card {
+            sectionView(card)
+        } else {
+            screen
+        }
+    }
+}
+
+extension HomeView {
+    struct Layout {
+        var shelfWidth: CGFloat = 0
+    }
+}
+
+private extension HomeView {
+    var screen: some View {
         ScrollView {
             VStack(spacing: Spacing.m) {
                 header
@@ -69,15 +88,7 @@ public struct HomeView: View {
         }
         .backdrop()
     }
-}
 
-extension HomeView {
-    struct Layout {
-        var shelfWidth: CGFloat = 0
-    }
-}
-
-private extension HomeView {
     var header: some View {
         TabHeader("\(model.output.month.month)月", subtitle: model.output.headerText) {
             HStack(spacing: Spacing.s) {
