@@ -122,20 +122,30 @@ private extension HomeView {
         Button {
             onAction(.openRecurrings)
         } label: {
-            ViewThatFits(in: .horizontal) {
-                recurringLabel(recurringText(title: "今月の固定費"))
+            VStack(spacing: Spacing.s) {
+                ViewThatFits(in: .horizontal) {
+                    recurringLabel(recurringText(title: "今月の固定費"))
 
-                recurringLabel(recurringText(title: "固定費"))
-                    .minimumScaleFactor(0.8)
+                    recurringLabel(recurringText(title: "固定費"))
+                        .minimumScaleFactor(0.8)
+                }
+
+                RatioBar(model.output.paidRecurringRatio, tint: Palette.accent)
+
+                HStack {
+                    Text("払った \(Yen.text(model.output.paidRecurringExpense))")
+
+                    Spacer(minLength: Spacing.s)
+
+                    Text("これから \(Yen.text(model.output.upcomingRecurringExpense))")
+                }
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
             }
             .textFont(.caption2)
             .monospacedDigit()
             .foregroundStyle(Palette.subtext)
             .frame(maxWidth: Self.dialWidth)
-            .padding(.bottom, Spacing.m)
-            .overlay(alignment: .bottom) {
-                RatioBar(model.output.paidRecurringRatio, tint: Palette.accent)
-            }
             .padding(.vertical, Spacing.xs)
             .tapArea(Self.recurringLinkTapOutsets)
         }
@@ -331,13 +341,6 @@ private extension HomeView {
     }
 
     func recurringText(title: String) -> String {
-        let total = "\(title) \(Yen.text(model.output.recurringExpense))"
-        let upcoming = model.output.upcomingRecurringExpense
-
-        guard upcoming > 0 else {
-            return total
-        }
-
-        return "\(total)・これから \(Yen.text(upcoming))"
+        "\(title) \(Yen.text(model.output.recurringExpense))"
     }
 }
