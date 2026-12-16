@@ -123,12 +123,9 @@ private extension HomeView {
     var recentCard: some View {
         VStack(alignment: .leading, spacing: 0) {
             CardHeader("最近の記録") {
-                Button("すべて") {
+                HomeCardLink {
                     onAction(.showRecords)
                 }
-                .textFont(.caption)
-                .foregroundStyle(Palette.accent)
-                .frame(minHeight: 44)
             }
 
             if model.input.list.isFailed {
@@ -224,6 +221,18 @@ private extension HomeView {
 
         case .stamps:
             stampCard
+
+        case .rewards:
+            rewardCard
+
+        case .wallets:
+            walletCard
+
+        case .breakdown:
+            shareCard
+
+        case .week:
+            weekCard
         }
     }
 }
@@ -241,8 +250,8 @@ private extension HomeView {
 
     static func column(of section: HomeSection) -> TwoColumnLayout.Column {
         switch section {
-        case .customize, .budget, .templates: .leading
-        case .recent, .bills, .stamps: .trailing
+        case .customize, .budget, .templates, .rewards, .week: .leading
+        case .recent, .bills, .stamps, .wallets, .breakdown: .trailing
         }
     }
 

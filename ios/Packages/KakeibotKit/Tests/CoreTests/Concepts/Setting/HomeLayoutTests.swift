@@ -5,7 +5,8 @@ struct HomeLayoutTests {
     @Test
     func addsMissingSectionsAndDropsRepeats() {
         let layout = HomeLayout(order: [.recent, .budget, .recent])
-        #expect(layout.order == [.recent, .budget, .customize, .templates, .bills, .stamps])
+        #expect(layout.order == [.recent, .budget, .customize, .templates, .bills, .stamps] + Self
+            .added)
     }
 
     @Test
@@ -13,7 +14,7 @@ struct HomeLayoutTests {
         let layout = HomeLayout(order: [.budget, .templates, .recent])
 
         #expect(layout.visible == [.budget, .templates, .recent, .customize])
-        #expect(layout.hidden == [.bills, .stamps])
+        #expect(layout.hidden == Set([.bills, .stamps] + Self.added))
     }
 
     @Test
@@ -59,7 +60,11 @@ struct HomeLayoutTests {
                 .section(.recent),
                 .boundary,
                 .section(.bills),
-                .section(.stamps)
+                .section(.stamps),
+                .section(.rewards),
+                .section(.wallets),
+                .section(.breakdown),
+                .section(.week)
             ]
         )
     }
@@ -71,12 +76,12 @@ struct HomeLayoutTests {
         layout.move(.budget, toSlot: 10)
 
         #expect(layout.visible == [.customize, .templates, .recent])
-        #expect(layout.hidden == [.budget, .bills, .stamps])
+        #expect(layout.hidden == Set([.budget, .bills, .stamps] + Self.added))
 
         layout.move(.stamps, toSlot: -1)
 
         #expect(layout.visible == [.stamps, .customize, .templates, .recent])
-        #expect(layout.hidden == [.budget, .bills])
+        #expect(layout.hidden == Set([.budget, .bills] + Self.added))
     }
 
     @Test
@@ -87,4 +92,8 @@ struct HomeLayoutTests {
 
         #expect(layout.visible == [.recent])
     }
+}
+
+private extension HomeLayoutTests {
+    static let added: [HomeSection] = [.rewards, .wallets, .breakdown, .week]
 }

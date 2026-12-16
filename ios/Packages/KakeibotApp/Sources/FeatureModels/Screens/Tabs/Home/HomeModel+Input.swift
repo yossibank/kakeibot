@@ -19,6 +19,8 @@ public extension HomeModel {
         var homeSections = HomeSection.standard
         var homeHiddenSections: Set<HomeSection> = []
         var stampBook: StampBook?
+        var rewardBank: RewardBank?
+        var weekStart: Weekday = .sunday
 
         init(today: LocalDate) {
             self.today = today

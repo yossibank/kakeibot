@@ -10,6 +10,8 @@ public enum HomeAction {
     case addEntry(LocalDate)
     case deleteEntry(Entry.ID)
     case showRecords
+    case showReview
+    case showAssets
     case openDay(LocalDate)
     case openRecurrings
     case openRecurring(Recurring.ID)

@@ -43,6 +43,12 @@ public extension HomeModel {
                 )
             },
             {
+                await self.observe(
+                    self.dependencies.database.rewardBankUpdates(),
+                    into: \.input.rewardBank
+                )
+            },
+            {
                 await self.observeSyncStatus()
             }
         ])
@@ -208,6 +214,12 @@ private extension HomeModel {
                 await self.observe(
                     self.dependencies.database.settingUpdates(.budgetCarryoverFrom),
                     into: \.input.carryoverFrom
+                )
+            },
+            {
+                await self.observe(
+                    self.dependencies.database.settingUpdates(.weekStart),
+                    into: \.input.weekStart
                 )
             },
             {
