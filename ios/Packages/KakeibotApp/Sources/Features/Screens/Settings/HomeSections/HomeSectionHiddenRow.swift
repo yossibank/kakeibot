@@ -20,13 +20,15 @@ struct HomeSectionHiddenRow<Card: View>: View {
                 Text(section.title)
                     .textFont(.subheadline)
                     .foregroundStyle(Palette.text)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
 
                 Text(section.detail)
                     .textFont(.caption)
                     .foregroundStyle(Palette.subtext)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
 
             Spacer(minLength: 0)
 
