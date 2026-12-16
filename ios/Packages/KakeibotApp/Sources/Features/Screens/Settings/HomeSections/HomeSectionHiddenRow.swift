@@ -20,8 +20,8 @@ struct HomeSectionHiddenRow<Card: View>: View {
                 Text(section.title)
                     .textFont(.subheadline)
                     .foregroundStyle(Palette.text)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 Text(section.detail)
                     .textFont(.caption)
