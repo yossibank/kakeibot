@@ -25,17 +25,34 @@ public extension HomeSectionListModel {
         }
     }
 
+    struct Submodels {
+        public let home: HomeModel
+        public let setup: SetupModel
+    }
+
     @MainActor
     @Observable
     final class State: NoticesHolding {
         public var fields = Fields()
 
         public let notices: Notices
+        public let submodels: Submodels
 
         public internal(set) var presented = Presented()
 
-        init(wait: ScreenWait) {
+        init(
+            home: HomeModel,
+            setup: SetupModel,
+            wait: ScreenWait
+        ) {
             self.notices = Notices(wait: wait)
+            self.submodels = Submodels(home: home, setup: setup)
         }
+    }
+}
+
+public extension HomeSectionListModel.State {
+    var homeErrorNotice: ErrorNotice {
+        submodels.home.state.errorNotice
     }
 }

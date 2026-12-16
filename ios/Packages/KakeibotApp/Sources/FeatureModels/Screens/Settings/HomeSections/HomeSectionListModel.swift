@@ -10,8 +10,17 @@ public final class HomeSectionListModel {
 
     let dependencies: Dependencies
 
-    public init(parts: ScreenParts) {
-        self.state = State(wait: parts.wait)
+    public init(
+        parts: ScreenParts,
+        today: LocalDate,
+        newsVersion: String
+    ) {
+        self.state = State(
+            home: HomeModel(parts: parts, today: today),
+            setup: SetupModel(parts: parts, newsVersion: newsVersion),
+            wait: parts.wait
+        )
+
         self.dependencies = Dependencies(database: parts.database)
     }
 }
@@ -23,6 +32,19 @@ extension HomeSectionListModel {
 }
 
 public extension HomeSectionListModel {
+    func run() async {
+        await load()
+
+        await ScreenObservation.all([
+            {
+                await self.state.submodels.home.run()
+            },
+            {
+                await self.state.submodels.setup.run()
+            }
+        ])
+    }
+
     func load() async {
         do {
             let order = try await dependencies.database.setting(.homeSections)
@@ -42,6 +64,13 @@ public extension HomeSectionListModel {
         toSlot index: Int
     ) {
         state.fields.layout.move(section, toSlot: index)
+    }
+
+    func setHidden(
+        _ section: HomeSection,
+        _ isHidden: Bool
+    ) {
+        state.fields.layout.setHidden(section, isHidden)
     }
 
     func startDragging(_ section: HomeSection) {
