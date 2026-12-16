@@ -78,10 +78,7 @@ private extension ReviewYearPattern {
 
     var legend: some View {
         RowOrColumnLayout(rowSpacing: Spacing.s, columnSpacing: Spacing.xs) {
-            HStack(spacing: Spacing.s) {
-                legendItem("続くほど濃く", days: Self.sampleRuns.map { .recorded(run: $0) })
-                legendItem("いちばん続いた", days: [.recorded(run: card.longest)], isLongest: true)
-            }
+            legendItem("いちばん続いた", days: [.recorded(run: card.longest)], isLongest: true)
 
             HStack(spacing: Spacing.s) {
                 legendItem("記録なし", days: [.empty])
@@ -124,7 +121,6 @@ private extension ReviewYearPattern {
     static let markSize: CGFloat = 8
     static let dotSize: CGFloat = 2.2
     static let swatch = CGSize(width: 7.5, height: 10)
-    static let sampleRuns = [1, 7, 14]
 
     static func draw(
         _ day: ReviewYearSummary.Day,
