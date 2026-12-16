@@ -27,7 +27,8 @@ public final class HomeModel: ScreenModel {
 }
 
 public extension HomeModel {
-    static let recentLimit = 5
+    nonisolated static let recentLimit = 5
+
     static let loadFailedMessage = "記録を読めませんでした"
 
     func run() async {

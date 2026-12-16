@@ -22,7 +22,6 @@ struct SnapshotTests {
             newsVersion: WhatsNewRelease.latestVersion
         )
         let sections = HomeSection.allCases
-        let rows = [Array(sections.prefix(3)), Array(sections.dropFirst(3))]
         let home = model.state.submodels.home
 
         let task = Task {
@@ -35,28 +34,23 @@ struct SnapshotTests {
 
         try await Task.sleep(for: .milliseconds(300))
 
-        let thumbnails = VStack(alignment: .leading, spacing: 12) {
-            ForEach(rows.indices, id: \.self) { index in
-                HStack(spacing: 12) {
-                    ForEach(rows[index]) { section in
-                        HomeSectionPreview(section: section)
-                    }
-                }
-            }
+        for variant in Self.variants {
+            let view = HomeSectionListView(model: model, appIcon: AppIconListModel())
+            try Self.write(view, variant: variant, title: "設定 › ホームの並び", to: "home-sections")
         }
-        .padding(8)
-        .scaleEffect(2, anchor: .topLeading)
-        .frame(width: 344, height: 184, alignment: .topLeading)
+
+        for section in sections.dropFirst() {
+            model.setHidden(section, true)
+        }
 
         for variant in Self.variants {
             let view = HomeSectionListView(model: model, appIcon: AppIconListModel())
 
-            try Self.write(view, variant: variant, title: "設定 › ホームの並び", to: "home-sections")
             try Self.write(
-                thumbnails,
+                view,
                 variant: variant,
-                title: "設定 › ホームの並び › 小さな絵",
-                to: "home-sections-thumbnails"
+                title: "設定 › ホームの並び › しまったカード",
+                to: "home-sections-tray"
             )
         }
 

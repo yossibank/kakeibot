@@ -128,46 +128,35 @@ private extension HomeSectionListView {
         let shadow = isDragging ? Palette.shadow : .clear
         let tilt = wiggle(at: index, isDragging: isDragging)
 
-        return HomeSectionCardLayout(scale: Self.cardScale) {
-            HomeView(
-                model: model.state.submodels.home,
-                setup: model.state.submodels.setup,
-                appIcon: appIcon,
-                isSheetOpen: false,
-                card: section,
-                onAction: { _ in }
+        return card(section, scale: Self.cardScale)
+            .clipShape(Rectangle().inset(by: -Self.screenMargin))
+            .overlay(alignment: .topLeading) {
+                if homeLayout.canHide(section), model.state.presented.dragging == nil {
+                    hideButton(section)
+                }
+            }
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                proxy.size.height
+            } action: { height in
+                layout.heights[section] = height
+            }
+            .phaseAnimator([1.0, -1.0]) { content, phase in
+                content.rotationEffect(.degrees(phase * tilt))
+            } animation: { _ in
+                .easeInOut(duration: Self.wiggleDuration)
+            }
+            .scaleEffect(scale)
+            .shadow(color: shadow, radius: 16, y: 8)
+            .offset(y: offset(of: section))
+            .zIndex(layer(of: section))
+            .contentShape(.rect)
+            .gesture(
+                LiftGesture(in: Self.space) { location in
+                    followDragging(section, to: location.y)
+                } onEnd: {
+                    finishDragging()
+                }
             )
-            .allowsHitTesting(false)
-            .scaleEffect(Self.cardScale, anchor: .topLeading)
-        }
-        .clipShape(Rectangle().inset(by: -Self.screenMargin))
-        .overlay(alignment: .topLeading) {
-            if homeLayout.canHide(section), model.state.presented.dragging == nil {
-                hideButton(section)
-            }
-        }
-        .onGeometryChange(for: CGFloat.self) { proxy in
-            proxy.size.height
-        } action: { height in
-            layout.heights[section] = height
-        }
-        .phaseAnimator([1.0, -1.0]) { content, phase in
-            content.rotationEffect(.degrees(phase * tilt))
-        } animation: { _ in
-            .easeInOut(duration: Self.wiggleDuration)
-        }
-        .scaleEffect(scale)
-        .shadow(color: shadow, radius: 16, y: 8)
-        .offset(y: offset(of: section))
-        .zIndex(layer(of: section))
-        .contentShape(.rect)
-        .gesture(
-            LiftGesture(in: Self.space) { location in
-                followDragging(section, to: location.y)
-            } onEnd: {
-                finishDragging()
-            }
-        )
     }
 
     func hideButton(_ section: HomeSection) -> some View {
@@ -186,33 +175,30 @@ private extension HomeSectionListView {
         .tapArea(Spacing.s)
     }
 
-    func hiddenRow(_ section: HomeSection) -> some View {
-        HStack(spacing: Spacing.m) {
-            HomeSectionPreview(section: section)
-                .opacity(Emphasis.medium.rawValue)
-
-            Text(section.title)
-                .textFont(.subheadline)
-                .foregroundStyle(Palette.subtext)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-
-            Spacer(minLength: 0)
-
-            Button {
-                setHidden(section, false)
-            } label: {
-                Image(systemName: "plus")
-                    .sansFont(.footnote, weight: .bold)
-                    .foregroundStyle(Palette.panel)
-                    .frame(width: Self.badgeSize, height: Self.badgeSize)
-                    .background(Palette.accent, in: .circle)
-            }
-            .buttonStyle(.plain)
-            .tapArea(Spacing.m)
+    func card(
+        _ section: HomeSection,
+        scale: CGFloat
+    ) -> some View {
+        HomeSectionCardLayout(scale: scale) {
+            HomeView(
+                model: model.state.submodels.home,
+                setup: model.state.submodels.setup,
+                appIcon: appIcon,
+                isSheetOpen: false,
+                card: section,
+                onAction: { _ in }
+            )
+            .allowsHitTesting(false)
+            .scaleEffect(scale, anchor: .topLeading)
         }
-        .padding(.horizontal, Spacing.l)
-        .frame(height: Self.rowHeight)
+    }
+
+    func hiddenRow(_ section: HomeSection) -> some View {
+        HomeSectionHiddenRow(section: section, badgeSize: Self.badgeSize) {
+            setHidden(section, false)
+        } card: { scale in
+            card(section, scale: scale)
+        }
     }
 }
 
@@ -237,10 +223,10 @@ private extension HomeSectionListView {
 
     var trayTitle: String {
         guard !hiddenSections.isEmpty else {
-            return "− でしまったカードが、ここに入ります"
+            return "− でしまったカードは、ここに入ります"
         }
 
-        return "しまったもの（\(hiddenSections.count)）"
+        return "しまったカード（\(hiddenSections.count)）"
     }
 
     var hint: SettingsFold {
