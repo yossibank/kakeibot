@@ -31,8 +31,8 @@ extension HomeView {
                     Text(model.output.rewardNote)
                         .textFont(.caption)
                         .foregroundStyle(Palette.subtext)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
 

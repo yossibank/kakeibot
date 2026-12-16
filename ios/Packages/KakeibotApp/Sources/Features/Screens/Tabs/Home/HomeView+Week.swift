@@ -17,7 +17,6 @@ extension HomeView {
                     weekBar(day)
                 }
             }
-            .frame(height: Self.weekBarHeight + 40)
             .padding(.vertical, Spacing.s)
         }
         .padding(.horizontal, Spacing.l)
@@ -34,7 +33,7 @@ private extension HomeView {
         let barColor = day.isAhead ? Palette.line.opacity(.medium) : fill
 
         return VStack(spacing: Spacing.xs) {
-            Text(day.amount > 0 ? Yen.text(day.amount) : " ")
+            Text(day.amount > 0 ? Yen.shortText(day.amount) : " ")
                 .textFont(.caption2)
                 .monospacedDigit()
                 .foregroundStyle(Palette.subtext)
@@ -44,6 +43,7 @@ private extension HomeView {
             RoundedRectangle(cornerRadius: Radius.xs)
                 .fill(barColor)
                 .frame(height: height)
+                .frame(height: Self.weekBarHeight, alignment: .bottom)
 
             Text(day.label)
                 .textFont(.caption2, weight: day.isToday ? .bold : nil)
