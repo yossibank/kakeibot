@@ -64,6 +64,21 @@ struct SnapshotTests {
 
         model.chooseLayout(.list)
 
+        for entry in model.output.days.first?.entries.prefix(2) ?? [] {
+            model.markFresh(EntryChange(kind: .recorded, entry: entry, label: ""))
+        }
+
+        for variant in Self.variants {
+            try Self.write(
+                Self.recordsView(model),
+                variant: variant,
+                title: "記録 › 新着",
+                to: "records-fresh"
+            )
+        }
+
+        model.clearFresh()
+
         let selectedDays = model.output.days.prefix(2)
         let firstDayIds = selectedDays.first?.entries.map(\.id) ?? []
         let secondDayIds = selectedDays.dropFirst().first?.entries.prefix(1).map(\.id) ?? []

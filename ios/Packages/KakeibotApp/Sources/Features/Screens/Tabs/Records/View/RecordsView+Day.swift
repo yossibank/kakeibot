@@ -108,6 +108,8 @@ extension RecordsView {
 
     @ViewBuilder
     func recordRow(_ row: EntryRowItem) -> some View {
+        let isFresh = model.state.presented.freshIds.contains(row.id)
+
         if let selection {
             let isSelected = selection.contains(row.id)
 
@@ -117,19 +119,21 @@ extension RecordsView {
                 HStack(spacing: Spacing.m) {
                     SelectionMark(isSelected: isSelected)
 
-                    EntryRow(row)
+                    EntryRow(row, isFresh: isFresh)
                 }
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
+            .freshGlow(isFresh)
             .topHairline()
         } else {
             Button {
                 onOpenEntry(row.id)
             } label: {
-                EntryRow(row)
+                EntryRow(row, isFresh: isFresh)
             }
             .buttonStyle(.plain)
+            .freshGlow(isFresh)
             .topHairline()
         }
     }
