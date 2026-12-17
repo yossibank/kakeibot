@@ -103,6 +103,16 @@ struct MainView: View {
             }
             .onChange(of: model.state.presented.sheet.current) { _, sheet in
                 markOpened(sheet)
+
+                if sheet != nil,
+                   model.state.tabs.current == .records {
+                    records.clearFresh()
+                }
+            }
+            .onChange(of: model.state.tabs.current) { previous, _ in
+                if previous == .records {
+                    records.clearFresh()
+                }
             }
             .onChange(of: today) { _, today in
                 home.setToday(today)

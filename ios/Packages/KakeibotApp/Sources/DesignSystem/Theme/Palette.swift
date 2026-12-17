@@ -32,6 +32,9 @@ public enum Palette {
     public static let faint = lit.opacity(.faint)
     public static let proInk = Color(rgb: 0x1F1A14)
     public static let proMark = Color(rgb: 0xE6C27A)
+    public static let freshAmber = Color(rgb: 0xF59E0B)
+    public static let freshOrange = Color(rgb: 0xEA580C)
+    public static let freshPink = Color(rgb: 0xDB2777)
 
     public static let field = Color(
         light: \.cardTop,

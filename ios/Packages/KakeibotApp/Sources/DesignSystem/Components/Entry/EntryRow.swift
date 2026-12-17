@@ -12,6 +12,7 @@ public struct EntryRow: View {
     let amount: Int
     let type: Entry.Kind
     let isRecurring: Bool
+    let isFresh: Bool
 
     public init(
         icon: Icon?,
@@ -21,7 +22,8 @@ public struct EntryRow: View {
         route: Route? = nil,
         amount: Int,
         type: Entry.Kind,
-        isRecurring: Bool = false
+        isRecurring: Bool = false,
+        isFresh: Bool = false
     ) {
         self.icon = icon
         self.title = title
@@ -31,11 +33,17 @@ public struct EntryRow: View {
         self.amount = amount
         self.type = type
         self.isRecurring = isRecurring
+        self.isFresh = isFresh
     }
 
     public var body: some View {
         HStack(spacing: Spacing.m) {
             leadingIcon
+                .overlay {
+                    if isFresh {
+                        FreshRing(size: 28)
+                    }
+                }
 
             texts
                 .padding(.vertical, rowSpacing.padding)

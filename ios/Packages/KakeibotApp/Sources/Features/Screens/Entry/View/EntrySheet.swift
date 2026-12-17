@@ -20,12 +20,14 @@ public struct EntrySheet: View {
     @FocusState private var isMemoFocused: Bool
 
     private let onChange: (EntryChange) -> Void
+    private let onContinue: (EntryChange) -> Void
     private let startsReceipt: Bool
 
     public init(
         model: EntryModel,
         startsReceipt: Bool = false,
-        onChange: @escaping (EntryChange) -> Void = { _ in }
+        onChange: @escaping (EntryChange) -> Void = { _ in },
+        onContinue: @escaping (EntryChange) -> Void = { _ in }
     ) {
         _model = State(initialValue: model)
         _notice = State(initialValue: model.newNoticeModel())
@@ -33,6 +35,7 @@ public struct EntrySheet: View {
         _voice = State(initialValue: model.newVoiceFlow())
 
         self.onChange = onChange
+        self.onContinue = onContinue
         self.startsReceipt = startsReceipt
     }
 
@@ -165,6 +168,7 @@ extension EntrySheet {
     }
 
     func showNext(after change: EntryChange) {
+        onContinue(change)
         notice.show(change)
         show(EntryModel.Deck.start(for: model.state.fields.type))
     }

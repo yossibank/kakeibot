@@ -22,7 +22,8 @@ extension MainView {
             EntrySheet(
                 model: model.state.submodels.draft,
                 startsReceipt: model.state.entry.startsReceipt,
-                onChange: show
+                onChange: show,
+                onContinue: records.markFresh
             )
 
         case let .edit(id):
@@ -39,7 +40,11 @@ extension MainView {
             templateEntrySheet(template)
 
         case .transfer:
-            EntrySheet(model: model.state.submodels.draft, onChange: show)
+            EntrySheet(
+                model: model.state.submodels.draft,
+                onChange: show,
+                onContinue: records.markFresh
+            )
 
         case .newTemplate:
             newTemplateSheet
@@ -123,6 +128,7 @@ extension MainView {
 
     func show(_ change: EntryChange) {
         notice.show(change)
+        records.markFresh(change)
 
         appReview.perform {
             await $0.ask(after: change)
@@ -156,7 +162,8 @@ private extension MainView {
                 editing: id,
                 date: today
             ),
-            onChange: show
+            onChange: show,
+            onContinue: records.markFresh
         )
     }
 
@@ -167,7 +174,8 @@ private extension MainView {
                 date: today,
                 template: template
             ),
-            onChange: show
+            onChange: show,
+            onContinue: records.markFresh
         )
     }
 
