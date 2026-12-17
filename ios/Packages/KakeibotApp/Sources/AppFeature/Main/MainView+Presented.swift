@@ -162,7 +162,8 @@ private extension MainView {
                 editing: id,
                 date: today
             ),
-            onChange: show
+            onChange: show,
+            onContinue: records.markFresh
         )
     }
 
@@ -173,7 +174,8 @@ private extension MainView {
                 date: today,
                 template: template
             ),
-            onChange: show
+            onChange: show,
+            onContinue: records.markFresh
         )
     }
 
