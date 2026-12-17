@@ -26,6 +26,7 @@ The app is in Japanese and amounts are in yen.
 ■ Make it yours
 ・Pick an app color from the themes
 ・Choose text size, line spacing, corner roundness and background patterns
+・Pick the cards to show on Home and put them in your own order
 ・Create category icons and calendar stamps from symbols, emoji or short text
 
 ■ Help to keep going
