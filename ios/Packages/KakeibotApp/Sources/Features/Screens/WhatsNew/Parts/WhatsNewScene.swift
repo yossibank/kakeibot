@@ -47,6 +47,9 @@ extension WhatsNewScene {
         case year(WhatsNewYearScene.Step)
         case calendar(WhatsNewCalendarScene.Step)
         case lastYear(WhatsNewLastYearScene.Step)
+        case home(WhatsNewHomeScene.Step)
+        case contact(WhatsNewContactScene.Step)
+        case fresh(WhatsNewFreshScene.Step)
     }
 }
 
@@ -79,6 +82,9 @@ private extension WhatsNewScene {
         case let .year(step): WhatsNewYearScene(step: step)
         case let .calendar(step): WhatsNewCalendarScene(step: step)
         case let .lastYear(step): WhatsNewLastYearScene(step: step)
+        case let .home(step): WhatsNewHomeScene(step: step)
+        case let .contact(step): WhatsNewContactScene(step: step)
+        case let .fresh(step): WhatsNewFreshScene(step: step)
         }
     }
 }
