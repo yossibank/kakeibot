@@ -91,6 +91,7 @@ iOS は、`AppModel` だけが Store を import する。Android は、その口
 | 部品 | 置き場所 |
 | --- | --- |
 | 主ボタン・丸いアイコンのボタン | `designsystem/components/button/` |
+| 数字 3 列と右 1 列の小さいテンキー | `designsystem/components/input/` の `CompactKeypad`。品目のシートが使う |
 | 下からの引き出し・取り消しの通知 | `designsystem/components/modal/` の `BottomDrawer`・`UndoNotice` |
 | 下からせり上がる全画面の層 | `designsystem/components/modal/` の `SheetLayer`。閉じる動きの間は、最後の中身を出す |
 | 失敗の知らせ | `designsystem/components/notice/` の `NoticeBanner`。タブの画面は、題のすぐ下に出す |

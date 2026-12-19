@@ -8,6 +8,7 @@ import com.yossibank.kakeibot.featuremodels.shared.amount.AmountText
 
 const val recentItemNameLimit = 50
 const val itemSuggestionLimit = 8
+const val itemTaxRateLimit = 200
 
 fun EntryModel.addItem(item: EntryItem.Draft) {
     changeItems {
@@ -92,10 +93,7 @@ val EntryModelOutput.showsItems: Boolean
     get() = state.fields.form.type != Entry.Kind.transfer
 
 val EntryModelOutput.itemTotals: EntryItemTotal
-    get() = EntryItemTotal(
-        items = state.fields.form.items,
-        taxIncluded = state.fields.form.taxIncluded,
-    )
+    get() = state.itemTotals
 
 val EntryModelOutput.itemTotal: Long
     get() = itemTotals.total
@@ -107,18 +105,50 @@ val EntryModelOutput.itemCount: Int
     get() = state.fields.form.items.sumOf { it.quantity }
 
 val EntryModelOutput.hasItemAdjustment: Boolean
-    get() = state.fields.form.items.isNotEmpty() && itemAdjustment != 0L
+    get() = state.hasItemAdjustment
 
 val EntryModelOutput.canAdjustToItems: Boolean
     get() = itemTotal in 0..AmountCalculator.maxValue.toLong()
+
+val EntryModelState.itemTotals: EntryItemTotal
+    get() = EntryItemTotal(
+        items = fields.form.items,
+        taxIncluded = fields.form.taxIncluded,
+    )
+
+val EntryModelState.hasItemAdjustment: Boolean
+    get() {
+        val amount = submodels.calculator.amount.toLong()
+        return fields.form.items.isNotEmpty() && amount != itemTotals.total
+    }
+
+val EntryModelOutput.showsSwipeHint: Boolean
+    get() = !input.itemHistory.isSwipeShown && state.fields.form.items.isNotEmpty()
+
+fun EntryModelOutput.itemTaxRate(
+    name: String,
+    otherwise: AmountCalculator.TaxRate?,
+): AmountCalculator.TaxRate? {
+    val listed = state.fields.form.items.lastOrNull { it.name == name && it.amount > 0 }
+
+    if (listed != null) {
+        return listed.taxRate
+    }
+
+    if (name !in input.itemHistory.taxRates) {
+        return otherwise
+    }
+
+    return input.itemHistory.taxRates[name]
+}
 
 fun EntryModelOutput.itemNameSuggestions(text: String): List<String> {
     val trimmed = text.trim()
 
     val names = if (trimmed.isEmpty()) {
-        input.recentItemNames
+        input.itemHistory.names
     } else {
-        input.recentItemNames.filter { it != trimmed && it.contains(trimmed, ignoreCase = true) }
+        input.itemHistory.names.filter { it != trimmed && it.contains(trimmed, ignoreCase = true) }
     }
 
     return names.take(itemSuggestionLimit)

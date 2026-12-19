@@ -203,40 +203,38 @@ entry-item.starts-next-draft-with-last-tax-rate	EntryItemModelTests/startsNextDr
 entry-item.fills-draft-from-edited-item	EntryItemModelTests/fillsDraftFromEditedItem	EntryItemModelTest/fillsDraftFromEditedItem	対応	
 entry-item.keeps-read-amount-until-price-changes	EntryItemModelTests/keepsReadAmountUntilPriceChanges	EntryItemModelTest/keepsReadAmountUntilPriceChanges	対応	
 entry-item.adds-item-from-draft	EntryItemModelTests/addsItemFromDraft	EntryItemModelTest/addsItemFromDraft	対応	
-entry-item.turns-discount-negative-and-halves-unit	EntryItemModelTests/turnsDiscountNegative	EntryItemModelTest/turnsDiscountNegativeAndHalvesUnit	違い	Android は品目のテンキーに半額を残し、単価を半分にできる
+entry-item.turns-discount-negative-and-halves-unit	EntryItemModelTests/turnsDiscountNegative	EntryItemModelTest/turnsDiscountNegative	対応	
 entry-item.refuses-draft-without-name-or-price	EntryItemModelTests/refusesDraftWithoutNameOrPrice	EntryItemModelTest/refusesDraftWithoutNameOrPrice	対応	
-entry-item.shows-breakdown-only-while-not-inputting	EntryItemModelTests/showsBreakdownOnlyWhileNotInputting		未移植	Android の品目のシートは、内訳を開閉しない
-entry-item.finish-adds-ready-draft-and-asks-before-dropping-unfinished-one	EntryItemModelTests/finishAddsReadyDraftAndAsksBeforeDroppingUnfinishedOne		未移植	Android の品目のシートは、上の列に「完了」を持たない
+entry-item.shows-breakdown-only-while-not-inputting	EntryItemModelTests/showsBreakdownOnlyWhileNotInputting	EntryItemModelTest/showsBreakdownOnlyWhileNotInputting	対応	
+entry-item.finish-adds-ready-draft-and-asks-before-dropping-unfinished-one	EntryItemModelTests/finishAddsReadyDraftAndAsksBeforeDroppingUnfinishedOne	EntryItemModelTest/finishAddsReadyDraftAndAsksBeforeDroppingUnfinishedOne	対応	
 entry-item.updates-edited-item	EntryItemModelTests/updatesEditedItem	EntryItemModelTest/updatesEditedItem	対応	
-entry-item.follows-edited-row-when-rows-are-removed-and-restored	EntryItemModelTests/followsEditedRowWhenRowsAreRemovedAndRestored	EntryItemModelTest/followsEditedRowWhenRowsAreRemovedAndRestored	対応	
-entry-item.leaves-cancelled-rows-out-of-lines-and-restores-after-next-add	EntryItemModelTests/leavesCancelledRowsOutOfLinesAndRestoresAfterNextAdd		未移植	Android は消した品目を下の知らせで出し、時間で消す
-entry-item.restores-cancelled-rows-newest-first-to-their-places	EntryItemModelTests/restoresCancelledRowsNewestFirstToTheirPlaces		未移植	Android は消した品目を下の知らせで出し、時間で消す
-entry-item.follows-edited-row-while-other-rows-stay-cancelled	EntryItemModelTests/followsEditedRowWhileOtherRowsStayCancelled		未移植	Android は消した品目を下の知らせで出し、時間で消す
-entry-item.closes-slip-when-edited-row-is-removed	EntryItemModelTests/closesSlipWhenEditedRowIsRemoved		未移植	Android の伝票に、変更中の品目を消すごみ箱が無い
-entry-item.strikes-one-row-until-it-is-removed	EntryItemModelTests/strikesOneRowUntilItIsRemoved		未移植	Android の品目の行は、消す前に線を引く動きを持たない
-entry-item.keeps-cancelled-rows-while-row-is-struck	EntryItemModelTests/keepsCancelledRowsWhileRowIsStruck		未移植	Android の品目の行は、消す前に線を引く動きを持たない
-entry-item.keeps-row-ids-of-other-rows-when-rows-are-removed-and-restored	EntryItemModelTests/keepsRowIdsOfOtherRowsWhenRowsAreRemovedAndRestored		未移植	Android の品目の行は、消した行を畳む動きのための行の id を持たない
-entry-item.leaves-items-alone-when-nothing-is-cancelled	EntryItemModelTests/leavesItemsAloneWhenNothingIsCancelled		未移植	Android は消した品目を下の知らせで出し、時間で消す
-entry-item.moves-between-name-and-amount-steps	EntryItemModelTests/movesBetweenNameAndAmountSteps		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
-entry-item.shows-amount-only-after-name	EntryItemModelTests/showsAmountOnlyAfterName		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
-entry-item.remembers-blank-name-submission-until-taken	EntryItemModelTests/remembersBlankNameSubmissionUntilTaken		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
-entry-item.starts-next-name-step-after-adding	EntryItemModelTests/startsNextNameStepAfterAdding		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
-entry-item.counts-draft-and-tax-in-live-total	EntryItemModelTests/countsDraftAndTaxInLiveTotal		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
-entry-item.matches-closed-total-when-tax-is-included	EntryItemModelTests/matchesClosedTotalWhenTaxIsIncluded		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
-entry-item.keeps-entered-amount-as-live-total-when-it-differs	EntryItemModelTests/keepsEnteredAmountAsLiveTotalWhenItDiffersFromItems		未移植	Android の品目のシートは、まだ入力台と読み口を持たない
-entry-item.sets-tax-rate-and-keeps-quantity-above-zero	EntryItemModelTests/setsTaxRateAndKeepsQuantityAboveZero		未移植	Android は数量の − ＋ が無い
-entry-item.marks-reduced-items-only-when-rates-are-mixed	EntryItemModelTests/marksReducedItemsOnlyWhenRatesAreMixed		未移植	Android は軽減税率の品目に、率の印を付ける
-entry-item.shows-swipe-hint-only-once	EntryItemModelTests/showsSwipeHintOnlyOnce		未移植	Android に、行を払う見本を一度だけ見せる動きが無い
-entry-item.skips-swipe-hint-when-slip-opens	EntryItemModelTests/skipsSwipeHintWhenSlipOpensWhileWaiting		未移植	Android に、行を払う見本を一度だけ見せる動きが無い
-entry-item.asks-to-scroll-only-to-existing-rows	EntryItemModelTests/asksToScrollOnlyToExistingRows		未移植	品目のシートに、編集する行へ送る動きが無い
-entry-item.fills-saved-tax-rate-of-chosen-name	EntryItemModelTests/fillsSavedTaxRateOfChosenName		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
-entry-item.fills-saved-tax-rate-of-typed-name	EntryItemModelTests/fillsSavedTaxRateOfTypedName		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
-entry-item.keeps-last-row-tax-rate-for-unknown-name	EntryItemModelTests/keepsLastRowTaxRateForUnknownName		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
-entry-item.prefers-tax-rate-of-same-name-on-receipt	EntryItemModelTests/prefersTaxRateOfSameNameOnReceipt		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
-entry-item.keeps-tax-rate-chosen-by-hand	EntryItemModelTests/keepsTaxRateChosenByHand		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
-entry-item.keeps-tax-rate-of-edited-row-and-discount	EntryItemModelTests/keepsTaxRateOfEditedRowAndDiscount		未移植	Android は、品名ごとの前回の税率を入れず、直前の行の税率のままにする
-entry-item.clears-removed-item-notice-after-duration		EntryItemModelTest/clearsRemovedItemNoticeAfterDuration	Androidのみ	iOS は消した品目を閉じるまで持ち、時間で消さない
-entry-item.restores-removed-item-before-duration-ends		EntryItemModelTest/restoresRemovedItemBeforeDurationEnds	Androidのみ	iOS は消した品目を、右上のボタンで新しい方から戻す
+entry-item.follows-edited-row-when-rows-are-removed-and-restored	EntryItemModelTests/followsEditedRowWhenRowsAreRemovedAndRestored	EntryItemModelCancelledTest/followsEditedRowWhenRowsAreRemovedAndRestored	対応	
+entry-item.leaves-cancelled-rows-out-of-lines-and-restores-after-next-add	EntryItemModelTests/leavesCancelledRowsOutOfLinesAndRestoresAfterNextAdd	EntryItemModelCancelledTest/leavesCancelledRowsOutOfLinesAndRestoresAfterNextAdd	対応	
+entry-item.restores-cancelled-rows-newest-first-to-their-places	EntryItemModelTests/restoresCancelledRowsNewestFirstToTheirPlaces	EntryItemModelCancelledTest/restoresCancelledRowsNewestFirstToTheirPlaces	対応	
+entry-item.follows-edited-row-while-other-rows-stay-cancelled	EntryItemModelTests/followsEditedRowWhileOtherRowsStayCancelled	EntryItemModelCancelledTest/followsEditedRowWhileOtherRowsStayCancelled	対応	
+entry-item.closes-slip-when-edited-row-is-removed	EntryItemModelTests/closesSlipWhenEditedRowIsRemoved	EntryItemModelCancelledTest/closesSlipWhenEditedRowIsRemoved	対応	
+entry-item.strikes-one-row-until-it-is-removed	EntryItemModelTests/strikesOneRowUntilItIsRemoved	EntryItemModelCancelledTest/strikesOneRowUntilItIsRemoved	対応	
+entry-item.keeps-cancelled-rows-while-row-is-struck	EntryItemModelTests/keepsCancelledRowsWhileRowIsStruck	EntryItemModelCancelledTest/keepsCancelledRowsWhileRowIsStruck	対応	
+entry-item.keeps-row-ids-of-other-rows-when-rows-are-removed-and-restored	EntryItemModelTests/keepsRowIdsOfOtherRowsWhenRowsAreRemovedAndRestored	EntryItemModelCancelledTest/keepsRowIdsOfOtherRowsWhenRowsAreRemovedAndRestored	対応	
+entry-item.leaves-items-alone-when-nothing-is-cancelled	EntryItemModelTests/leavesItemsAloneWhenNothingIsCancelled	EntryItemModelCancelledTest/leavesItemsAloneWhenNothingIsCancelled	対応	
+entry-item.moves-between-name-and-amount-steps	EntryItemModelTests/movesBetweenNameAndAmountSteps	EntryItemModelTest/movesBetweenNameAndAmountSteps	対応	
+entry-item.shows-amount-only-after-name	EntryItemModelTests/showsAmountOnlyAfterName	EntryItemModelTest/showsAmountOnlyAfterName	対応	
+entry-item.remembers-blank-name-submission-until-taken	EntryItemModelTests/remembersBlankNameSubmissionUntilTaken	EntryItemModelFocusTest/remembersBlankNameSubmissionUntilTaken	対応	
+entry-item.starts-next-name-step-after-adding	EntryItemModelTests/startsNextNameStepAfterAdding	EntryItemModelTest/startsNextNameStepAfterAdding	対応	
+entry-item.counts-draft-and-tax-in-live-total	EntryItemModelTests/countsDraftAndTaxInLiveTotal	EntryItemModelTest/countsDraftAndTaxInLiveTotal	対応	
+entry-item.matches-closed-total-when-tax-is-included	EntryItemModelTests/matchesClosedTotalWhenTaxIsIncluded	EntryItemModelTest/matchesClosedTotalWhenTaxIsIncluded	対応	
+entry-item.keeps-entered-amount-as-live-total-when-it-differs	EntryItemModelTests/keepsEnteredAmountAsLiveTotalWhenItDiffersFromItems	EntryItemModelTest/keepsEnteredAmountAsLiveTotalWhenItDiffersFromItems	対応	
+entry-item.sets-tax-rate-and-keeps-quantity-above-zero	EntryItemModelTests/setsTaxRateAndKeepsQuantityAboveZero	EntryItemModelTest/setsTaxRateAndKeepsQuantityAboveZero	対応	
+entry-item.marks-reduced-items-only-when-rates-are-mixed	EntryItemModelTests/marksReducedItemsOnlyWhenRatesAreMixed	EntryItemModelTest/marksReducedItemsOnlyWhenRatesAreMixed	対応	
+entry-item.shows-swipe-hint-only-once	EntryItemModelTests/showsSwipeHintOnlyOnce	EntryItemModelSwipeHintTest/showsSwipeHintOnlyOnce	対応	
+entry-item.skips-swipe-hint-when-slip-opens	EntryItemModelTests/skipsSwipeHintWhenSlipOpensWhileWaiting	EntryItemModelSwipeHintTest/skipsSwipeHintWhenSlipOpensWhileWaiting	対応	
+entry-item.asks-to-scroll-only-to-existing-rows	EntryItemModelTests/asksToScrollOnlyToExistingRows	EntryItemModelFocusTest/asksToScrollOnlyToExistingRows	対応	
+entry-item.fills-saved-tax-rate-of-chosen-name	EntryItemModelTests/fillsSavedTaxRateOfChosenName	EntryItemModelTaxRateTest/fillsSavedTaxRateOfChosenName	対応	
+entry-item.fills-saved-tax-rate-of-typed-name	EntryItemModelTests/fillsSavedTaxRateOfTypedName	EntryItemModelTaxRateTest/fillsSavedTaxRateOfTypedName	対応	
+entry-item.keeps-last-row-tax-rate-for-unknown-name	EntryItemModelTests/keepsLastRowTaxRateForUnknownName	EntryItemModelTaxRateTest/keepsLastRowTaxRateForUnknownName	対応	
+entry-item.prefers-tax-rate-of-same-name-on-receipt	EntryItemModelTests/prefersTaxRateOfSameNameOnReceipt	EntryItemModelTaxRateTest/prefersTaxRateOfSameNameOnReceipt	対応	
+entry-item.keeps-tax-rate-chosen-by-hand	EntryItemModelTests/keepsTaxRateChosenByHand	EntryItemModelTaxRateTest/keepsTaxRateChosenByHand	対応	
+entry-item.keeps-tax-rate-of-edited-row-and-discount	EntryItemModelTests/keepsTaxRateOfEditedRowAndDiscount	EntryItemModelTaxRateTest/keepsTaxRateOfEditedRowAndDiscount	対応	
 entry-item.keeps-draft-when-slip-closes		EntryItemModelTest/keepsDraftWhenSlipCloses	Androidのみ	入力の枠を閉じても書きかけの品名を残す。iOS にこのテストが無い
 entry-item.starts-fresh-each-time-items-open		EntryItemModelTest/startsFreshEachTimeItemsOpen	Androidのみ	品目のシートを開くたびに新しいモデルにする。iOS は画面がモデルを作る
 closing.begins-and-cancels-closing	ClosingTests/beginsAndCancelsClosing		未移植	Android の入力に、閉じ始めた後の保存と見張りを止める印が無い

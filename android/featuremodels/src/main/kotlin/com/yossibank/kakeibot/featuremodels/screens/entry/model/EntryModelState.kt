@@ -20,13 +20,12 @@ import com.yossibank.kakeibot.store.queries.methods.entry
 
 class EntryModelState(
     date: LocalDate,
-    private val wait: ScreenWait,
+    internal val wait: ScreenWait,
 ) {
     val notices = Notices(wait)
     val task = ModelTask(notices.error)
     val outcome = ScreenOutcome<EntryModel.Outcome>()
     val presented = Presented()
-    val submodels = Submodels(wait)
 
     var fields: Fields by mutableStateOf(Fields(form = EntryForm(date = date)))
         private set
@@ -36,6 +35,8 @@ class EntryModelState(
 
     var filled: Filled by mutableStateOf(Filled())
         private set
+
+    val submodels = Submodels(this, wait)
 
     data class Filled(
         val voice: VoiceFilled? = null,
@@ -56,6 +57,7 @@ class EntryModelState(
     }
 
     class Submodels(
+        entry: EntryModelState,
         wait: ScreenWait,
     ) {
         var calculator: AmountCalculator by mutableStateOf(AmountCalculator())
@@ -64,7 +66,7 @@ class EntryModelState(
         var feeCalculator: AmountCalculator by mutableStateOf(AmountCalculator())
             internal set
 
-        var items: EntryItemModel by mutableStateOf(EntryItemModel(wait))
+        var items: EntryItemModel by mutableStateOf(EntryItemModel(entry, wait))
             internal set
     }
 
@@ -82,7 +84,7 @@ class EntryModelState(
     }
 
     fun openItems() {
-        submodels.items = EntryItemModel(wait)
+        submodels.items = EntryItemModel(this, wait)
         presented.overlay.show(EntryModel.Overlay.Items)
     }
 

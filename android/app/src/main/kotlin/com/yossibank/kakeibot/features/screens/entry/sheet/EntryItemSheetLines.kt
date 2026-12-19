@@ -1,5 +1,9 @@
 package com.yossibank.kakeibot.features.screens.entry.sheet
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -11,8 +15,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SwipeToDismissBox
@@ -22,10 +30,14 @@ import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -44,51 +56,36 @@ import com.yossibank.kakeibot.featuremodels.screens.entry.model.adjustToItems
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.canAdjustToItems
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.itemAdjustment
 import com.yossibank.kakeibot.featuremodels.screens.entry.model.quantityText
+import com.yossibank.kakeibot.featuremodels.screens.entry.sheet.EntryItemModel
 import com.yossibank.kakeibot.featuremodels.shared.amount.AmountText
+import kotlinx.coroutines.delay
 
 @Composable
-internal fun ItemRow(
-    item: EntryItem.Draft,
-    isEditing: Boolean,
-    showsRate: Boolean,
-    onSelect: () -> Unit,
-    onRemove: () -> Unit,
+internal fun ReceiptLines(
+    model: EntryModel,
+    items: EntryItemModel,
 ) {
-    val state = rememberSwipeToDismissBoxState()
+    Column {
+        items.output.lines.forEach { line ->
+            key(line.id) {
+                ScrolledLine(
+                    items = items,
+                    lineId = line.id,
+                ) {
+                    when (line) {
+                        is EntryItemModel.Line.Item -> ItemRow(
+                            items = items,
+                            line = line,
+                            onEdit = { items.edit(index = line.index, entry = model) },
+                            onRemove = { items.remove(index = line.index, entry = model) },
+                            onStrike = { items.strike(index = line.index, entry = model) },
+                        )
 
-    LaunchedEffect(state.currentValue) {
-        if (state.currentValue == SwipeToDismissBoxValue.EndToStart) {
-            onRemove()
-        }
-    }
-
-    SwipeToDismissBox(
-        state = state,
-        enableDismissFromStartToEnd = false,
-        backgroundContent = {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Palette.negative),
-                contentAlignment = Alignment.CenterEnd,
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_trash),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .padding(end = Spacing.l)
-                        .size(20.dp),
-                    tint = Palette.backgroundTop,
-                )
+                        EntryItemModel.Line.Live -> EntryItemLiveLine(items = items)
+                    }
+                }
             }
-        },
-    ) {
-        ItemLine(
-            item = item,
-            isEditing = isEditing,
-            showsRate = showsRate,
-            onSelect = onSelect,
-        )
+        }
     }
 }
 
@@ -161,21 +158,149 @@ internal fun AdjustmentLine(model: EntryModel) {
 }
 
 @Composable
+internal fun ReducedMark() {
+    Text(
+        text = "※",
+        color = Palette.text,
+        style = textFont(size = FontSize.caption),
+    )
+}
+
+@Composable
+internal fun DiscountBadge() {
+    Text(
+        text = "値引",
+        modifier = Modifier
+            .clip(CircleShape)
+            .background(Palette.negative.opacity(Emphasis.subtle))
+            .padding(horizontal = Spacing.xs),
+        color = Palette.negative,
+        style = textFont(
+            size = FontSize.micro,
+            weight = FontWeight.SemiBold,
+        ),
+    )
+}
+
+@Composable
+private fun ScrolledLine(
+    items: EntryItemModel,
+    lineId: String,
+    content: @Composable () -> Unit,
+) {
+    val requester = remember { BringIntoViewRequester() }
+
+    LaunchedEffect(items.state.outcome.count) {
+        val target = items.state.outcome.value ?: return@LaunchedEffect
+
+        if (items.output.lineId(target) == lineId) {
+            requester.bringIntoView()
+        }
+    }
+
+    Box(modifier = Modifier.bringIntoViewRequester(requester)) {
+        content()
+    }
+}
+
+@Composable
+private fun ItemRow(
+    items: EntryItemModel,
+    line: EntryItemModel.Line.Item,
+    onEdit: () -> Unit,
+    onRemove: () -> Unit,
+    onStrike: () -> Unit,
+) {
+    val state = rememberSwipeToDismissBoxState()
+    val isStruck = items.output.isStruck(line.index)
+
+    val peek by animateDpAsState(
+        targetValue = if (items.output.isPeeking(line.index)) -peekWidth else 0.dp,
+        label = "peek",
+    )
+
+    val strike by animateFloatAsState(
+        targetValue = if (isStruck) 1f else 0f,
+        animationSpec = tween(strikeMillis),
+        label = "strike",
+    )
+
+    LaunchedEffect(state.currentValue) {
+        if (state.currentValue == SwipeToDismissBoxValue.EndToStart) {
+            onStrike()
+            state.reset()
+        }
+    }
+
+    LaunchedEffect(isStruck) {
+        if (isStruck) {
+            delay(strikeMillis.toLong())
+            onRemove()
+        }
+    }
+
+    SwipeToDismissBox(
+        state = state,
+        enableDismissFromStartToEnd = false,
+        backgroundContent = { SwipeBackground() },
+    ) {
+        Box(modifier = Modifier.offset(x = peek)) {
+            ItemLine(
+                items = items,
+                item = line.item,
+                isLit = items.output.isAdded(line.index),
+                strike = strike,
+                onSelect = onEdit,
+            )
+        }
+    }
+}
+
+@Composable
+private fun SwipeBackground() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Palette.negative),
+        contentAlignment = Alignment.CenterEnd,
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_trash),
+            contentDescription = null,
+            modifier = Modifier
+                .padding(end = Spacing.l)
+                .size(20.dp),
+            tint = Palette.backgroundTop,
+        )
+    }
+}
+
+@Composable
 private fun ItemLine(
+    items: EntryItemModel,
     item: EntryItem.Draft,
-    isEditing: Boolean,
-    showsRate: Boolean,
+    isLit: Boolean,
+    strike: Float,
     onSelect: () -> Unit,
 ) {
     val isNegative = item.amount < 0
-    val fill = if (isEditing) Palette.accent.opacity(Emphasis.subtle) else Color.Transparent
+
+    val lit by animateColorAsState(
+        targetValue = if (isLit) Palette.lit.opacity(Emphasis.subtle) else Color.Transparent,
+        label = "lit",
+    )
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .background(Palette.paper)
-            .background(fill)
+            .background(lit)
             .clickable(onClick = onSelect)
+            .alpha(1f - (1f - Emphasis.medium.rawValue) * strike)
+            .struck(
+                strike = strike,
+                color = Palette.negative,
+            )
             .padding(
                 horizontal = Spacing.xs,
                 vertical = Spacing.s,
@@ -190,7 +315,7 @@ private fun ItemLine(
         ) {
             ItemName(
                 item = item,
-                showsRate = showsRate,
+                isReduced = items.output.isReduced(item),
             )
 
             item.quantityText()?.let { text ->
@@ -213,12 +338,16 @@ private fun ItemLine(
 @Composable
 private fun ItemName(
     item: EntryItem.Draft,
-    showsRate: Boolean,
+    isReduced: Boolean,
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (isReduced) {
+            ReducedMark()
+        }
+
         FittedText(
             text = item.trimmedName,
             color = Palette.signed(
@@ -228,14 +357,28 @@ private fun ItemName(
             style = textFont(size = FontSize.small),
         )
 
-        val rate = item.taxRate
-
-        if (showsRate && rate != null) {
-            Text(
-                text = "${rate.rawValue}%",
-                color = Palette.subtext,
-                style = textFont(size = FontSize.micro),
-            )
+        if (item.amount < 0) {
+            DiscountBadge()
         }
     }
 }
+
+private fun Modifier.struck(
+    strike: Float,
+    color: Color,
+): Modifier = drawWithContent {
+    drawContent()
+
+    if (strike > 0f) {
+        drawLine(
+            color = color,
+            start = Offset(0f, size.height / 2),
+            end = Offset(size.width * strike, size.height / 2),
+            strokeWidth = 1.dp.toPx(),
+        )
+    }
+}
+
+private const val strikeMillis = 200
+
+private val peekWidth = 64.dp
