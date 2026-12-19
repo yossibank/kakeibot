@@ -69,7 +69,9 @@ fun EntryItemPriceRow(
                         width = 1.dp,
                         color = Palette.negative.opacity(Emphasis.muted),
                         shape = shape,
-                    ).clickable { items.remove(index = editing.index, entry = model) },
+                    ).clickable(enabled = !items.output.isStriking) {
+                        items.remove(index = editing.index, entry = model)
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(

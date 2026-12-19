@@ -146,10 +146,13 @@ class EntryItemModelCancelledTest {
         items.strike(index = 1, entry = entry)
         items.strike(index = 0, entry = entry)
         val struck = listOf(items.output.isStruck(0), items.output.isStruck(1))
+        items.edit(index = 0, entry = entry)
+        val editing = items.state.fields.draft.editing
         items.remove(index = 1, entry = entry)
 
         assertFalse(missing)
         assertEquals(listOf(false, true), struck)
+        assertNull(editing)
         assertFalse(items.output.isStriking)
         assertEquals(listOf("牛乳"), entry.state.fields.form.items.map { it.name })
     }

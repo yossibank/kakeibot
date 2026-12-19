@@ -213,6 +213,10 @@ class EntryItemModel(
         index: Int,
         entry: EntryModel,
     ) {
+        if (state.presented.struckRow != null) {
+            return
+        }
+
         val item = entry.state.fields.form.items.getOrNull(index) ?: return
 
         state.change { Draft.editing(index = index, item = item) }
