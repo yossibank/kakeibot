@@ -57,6 +57,7 @@ iOS も Android も、画面のモデルは見た目の部品のモジュール�
 | ガラスの効果 | 背景の色を濃く敷く |
 | 同梱のフォント | 入れない。明朝は端末の serif、ほかは端末の既定で出す |
 | シート（`.sheet`） | 画面の上に、下からせり上がる全画面の層で出す。戻る操作で閉じる |
+| キーボードを避ける | 窓は `adjustResize` にし、層の外側に `imePadding` を付ける |
 
 アイコンの絵柄は、すべてに Material Symbols の絵を用意している。
 
@@ -84,7 +85,7 @@ iOS も Android も、画面のモデルは見た目の部品のモジュール�
 | 下書きの決まり | 書き換えは `State` の `update` に通す。口座・カテゴリ・日付を変えた時の消し込みは、下書きの型の関数に置く |
 | 保存と読み込みの失敗 | `State` の `task`（`featuremodels/shared/model/` の `ModelTask`）に通す。失敗の文は、`notices` の枠を持つモデルが `notices.error`、ほかが `errorNotice` に持つ |
 | 失敗の知らせの消え方 | 押すか、出してから 6 秒たつと消える。入力を変えても、後で成功しても消さない |
-| 知らせを消すまでの秒 | 失敗の知らせは `ErrorNotice` が、取り消しの知らせは `UndoNotice` が数える。画面は時間を数えない |
+| 知らせを消すまでの秒 | 失敗は `ErrorNotice`、取り消しは `UndoNotice`、足した品目の印は `TimedNotice` が数える。画面は数えない |
 | 容量が足りない時 | `ModelTask` が `AppDatabase.isStorageFull` で見分ける。文は「端末の空き容量が足りません」に替える |
 | 端末の呼び名 | スマホとタブレットを呼び分けず、「端末」と書く。声の入力の案内も同じ語を使う |
 | 監視の失敗 | `ModelTask` の `observe` に通す。`ScreenObservation` が 1・2・4 秒あけて読み直し、読めなければ `task` の知らせに出す |

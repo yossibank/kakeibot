@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.yossibank.kakeibot.core.concepts.date.LocalDate
+import com.yossibank.kakeibot.core.concepts.entry.AmountCalculator
 import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.core.concepts.entry.EntryTemplate
 import com.yossibank.kakeibot.core.concepts.recurring.Recurring
@@ -31,7 +32,7 @@ class EntryModelInput(
     var history: EntryList? by mutableStateOf(null)
         internal set
 
-    var recentItemNames: List<String> by mutableStateOf(emptyList())
+    var itemHistory: ItemHistory by mutableStateOf(ItemHistory())
         internal set
 
     var recentMemos: List<String> by mutableStateOf(emptyList())
@@ -48,4 +49,10 @@ class EntryModelInput(
 
     internal var baseline: EntrySnapshot? by mutableStateOf(null)
     internal var restored: EntryModelSaved? = null
+
+    data class ItemHistory(
+        val names: List<String> = emptyList(),
+        val taxRates: Map<String, AmountCalculator.TaxRate?> = emptyMap(),
+        val isSwipeShown: Boolean = false,
+    )
 }

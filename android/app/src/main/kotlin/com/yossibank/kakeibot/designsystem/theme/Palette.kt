@@ -105,6 +105,11 @@ object Palette {
         @ReadOnlyComposable
         get() = themed(lightOpacity = 0.4f) { accent }
 
+    val lit: Color
+        @Composable
+        @ReadOnlyComposable
+        get() = themed(lightOpacity = 0.5f) { accent }
+
     val paper: Color
         @Composable
         @ReadOnlyComposable

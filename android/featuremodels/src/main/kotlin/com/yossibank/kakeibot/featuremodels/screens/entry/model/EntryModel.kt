@@ -19,14 +19,19 @@ import com.yossibank.kakeibot.store.queries.methods.entryList
 import com.yossibank.kakeibot.store.queries.methods.entryOptions
 import com.yossibank.kakeibot.store.queries.methods.recentMemos
 import com.yossibank.kakeibot.store.queries.methods.recurrings
+import com.yossibank.kakeibot.store.queries.methods.setting
 import com.yossibank.kakeibot.store.queries.methods.templates
+import com.yossibank.kakeibot.store.records.settingkeys.SettingKey
+import com.yossibank.kakeibot.store.records.settingkeys.itemSwipeShown
 import com.yossibank.kakeibot.store.writes.methods.EntryWriteError
 import com.yossibank.kakeibot.store.writes.methods.EntryWriteException
 import com.yossibank.kakeibot.store.writes.methods.deleteEntry
 import com.yossibank.kakeibot.store.writes.methods.entryItems
 import com.yossibank.kakeibot.store.writes.methods.fee
+import com.yossibank.kakeibot.store.writes.methods.itemTaxRates
 import com.yossibank.kakeibot.store.writes.methods.recentItemNames
 import com.yossibank.kakeibot.store.writes.methods.saveEntryResult
+import com.yossibank.kakeibot.store.writes.methods.setSetting
 import com.yossibank.kakeibot.store.writes.types.SavedEntry
 
 class EntryModel(
@@ -177,10 +182,28 @@ class EntryModel(
         return true
     }
 
+    internal suspend fun markSwipeShown() {
+        input.itemHistory = input.itemHistory.copy(isSwipeShown = true)
+
+        try {
+            dependencies.database.setSetting(
+                key = SettingKey.itemSwipeShown,
+                to = true,
+            )
+        } catch (error: Exception) {
+            state.notices.error.show(message = ModelTask.saveFailed)
+        }
+    }
+
     internal suspend fun loadHistory() {
         val database = dependencies.database
 
-        input.recentItemNames = database.recentItemNames(limit = recentItemNameLimit)
+        input.itemHistory = EntryModelInput.ItemHistory(
+            names = database.recentItemNames(limit = recentItemNameLimit),
+            taxRates = database.itemTaxRates(limit = itemTaxRateLimit),
+            isSwipeShown = database.setting(SettingKey.itemSwipeShown),
+        )
+
         input.recentMemos = database.recentMemos(limit = recentMemoLimit)
         input.history = database.entryList()
     }

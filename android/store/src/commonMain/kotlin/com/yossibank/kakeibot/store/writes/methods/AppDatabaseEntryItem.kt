@@ -1,5 +1,6 @@
 package com.yossibank.kakeibot.store.writes.methods
 
+import com.yossibank.kakeibot.core.concepts.entry.AmountCalculator
 import com.yossibank.kakeibot.core.concepts.entry.Entry
 import com.yossibank.kakeibot.core.concepts.entry.EntryItem
 import com.yossibank.kakeibot.core.concepts.receipt.ItemName
@@ -27,6 +28,18 @@ suspend fun AppDatabase.entryItems(of: List<Identifier<Entry>>): List<EntryItem>
 
 suspend fun AppDatabase.recentItemNames(limit: Int): List<String> = read {
     entryItemDao().recentNames(limit)
+}
+
+suspend fun AppDatabase.itemTaxRates(limit: Int): Map<String, AmountCalculator.TaxRate?> = read {
+    entryItemDao()
+        .taxRates(limit)
+        .mapNotNull { row ->
+            val rate = row.taxRate?.let {
+                AmountCalculator.TaxRate.of(it) ?: return@mapNotNull null
+            }
+
+            row.name to rate
+        }.toMap()
 }
 
 suspend fun AppDatabase.itemNames(at: String): Map<String, String> = read {

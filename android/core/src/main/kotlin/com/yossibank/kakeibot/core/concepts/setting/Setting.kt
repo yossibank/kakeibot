@@ -114,6 +114,9 @@ data class Setting(
         @SerialName("receipt_guide_hidden")
         receiptGuideHidden("receipt_guide_hidden"),
 
+        @SerialName("item_swipe_shown")
+        itemSwipeShown("item_swipe_shown"),
+
         @SerialName("widget_entry")
         widgetEntry("widget_entry"),
 

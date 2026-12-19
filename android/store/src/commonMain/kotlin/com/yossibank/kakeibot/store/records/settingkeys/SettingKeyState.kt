@@ -58,6 +58,9 @@ val SettingKey.Companion.entryOpened: SettingKey<Boolean>
 val SettingKey.Companion.receiptGuideHidden: SettingKey<Boolean>
     get() = flag(Setting.Key.receiptGuideHidden)
 
+val SettingKey.Companion.itemSwipeShown: SettingKey<Boolean>
+    get() = flag(Setting.Key.itemSwipeShown)
+
 val SettingKey.Companion.settingsOpened: SettingKey<Boolean>
     get() = flag(Setting.Key.settingsOpened)
 

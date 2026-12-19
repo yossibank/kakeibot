@@ -49,6 +49,12 @@ data class EntryItemRecord(
     @ColumnInfo(name = "tax_rate") val taxRate: Int?,
 )
 
+data class EntryItemRecordTaxRate(
+    val name: String,
+    @ColumnInfo(name = "tax_rate") val taxRate: Int?,
+    @ColumnInfo(name = "updated_at") val updatedAt: String,
+)
+
 @Dao
 interface EntryItemRecordDao : InsertableDao<EntryItemRecord> {
     @Query("SELECT * FROM entry_item ORDER BY id")
@@ -91,6 +97,17 @@ interface EntryItemRecordDao : InsertableDao<EntryItemRecord> {
         """,
     )
     suspend fun recentNames(limit: Int): List<String>
+
+    @Query(
+        """
+        SELECT name, tax_rate, MAX(updated_at) AS updated_at FROM entry_item
+        WHERE amount > 0
+        GROUP BY name
+        ORDER BY MAX(updated_at) DESC
+        LIMIT :limit
+        """,
+    )
+    suspend fun taxRates(limit: Int): List<EntryItemRecordTaxRate>
 }
 
 fun EntryItem.record(): EntryItemRecord = EntryItemRecord(

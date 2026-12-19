@@ -10,6 +10,7 @@ import com.yossibank.kakeibot.core.concepts.entry.EntryTemplate
 import com.yossibank.kakeibot.core.concepts.entry.EntryTemplateDraft
 import com.yossibank.kakeibot.core.concepts.wallet.Wallet
 import com.yossibank.kakeibot.core.shared.Identifier
+import com.yossibank.kakeibot.featuremodels.screens.entry.sheet.EntryItemModel
 import com.yossibank.kakeibot.featuremodels.support.ModelTestSetup
 import com.yossibank.kakeibot.store.queries.methods.entryList
 import com.yossibank.kakeibot.store.records.rows.record
@@ -27,6 +28,8 @@ fun item(
     amount = amount,
     taxRate = taxRate,
 )
+
+fun EntryModel.newItemModel(): EntryItemModel = EntryItemModel(state, state.wait)
 
 fun EntryModel.press(vararg digits: Int) {
     for (digit in digits) {
